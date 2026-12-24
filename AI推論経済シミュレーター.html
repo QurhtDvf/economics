@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI推論経済シミュレーター</title>
+<meta name="claude:search" content="AI推論市場の動学的産業連関シミュレーター。需要、GPU供給制約、効率改善の前提をスライダーで変え、2035年までの市場規模と産業別の付加価値を比較する。">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f7;--card:#fff;--ink:#14232b;--sub:#5a6b74;--line:#d3dde1;--a:#00708a;--b:#b5480f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a20;--card:#17252d;--ink:#e4eef2;--sub:#98abb4;--line:#2c3e48;--a:#4cc3dc;--b:#f09a63;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1a20;--card:#17252d;--ink:#e4eef2;--sub:#98abb4;--line:#2c3e48;--a:#4cc3dc;--b:#f09a63;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "IBM Plex Sans JP",sans-serif}
+main{max-width:1180px;margin:auto;padding:16px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px}
+h1{grid-column:1/-1;margin:0;font-size:24px}h2{font-size:15px;margin:20px 0 6px}
+label{display:block;margin:10px 0}label output{float:right;color:var(--a)}input{width:100%;accent-color:var(--a)}
+button{font:inherit;padding:4px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);padding:10px}
+svg{width:100%;display:block}text{fill:var(--sub);font-size:11px}
+.w{overflow-x:auto;background:var(--card);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+p{color:var(--sub);margin:6px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>AI推論経済シミュレーター 2026–2035</h1>
+<aside><div id="ctl"></div><button id="reset">初期値に戻す</button></aside>
+<div>
+<div class="g" id="charts"></div>
+<h2>費用構成（割合と10億ドル）</h2><div class="w"><table id="share"></table></div>
+<h2>設備投資の構成（割合と10億ドル）</h2><div class="w"><table id="capex"></table></div>
+<h2>分散データセンター</h2><div class="w"><table id="dist"></table></div>
+<h2>仮説の検証（2035年、現在の設定との比較）</h2><div class="w"><table id="hyp"></table></div>
+<h2>産業別の生産額と付加価値（10億ドル）</h2><div class="w"><table id="ind"></table></div>
+<h2>年次データ</h2><div class="w"><table id="yr"></table></div>
+<p>数値は例示用の仮定で、実績に較正した予測ではありません。GPUはH100相当、期間は1年です。</p>
+<p>投資は翌年のストックに反映します。最終需要者は投入係数行列に含めず、GPU投資は最終需要に計上します。GPUは推論配分分のみです。IT容量1MW当たりの投資額はサーバー3140万ドル、通信装置480万ドル、施設ほか1280万ドル（BofA推計の報道値、総額4900万ドル）。1GPU=1.4kW、償却はサーバー・通信装置5年、施設15年、電力0.08ドル/kWhは仮定です。ソフトウェア比率と分散DCの係数も仮定です。価格はコスト変化の転嫁と需給調整で決まり、下限は原価の1.3倍です。</p>
+</div></main>
+<script>
+const P=[['gA','エージェント数の年成長率',0,.6,.25,1],['eps','需要の価格弾力性',0,2,.8],['cap','GPU出荷上限の年成長率',0,.5,.2,1],['s','推論への配分率 s',.2,.9,.5,1],['g','GPU効率の基礎改善率',0,.5,.18,1],['eta','需給逼迫→効率改善の感応度',0,1,.3],['gd','トークン削減率',0,.2,.08,1],['r','推論回数の削減率',0,.15,.05,1],['al','価格調整係数 α',0,1,.4],['th','分散DC比率（2035年）',.1,.6,.35,1],['k','分散DCの稼働効率（集中=100%）',.5,1,.75,1],['mw','分散拠点の規模（MW/拠点）',1,50,10],['w','ソフトウェア支出/最終AI支出',0,.25,.08,1]];
+const def=Object.fromEntries(P.map(p=>[p[0],p[4]]));let q={...def};
+const IND=['サーバー・半導体','フロンティアラボ','ハイパースケーラー','ネオクラウド','AIサービス','通信装置','DC施設・電源'];
+const CN=['サーバー・GPU（償却）','通信装置（償却）','ソフトウェア','DC施設・電源設備（償却）','電力','その他（人件費・回線・利益）'];
+const th=(o,t)=>.1+(o.th-.1)*Math.min(t,9)/9;
+// a[i][j]: 産業jが1ドル生産するために産業iから買う額
+const A=[[0,0,0,0,0],[0,0,0,0,.30],[0,.25,0,.15,.15],[0,.10,.08,0,.05],[0,0,0,0,0],[],[]];
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+function sim(o){
+let G=6e6,price=2,E=5e6,T=1,R=1,PE=.2,PC=.2,U=.6,RD=1,cap=2.5e6,prevHD=0,cost0,out=[];
+const mix=a=>{const sh=[.3,.4,.15,.15];sh[3]=Math.min(.6,.15*a**.5);const k=(1-sh[3])/.85;for(let i=0;i<3;i++)sh[i]*=k;return sh.reduce((x,v,i)=>x+v/[4,1,.4,.6][i],0)};
+for(let t=0;t<10;t++){
+const agent=(1+o.gA)**t, pr=price/2, use=pr**(-o.eps*.5);
+const DE=1e9*PE*agent*5000*use*8*R*8000*T;
+const DC=5.5e9*PC*(1+o.gA*.5)**t*1000*use*3*R*3000*T;
+const D=DE+DC, Eavg=E/mix(agent), HD=D/Eavg, h=th(o,t), Ue=U*(1-h*(1-o.k));
+const HS=o.s*G*8760, C=HS*Ue*Eavg, served=Math.min(D,C), gap=Math.max(0,(HD-HS*Ue)/HD);
+const unit=2.5/(Eavg*Ue)*1e6; cost0??=unit;
+const final=served/1e6*price;
+const growth=prevHD?cl(HD/prevHD-1,-.2,.8):.4; prevHD=HD;
+const roi=price/unit;
+const need=HD*(1+growth)/(o.s*Ue*8760);
+const I=cl(need-G*.8,0,cap*(roi<1.3?.6:1));
+const gpu=o.s*I*43960, net=o.s*I*6720*(1+.3*h), fac=o.s*I*17920*(1+.2*h);
+const y=[gpu,0,0,0,final,net,fac];let x=[...y];
+for(let n=0;n<30;n++)x=y.map((v,i)=>v+A[i].reduce((s,a,j)=>s+a*x[j],0));
+const va=x.map((v,j)=>v*(1-A.reduce((s,row)=>s+(row[j]||0),0)));
+const K=o.s*G, cost=[K*43960/5, K*6720*(1+.3*h)/5, o.w*final, K*17920*(1+.2*h)/15, K*1.4*8760*(1.2+.15*h)*.08];
+cost.push(final-cost.reduce((a,b)=>a+b,0));
+const mwD=h*K*1.4/1000;
+out.push({year:2026+t,D,served,HD,HS:HS*Ue,cost,net,fac,h,mwD,sites:mwD/o.mw,lost:K*h*(1-o.k),gap,price,unit,PE,PC,G,I,final,gpu,E,x,va});
+// 次期への更新
+const margin=cl((price-unit)/price,0,1);
+RD*=1+.3*gap+.1*margin;
+const gS=(o.g+o.eta*gap+(o.g?.02*Math.log(RD):0))*Math.max(0,1-E/(5e6*15));
+E*=1+gS;
+T=Math.max(.4,T*(1-o.gd));R=Math.max(.4,R*(1-o.r));
+G=G*.8+I;cap*=1+o.cap;
+U=Math.min(.85,U+.01+.2*gap*(.85-U));
+const Q=1.08**t, adopt=(base,max)=>Math.min(max,base*(price/2)**(-o.eps*.5)*Q);
+PE+=.3*(adopt(.5,.9)-PE);PC+=.3*(adopt(.35,.8)-PC);
+const unit2=2.5/((E/mix((1+o.gA)**(t+1)))*U*(1-th(o,t+1)*(1-o.k)))*1e6;
+const ex=cl((HD-HS*(out[t].HS/HS))/out[t].HS,-.5,1);
+price=Math.max(unit2*1.3,price*(unit2/unit)**.7*(1+cl(o.al*ex,-.3,.3)));
+}
+return out}
+const f=v=>v>=100?Math.round(v).toLocaleString():v.toFixed(v>=10?1:2);
+function chart(title,d,series){
+const max=Math.max(...series.flatMap(s=>d.map(s[1])))||1;
+const X=i=>45+i*(345/9),Y=v=>150-v/max*130;
+return `<div class="c"><b>${title}</b><div>${series.map((s,k)=>`<span style="color:var(--${k?'b':'a'})">━ ${s[0]}</span>　`).join('')}</div><svg viewBox="0 0 400 170" role="img" aria-label="${title}">${[0,.5,1].map(k=>`<path d="M45 ${Y(max*k)}H390" stroke="var(--line)"/><text x="40" y="${Y(max*k)+4}" text-anchor="end">${f(max*k)}</text>`).join('')}${series.map((s,k)=>`<polyline fill="none" stroke="var(--${k?'b':'a'})" stroke-width="2" points="${d.map((r,i)=>X(i)+','+Y(s[1](r))).join(' ')}"/>`).join('')}<text x="45" y="166">2026</text><text x="390" y="166" text-anchor="end">2035</text></svg></div>`}
+const table=(id,rows)=>document.getElementById(id).innerHTML=rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('');
+function draw(){
+const d=sim(q),L=d[9];
+charts.innerHTML=[
+chart('推論トークン（京/年）',d,[['需要',r=>r.D/1e16],['供給実績',r=>r.served/1e16]]),
+chart('GPU時間（億時間/年）',d,[['需要',r=>r.HD/1e8],['実効供給',r=>r.HS/1e8]]),
+chart('単価（ドル/100万トークン）',d,[['価格',r=>r.price],['GPU原価',r=>r.unit]]),
+chart('AI利用率（%）',d,[['企業',r=>r.PE*100],['個人',r=>r.PC*100]]),
+chart('市場規模（10億ドル）',d,[['最終AI支出',r=>r.final/1e9],['推論向けGPU投資',r=>r.gpu/1e9]]),
+chart('GPUストック（百万台）',d,[['全体',r=>r.G/1e6],['新規導入',r=>r.I/1e6]])].join('');
+const cases=[['現在の設定',{}],['H1 エージェント成長なし',{gA:0}],['H2 出荷上限を実質撤廃',{cap:3}],['H3・H5 効率改善なし',{g:0,eta:0,gd:0,r:0}],['H4 価格弾力性ゼロ',{eps:0}]];
+table('hyp',[['シナリオ','最終支出($B)','供給トークン(京)','GPUストック(百万)','不足率','価格($)'],...cases.map(([n,c])=>{const z=sim({...q,...c})[9];return[n,f(z.final/1e9),f(z.served/1e16),f(z.G/1e6),f(z.gap*100)+'%',f(z.price)]})]);
+const N=sim({...q,g:0,eta:0,gd:0,r:0})[9],sum=a=>a.reduce((x,y)=>x+y,0);
+table('ind',[['産業（H6・H7）','生産額2026','生産額2035','付加価値2035','構成比','効率改善なしの構成比'],...IND.map((n,i)=>[n,f(d[0].x[i]/1e9),f(L.x[i]/1e9),f(L.va[i]/1e9),f(L.va[i]/sum(L.va)*100)+'%',f(N.va[i]/sum(N.va)*100)+'%']),['合計',f(sum(d[0].x)/1e9),f(sum(L.x)/1e9),f(sum(L.va)/1e9),'100%','100%']]);
+const Y3=[d[0],d[4],d[9]], head=['2026','2030','2035'], pc=(v,t)=>f(v/t*100)+'%';
+table('share',[['最終AI支出の内訳（年間費用）',...head],...CN.map((n,i)=>[n,...Y3.map(r=>pc(r.cost[i],r.final)+'（'+f(r.cost[i]/1e9)+'）')])]);
+table('capex',[['推論向け設備投資の内訳',...head],...[['サーバー・GPU','gpu'],['通信装置','net'],['DC施設・電源設備','fac']].map(([n,k])=>[n,...Y3.map(r=>pc(r[k],r.gpu+r.net+r.fac)+'（'+f(r[k]/1e9)+'）')]),['合計（10億ドル）',...Y3.map(r=>f((r.gpu+r.net+r.fac)/1e9))]]);
+table('dist',[['分散データセンター需要',...head],...[['分散比率',r=>f(r.h*100)+'%'],['分散DCのIT電力（GW）',r=>f(r.mwD/1e3)],['拠点数',r=>f(r.sites)],['分散化で失う実効GPU（万台）',r=>f(r.lost/1e4)]].map(([n,g])=>[n,...Y3.map(g)])]);
+table('yr',[['年','需要(京)','供給(京)','不足率','価格($)','E(百万tok/h)','最終支出($B)'],...d.map(r=>[r.year,f(r.D/1e16),f(r.served/1e16),f(r.gap*100)+'%',f(r.price),f(r.E/1e6),f(r.final/1e9)])])}
+function controls(){
+ctl.innerHTML=P.map(([k,n,a,b,,pc])=>`<label>${n}<output id="o_${k}"></output><input type="range" id="${k}" min="${a}" max="${b}" step="0.01" value="${q[k]}"></label>`).join('');
+const show=()=>P.forEach(p=>document.getElementById('o_'+p[0]).value=p[5]?Math.round(q[p[0]]*100)+'%':q[p[0]]);
+P.forEach(p=>document.getElementById(p[0]).oninput=e=>{q[p[0]]=+e.target.value;show();draw()});show();draw()}
+reset.onclick=()=>{q={...def};controls()};controls();
+</script></body></html>

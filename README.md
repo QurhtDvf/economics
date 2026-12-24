@@ -86,10 +86,10 @@ M_t=\sum_{k=1}^{4}\frac{\omega_{k,t}}{\mu_k},\qquad \bar E_t=\frac{E_t}{M_t},\qq
 
 #### 4.3 供給と分散配置
 
-分散DC比率 $`h_{t}`$ は、0.1から2035年の設定値 $`\theta`$ へ線形に上昇する。 $`\kappa`$ は集中型に対する分散DCの稼働効率である。
+分散DC比率 $`h_{t}`$ は内生変数である。推論向けIT電力が集中型DCの電力枠 $`Z_{t}`$ を超える分を分散DCに配置する。電力枠の水準と伸び率は仮定である。 $`\kappa`$ は集中型に対する分散DCの稼働効率である。
 
 ```math
-h_t=0.1+(\theta-0.1)\frac{t}{9}
+h_t=\mathrm{clip}\left(1-\frac{Z_t}{1.4\,K_t},\;0.1,\;0.6\right),\qquad Z_t=3.8\times10^6\times1.1^t\ \text{[kW]},\qquad K_t=sG_t
 ```
 
 ```math
@@ -190,6 +190,12 @@ p_{t+1}=\max\left\{1.3\,\tilde c_{t+1},\;\;p_t\left(\frac{\tilde c_{t+1}}{c_t}\r
 | ハイパースケーラー | 0.25 | 0 | 0.15 | 0.15 |
 | ネオクラウド | 0.10 | 0.08 | 0 | 0.05 |
 
+ハイパースケーラーが収容できるGPU数 $`K^{HS}_{t}`$ を超える割合を $`\nu_{t}`$ とする。ラボとAIサービスのハイパースケーラーからの調達のうち、この割合をネオクラウドに振り替える。ネオクラウドは集中型DCも含む。表は振り替え前の値である。収容上限の水準と伸び率は仮定である。
+
+```math
+\nu_t=\max\left(0,\;1-\frac{K^{HS}_t}{K_t}\right),\qquad K^{HS}_t=3\times10^6\times1.1^t
+```
+
 その他の係数は0である。最終需要ベクトルには、AIサービス支出と推論向け設備投資を置く。
 
 ```math
@@ -244,7 +250,7 @@ $`S`$ は1拠点の規模、 $`n_{t}`$ は拠点数、 $`L_{t}`$ は分散化で
 | AI推論の普及（企業の目標利用率） | $`\bar P`$ | 0.50 | 0.2–0.9 |
 | GPUの生産能力（出荷上限の年成長率） | $`g_{cap}`$ | 0.20 | 0–0.5 |
 
-その他はコード内の固定値である。$`\varepsilon=0.8`$、$`s=0.5`$、$`g_{0}=0.18`$、$`\eta=0.3`$、$`g_{D}=0.08`$、$`r=0.05`$、$`\alpha=0.4`$、$`\theta=0.35`$、$`\kappa=0.75`$、$`S=10`$ MW。
+その他はコード内の固定値である。$`\varepsilon=0.8`$、$`s=0.5`$、$`g_{0}=0.18`$、$`\eta=0.3`$、$`g_{D}=0.08`$、$`r=0.05`$、$`\alpha=0.4`$、$`\kappa=0.75`$、$`S=10`$ MW。
 
 ### 6. 仮説の検証方法
 
@@ -260,7 +266,7 @@ $`S`$ は1拠点の規模、 $`n_{t}`$ は拠点数、 $`L_{t}`$ は分散化で
 
 #### 7.1 投入産出分析
 
-レオンチェフの枠組みは、最終需要が中間取引を通じて各産業の生産を誘発する過程を表す。 $`(I-A)^{-1}`$ は直接効果と間接効果の合計である。付加価値の合計は最終需要に一致し、売上の合算による二重計上を避けられる。本モデルの投入係数は固定であり、技術や調達構造の代替は表せない。
+レオンチェフの枠組みは、最終需要が中間取引を通じて各産業の生産を誘発する過程を表す。 $`(I-A)^{-1}`$ は直接効果と間接効果の合計である。付加価値の合計は最終需要に一致し、売上の合算による二重計上を避けられる。本モデルの投入係数は、ハイパースケーラー超過分の振り替えを除き固定である。
 
 #### 7.2 資本ストックと投資
 
@@ -290,7 +296,7 @@ GPUストックは恒久棚卸法で更新する。除却率は20%である。�
 
 - 一般均衡モデルではない。効用最大化、利潤最大化、金融制約を含まない。
 - 係数は推定していない。
-- 投入係数が固定のため、H7の検証力は限られる。
+- 投入係数の変化はハイパースケーラー超過分の振り替えだけであり、H7の検証力は限られる。
 - 未充足需要は翌年に繰り越さない。
 - GPU時間単価2.5 USDは、投資単価から導いていない。
 - 通信装置はDC内の投資を想定する。通信キャリアの設備は含まない。
@@ -380,10 +386,10 @@ M_t=\sum_{k=1}^{4}\frac{\omega_{k,t}}{\mu_k},\qquad \bar E_t=\frac{E_t}{M_t},\qq
 
 #### 4.3 Supply and distributed placement
 
-The distributed share $`h_{t}`$ rises linearly from 0.1 to its 2035 setting $`\theta`$. $`\kappa`$ is distributed efficiency relative to central sites. $`s`$ is the inference allocation share.
+The distributed share $`h_{t}`$ is endogenous. Inference IT power above the central-DC power budget $`Z_{t}`$ goes to distributed sites. The level and growth of the budget are assumptions. $`\kappa`$ is distributed efficiency relative to central sites. $`s`$ is the inference allocation share.
 
 ```math
-h_t=0.1+(\theta-0.1)\frac{t}{9},\qquad U^{e}_t=U_t\left[1-h_t(1-\kappa)\right]
+h_t=\mathrm{clip}\left(1-\frac{Z_t}{1.4\,K_t},\;0.1,\;0.6\right),\qquad Z_t=3.8\times10^6\times1.1^t\ \text{[kW]},\qquad K_t=sG_t,\qquad U^{e}_t=U_t\left[1-h_t(1-\kappa)\right]
 ```
 
 ```math
@@ -474,6 +480,12 @@ The seven sectors are servers and semiconductors, frontier labs, hyperscalers, n
 | Hyperscalers | 0.25 | 0 | 0.15 | 0.15 |
 | Neoclouds | 0.10 | 0.08 | 0 | 0.05 |
 
+Let $`\nu_{t}`$ be the share of inference GPUs above hyperscaler capacity $`K^{HS}_{t}`$. That share of lab and AI service purchases from hyperscalers moves to neoclouds, which include central sites. The table shows values before the shift. The capacity level and growth are assumptions.
+
+```math
+\nu_t=\max\left(0,\;1-\frac{K^{HS}_t}{K_t}\right),\qquad K^{HS}_t=3\times10^6\times1.1^t
+```
+
 All other coefficients are zero. Final demand holds AI service spending and inference capex.
 
 ```math
@@ -528,7 +540,7 @@ $`S`$ is site size, $`n_{t}`$ the number of sites, and $`L_{t}`$ the effective G
 | AI inference diffusion (target enterprise adoption) | $`\bar P`$ | 0.50 | 0.2–0.9 |
 | GPU production capacity (shipment cap growth) | $`g_{cap}`$ | 0.20 | 0–0.5 |
 
-All others are fixed in the code: $`\varepsilon=0.8`$, $`s=0.5`$, $`g_{0}=0.18`$, $`\eta=0.3`$, $`g_{D}=0.08`$, $`r=0.05`$, $`\alpha=0.4`$, $`\theta=0.35`$, $`\kappa=0.75`$, $`S=10`$ MW.
+All others are fixed in the code: $`\varepsilon=0.8`$, $`s=0.5`$, $`g_{0}=0.18`$, $`\eta=0.3`$, $`g_{D}=0.08`$, $`r=0.05`$, $`\alpha=0.4`$, $`\kappa=0.75`$, $`S=10`$ MW.
 
 ### 6. Hypothesis tests
 
@@ -544,7 +556,7 @@ All others are fixed in the code: $`\varepsilon=0.8`$, $`s=0.5`$, $`g_{0}=0.18`$
 
 #### 7.1 Input-output analysis
 
-Leontief's framework traces how final demand induces output across industries through intermediate transactions. The inverse $`(I-A)^{-1}`$ captures direct and indirect effects. Total value added equals final demand, which avoids double counting from summing sales. Coefficients are fixed here, so substitution in technology or sourcing is not represented.
+Leontief's framework traces how final demand induces output across industries through intermediate transactions. The inverse $`(I-A)^{-1}`$ captures direct and indirect effects. Total value added equals final demand, which avoids double counting from summing sales. Coefficients here are fixed except for the sourcing shift driven by hyperscaler overflow.
 
 #### 7.2 Capital stock and investment
 
@@ -574,7 +586,7 @@ Moving price with excess demand resembles Walrasian tâtonnement, but the market
 
 - Not a general equilibrium model. It has no utility maximization, profit maximization or financing constraints.
 - Coefficients are not estimated.
-- Fixed input coefficients limit the test of H7.
+- Input coefficients change only through the hyperscaler overflow shift, which limits the test of H7.
 - Unmet demand does not carry over.
 - The USD 2.5 GPU-hour cost is not derived from the unit capex figures.
 - Network equipment means investment inside data centers. Telecom carrier equipment is excluded.

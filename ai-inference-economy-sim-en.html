@@ -33,14 +33,14 @@ p{color:var(--sub);margin:6px 0}
 <h2>Output and value added by industry ($B)</h2><div class="w"><table id="ind"></table></div>
 <h2>Annual data</h2><div class="w"><table id="yr"></table></div>
 <p>All values are illustrative assumptions, not forecasts calibrated to data. GPUs are H100-equivalent; one period is one year.</p>
-<p>Investment enters the stock the following year. Final demanders are excluded from the input coefficient matrix, and capex is counted in final demand. Only the inference share of GPUs is included. Price reflects cost pass-through and supply-demand adjustment, with a floor of 1.3 times cost. Capex per MW of IT capacity is $31.4M for servers, $4.8M for network equipment and $12.8M for facilities and other items (reported BofA estimate, $49M total). The following are assumptions: 1.4 kW per GPU, depreciation over 5 years (servers, network) and 15 years (facilities), electricity at $0.08/kWh, the software share (8% initially, tied to the R&D index, capped at 25%) and the distributed DC parameters.</p>
+<p>Investment enters the stock the following year. Final demanders are excluded from the input coefficient matrix, and capex is counted in final demand. Only the inference share of GPUs is included. Price reflects cost pass-through and supply-demand adjustment, with a floor of 1.3 times cost. Capex per MW of IT capacity is $31.4M for servers, $4.8M for network equipment and $12.8M for facilities and other items (reported BofA estimate, $49M total). The following are assumptions: 1.4 kW per GPU, depreciation over 5 years (servers, network) and 15 years (facilities), electricity at $0.08/kWh, the distributed share (IT power exceeding a central-DC power budget of 3.8 GW in 2026, growing 10% a year, bounded to 10–60%), the shift of purchases to neoclouds for demand above hyperscaler capacity (3 million GPUs in 2026, growing 10% a year), the software share (8% initially, tied to the R&D index, capped at 25%) and the distributed DC parameters.</p>
 </div></main>
 <script>
 const P=[['gA','AI agent diffusion (annual growth)',0,.6,.25,1],['ad','AI inference diffusion (target enterprise adoption)',.2,.9,.5,1],['cap','GPU production capacity (annual growth of shipment cap)',0,.5,.2,1]];
 const def={eps:.8,s:.5,g:.18,eta:.3,gd:.08,r:.05,al:.4,th:.35,k:.75,mw:10,...Object.fromEntries(P.map(p=>[p[0],p[4]]))};let q={...def};
 const IND=['Servers & semiconductors','Frontier labs','Hyperscalers','Neoclouds','AI services','Network equipment','DC facility & power'];
 const CN=['Servers & GPUs (depreciation)','Network equipment (depreciation)','Software','DC facility & power systems (depreciation)','Electricity','Other (labor, lines, profit)'];
-const th=(o,t)=>.1+(o.th-.1)*Math.min(t,9)/9;
+const hs=(K,t)=>cl(1-3.8e6*1.1**t/(K*1.4),.1,.6);
 // a[i][j]: dollars industry j buys from industry i per dollar of output
 const A=[[0,0,0,0,0],[0,0,0,0,.30],[0,.25,0,.15,.15],[0,.10,.08,0,.05],[0,0,0,0,0],[],[]];
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -51,7 +51,7 @@ for(let t=0;t<10;t++){
 const agent=(1+o.gA)**t, pr=price/2, use=pr**(-o.eps*.5);
 const DE=1e9*PE*agent*5000*use*8*R*8000*T;
 const DC=5.5e9*PC*(1+o.gA*.5)**t*1000*use*3*R*3000*T;
-const D=DE+DC, Eavg=E/mix(agent), HD=D/Eavg, h=th(o,t), Ue=U*(1-h*(1-o.k));
+const D=DE+DC, Eavg=E/mix(agent), HD=D/Eavg, h=hs(o.s*G,t), Ue=U*(1-h*(1-o.k));
 const HS=o.s*G*8760, C=HS*Ue*Eavg, served=Math.min(D,C), gap=Math.max(0,(HD-HS*Ue)/HD);
 const unit=2.5/(Eavg*Ue)*1e6; cost0??=unit;
 const final=served/1e6*price;
@@ -60,13 +60,14 @@ const roi=price/unit;
 const need=HD*(1+growth)/(o.s*Ue*8760);
 const I=cl(need-G*.8,0,cap*(roi<1.3?.6:1));
 const gpu=o.s*I*43960, net=o.s*I*6720*(1+.3*h), fac=o.s*I*17920*(1+.2*h);
-const y=[gpu,0,0,0,final,net,fac];let x=[...y];
-for(let n=0;n<30;n++)x=y.map((v,i)=>v+A[i].reduce((s,a,j)=>s+a*x[j],0));
-const va=x.map((v,j)=>v*(1-A.reduce((s,row)=>s+(row[j]||0),0)));
+const y=[gpu,0,0,0,final,net,fac];const m=Math.max(0,1-3e6*1.1**t/(o.s*G)), At=A.map(r=>[...r]); for(const j of [1,4]){At[3][j]+=At[2][j]*m;At[2][j]*=1-m}
+let x=[...y];
+for(let n=0;n<30;n++)x=y.map((v,i)=>v+At[i].reduce((s,a,j)=>s+a*x[j],0));
+const va=x.map((v,j)=>v*(1-At.reduce((s,row)=>s+(row[j]||0),0)));
 const K=o.s*G, cost=[K*43960/5, K*6720*(1+.3*h)/5, Math.min(.25,.08*RD)*final, K*17920*(1+.2*h)/15, K*1.4*8760*(1.2+.15*h)*.08];
 cost.push(final-cost.reduce((a,b)=>a+b,0));
 const mwD=h*K*1.4/1000;
-out.push({year:2026+t,D,served,HD,HS:HS*Ue,cost,net,fac,h,mwD,sites:mwD/o.mw,lost:K*h*(1-o.k),gap,price,unit,PE,PC,G,I,final,gpu,E,x,va});
+out.push({year:2026+t,D,served,HD,HS:HS*Ue,m,cost,net,fac,h,mwD,sites:mwD/o.mw,lost:K*h*(1-o.k),gap,price,unit,PE,PC,G,I,final,gpu,E,x,va});
 // update for the next period
 const margin=cl((price-unit)/price,0,1);
 RD*=1+.3*gap+.1*margin;
@@ -77,7 +78,7 @@ G=G*.8+I;cap*=1+o.cap;
 U=Math.min(.85,U+.01+.2*gap*(.85-U));
 const Q=1.08**t, adopt=(base,max)=>Math.min(max,base*(price/2)**(-o.eps*.5)*Q);
 PE+=.3*(adopt(o.ad,.9)-PE);PC+=.3*(adopt(o.ad*.7,.8)-PC);
-const unit2=2.5/((E/mix((1+o.gA)**(t+1)))*U*(1-th(o,t+1)*(1-o.k)))*1e6;
+const unit2=2.5/((E/mix((1+o.gA)**(t+1)))*U*(1-hs(o.s*G,t+1)*(1-o.k)))*1e6;
 const ex=cl((HD-HS*(out[t].HS/HS))/out[t].HS,-.5,1);
 price=Math.max(unit2*1.3,price*(unit2/unit)**.7*(1+cl(o.al*ex,-.3,.3)));
 }
@@ -104,7 +105,7 @@ table('ind',[['Industry (H6/H7)','Output 2026','Output 2035','Value added 2035',
 const Y3=[d[0],d[4],d[9]], head=['2026','2030','2035'], pc=(v,t)=>f(v/t*100)+'%';
 table('share',[['Final AI spend (annual cost)',...head],...CN.map((n,i)=>[n,...Y3.map(r=>pc(r.cost[i],r.final)+' ('+f(r.cost[i]/1e9)+')')])]);
 table('capex',[['Inference capex',...head],...[['Servers & GPUs','gpu'],['Network equipment','net'],['DC facility & power systems','fac']].map(([n,k])=>[n,...Y3.map(r=>pc(r[k],r.gpu+r.net+r.fac)+' ('+f(r[k]/1e9)+')')]),['Total ($B)',...Y3.map(r=>f((r.gpu+r.net+r.fac)/1e9))]]);
-table('dist',[['Distributed DC demand',...head],...[['Distributed share',r=>f(r.h*100)+'%'],['Distributed IT power (GW)',r=>f(r.mwD/1e3)],['Sites',r=>f(r.sites)],['Effective GPUs lost (thousands)',r=>f(r.lost/1e3)]].map(([n,g])=>[n,...Y3.map(g)])]);
+table('dist',[['Distributed DC demand',...head],...[['Distributed share',r=>f(r.h*100)+'%'],['Hyperscaler overflow share',r=>f(r.m*100)+'%'],['Distributed IT power (GW)',r=>f(r.mwD/1e3)],['Sites',r=>f(r.sites)],['Effective GPUs lost (thousands)',r=>f(r.lost/1e3)]].map(([n,g])=>[n,...Y3.map(g)])]);
 table('yr',[['Year','Demand (10^16)','Supply (10^16)','Shortage','Price ($)','E (M tok/h)','Final spend ($B)'],...d.map(r=>[r.year,f(r.D/1e16),f(r.served/1e16),f(r.gap*100)+'%',f(r.price),f(r.E/1e6),f(r.final/1e9)])])}
 function controls(){
 ctl.innerHTML=P.map(([k,n,a,b,,pc])=>`<label>${n}<output id="o_${k}"></output><input type="range" id="${k}" min="${a}" max="${b}" step="0.01" value="${q[k]}"></label>`).join('');

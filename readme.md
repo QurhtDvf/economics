@@ -37,22 +37,22 @@ AI推論市場を、最終需要、GPU供給制約、効率改善、価格調整
 
 | 記号 | 意味 | 単位・初期値 |
 |---|---|---|
-| $N_E, N_C$ | 企業側・個人側の対象人数 | 10億人、55億人 |
-| $P_{E,t}, P_{C,t}$ | AI利用率 | 各0.2 |
-| $D_t$ | 推論需要 | トークン/年 |
-| $E_t$ | 標準推論の処理効率 | 5×10⁶トークン/GPU時間 |
-| $G_t$ | GPUストック（H100相当） | 6×10⁶台 |
-| $U_t$ | 稼働率 | 0.6 |
-| $p_t$ | 推論単価 | 2 USD/100万トークン |
-| $c_t$ | GPU原価 | USD/100万トークン |
-| $\bar I_t$ | GPU出荷上限 | 2.5×10⁶台/年 |
-| $\tau_t, \rho_t$ | トークン数・推論回数の指数 | 各1 |
+| $`N_{E}`$, $`N_{C}`$ | 企業側・個人側の対象人数 | 10億人、55億人 |
+| $`P_{E,t}`$, $`P_{C,t}`$ | AI利用率 | 各0.2 |
+| $`D_{t}`$ | 推論需要 | トークン/年 |
+| $`E_{t}`$ | 標準推論の処理効率 | 5×10⁶トークン/GPU時間 |
+| $`G_{t}`$ | GPUストック（H100相当） | 6×10⁶台 |
+| $`U_{t}`$ | 稼働率 | 0.6 |
+| $`p_{t}`$ | 推論単価 | 2 USD/100万トークン |
+| $`c_{t}`$ | GPU原価 | USD/100万トークン |
+| $`\bar I_{t}`$ | GPU出荷上限 | 2.5×10⁶台/年 |
+| $`\tau _{t}`$, $`\rho _{t}`$ | トークン数・推論回数の指数 | 各1 |
 
 ### 4. 方程式体系
 
 #### 4.1 最終需要
 
-エージェント指数と価格効果を次で定義する。$g_A$ はエージェント成長率、$\varepsilon$ は価格弾力性パラメーターである。
+エージェント指数と価格効果を次で定義する。 $`g_{A}`$ はエージェント成長率、 $`\varepsilon`$ は価格弾力性パラメーターである。
 
 ```math
 a_t=(1+g_A)^t,\qquad m_t=\left(\frac{p_t}{p_0}\right)^{-0.5\varepsilon}
@@ -72,7 +72,7 @@ D_t=D_{E,t}+D_{C,t}
 
 #### 4.2 用途構成とGPU時間需要
 
-用途は軽量、標準、高度、エージェントの4区分である。相対効率は $\mu=(4,\,1,\,0.4,\,0.6)$ とする。エージェント推論の構成比は次のように上昇する。
+用途は軽量、標準、高度、エージェントの4区分である。相対効率は μ=(4,\,1,\,0.4,\,0.6) とする。エージェント推論の構成比は次のように上昇する。
 
 ```math
 \omega_{4,t}=\min\left(0.6,\;0.15\sqrt{a_t}\right)
@@ -86,7 +86,7 @@ M_t=\sum_{k=1}^{4}\frac{\omega_{k,t}}{\mu_k},\qquad \bar E_t=\frac{E_t}{M_t},\qq
 
 #### 4.3 供給と分散配置
 
-分散DC比率 $h_t$ は、0.1から2035年の設定値 $\theta$ へ線形に上昇する。$\kappa$ は集中型に対する分散DCの稼働効率である。
+分散DC比率 $`h_{t}`$ は、0.1から2035年の設定値 $`\theta`$ へ線形に上昇する。 $`\kappa`$ は集中型に対する分散DCの稼働効率である。
 
 ```math
 h_t=0.1+(\theta-0.1)\frac{t}{9}
@@ -96,7 +96,7 @@ h_t=0.1+(\theta-0.1)\frac{t}{9}
 U^{e}_t=U_t\left[1-h_t(1-\kappa)\right]
 ```
 
-$s$ は推論への配分率である。
+$`s`$ は推論への配分率である。
 
 ```math
 H^S_t=8760\,sG_t,\qquad H^{S,eff}_t=H^S_tU^e_t
@@ -116,7 +116,7 @@ c_t=\frac{2.5\times10^6}{\bar E_tU^e_t},\qquad F_t=p_t\frac{Q_t}{10^6}
 
 #### 4.5 設備投資
 
-需要の期待成長率 $\hat g_t$ は前年のGPU時間需要の伸びである。−20%から80%に制限し、初年は40%とする。
+需要の期待成長率 $`\hat g_{t}`$ は前年のGPU時間需要の伸びである。−20%から80%に制限し、初年は40%とする。
 
 ```math
 \hat g_t=\mathrm{clip}\left(\frac{H^D_t}{H^D_{t-1}}-1,\,-0.2,\,0.8\right)
@@ -136,7 +136,7 @@ G_{t+1}=0.8G_t+I_t,\qquad \bar I_{t+1}=(1+g_{cap})\bar I_t
 
 #### 4.6 効率改善と稼働率
 
-研究開発指数 $R_t$ は、不足率と利益率で増加する。
+研究開発指数 $`R_{t}`$ は、不足率と利益率で増加する。
 
 ```math
 \pi_t=\mathrm{clip}\left(\frac{p_t-c_t}{p_t},0,1\right),\qquad R_{t+1}=R_t(1+0.3\,Gap_t+0.1\,\pi_t),\qquad R_0=1
@@ -146,7 +146,7 @@ G_{t+1}=0.8G_t+I_t,\qquad \bar I_{t+1}=(1+g_{cap})\bar I_t
 g^E_t=\left(g_0+\eta\,Gap_t+0.02\ln R_{t+1}\right)\max\left(0,1-\frac{E_t}{15E_0}\right),\qquad E_{t+1}=E_t(1+g^E_t)
 ```
 
-基礎改善率 $g_0$ が0の場合、研究開発指数の項も0とする。需要側の効率改善には下限0.4を置く。これは品質制約の簡略表現である。
+基礎改善率 $`g_{0}`$ が0の場合、研究開発指数の項も0とする。需要側の効率改善には下限0.4を置く。これは品質制約の簡略表現である。
 
 ```math
 \tau_{t+1}=\max(0.4,\;\tau_t(1-g_D)),\qquad \rho_{t+1}=\max(0.4,\;\rho_t(1-r))
@@ -158,7 +158,7 @@ U_{t+1}=\min\left(0.85,\;U_t+0.01+0.2\,Gap_t(0.85-U_t)\right)
 
 #### 4.7 AI普及
 
-品質指数は $q_t=1.08^t$ である。
+品質指数は $`q_{t} = 1.08^t`$ である。
 
 ```math
 P^*_{E,t}=\min(0.9,\;0.5\,m_tq_t),\qquad P^*_{C,t}=\min(0.8,\;0.35\,m_tq_t)
@@ -170,7 +170,7 @@ P_{j,t+1}=P_{j,t}+0.3\,(P^*_{j,t}-P_{j,t}),\qquad j\in\{E,C\}
 
 #### 4.8 価格調整
 
-超過需要率を $z_t$ とする。$\tilde c_{t+1}$ は翌年の効率、用途構成、稼働率、分散比率から計算した原価である。原価変化の70%乗を転嫁する。
+超過需要率を $`z_{t}`$ とする。 $`\tilde c_{t+1}`$ は翌年の効率、用途構成、稼働率、分散比率から計算した原価である。原価変化の70%乗を転嫁する。
 
 ```math
 z_t=\mathrm{clip}\left(\frac{H^D_t-H^{S,eff}_t}{H^{S,eff}_t},\,-0.5,\,1\right)
@@ -204,22 +204,22 @@ Y^{srv}_t=43960\,sI_t,\quad Y^{net}_t=6720(1+0.3h_t)\,sI_t,\quad Y^{fac}_t=17920
 x_t=(I-A)^{-1}y_t,\qquad V_{j,t}=x_{j,t}\left(1-\sum_i a_{ij}\right),\qquad \sum_jV_{j,t}=\sum_iy_{i,t}
 ```
 
-この式の $I$ は単位行列である。実装では $x^{(n+1)}=y+Ax^{(n)}$ を30回反復する。
+この式の $`I`$ は単位行列である。実装では $`x^{(n+1)}=y+Ax^{(n)}`$ を30回反復する。
 
 #### 4.10 費用構成
 
-$K_t=sG_t$ を推論向けGPU数とする。最終支出 $F_t$ を次の項目に分ける。
+$`K_{t}=sG_{t}`$ を推論向けGPU数とする。最終支出 $`F_{t}`$ を次の項目に分ける。
 
 | 項目 | 年間費用（USD） |
 |---|---|
-| サーバー・GPU | $43960K_t/5$ |
-| 通信装置 | $6720(1+0.3h_t)K_t/5$ |
-| ソフトウェア | $wF_t$ |
-| DC施設・電源設備 | $17920(1+0.2h_t)K_t/15$ |
-| 電力 | $1.4K_t\times8760\times(1.2+0.15h_t)\times0.08$ |
-| その他 | $F_t$ から上記を引いた残差 |
+| サーバー・GPU | $`43960K_{t}/5`$ |
+| 通信装置 | $`6720(1+0.3h_{t})K_{t}/5`$ |
+| ソフトウェア | $`wF_{t}`$ |
+| DC施設・電源設備 | $`17920(1+0.2h_{t})K_{t}/15`$ |
+| 電力 | $`1.4K_{t}\times 8760\times (1.2+0.15h_{t})\times 0.08`$ |
+| その他 | $`F_{t}`$ から上記を引いた残差 |
 
-- ソフトウェア比率 $w$ は入力値であり、内生的に決まらない。
+- ソフトウェア比率 $`w`$ は入力値であり、内生的に決まらない。
 - 投資単価は、1GPU当たりIT電力1.4kWとして換算した。
 - 根拠は、BofA推計を伝えた報道の1MW当たり総額4900万ドルである。内訳はサーバー3140万ドル、通信装置480万ドルで、残り1280万ドルを施設ほかとした。
 - この費用表は投入産出表とは別の計算である。
@@ -230,41 +230,41 @@ $K_t=sG_t$ を推論向けGPU数とする。最終支出 $F_t$ を次の項目�
 W^{dist}_t=1.4\times10^{-3}\,h_tK_t\ \text{[MW]},\qquad n_t=\frac{W^{dist}_t}{S},\qquad L_t=h_t(1-\kappa)K_t
 ```
 
-$S$ は1拠点の規模、$n_t$ は拠点数、$L_t$ は分散化で失う実効GPU数である。
+$`S`$ は1拠点の規模、 $`n_{t}`$ は拠点数、 $`L_{t}`$ は分散化で失う実効GPU数である。
 
 ### 5. 操作パラメーター
 
 | パラメーター | 記号 | 初期値 | 範囲 |
 |---|---|---|---|
-| エージェント成長率 | $g_A$ | 0.25 | 0–0.6 |
-| 価格弾力性 | $\varepsilon$ | 0.8 | 0–2 |
-| 出荷上限の成長率 | $g_{cap}$ | 0.20 | 0–0.5 |
-| 推論配分率 | $s$ | 0.50 | 0.2–0.9 |
-| 基礎効率改善率 | $g_0$ | 0.18 | 0–0.5 |
-| 逼迫感応度 | $\eta$ | 0.30 | 0–1 |
-| トークン削減率 | $g_D$ | 0.08 | 0–0.2 |
-| 推論回数削減率 | $r$ | 0.05 | 0–0.15 |
-| 価格調整係数 | $\alpha$ | 0.40 | 0–1 |
-| 2035年の分散比率 | $\theta$ | 0.35 | 0.1–0.6 |
-| 分散DCの稼働効率 | $\kappa$ | 0.75 | 0.5–1 |
-| 拠点規模（MW） | $S$ | 10 | 1–50 |
-| ソフトウェア比率 | $w$ | 0.08 | 0–0.25 |
+| エージェント成長率 | $`g_{A}`$ | 0.25 | 0–0.6 |
+| 価格弾力性 | $`\varepsilon`$ | 0.8 | 0–2 |
+| 出荷上限の成長率 | $`g_{cap}`$ | 0.20 | 0–0.5 |
+| 推論配分率 | $`s`$ | 0.50 | 0.2–0.9 |
+| 基礎効率改善率 | $`g_{0}`$ | 0.18 | 0–0.5 |
+| 逼迫感応度 | $`\eta`$ | 0.30 | 0–1 |
+| トークン削減率 | $`g_{D}`$ | 0.08 | 0–0.2 |
+| 推論回数削減率 | r | 0.05 | 0–0.15 |
+| 価格調整係数 | $`\alpha`$ | 0.40 | 0–1 |
+| 2035年の分散比率 | $`\theta`$ | 0.35 | 0.1–0.6 |
+| 分散DCの稼働効率 | $`\kappa`$ | 0.75 | 0.5–1 |
+| 拠点規模（MW） | $`S`$ | 10 | 1–50 |
+| ソフトウェア比率 | $`w`$ | 0.08 | 0–0.25 |
 
 ### 6. 仮説の検証方法
 
 | 仮説 | 内容 | 比較方法（2035年） |
 |---|---|---|
-| H1 | エージェント普及の寄与 | $g_A=0$ |
-| H2 | 供給制約の影響 | $g_{cap}=3$（初年の上限は残る） |
-| H3・H5 | 効率改善と需要誘発 | $g_0=\eta=g_D=r=0$ |
-| H4 | 価格低下による需要誘発 | $\varepsilon=0$ |
+| H1 | エージェント普及の寄与 | $`g_{A}=0`$ |
+| H2 | 供給制約の影響 | $`g_{cap}=3`$ （初年の上限は残る） |
+| H3・H5 | 効率改善と需要誘発 | $`g_{0}=\eta =g_{D}=r=0`$ |
+| H4 | 価格低下による需要誘発 | $`\varepsilon=0`$ |
 | H6・H7 | 産業別の恩恵と配分 | 付加価値の構成比 |
 
 ### 7. 経済学的背景
 
 #### 7.1 投入産出分析
 
-レオンチェフの枠組みは、最終需要が中間取引を通じて各産業の生産を誘発する過程を表す。$(I-A)^{-1}$ は直接効果と間接効果の合計である。付加価値の合計は最終需要に一致し、売上の合算による二重計上を避けられる。本モデルの投入係数は固定であり、技術や調達構造の代替は表せない。
+レオンチェフの枠組みは、最終需要が中間取引を通じて各産業の生産を誘発する過程を表す。 $`(I-A)^{-1}`$ は直接効果と間接効果の合計である。付加価値の合計は最終需要に一致し、売上の合算による二重計上を避けられる。本モデルの投入係数は固定であり、技術や調達構造の代替は表せない。
 
 #### 7.2 資本ストックと投資
 
@@ -276,7 +276,7 @@ GPUストックは恒久棚卸法で更新する。除却率は20%である。�
 
 #### 7.4 需要の価格反応
 
-利用頻度と目標普及率に、定弾力性型の項 $m_t$ を使う。両方が価格に反応するため、$\varepsilon$ 自体は需要全体の弾力性と一致しない。所得制約と代替財は扱わない。
+利用頻度と目標普及率に、定弾力性型の項 $`m_{t}`$ を使う。両方が価格に反応するため、 $`\varepsilon`$ 自体は需要全体の弾力性と一致しない。所得制約と代替財は扱わない。
 
 #### 7.5 誘発的技術進歩
 
@@ -335,22 +335,22 @@ Each year is computed in sequence and the state is passed to the next. No simult
 
 | Symbol | Meaning | Unit / initial value |
 |---|---|---|
-| $N_E, N_C$ | Addressable enterprise and consumer users | 1.0bn, 5.5bn |
-| $P_{E,t}, P_{C,t}$ | AI adoption rate | 0.2 each |
-| $D_t$ | Inference demand | tokens/year |
-| $E_t$ | Standard-inference throughput | 5×10⁶ tokens/GPU-hour |
-| $G_t$ | GPU stock (H100-equivalent) | 6×10⁶ units |
-| $U_t$ | Utilization | 0.6 |
-| $p_t$ | Inference price | USD 2 per 1M tokens |
-| $c_t$ | GPU cost | USD per 1M tokens |
-| $\bar I_t$ | GPU shipment cap | 2.5×10⁶ units/year |
-| $\tau_t, \rho_t$ | Token and call intensity indices | 1 each |
+| $`N_{E}`$, $`N_{C}`$ | Addressable enterprise and consumer users | 1.0bn, 5.5bn |
+| $`P_{E,t}`$, $`P_{C,t}`$ | AI adoption rate | 0.2 each |
+| $`D_{t}`$ | Inference demand | tokens/year |
+| $`E_{t}`$ | Standard-inference throughput | 5×10⁶ tokens/GPU-hour |
+| $`G_{t}`$ | GPU stock (H100-equivalent) | 6×10⁶ units |
+| $`U_{t}`$ | Utilization | 0.6 |
+| $`p_{t}`$ | Inference price | USD 2 per 1M tokens |
+| $`c_{t}`$ | GPU cost | USD per 1M tokens |
+| $`\bar I_{t}`$ | GPU shipment cap | 2.5×10⁶ units/year |
+| $`\tau _{t}`$, $`\rho _{t}`$ | Token and call intensity indices | 1 each |
 
 ### 4. Equation system
 
 #### 4.1 Final demand
 
-$g_A$ is agent growth and $\varepsilon$ is the price elasticity parameter.
+$`g_{A}`$ is agent growth and $`\varepsilon`$ is the price elasticity parameter.
 
 ```math
 a_t=(1+g_A)^t,\qquad m_t=\left(\frac{p_t}{p_0}\right)^{-0.5\varepsilon}
@@ -370,7 +370,7 @@ D_t=D_{E,t}+D_{C,t}
 
 #### 4.2 Workload mix and GPU-hour demand
 
-There are four categories: light, standard, advanced and agentic. Relative throughput is $\mu=(4,\,1,\,0.4,\,0.6)$. The agentic share rises as follows.
+There are four categories: light, standard, advanced and agentic. Relative throughput is μ=(4,\,1,\,0.4,\,0.6). The agentic share rises as follows.
 
 ```math
 \omega_{4,t}=\min\left(0.6,\;0.15\sqrt{a_t}\right)
@@ -384,7 +384,7 @@ M_t=\sum_{k=1}^{4}\frac{\omega_{k,t}}{\mu_k},\qquad \bar E_t=\frac{E_t}{M_t},\qq
 
 #### 4.3 Supply and distributed placement
 
-The distributed share $h_t$ rises linearly from 0.1 to its 2035 setting $\theta$. $\kappa$ is distributed efficiency relative to central sites. $s$ is the inference allocation share.
+The distributed share $`h_{t}`$ rises linearly from 0.1 to its 2035 setting $`\theta`$. $`\kappa`$ is distributed efficiency relative to central sites. $`s`$ is the inference allocation share.
 
 ```math
 h_t=0.1+(\theta-0.1)\frac{t}{9},\qquad U^{e}_t=U_t\left[1-h_t(1-\kappa)\right]
@@ -408,7 +408,7 @@ c_t=\frac{2.5\times10^6}{\bar E_tU^e_t},\qquad F_t=p_t\frac{Q_t}{10^6}
 
 #### 4.5 Investment
 
-Expected growth $\hat g_t$ is last year's growth in GPU-hour demand, bounded to −20% to 80%. It is 40% in the first year.
+Expected growth $`\hat g_{t}`$ is last year's growth in GPU-hour demand, bounded to −20% to 80%. It is 40% in the first year.
 
 ```math
 \hat g_t=\mathrm{clip}\left(\frac{H^D_t}{H^D_{t-1}}-1,\,-0.2,\,0.8\right),\qquad G^{need}_t=\frac{H^D_t(1+\hat g_t)}{8760\,sU^e_t}
@@ -424,7 +424,7 @@ G_{t+1}=0.8G_t+I_t,\qquad \bar I_{t+1}=(1+g_{cap})\bar I_t
 
 #### 4.6 Efficiency and utilization
 
-The R&D index $R_t$ grows with shortage and margin.
+The R&D index $`R_{t}`$ grows with shortage and margin.
 
 ```math
 \pi_t=\mathrm{clip}\left(\frac{p_t-c_t}{p_t},0,1\right),\qquad R_{t+1}=R_t(1+0.3\,Gap_t+0.1\,\pi_t),\qquad R_0=1
@@ -434,7 +434,7 @@ The R&D index $R_t$ grows with shortage and margin.
 g^E_t=\left(g_0+\eta\,Gap_t+0.02\ln R_{t+1}\right)\max\left(0,1-\frac{E_t}{15E_0}\right),\qquad E_{t+1}=E_t(1+g^E_t)
 ```
 
-The R&D term is switched off when $g_0=0$. The 0.4 floors below are a simple stand-in for a quality constraint.
+The R&D term is switched off when $`g_{0}=0`$. The 0.4 floors below are a simple stand-in for a quality constraint.
 
 ```math
 \tau_{t+1}=\max(0.4,\;\tau_t(1-g_D)),\qquad \rho_{t+1}=\max(0.4,\;\rho_t(1-r))
@@ -446,7 +446,7 @@ U_{t+1}=\min\left(0.85,\;U_t+0.01+0.2\,Gap_t(0.85-U_t)\right)
 
 #### 4.7 Adoption
 
-The quality index is $q_t=1.08^t$.
+The quality index is $`q_{t} = 1.08^t`$.
 
 ```math
 P^*_{E,t}=\min(0.9,\;0.5\,m_tq_t),\qquad P^*_{C,t}=\min(0.8,\;0.35\,m_tq_t)
@@ -458,7 +458,7 @@ P_{j,t+1}=P_{j,t}+0.3\,(P^*_{j,t}-P_{j,t}),\qquad j\in\{E,C\}
 
 #### 4.8 Price adjustment
 
-$z_t$ is the excess demand ratio. $\tilde c_{t+1}$ is next year's cost, based on updated throughput, mix, utilization and distributed share. Cost changes pass through with an exponent of 0.7.
+$`z_{t}`$ is the excess demand ratio. $`\tilde c_{t+1}`$ is next year's cost, based on updated throughput, mix, utilization and distributed share. Cost changes pass through with an exponent of 0.7.
 
 ```math
 z_t=\mathrm{clip}\left(\frac{H^D_t-H^{S,eff}_t}{H^{S,eff}_t},\,-0.5,\,1\right)
@@ -492,22 +492,22 @@ Y^{srv}_t=43960\,sI_t,\quad Y^{net}_t=6720(1+0.3h_t)\,sI_t,\quad Y^{fac}_t=17920
 x_t=(I-A)^{-1}y_t,\qquad V_{j,t}=x_{j,t}\left(1-\sum_i a_{ij}\right),\qquad \sum_jV_{j,t}=\sum_iy_{i,t}
 ```
 
-Here $I$ is the identity matrix. The code iterates $x^{(n+1)}=y+Ax^{(n)}$ 30 times.
+Here $`I`$ is the identity matrix. The code iterates $`x^{(n+1)}=y+Ax^{(n)}`$ 30 times.
 
 #### 4.10 Cost composition
 
-With $K_t=sG_t$ inference GPUs, final spending $F_t$ is split as follows.
+With $`K_{t}=sG_{t}`$ inference GPUs, final spending $`F_{t}`$ is split as follows.
 
 | Item | Annual cost (USD) |
 |---|---|
-| Servers and GPUs | $43960K_t/5$ |
-| Network equipment | $6720(1+0.3h_t)K_t/5$ |
-| Software | $wF_t$ |
-| DC facility and power systems | $17920(1+0.2h_t)K_t/15$ |
-| Electricity | $1.4K_t\times8760\times(1.2+0.15h_t)\times0.08$ |
-| Other | Residual of $F_t$ |
+| Servers and GPUs | $`43960K_{t}/5`$ |
+| Network equipment | $`6720(1+0.3h_{t})K_{t}/5`$ |
+| Software | $`wF_{t}`$ |
+| DC facility and power systems | $`17920(1+0.2h_{t})K_{t}/15`$ |
+| Electricity | $`1.4K_{t}\times 8760\times (1.2+0.15h_{t})\times 0.08`$ |
+| Other | Residual of $`F_{t}`$ |
 
-- The software share $w$ is an input, not an endogenous result.
+- The software share $`w`$ is an input, not an endogenous result.
 - Unit capex assumes 1.4 kW of IT power per GPU.
 - It is based on a reported BofA estimate of USD 49M per MW: 31.4M for servers and 4.8M for networking. The remaining 12.8M is treated as facility and other.
 - This table is computed separately from the input-output table.
@@ -518,41 +518,41 @@ With $K_t=sG_t$ inference GPUs, final spending $F_t$ is split as follows.
 W^{dist}_t=1.4\times10^{-3}\,h_tK_t\ \text{[MW]},\qquad n_t=\frac{W^{dist}_t}{S},\qquad L_t=h_t(1-\kappa)K_t
 ```
 
-$S$ is site size, $n_t$ the number of sites, and $L_t$ the effective GPUs lost to distribution.
+$`S`$ is site size, $`n_{t}`$ the number of sites, and $`L_{t}`$ the effective GPUs lost to distribution.
 
 ### 5. Parameters
 
 | Parameter | Symbol | Default | Range |
 |---|---|---|---|
-| Agent growth | $g_A$ | 0.25 | 0–0.6 |
-| Price elasticity | $\varepsilon$ | 0.8 | 0–2 |
-| Shipment cap growth | $g_{cap}$ | 0.20 | 0–0.5 |
-| Inference share | $s$ | 0.50 | 0.2–0.9 |
-| Baseline efficiency gain | $g_0$ | 0.18 | 0–0.5 |
-| Shortage sensitivity | $\eta$ | 0.30 | 0–1 |
-| Token reduction | $g_D$ | 0.08 | 0–0.2 |
-| Call reduction | $r$ | 0.05 | 0–0.15 |
-| Price adjustment | $\alpha$ | 0.40 | 0–1 |
-| Distributed share, 2035 | $\theta$ | 0.35 | 0.1–0.6 |
-| Distributed efficiency | $\kappa$ | 0.75 | 0.5–1 |
-| Site size (MW) | $S$ | 10 | 1–50 |
-| Software share | $w$ | 0.08 | 0–0.25 |
+| Agent growth | $`g_{A}`$ | 0.25 | 0–0.6 |
+| Price elasticity | $`\varepsilon`$ | 0.8 | 0–2 |
+| Shipment cap growth | $`g_{cap}`$ | 0.20 | 0–0.5 |
+| Inference share | $`s`$ | 0.50 | 0.2–0.9 |
+| Baseline efficiency gain | $`g_{0}`$ | 0.18 | 0–0.5 |
+| Shortage sensitivity | $`\eta`$ | 0.30 | 0–1 |
+| Token reduction | $`g_{D}`$ | 0.08 | 0–0.2 |
+| Call reduction | r | 0.05 | 0–0.15 |
+| Price adjustment | $`\alpha`$ | 0.40 | 0–1 |
+| Distributed share, 2035 | $`\theta`$ | 0.35 | 0.1–0.6 |
+| Distributed efficiency | $`\kappa`$ | 0.75 | 0.5–1 |
+| Site size (MW) | $`S`$ | 10 | 1–50 |
+| Software share | $`w`$ | 0.08 | 0–0.25 |
 
 ### 6. Hypothesis tests
 
 | ID | Question | Comparison (2035) |
 |---|---|---|
-| H1 | Contribution of agent diffusion | $g_A=0$ |
-| H2 | Effect of supply constraints | $g_{cap}=3$ (first-year cap remains) |
-| H3, H5 | Efficiency and induced demand | $g_0=\eta=g_D=r=0$ |
-| H4 | Demand induced by lower prices | $\varepsilon=0$ |
+| H1 | Contribution of agent diffusion | $`g_{A}=0`$ |
+| H2 | Effect of supply constraints | $`g_{cap}=3`$ (first-year cap remains) |
+| H3, H5 | Efficiency and induced demand | $`g_{0}=\eta =g_{D}=r=0`$ |
+| H4 | Demand induced by lower prices | $`\varepsilon=0`$ |
 | H6, H7 | Which industries gain | Value-added shares |
 
 ### 7. Economic background
 
 #### 7.1 Input-output analysis
 
-Leontief's framework traces how final demand induces output across industries through intermediate transactions. The inverse $(I-A)^{-1}$ captures direct and indirect effects. Total value added equals final demand, which avoids double counting from summing sales. Coefficients are fixed here, so substitution in technology or sourcing is not represented.
+Leontief's framework traces how final demand induces output across industries through intermediate transactions. The inverse $`(I-A)^{-1}`$ captures direct and indirect effects. Total value added equals final demand, which avoids double counting from summing sales. Coefficients are fixed here, so substitution in technology or sourcing is not represented.
 
 #### 7.2 Capital stock and investment
 
@@ -564,7 +564,7 @@ Adoption follows partial adjustment: a fraction of the gap to target closes each
 
 #### 7.4 Price response of demand
 
-Task frequency and target adoption use the constant-elasticity term $m_t$. Because both respond to price, $\varepsilon$ is not itself the elasticity of total demand. Income constraints and substitutes are omitted.
+Task frequency and target adoption use the constant-elasticity term $`m_{t}`$. Because both respond to price, $`\varepsilon`$ is not itself the elasticity of total demand. Income constraints and substitutes are omitted.
 
 #### 7.5 Induced innovation
 
@@ -602,3 +602,4 @@ Moving price with excess demand resembles Walrasian tâtonnement, but the market
 - <strong>Jevons, W. S.</strong> (1865) <em>The Coal Question</em>. Macmillan.
 - <strong>Saunders, H. D.</strong> (1992) <em>The Khazzoom-Brookes Postulate and Neoclassical Growth</em>. The Energy Journal 13(4).<br><a href="https://doi.org/10.5547/ISSN0195-6574-EJ-Vol13-No4-7">https://doi.org/10.5547/ISSN0195-6574-EJ-Vol13-No4-7</a>
 - <strong>Finimize</strong> <em>AI Data Centers Are On Track For Trillion-Dollar Budgets</em> (BofA estimate).<br><a href="https://finimize.com/content/ai-data-centers-are-on-track-for-trillion-dollar-budgets">https://finimize.com/content/ai-data-centers-are-on-track-for-trillion-dollar-budgets</a>
+

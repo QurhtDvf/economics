@@ -90,7 +90,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 <div class="chartbox wide"><h3>処理負荷の構造</h3><div class="formula">入力トークン数 × コンテキスト依存Prefill係数 → Prefill負荷<br>出力トークン数 × Decode係数 → Decode負荷<br>必要計算量 ＝（Prefill負荷 ＋ Decode負荷）÷ サービング効率<br>実効容量 ＝ 稼働容量 × 電力利用可能率 × 稼働効率</div><p class="note">入力・コンテキストが長いほどPrefill負荷とKV-cacheのメモリー圧力が増す。出力が長いほどDecode負荷と生成時間が増す。出力／入力トークン比は、サービング所要量を左右する主要因である。</p></div>
 </div>
 <div id="industry" hidden>
-<div class="chartbox wide"><h3>バリューチェーン別売上構成 <span>参考値（十億米ドル）</span></h3><canvas id="industryChart"></canvas><div class="tablewrap" id="segmentTable"></div><p class="note">各区分の売上配分はモデル上のエコシステム活動を定型比率で配分したもので、企業別予測を独立に較正したものではない。各段階の総売上には中間取引の重複があるため、単純合算して最終市場規模としてはならない。</p></div>
+<div class="chartbox wide"><h3>バリューチェーン別売上構成 <span>構成比（合計100％）</span></h3><canvas id="industryChart"></canvas><div class="tablewrap" id="segmentTable"></div><p class="note">各区分の売上配分はモデル上のエコシステム活動を定型比率で配分したもので、企業別予測を独立に較正したものではない。各段階の総売上には中間取引の重複があるため、単純合算して最終市場規模としてはならない。</p></div>
 </div>
 </section>
 </main>
@@ -110,7 +110,7 @@ function simulate(){
  const contextFactor=Math.pow(Math.max(.25,p.context/12000),.32);
  const baseWork=(base入力/1e12*p.prefill*contextFactor)+(base出力/1e12*p.decode);
  const scale=100/Math.max(.0001,baseWork);
- let eff=1, last需要=100;
+ let eff=1, last需要=100, baseUnitCost=null, baseScarcity=null;
  years.forEach((year,i)=>{
    if(i>0){adoption=Math.min(.94,adoption+(p.diffusion/100)*adoption*(1-adoption)*1.45);active=Math.min(.92,active+(p.diffusion/120/100)*active*(1-active)*1.4)}
    const orgTasks=p.orgs*1e6*adoption*p.tasks*365;
@@ -130,7 +130,7 @@ function simulate(){
    const utilization=Math.min(1.35,tight);
    const unitCost=100/(eff*servingGain)*(0.62+0.38*Math.max(.45,utilization));
    const scarcity=Math.max(.65,Math.min(2.8,Math.pow(Math.max(.2,tight),.48)));
-   price=p.price*(unitCost/100)*scarcity;
+   if(i===0){baseUnitCost=unitCost;baseScarcity=scarcity;} price=p.price*(unitCost/baseUnitCost)*(scarcity/baseScarcity);
    const revenue=(demand/100)*price*0.12;
    const growth=Math.max(0,demand/Math.max(1,last需要)-1);
    const desiredAdd=cap*(p.capex/100)*(0.45+Math.min(1.5,utilization)*.75+Math.min(.8,growth)*.6);
@@ -150,9 +150,28 @@ function draw(id,series,opts={}){const c=$(id),ctx=c.getContext('2d'),rect=c.get
  series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2;ctx.beginPath();s.data.forEach((v,i)=>{let x=pad.l+pw*i/9,y=pad.t+ph-(v-min)/(max-min)*ph;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();s.data.forEach((v,i)=>{let x=pad.l+pw*i/9,y=pad.t+ph-(v-min)/(max-min)*ph;ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()})});
  let lx=pad.l;series.forEach(s=>{ctx.fillStyle=s.color;ctx.fillRect(lx,pad.t+ph+15,9,3);ctx.fillStyle='#aab8cc';ctx.fillText(s.name,lx+13,pad.t+ph+19);lx+=ctx.measureText(s.name).width+35});
 }
+function drawComposition(id,rows){
+ const c=$(id),ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
+ c.width=rect.width*dpr;c.height=rect.height*dpr;ctx.scale(dpr,dpr);
+ const w=rect.width,h=rect.height,pad={l:42,r:12,t:14,b:86},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ ctx.clearRect(0,0,w,h);
+ const palette=['#66d9e8','#82aaff','#83d6a5','#f2c879','#d39cf2','#f18b8b','#5bb7a8','#9b8bd8','#d89a55','#7fa6d8','#b6c96b','#d27fae'];
+ const data=rows.map(r=>segments(r));
+ ctx.font='10px system-ui';ctx.strokeStyle='#293752';ctx.fillStyle='#9baac2';ctx.lineWidth=1;
+ for(let j=0;j<=4;j++){const y=pad.t+ph-ph*j/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((j*25)+'%',3,y+3);}
+ const xAt=i=>pad.l+pw*i/(rows.length-1), yAt=v=>pad.t+ph-ph*v;
+ for(let s=0;s<data[0].length;s++){
+   ctx.beginPath();
+   data.forEach((year,i)=>{const bottom=data[i].slice(0,s).reduce((a,x)=>a+x.share,0);const x=xAt(i),y=yAt(bottom+year[s].share);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+   for(let i=data.length-1;i>=0;i--){const bottom=data[i].slice(0,s).reduce((a,x)=>a+x.share,0);ctx.lineTo(xAt(i),yAt(bottom));}
+   ctx.closePath();ctx.fillStyle=palette[s%palette.length];ctx.fill();
+ }
+ rows.forEach((r,i)=>{ctx.fillStyle='#9baac2';ctx.fillText(String(r.year),xAt(i)-13,h-69);});
+ data[0].forEach((seg,i)=>{const col=i%3,row=Math.floor(i/3),x=pad.l+col*(pw/3),y=h-48+row*13;ctx.fillStyle=palette[i%palette.length];ctx.fillRect(x,y,8,8);ctx.fillStyle='#aab8cc';const label=seg.name.length>17?seg.name.slice(0,16)+'…':seg.name;ctx.fillText(label,x+12,y+8);});
+}
 const colors=['#66d9e8','#82aaff','#83d6a5','#f2c879','#d39cf2'];
 function table(rows){const cols=[['年','year'],['企業導入率','adoption',v=>fmt(v*100,1)+'%'],['個人アクティブ率','active',v=>fmt(v*100,1)+'%'],['呼び出し回数（十億回）','calls'],['入力トークン（兆）','input'],['出力トークン（兆）','output'],['計算需要','demand'],['実効容量','capacity'],['容量逼迫度','utilization',v=>fmt(v*100,1)+'%'],['推論価格指数','price',v=>fmt(v/rows[0].price*100,1)],['売上（十億米ドル）','revenue']];$('annualTable').innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[1]]):fmt(r[c[1]],1))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
-function segments(r){const names=['GPU・アクセラレーター','サーバー・ストレージ','HBM・先端パッケージ','ネットワーク・光通信','データセンター・電力・冷却','電力・公益事業','ソフトウェア・運用','基盤モデル','ハイパースケーラー','ネオクラウド・GPUクラウド','通信・接続サービス','AIアプリケーション'];const shares=[.13,.07,.09,.045,.08,.035,.055,.11,.13,.075,.025,.15];return names.map((name,i)=>({name,share:shares[i],revenue:r.revenue*shares[i]*10,intermediate:r.revenue*shares[i]*6.1,valueAdded:r.revenue*shares[i]*3.9,capex:r.revenue*shares[i]*(i<6?.42:.12)}))}
+function segments(r){const names=['GPU・アクセラレーター','サーバー・ストレージ','HBM・先端パッケージ','ネットワーク・光通信','データセンター・電力・冷却','電力・公益事業','ソフトウェア・運用','基盤モデル','ハイパースケーラー','ネオクラウド・GPUクラウド','通信・接続サービス','AIアプリケーション'];const shares=[.13,.07,.09,.045,.08,.035,.055,.11,.13,.075,.025,.15];const totalShare=shares.reduce((a,b)=>a+b,0);return names.map((name,i)=>{const share=shares[i]/totalShare;return {name,share,revenue:r.revenue*share*10,intermediate:r.revenue*share*6.1,valueAdded:r.revenue*share*3.9,capex:r.revenue*share*(i<6?.42:.12)}})}
 let latest=[];
 function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='$'+fmt(a.revenue,1)+'B';table(r);
  draw('demandChart',[{name:'需要',data:r.map(x=>x.demand),color:colors[0]},{name:'実効容量',data:r.map(x=>x.capacity),color:colors[2]}],{min:0});
@@ -161,8 +180,8 @@ function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k�
  draw('adoptionChart',[{name:'企業',data:r.map(x=>x.adoption*100),color:colors[0]},{name:'個人',data:r.map(x=>x.active*100),color:colors[1]}],{min:0,max:100});
  draw('tokensChart',[{name:'入力',data:r.map(x=>x.input),color:colors[0]},{name:'出力',data:r.map(x=>x.output),color:colors[1]}],{min:0});
  draw('workChart',[{name:'Prefill',data:r.map(x=>x.prefill),color:colors[0]},{name:'Decode',data:r.map(x=>x.decode),color:colors[3]}],{min:0});
- const seg=segments(a);draw('industryChart',seg.map((s,i)=>({name:s.name.split(' ')[0],data:r.map(x=>segments(x)[i].revenue),color:colors[i%5]})),{min:0});
- $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>総売上（十億米ドル）</th><th>中間投入</th><th>付加価値</th><th>設備投資</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.revenue,2)+'</td><td>'+fmt(s.intermediate,2)+'</td><td>'+fmt(s.valueAdded,2)+'</td><td>'+fmt(s.capex,2)+'</td></tr>').join('')+'</tbody></table>';
+ const seg=segments(a);drawComposition('industryChart',r);
+ $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>構成比</th><th>総売上（十億米ドル）</th><th>中間投入</th><th>付加価値</th><th>設備投資</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.share*100,1)+'%</td><td>'+fmt(s.revenue,2)+'</td><td>'+fmt(s.intermediate,2)+'</td><td>'+fmt(s.valueAdded,2)+'</td><td>'+fmt(s.capex,2)+'</td></tr>').join('')+'</tbody></table>';
 }
 ids.forEach(id=>$(id).addEventListener('input',render));$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);render()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['overview','workload','industry'].forEach(id=>$(id).hidden=id!==b.dataset.tab);render()}));

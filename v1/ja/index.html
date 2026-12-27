@@ -215,7 +215,7 @@ function segments(r){
  });
 }
 let latest=[];
-function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='¥'+fmt(yenBn(a.revenue,a.year),1)+'B';table(r);segmentShareTable(r);
+function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='¥'+fmt(yenBn(a.revenue,a.year),1)+'十億円';table(r);segmentShareTable(r);
  draw('demandChart',[{name:'需要',data:r.map(x=>x.demand),color:colors[0]},{name:'実効容量',data:r.map(x=>x.capacity),color:colors[2]}],{min:0});
  draw('utilChart',[{name:'容量逼迫度',data:r.map(x=>x.utilization*100),color:colors[3]}],{min:0});
  draw('priceChart',[{name:'価格',data:r.map(x=>x.price/r[0].price*100),color:colors[1]},{name:'単位コスト',data:r.map(x=>x.unitCost/r[0].unitCost*100),color:colors[2]}],{min:0});
@@ -227,7 +227,7 @@ function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k�
 }
 ids.forEach(id=>$(id).addEventListener('input',render));renderFxTable();$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);years.forEach(y=>fxRates[y]=defaultFx);renderFxTable();render()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['overview','workload','industry'].forEach(id=>$(id).hidden=id!==b.dataset.tab);render()}));
-$('download').addEventListener('click',()=>{const keys=Object.keys(latest[0]),csv=[keys.join(','),...latest.map(r=>keys.map(k=>r[k]).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ai-inference-market-v1-ja.csv';a.click();URL.revokeObjectURL(a.href)});
+$('download').addEventListener('click',()=>{const exportRows=latest.map(r=>({...r,fx_jpy_per_usd:fxRates[r.year],revenue_jpy_bn:yenBn(r.revenue,r.year)}));const keys=Object.keys(exportRows[0]),csv=[keys.join(','),...exportRows.map(r=>keys.map(k=>r[k]).join(','))].join('\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ai-inference-market-v1-ja.csv';a.click();URL.revokeObjectURL(a.href)});
 window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,100)});render();
 </script>
 </body></html>

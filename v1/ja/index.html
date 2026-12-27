@@ -215,6 +215,12 @@ function segments(r){
    return {name,share,revenue,intermediate:revenue*.61,valueAdded:revenue*.39,capex:revenue*(i<6?.42:.12)};
  });
 }
+function segmentShareTable(rows){
+ const names=["GPU・アクセラレーター","サーバー・ストレージ","HBM・先端パッケージ","ネットワーク・光通信","データセンター・電力・冷却","電力・公益事業","ソフトウェア・運用","基盤モデル","ハイパースケーラー","ネオクラウド・GPUクラウド","通信・接続サービス","AIアプリケーション"];
+ const data=rows.map(r=>segments(r).map(x=>x.share));
+ const years=rows.map(r=>r.year);
+ $('segmentShareTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th>'+years.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+names.map((name,i)=>'<tr><td>'+name+'</td>'+data.map(yearShares=>'<td>'+fmt(yearShares[i]*100,1)+'%</td>').join('')+'</tr>').join('')+'<tr><th>合計</th>'+years.map((y,j)=>'<th>'+fmt(data[j].reduce((a,b)=>a+b,0)*100,1)+'%</th>').join('')+'</tr></tbody></table>';
+}
 let latest=[];
 function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent=yenText(a.revenue,a.year);table(r);segmentShareTable(r);
  draw('demandChart',[{name:'需要',data:r.map(x=>x.demand),color:colors[0]},{name:'実効容量',data:r.map(x=>x.capacity),color:colors[2]}],{min:0});

@@ -103,7 +103,8 @@ const defaults={orgs:8,adoption:18,diffusion:14,tasks:180,calls:4,users:500,acti
 const fmt=(v,d=1)=>Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d});
 const defaultFx=150;
 const fxRates=Object.fromEntries(years.map(y=>[y,defaultFx]));
-const yenBn=(usdBn,year)=>usdBn*(fxRates[year]||defaultFx);\nconst yenText=(usdBn,year)=>{const trillion=yenBn(usdBn,year)/1000;return trillion>=1?'¥'+fmt(trillion,2)+'兆円':'¥'+fmt(trillion*10000,1)+'億円'};
+const yenBn=(usdBn,year)=>usdBn*(fxRates[year]||defaultFx);
+const yenText=(usdBn,year)=>{const trillion=yenBn(usdBn,year)/1000;return trillion>=1?'¥'+fmt(trillion,2)+'兆円':'¥'+fmt(trillion*10000,1)+'億円'};
 function renderFxTable(){
  $('fxTable').querySelector('tbody').innerHTML=years.map(y=>'<tr><td>'+y+'</td><td><input type="number" min="1" max="1000" step="0.1" data-fx-year="'+y+'" value="'+fxRates[y]+'"></td></tr>').join('');
  $('fxTable').querySelectorAll('[data-fx-year]').forEach(el=>el.addEventListener('input',()=>{const v=Number(el.value);if(Number.isFinite(v)&&v>0){fxRates[Number(el.dataset.fxYear)]=v;render()}}));

@@ -74,7 +74,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 <div class="metric"><div class="name">2035 annual inference demand</div><strong id="kDemand">—</strong><small>Normalized compute-work index</small></div>
 <div class="metric"><div class="name">2035 effective capacity</div><strong id="kCapacity">—</strong><small>Operational capacity index</small></div>
 <div class="metric"><div class="name">2035 utilization pressure</div><strong id="kUtil">—</strong><small>Required / effective capacity</small></div>
-<div class="metric"><div class="name">2035 inference revenue</div><strong id="kRevenue">—</strong><small>Illustrative USD billions</small></div>
+<div class="metric"><div class="name">2035 inference revenue</div><strong id="kRevenue">—</strong><small>Illustrative USD billions; 2026 baseline calibrated to $120B</small></div>
 </div>
 <div class="tabs"><button data-tab="overview" aria-pressed="true">Market overview</button><button data-tab="workload" aria-pressed="false">Token & compute</button><button data-tab="industry" aria-pressed="false">Value chain</button></div>
 <div id="overview" class="charts">
@@ -112,7 +112,7 @@ function simulate(){
  const scale=100/Math.max(.0001,baseWork);
  let eff=1, lastDemand=100, baseUnitCost=null, baseScarcity=null;
  years.forEach((year,i)=>{
-   if(i>0){adoption=Math.min(.94,adoption+(p.diffusion/100)*adoption*(1-adoption)*1.45);active=Math.min(.92,active+(p.diffusion/120/100)*active*(1-active)*1.4)}
+   if(i>0){adoption=Math.min(.94,adoption+(p.diffusion/100)*adoption*(1-adoption)*1.45);active=Math.min(.92,active+(p.diffusion/100)*active*(1-active)*1.4)}
    const orgTasks=p.orgs*1e6*adoption*p.tasks*365;
    const consumerCalls=p.users*1e6*active*p.usercalls*365;
    let callsNow=orgTasks*p.calls+consumerCalls;
@@ -131,13 +131,13 @@ function simulate(){
    const unitCost=100/(eff*servingGain)*(0.62+0.38*Math.max(.45,utilization));
    const scarcity=Math.max(.65,Math.min(2.8,Math.pow(Math.max(.2,tight),.48)));
    if(i===0){baseUnitCost=unitCost;baseScarcity=scarcity;} price=p.price*(unitCost/baseUnitCost)*(scarcity/baseScarcity);
-   const revenue=(demand/100)*price*0.12;
+   const revenue=120*(rawWork/100)*Math.pow(Math.max(.35,price/p.price),0.2);
    const growth=Math.max(0,demand/Math.max(1,lastDemand)-1);
    const desiredAdd=cap*(p.capex/100)*(0.45+Math.min(1.5,utilization)*.75+Math.min(.8,growth)*.6);
    investQueue.push(desiredAdd);const deploy=investQueue.shift();
    const supplyLimit=cap*(p.supply/100)*(0.7+0.3*p.power/100);
    const actualAdd=Math.min(deploy,supplyLimit);
-   rows.push({year,adoption,active,calls:callsNow/1e9,callsBase:baseCalls/1e9,input:inTok/1e12,output:outTok/1e12,prefill:prefillWork*scale,decode:decodeWork*scale,demand,capacity:effective,installed:cap,utilization:tight,unitCost,price,revenue,actualAdd,efficiency:eff*servingGain});
+   rows.push({year,adoption,active,workload:rawWork,calls:callsNow/1e9,callsBase:baseCalls/1e9,input:inTok/1e12,output:outTok/1e12,prefill:prefillWork*scale,decode:decodeWork*scale,demand,capacity:effective,installed:cap,utilization:tight,unitCost,price,revenue,actualAdd,efficiency:eff*servingGain});
    cap+=actualAdd;lastDemand=demand;
  });
  return rows;
@@ -205,7 +205,7 @@ function segments(r){
  const weights=base.map((v,i)=>v*drivers[i]);
  const total=weights.reduce((a,b)=>a+b,0);
  return names.map((name,i)=>{
-   const share=weights[i]/total, revenue=r.revenue*share*10;
+   const share=weights[i]/total, revenue=r.revenue*share;
    return {name,share,revenue,intermediate:revenue*.61,valueAdded:revenue*.39,capex:revenue*(i<6?.42:.12)};
  });
 }

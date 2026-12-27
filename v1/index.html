@@ -173,8 +173,9 @@ const colors=['#66d9e8','#82aaff','#83d6a5','#f2c879','#d39cf2'];
 function table(rows){const cols=[['Year','year'],['Enterprise adoption','adoption',v=>fmt(v*100,1)+'%'],['Individual active share','active',v=>fmt(v*100,1)+'%'],['Calls (bn)','calls'],['Input tokens (T)','input'],['Output tokens (T)','output'],['Compute demand','demand'],['Effective capacity','capacity'],['Utilization pressure','utilization',v=>fmt(v*100,1)+'%'],['Inference price index','price',v=>fmt(v/rows[0].price*100,1)],['Revenue ($bn)','revenue']];$('annualTable').innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[1]]):fmt(r[c[1]],1))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
 function segmentShareTable(rows){
  const names=["GPUs & accelerators","Servers & storage","HBM & advanced packaging","Networking & optical","Data centers, power & cooling","Electricity & utilities","Software & operations","Foundation models","Hyperscalers","Neocloud / GPU cloud","Telecom & connectivity","AI applications"];
- const data=rows.map(r=>({year:r.year,shares:segments(r).map(x=>x.share)}));
- $('segmentShareTable').innerHTML='<table><thead><tr><th>Year</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+data.map(row=>'<tr><td>'+row.year+'</td>'+row.shares.map(v=>'<td>'+fmt(v*100,1)+'%</td>').join('')+'<td>'+fmt(row.shares.reduce((a,b)=>a+b,0)*100,1)+'%</td></tr>').join('')+'</tbody></table>';
+ const data=rows.map(r=>segments(r).map(x=>x.share));
+ const years=rows.map(r=>r.year);
+ $('segmentShareTable').innerHTML='<table><thead><tr><th>Value-chain segment</th>'+years.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+names.map((name,i)=>'<tr><td>'+name+'</td>'+data.map(yearShares=>'<td>'+fmt(yearShares[i]*100,1)+'%</td>').join('')+'</tr>').join('')+'<tr><th>Total</th>'+years.map((y,j)=>'<th>'+fmt(data[j].reduce((a,b)=>a+b,0)*100,1)+'%</th>').join('')+'</tr></tbody></table>';
 }
 function segments(r){
  const names=["GPUs & accelerators","Servers & storage","HBM & advanced packaging","Networking & optical","Data centers, power & cooling","Electricity & utilities","Software & operations","Foundation models","Hyperscalers","Neocloud / GPU cloud","Telecom & connectivity","AI applications"];

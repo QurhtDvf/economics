@@ -66,6 +66,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 <div class="field"><label for="elasticity">需要の価格弾力性</label><output id="elasticityOut"></output><input id="elasticity" type="range" min=".05" max="1.5" step=".05" value=".35"></div>
 <div class="field"><label for="capex">年間容量投資の強度</label><output id="capexOut"></output><input id="capex" type="range" min="5" max="60" value="24"><small>予想稼働率と需要成長に対する投資反応。</small></div>
 </div>
+<div class="group"><h3>為替レート前提</h3><p class="note">各年の換算レートを設定する。初期値は全年度150円／米ドル（想定値）。1米ドル当たりの円で入力。</p><div class="tablewrap"><table id="fxTable"><thead><tr><th>年</th><th>円／米ドル</th></tr></thead><tbody></tbody></table></div></div>
 <div class="actions"><button id="reset">前提を初期化</button><button id="download">CSVを書き出す</button></div>
 </aside>
 <section class="content">
@@ -74,7 +75,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 <div class="metric"><div class="name">2035年の年間推論需要</div><strong id="k需要">—</strong><small>正規化計算負荷指数</small></div>
 <div class="metric"><div class="name">2035年の実効容量</div><strong id="kCapacity">—</strong><small>稼働容量指数</small></div>
 <div class="metric"><div class="name">2035年の容量逼迫度</div><strong id="kUtil">—</strong><small>必要容量／実効容量</small></div>
-<div class="metric"><div class="name">2035年の推論売上</div><strong id="kRevenue">—</strong><small>参考値（十億米ドル）</small></div>
+<div class="metric"><div class="name">2035年の推論売上</div><strong id="kRevenue">—</strong><small>十億円（年別設定レートで換算）</small></div>
 </div>
 <div class="tabs"><button data-tab="overview" aria-pressed="true">市場概観</button><button data-tab="workload" aria-pressed="false">トークンと計算負荷</button><button data-tab="industry" aria-pressed="false">バリューチェーン</button></div>
 <div id="overview" class="charts">
@@ -99,7 +100,14 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 const $=id=>document.getElementById(id), years=Array.from({length:10},(_,i)=>2026+i);
 const ids=['orgs','adoption','diffusion','tasks','calls','users','active','usercalls','input','output','context','prefill','decode','capacity','supply','efficiency','batch','power','lag','price','elasticity','capex'];
 const defaults={orgs:8,adoption:18,diffusion:14,tasks:180,calls:4,users:500,active:25,usercalls:12,input:4000,output:900,context:12000,prefill:1,decode:1,capacity:18,supply:22,efficiency:18,batch:25,power:88,lag:2,price:24,elasticity:.35,capex:24};
-const fmt=(v,d=1)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d});
+const fmt=(v,d=1)=>Number(v).toLocaleString('ja-JP',{maximumFractionDigits:d});
+const defaultFx=150;
+const fxRates=Object.fromEntries(years.map(y=>[y,defaultFx]));
+const yenBn=(usdBn,year)=>usdBn*(fxRates[year]||defaultFx);
+function renderFxTable(){
+ $('fxTable').querySelector('tbody').innerHTML=years.map(y=>'<tr><td>'+y+'</td><td><input type="number" min="1" max="1000" step="0.1" data-fx-year="'+y+'" value="'+fxRates[y]+'"></td></tr>').join('');
+ $('fxTable').querySelectorAll('[data-fx-year]').forEach(el=>el.addEventListener('input',()=>{const v=Number(el.value);if(Number.isFinite(v)&&v>0){fxRates[Number(el.dataset.fxYear)]=v;render()}}));
+}
 function val(id){return +$(id).value}
 function updateLabels(){ids.forEach(id=>{const e=$(id),o=$(id+'Out');if(o)o.textContent=fmt(e.value,id==='orgs'||id==='prefill'||id==='decode'||id==='elasticity'?2:0)+( ['adoption','diffusion','active','supply','efficiency','batch','power','elasticity','capex'].includes(id)?(id==='elasticity'?'':'%'):id==='orgs'?'m':id==='users'?'m':'')})}
 function simulate(){
@@ -170,12 +178,9 @@ function drawComposition(id,rows){
  data[0].forEach((seg,i)=>{const col=i%3,row=Math.floor(i/3),x=pad.l+col*(pw/3),y=h-48+row*13;ctx.fillStyle=palette[i%palette.length];ctx.fillRect(x,y,8,8);ctx.fillStyle='#aab8cc';const label=seg.name.length>17?seg.name.slice(0,16)+'…':seg.name;ctx.fillText(label,x+12,y+8);});
 }
 const colors=['#66d9e8','#82aaff','#83d6a5','#f2c879','#d39cf2'];
-function table(rows){const cols=[['年','year'],['企業導入率','adoption',v=>fmt(v*100,1)+'%'],['個人アクティブ率','active',v=>fmt(v*100,1)+'%'],['呼び出し回数（十億回）','calls'],['入力トークン（兆）','input'],['出力トークン（兆）','output'],['計算需要','demand'],['実効容量','capacity'],['容量逼迫度','utilization',v=>fmt(v*100,1)+'%'],['推論価格指数','price',v=>fmt(v/rows[0].price*100,1)],['売上（十億米ドル）','revenue']];$('annualTable').innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[1]]):fmt(r[c[1]],1))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
-function segmentShareTable(rows){
- const names=["GPU・アクセラレーター","サーバー・ストレージ","HBM・先端パッケージ","ネットワーク・光通信","データセンター・電力・冷却","電力・公益事業","ソフトウェア・運用","基盤モデル","ハイパースケーラー","ネオクラウド・GPUクラウド","通信・接続サービス","AIアプリケーション"];
- const data=rows.map(r=>segments(r).map(x=>x.share));
- const years=rows.map(r=>r.year);
- $('segmentShareTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th>'+years.map(y=>'<th>'+y+'</th>').join('')+'</tr></thead><tbody>'+names.map((name,i)=>'<tr><td>'+name+'</td>'+data.map(yearShares=>'<td>'+fmt(yearShares[i]*100,1)+'%</td>').join('')+'</tr>').join('')+'<tr><th>合計</th>'+years.map((y,j)=>'<th>'+fmt(data[j].reduce((a,b)=>a+b,0)*100,1)+'%</th>').join('')+'</tr></tbody></table>';
+function table(rows){
+ const cols=[['年','year'],['企業導入率','adoption',v=>fmt(v*100,1)+'%'],['個人アクティブ率','active',v=>fmt(v*100,1)+'%'],['呼び出し回数（十億回）','calls'],['入力トークン（兆）','input'],['出力トークン（兆）','output'],['計算需要','demand'],['実効容量','capacity'],['容量逼迫度','utilization',v=>fmt(v*100,1)+'%'],['推論価格指数','price',v=>fmt(v/rows[0].price*100,1)],['為替（円／米ドル）','fx',(v,r)=>fmt(fxRates[r.year],1)],['推論売上（十億円）','revenue',(v,r)=>'¥'+fmt(yenBn(v,r.year),1)]];
+ $('annualTable').innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[1]],r):fmt(r[c[1]],1))+'</td>').join('')+'</tr>').join('')+'</tbody>';
 }
 function segments(r){
  const names=["GPU・アクセラレーター","サーバー・ストレージ","HBM・先端パッケージ","ネットワーク・光通信","データセンター・電力・冷却","電力・公益事業","ソフトウェア・運用","基盤モデル","ハイパースケーラー","ネオクラウド・GPUクラウド","通信・接続サービス","AIアプリケーション"];
@@ -210,7 +215,7 @@ function segments(r){
  });
 }
 let latest=[];
-function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='$'+fmt(a.revenue,1)+'B';table(r);segmentShareTable(r);
+function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='¥'+fmt(yenBn(a.revenue,a.year),1)+'B';table(r);segmentShareTable(r);
  draw('demandChart',[{name:'需要',data:r.map(x=>x.demand),color:colors[0]},{name:'実効容量',data:r.map(x=>x.capacity),color:colors[2]}],{min:0});
  draw('utilChart',[{name:'容量逼迫度',data:r.map(x=>x.utilization*100),color:colors[3]}],{min:0});
  draw('priceChart',[{name:'価格',data:r.map(x=>x.price/r[0].price*100),color:colors[1]},{name:'単位コスト',data:r.map(x=>x.unitCost/r[0].unitCost*100),color:colors[2]}],{min:0});
@@ -218,9 +223,9 @@ function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k�
  draw('tokensChart',[{name:'入力',data:r.map(x=>x.input),color:colors[0]},{name:'出力',data:r.map(x=>x.output),color:colors[1]}],{min:0});
  draw('workChart',[{name:'Prefill',data:r.map(x=>x.prefill),color:colors[0]},{name:'Decode',data:r.map(x=>x.decode),color:colors[3]}],{min:0});
  const seg=segments(a);drawComposition('industryChart',r);
- $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>構成比</th><th>モデル推計売上（十億米ドル）</th><th>中間投入</th><th>付加価値</th><th>設備投資</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.share*100,1)+'%</td><td>'+fmt(s.revenue,2)+'</td><td>'+fmt(s.intermediate,2)+'</td><td>'+fmt(s.valueAdded,2)+'</td><td>'+fmt(s.capex,2)+'</td></tr>').join('')+'</tbody></table>';
+ $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>構成比</th><th>モデル推計売上（十億円）</th><th>中間投入（十億円）</th><th>付加価値（十億円）</th><th>設備投資（十億円）</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.share*100,1)+'%</td><td>'+'¥'+fmt(yenBn(s.revenue,a.year),2)+'</td><td>'+'¥'+fmt(yenBn(s.intermediate,a.year),2)+'</td><td>'+'¥'+fmt(yenBn(s.valueAdded,a.year),2)+'</td><td>'+'¥'+fmt(yenBn(s.capex,a.year),2)+'</td></tr>').join('')+'</tbody></table>';
 }
-ids.forEach(id=>$(id).addEventListener('input',render));$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);render()});
+ids.forEach(id=>$(id).addEventListener('input',render));renderFxTable();$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);years.forEach(y=>fxRates[y]=defaultFx);renderFxTable();render()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['overview','workload','industry'].forEach(id=>$(id).hidden=id!==b.dataset.tab);render()}));
 $('download').addEventListener('click',()=>{const keys=Object.keys(latest[0]),csv=[keys.join(','),...latest.map(r=>keys.map(k=>r[k]).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ai-inference-market-v1-ja.csv';a.click();URL.revokeObjectURL(a.href)});
 window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(render,100)});render();

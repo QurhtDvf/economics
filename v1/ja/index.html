@@ -90,7 +90,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 22px 30px;color:var(--muted);fon
 <div class="chartbox wide"><h3>処理負荷の構造</h3><div class="formula">入力トークン数 × コンテキスト依存Prefill係数 → Prefill負荷<br>出力トークン数 × Decode係数 → Decode負荷<br>必要計算量 ＝（Prefill負荷 ＋ Decode負荷）÷ サービング効率<br>実効容量 ＝ 稼働容量 × 電力利用可能率 × 稼働効率</div><p class="note">入力・コンテキストが長いほどPrefill負荷とKV-cacheのメモリー圧力が増す。出力が長いほどDecode負荷と生成時間が増す。出力／入力トークン比は、サービング所要量を左右する主要因である。</p></div>
 </div>
 <div id="industry" hidden>
-<div class="chartbox wide"><h3>バリューチェーン別売上構成 <span>構成比（合計100％）</span></h3><canvas id="industryChart"></canvas><div class="tablewrap" id="segmentTable"></div><p class="note">各区分の売上配分はモデル上のエコシステム活動を定型比率で配分したもので、企業別予測を独立に較正したものではない。各段階の総売上には中間取引の重複があるため、単純合算して最終市場規模としてはならない。</p></div>
+<div class="chartbox wide"><h3>バリューチェーン別売上構成 <span>構成比（合計100％）</span></h3><canvas id="industryChart"></canvas><div class="tablewrap" id="segmentTable"></div><p class="note">各区分の売上は、設備容量の増加、稼働率・需給逼迫度、ワークロード、AI導入率、ユーザー活動量などのモデル変数から年次ごとに再計算する。構成比は各区分の推計売上を全区分の合計で除して算出する。企業別予測ではなくシナリオ上のバリューチェーン売上推計であり、中間取引を最終需要市場規模に重ねて加算してはならない。</p></div>
 </div>
 </section>
 </main>
@@ -137,7 +137,7 @@ function simulate(){
    investQueue.push(desiredAdd);const deploy=investQueue.shift();
    const supplyLimit=cap*(p.supply/100)*(0.7+0.3*p.power/100);
    const actualAdd=Math.min(deploy,supplyLimit);
-   rows.push({year,adoption,active,calls:callsNow/1e9,input:inTok/1e12,output:outTok/1e12,prefill:prefillWork*scale,decode:decodeWork*scale,demand,capacity:effective,installed:cap,utilization:tight,unitCost,price,revenue,actualAdd,efficiency:eff*servingGain});
+   rows.push({year,adoption,active,calls:callsNow/1e9,callsBase:baseCalls/1e9,input:inTok/1e12,output:outTok/1e12,prefill:prefillWork*scale,decode:decodeWork*scale,demand,capacity:effective,installed:cap,utilization:tight,unitCost,price,revenue,actualAdd,efficiency:eff*servingGain});
    cap+=actualAdd;last需要=demand;
  });
  return rows;
@@ -171,7 +171,38 @@ function drawComposition(id,rows){
 }
 const colors=['#66d9e8','#82aaff','#83d6a5','#f2c879','#d39cf2'];
 function table(rows){const cols=[['年','year'],['企業導入率','adoption',v=>fmt(v*100,1)+'%'],['個人アクティブ率','active',v=>fmt(v*100,1)+'%'],['呼び出し回数（十億回）','calls'],['入力トークン（兆）','input'],['出力トークン（兆）','output'],['計算需要','demand'],['実効容量','capacity'],['容量逼迫度','utilization',v=>fmt(v*100,1)+'%'],['推論価格指数','price',v=>fmt(v/rows[0].price*100,1)],['売上（十億米ドル）','revenue']];$('annualTable').innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+(c[2]?c[2](r[c[1]]):fmt(r[c[1]],1))+'</td>').join('')+'</tr>').join('')+'</tbody>'}
-function segments(r){const names=['GPU・アクセラレーター','サーバー・ストレージ','HBM・先端パッケージ','ネットワーク・光通信','データセンター・電力・冷却','電力・公益事業','ソフトウェア・運用','基盤モデル','ハイパースケーラー','ネオクラウド・GPUクラウド','通信・接続サービス','AIアプリケーション'];const shares=[.13,.07,.09,.045,.08,.035,.055,.11,.13,.075,.025,.15];const totalShare=shares.reduce((a,b)=>a+b,0);return names.map((name,i)=>{const share=shares[i]/totalShare;return {name,share,revenue:r.revenue*share*10,intermediate:r.revenue*share*6.1,valueAdded:r.revenue*share*3.9,capex:r.revenue*share*(i<6?.42:.12)}})}
+function segments(r){
+ const names=["GPU・アクセラレーター","サーバー・ストレージ","HBM・先端パッケージ","ネットワーク・光通信","データセンター・電力・冷却","電力・公益事業","ソフトウェア・運用","基盤モデル","ハイパースケーラー","ネオクラウド・GPUクラウド","通信・接続サービス","AIアプリケーション"];
+ const base=[.13,.07,.09,.045,.08,.035,.055,.11,.13,.075,.025,.15];
+ const ratio=(x,b)=>Math.max(.25,Math.min(3.0,x/Math.max(.001,b)));
+ const capGrowth=r.actualAdd/Math.max(.1,r.installed);
+ const util=Math.max(.2,Math.min(2.2,r.utilization));
+ const demandGrowth=Math.max(.2,Math.min(2.5,r.demand/100));
+ const adoption=Math.max(.2,Math.min(2.5,r.adoption/.18));
+ const active=Math.max(.2,Math.min(2.5,r.active/.25));
+ const workload=Math.max(.2,Math.min(3,r.calls/((r.callsBase||1))));
+ const eff=Math.max(.5,Math.min(2.5,r.efficiency));
+ const drivers=[
+   0.55+0.45*ratio(capGrowth,.22), 
+   0.65+0.35*ratio(capGrowth,.22),
+   0.55+0.45*ratio(capGrowth,.22),
+   0.65+0.35*ratio(capGrowth,.22),
+   0.55+0.25*ratio(r.capacity/Math.max(.1,r.installed),.88)+0.20*ratio(util,1),
+   0.65+0.35*ratio(demandGrowth,1),
+   0.55+0.25*ratio(util,1)+0.20*ratio(eff,1),
+   0.60+0.40*ratio(demandGrowth,1),
+   0.55+0.25*ratio(util,1)+0.20*ratio(r.capacity/Math.max(.1,r.installed),.88),
+   0.50+0.50*ratio(util,1),
+   0.70+0.30*ratio(active,1),
+   0.55+0.45*ratio(adoption,1)
+ ];
+ const weights=base.map((v,i)=>v*drivers[i]);
+ const total=weights.reduce((a,b)=>a+b,0);
+ return names.map((name,i)=>{
+   const share=weights[i]/total, revenue=r.revenue*share*10;
+   return {name,share,revenue,intermediate:revenue*.61,valueAdded:revenue*.39,capex:revenue*(i<6?.42:.12)};
+ });
+}
 let latest=[];
 function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k需要').textContent=fmt(a.demand,0);$('kCapacity').textContent=fmt(a.capacity,0);$('kUtil').textContent=fmt(a.utilization*100,0)+'%';$('kRevenue').textContent='$'+fmt(a.revenue,1)+'B';table(r);
  draw('demandChart',[{name:'需要',data:r.map(x=>x.demand),color:colors[0]},{name:'実効容量',data:r.map(x=>x.capacity),color:colors[2]}],{min:0});
@@ -181,7 +212,7 @@ function render(){updateLabels();const r=simulate();latest=r;const a=r[9];$('k�
  draw('tokensChart',[{name:'入力',data:r.map(x=>x.input),color:colors[0]},{name:'出力',data:r.map(x=>x.output),color:colors[1]}],{min:0});
  draw('workChart',[{name:'Prefill',data:r.map(x=>x.prefill),color:colors[0]},{name:'Decode',data:r.map(x=>x.decode),color:colors[3]}],{min:0});
  const seg=segments(a);drawComposition('industryChart',r);
- $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>構成比</th><th>総売上（十億米ドル）</th><th>中間投入</th><th>付加価値</th><th>設備投資</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.share*100,1)+'%</td><td>'+fmt(s.revenue,2)+'</td><td>'+fmt(s.intermediate,2)+'</td><td>'+fmt(s.valueAdded,2)+'</td><td>'+fmt(s.capex,2)+'</td></tr>').join('')+'</tbody></table>';
+ $('segmentTable').innerHTML='<table><thead><tr><th>バリューチェーン区分</th><th>構成比</th><th>モデル推計売上（十億米ドル）</th><th>中間投入</th><th>付加価値</th><th>設備投資</th></tr></thead><tbody>'+seg.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.share*100,1)+'%</td><td>'+fmt(s.revenue,2)+'</td><td>'+fmt(s.intermediate,2)+'</td><td>'+fmt(s.valueAdded,2)+'</td><td>'+fmt(s.capex,2)+'</td></tr>').join('')+'</tbody></table>';
 }
 ids.forEach(id=>$(id).addEventListener('input',render));$('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);render()});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['overview','workload','industry'].forEach(id=>$(id).hidden=id!==b.dataset.tab);render()}));

@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "historical" / "gdp_wdi_link.csv"
-BASE_YEAR = 2010
+BASE_YEAR = 1970
 
 def fetch_indicator(code: str) -> dict[int, float]:
     url = (
@@ -38,7 +38,7 @@ def main() -> None:
     population = fetch_indicator("SP.POP.TOTL")
     years = sorted(set(gdp).intersection(population))
     if BASE_YEAR not in years:
-        raise RuntimeError("World Bank GDP/population series has no common 2010 anchor")
+        raise RuntimeError("World Bank GDP/population series has no common 1970 anchor")
     years = [year for year in years if year >= BASE_YEAR]
     if not years or years != list(range(BASE_YEAR, years[-1] + 1)):
         raise RuntimeError("World Bank common GDP/population years contain a gap")
@@ -60,7 +60,7 @@ def main() -> None:
                 f"{gdp[year]:.2f}",
                 f"{population[year] / 1_000_000:.6f}",
                 "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl",
-                "observed" if year > BASE_YEAR else "anchor",
+                "observed_annual_growth" if year > BASE_YEAR else "anchor",
             ])
     print(f"Refreshed World Bank GDP/population observations: {years[0]}-{years[-1]} ({len(years)} years)")
 

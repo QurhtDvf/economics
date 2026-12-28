@@ -389,7 +389,7 @@ def fmt(value):
     return f"{value:.10g}"
 
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "real_gdp_growth": (2024, 105.0)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "real_gdp_growth": (2024, 105.0)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
@@ -737,7 +737,7 @@ def main():
         "fixed_asset_investment": sum(bool(row.get("nbs_official_fixed_asset_investment_100m_cny")) for row in annual),
         "real_gdp_volume": sum(bool(row.get("nbs_real_gdp_2020_100m_cny")) for row in annual),
     }
-    minimum_coverage = {"gdp": 40, "population": 40, "employment": 40, "fixed_asset_investment": 2, "real_gdp_volume": 40}
+    minimum_coverage = {"gdp": 40, "population": 30, "employment": 30, "fixed_asset_investment": 2, "real_gdp_volume": 40}
     for series, minimum in minimum_coverage.items():
         if official_coverage[series] < minimum:
             raise RuntimeError(

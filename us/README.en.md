@@ -21,7 +21,7 @@ A long-run historical, macroeconomic, and structural-model project covering colo
 
 Regional aggregation follows the original thirteen-colony geography and excludes Vermont, Kentucky, and Tennessee. Maine is treated according to the source footnote: included with Massachusetts in the specified years and separate where separately reported. Plymouth is added only before its 1691 merger into Massachusetts. Indigenous populations are outside the underlying colonial estimates.
 
-## Colonial real-GDP reconstruction
+## Colonial archival evidence and real-GDP reconstruction
 
 - `colonial_age_sex_observations.csv` transcribes the actual age/sex/race cells available for New York, Rhode Island, and Vermont from HSUS Series Z 24–132. Original age labels such as under 16, children, adults, and 10 years and over are preserved rather than forced into a common band.
 - `colonial_occupation_mix_1774.csv` records Lindert–Williamson's 1774 occupational mix among free household heads: farm operators; professions/commerce/crafts; no stated occupation but some wealth; and menial laborers/no wealth. These are not shares of the total population or total labor force.

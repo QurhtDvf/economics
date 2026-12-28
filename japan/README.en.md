@@ -2,39 +2,32 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-A compact macroeconometric prototype that estimates potential GDP and the output gap from Japan's real GDP history and computes conditional forecasts incorporating demographic scenarios.
+Japan's macroeconomic model, extended from the modern quarterly GDP cycle to a long-run historical supply-side framework.
 
 ## Interactive pages
-- [Japanese version](index.html)
-- [English version](en/index.html)
+- [Japanese model](index.html)
+- [English model](en/index.html)
 
-The browser UI displays observed GDP, an estimated potential trend and conditional forecasts. Users can change the forecast horizon, productivity-growth add-on, output-gap persistence and HP-filter smoothing parameter. A simplified three-age-group cohort scenario allows adjustments to births, net migration and elderly mortality.
+## Model generations
+- **Quarterly cycle model:** real GDP, potential trend, output gap and conditional forecasts from Cabinet Office quarterly data.
+- **Long-run historical model:** population benchmarks from 1721; annual GDP, labour, capital and TFP target series from 1874 onward, subject to source coverage and definition breaks.
+- **Supply-side accounting:** production function, capital accumulation and labour input; see [Japanese design](docs/long-run-model-ja.md) and [English design](docs/long-run-model-en.md).
 
-## Implemented components
-1. **GDP history**: real, seasonally adjusted quarter-on-quarter GDP growth rates from the Cabinet Office's Second Preliminary Estimates for 2026 Q3, Time Series Table 1, covering 2015 Q1–2026 Q3. The GDP index is reconstructed from growth rates and rebased to 2014 Q4=100; it is not a GDP level in yen.
-2. **Potential GDP**: a quarterly HP filter (initial λ=1600) estimates the trend of log real GDP.
-3. **Business cycle**: the deviation from trend is treated as the output gap; an AR(1) process is estimated and forecast.
-4. **Demographics**: initial age-group stocks use Statistics Bureau estimates as of July 1, 2026. A simplified model applies ageing transitions, births, mortality and net migration. Future demographic inputs are scenario assumptions.
-5. **Python estimation core**: `src/estimation/trend.py` implements the HP filter and AR(1) estimation. `scripts/run_model.py` exports historical estimates and forecasts as JSON.
+## Historical data
+Population benchmarks are in `data/historical/population_benchmarks.csv`. The annual factor panel is `data/historical/annual_factor_panel.csv`; blanks are missing, not zero. See `data/historical/README.md` and `config/historical_sources.json` for source coverage.
+
+The population series reaches back to the Edo period. Historical GDP/factor accounting is targeted from 1874 using Hitotsubashi LTES and published growth-accounting research. This does not mean all factors are observed in every year. Price bases, geography, factor definitions and SNA revisions require explicit bridges.
 
 ## Run
 ```bash
 cd japan
 python -m pip install -r requirements.txt
-python scripts/run_model.py
+python scripts/validate_historical_data.py
+python scripts/run_long_run.py 10
 ```
-Serve the browser UI over HTTP. It can be published through GitHub Pages or served locally.
+The model writes `data/estimated/long_run_model.json`. If fewer than two complete factor observations exist, it returns an explicit insufficient-history status instead of inventing a GDP series.
 
-## Data refresh
-`python scripts/refresh_gdp.py` downloads the latest Cabinet Office GDP time-series CSV into `data/raw/`. Since seasonal adjustment revises historical observations with each release, inspect the downloaded schema and definitions before updating `data/processed/gdp_growth.csv`. The raw file is not applied blindly.
+## Automation status
+GitHub Actions validates the committed historical panel and re-estimates the conditional forecast on pushes, pull requests, monthly schedule and manual dispatch. It uploads the result as an artifact.
 
-## Limitations
-- The HP filter has endpoint bias and is not an official potential-GDP estimate.
-- The AR(1) output-gap forecast is a compact conditional scenario, not an official government or BOJ forecast.
-- Forecast bands are approximations based on historical output-gap estimation errors, not confidence intervals from a fully specified state-space likelihood.
-- The three-group population model is not a detailed age-sex cohort-component model and does not reproduce the official IPSS projection.
-- The GDP history represents the current published vintage. A real-time backtest using the vintages available at each historical release date has not yet been implemented.
-
-## Data sources
-- Cabinet Office, ESRI, Quarterly GDP Estimates, Second Preliminary Estimates for 2026 Q3, Time Series Table 1: https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/jikei_1.pdf
-- Statistics Bureau of Japan, Population Estimates (July 2026 final estimates): https://www.stat.go.jp/data/jinsui/new.htm
+**Important:** fully automatic ingestion and harmonization of LTES/JIP workbooks and historical SNA vintages is not yet enabled. Their workbook layouts and statistical definitions must be verified before adapters can safely update the canonical panel. The scheduled workflow currently re-estimates from the validated panel; it does not claim to refresh every source.

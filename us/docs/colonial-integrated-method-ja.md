@@ -107,3 +107,6 @@ VirginiaではNorfolk Countyの1766年Joseph Hutchings作成のEast Division一�
 植民地として成立する前、または独立した植民地別人口・労働配分を確認できない年は空欄とし、ゼロを代入しない。初期のCarolina等、境界変更前の統合単位を北・南に機械的に配分しないため、初期年の合計は未配分地域を含まないカバレッジ付き合計である。13植民地を同じ地理単位で全期間に遡及させるには、境界変遷と前身植民地の生産記録の追加照合が必要である。
 
 次の史料較正では、Virginiaのtithables・Washington estate records、South Carolinaのrice・indigo輸出統計とCordes／Weston農園会計、New YorkのNaval Office記録およびHSUS港湾フロー系列を、対応する生産・交易部門の検証変数として利用する。現在の農園会計転写テンプレートが空であること、また港湾奴隷貿易フローが貨物・交易サービス全体を表さないことを保持し、未観測値を実績値として扱わない。
+
+### 史料系列の追加：商品輸出量
+HSUS Series Z 481–485の米輸出量（1698～1774年の掲載年）、South Carolina・Georgiaの藍輸出量（1747～1767年）、Virginiaのタバコ輸出量（掲載年のみ）を `colonial_commodity_export_observations.csv` に収録した。これらは農業生産の外部検証系列であり、輸出数量をそのまま生産量や付加価値に読み替えない。米はCarolinas・Georgiaの港湾集計であり、North Carolina産がSouth Carolina経由で含まれる可能性がある。年末日・単位換算・再輸出の問題があるため、植民地別生産への配分には追加調整が必要である。

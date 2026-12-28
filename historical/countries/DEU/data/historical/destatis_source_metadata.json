@@ -1,0 +1,7 @@
+{
+  "source": "German Federal Statistical Office (Destatis)",
+  "release_vintage": "2026-09-30",
+  "url": "https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/domestic-product-important-economic-indicators.html",
+  "classification": "official_national_accounts",
+  "notes": "Annual values as published in the 30 September 2026 indicator table. EUR bn at current prices; population and employment in thousands; chain-linked GDP index 2020=100. Do not splice nominal EUR levels to MPD/PWT real USD series."
+}

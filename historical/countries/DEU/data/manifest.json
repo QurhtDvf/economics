@@ -1,0 +1,82 @@
+{
+  "country": "DEU",
+  "sources": {
+    "mpd2023_web.xlsx": {
+      "source": "Maddison Project Database 2023",
+      "url": "https://dataverse.nl/api/access/datafile/421302",
+      "sheet": "Full data",
+      "bytes": 4903804,
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a"
+    },
+    "pwt110.xlsx": {
+      "source": "Penn World Table 11.0",
+      "url": "https://dataverse.nl/api/access/datafile/554105",
+      "sheet": "Data",
+      "bytes": 5839841,
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb"
+    }
+  },
+  "generated_files": {
+    "README.md": {
+      "sha256": "56721512ab16f2cf6996fc500cb64fedb10f0e236106946609c345c757f2a023",
+      "bytes": 1076
+    },
+    "derived/germany_long_run_annual.csv": {
+      "sha256": "b837e26a5546f7d3206eb93b076983bf9d36d7f65ec24222db0aabec37df25d7",
+      "bytes": 215956
+    },
+    "metadata/build_summary.json": {
+      "sha256": "7c74bce8d57daee4cb45a49f5e6de529c965a77951a166d8d2f163ec397e53b4",
+      "bytes": 880
+    },
+    "raw/pwt110.xlsx": {
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "bytes": 5839841
+    },
+    "raw/mpd2023_web.xlsx": {
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "bytes": 4903804
+    },
+    "historical/mpd2023_germany.csv": {
+      "sha256": "07185e75ebb3a8ffb5e877f337df9b9c24270a30e7ee74abfac4dc2f96bfc72e",
+      "bytes": 35840
+    },
+    "historical/mpd2023_sources.csv": {
+      "sha256": "f70971398cb670893c924040028a4e46a68ccca1a28c2624298042526192dc98",
+      "bytes": 21627
+    },
+    "historical/destatis_annual_indicators.csv": {
+      "sha256": "1f3874f3b634d9054e32828e8b418509850d5daa1a938a8ecd722a56b0519c92",
+      "bytes": 233
+    },
+    "historical/pwt110_germany.csv": {
+      "sha256": "fccad5ba1019e55b5ceaa68fa1de9329beb306e2219e48e4eae13bae38db1322",
+      "bytes": 14883
+    },
+    "historical/destatis_source_metadata.json": {
+      "sha256": "ab28b9e67a008d04ed4761fac744bf0faa21b2218e393143933a7d9cc207c51e",
+      "bytes": 538
+    }
+  },
+  "build_summary": {
+    "country": "DEU",
+    "country_name": "Germany",
+    "built_at": "2026-12-28T11:28:01Z",
+    "mpd_rows": 776,
+    "mpd_gdppc_anchors": 523,
+    "mpd_population_anchors": 208,
+    "mpd_sources_rows": 181,
+    "pwt_rows": 74,
+    "pwt_year_min": 1950,
+    "pwt_year_max": 2023,
+    "annual_rows": 2025,
+    "annual_year_min": 1,
+    "annual_year_max": 2025,
+    "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
+    "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
+    "territorial_warning": "MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
+    "official_source": "Destatis annual indicators, 2026-09-30 vintage; 2023-2025 values."
+  }
+}

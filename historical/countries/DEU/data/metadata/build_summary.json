@@ -1,0 +1,19 @@
+{
+  "country": "DEU",
+  "country_name": "Germany",
+  "built_at": "2026-12-28T11:28:01Z",
+  "mpd_rows": 776,
+  "mpd_gdppc_anchors": 523,
+  "mpd_population_anchors": 208,
+  "mpd_sources_rows": 181,
+  "pwt_rows": 74,
+  "pwt_year_min": 1950,
+  "pwt_year_max": 2023,
+  "annual_rows": 2025,
+  "annual_year_min": 1,
+  "annual_year_max": 2025,
+  "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
+  "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
+  "territorial_warning": "MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
+  "official_source": "Destatis annual indicators, 2026-09-30 vintage; 2023-2025 values."
+}

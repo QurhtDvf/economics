@@ -4,8 +4,8 @@ import csv,json,math,statistics
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; DATA=ROOT/"data"/"historical"; BASE=ROOT/"data"/"parameters"/"calibration.json"
 def rows():
- p=DATA/"observations_long.csv"
- if not p.exists(): p=DATA/"historical_observations_long.csv"
+ p=DATA/"historical_observations_long.csv"
+ if not p.exists(): p=DATA/"observations_long.csv"
  with p.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
 def series(rs,source,var):
  out={}

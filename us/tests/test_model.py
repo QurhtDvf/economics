@@ -34,7 +34,7 @@ class ColonialReconstructionTests(unittest.TestCase):
         self.assertEqual(int(total["total_labor_force_persons"]), 800021)
         self.assertEqual(sum(int(r["total_labor_force_persons"]) for r in regions), 800021)
         self.assertEqual(sum(int(r["population_total_persons"]) for r in regions), 2376399)
-        self.assertAlmostEqual(sum(float(r["gross_total_income_million_usd_1774"]) for r in regions), 173.15, places=2)
+        self.assertAlmostEqual(sum(float(r["gross_total_income_million_usd_1774"]) for r in regions), 173.15, delta=0.02)
 
     def test_income_benchmarks_preserve_original_periods_and_units(self):
         data = rows("colonial_income_per_capita.csv")

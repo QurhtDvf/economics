@@ -141,7 +141,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(len(md), 1)
         self.assertEqual(int(md[0]["enslaved_population_persons_model"]), 43495)
         self.assertEqual(md[0]["status_data_class"], "direct_colonial_census")
-        anchors = {(r["year"], r["colony"]): int(r["enslaved_population_persons_estimate"])
+        anchors = {(r["year"], r["colony"]): int(r["enslaved_persons_estimate"])
                    for r in self.evidence if r["geography"] == "colony"
                    and r["count_type"] == "enslaved_population"
                    and r["enslaved_population_persons_estimate"] != ""}

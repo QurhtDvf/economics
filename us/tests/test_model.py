@@ -26,6 +26,16 @@ class ColonialReconstructionTests(unittest.TestCase):
         lower_south_1650 = next(r for r in data if r["year"] == "1650" and r["region"] == "Lower South")
         self.assertEqual(lower_south_1650["population_estimate_persons"], "")
 
+    def test_derived_income_panel_uses_exact_year_matches_only(self):
+        data = rows("colonial_regional_panel.csv")
+        ne_1700 = next(r for r in data if r["year"] == "1700" and r["region"] == "New England")
+        self.assertEqual(int(ne_1700["population_persons"]), 92763)
+        self.assertAlmostEqual(float(ne_1700["derived_nominal_personal_income_million_gbp"]), 0.714275, places=6)
+        ne_1675 = next(r for r in data if r["year"] == "1675" and r["region"] == "New England")
+        self.assertEqual(ne_1675["population_persons"], "")
+        self.assertEqual(ne_1675["derived_nominal_personal_income_million_gbp"], "")
+        self.assertEqual(ne_1675["derivation"], "not_calculated_no_same_year_population")
+
     def test_1774_labor_force_and_income_benchmarks_reconcile(self):
         data = rows("colonial_labor_income_1774.csv")
         total = next(r for r in data if r["region"] == "All 13 Colonies")

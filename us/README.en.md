@@ -10,6 +10,7 @@ A long-run historical, macroeconomic, and structural-model project covering colo
 
 - `colonial_population_by_region.csv`: colony-level population estimates from *Historical Statistics of the United States*, Series Z 1–19, aggregated into New England, Middle Colonies, Upper South, and Lower South. Decennial benchmarks cover 1650–1780. Unavailable source values remain blank rather than being converted to zero.
 - `colonial_income_per_capita.csv`: regional income benchmarks extracted from Table 7 of Lindert and Williamson (2014), NBER WP 19861. Values are nominal current pounds sterling per person, not real GDP. The table includes period averages and some backward extrapolations.
+- `colonial_age_structure.csv`: extracts under-16 population shares for New York in 1703, 1723, 1746, 1749, 1756, and 1771, plus the 1774 New England, Lower South, and all-colonies summaries. New York observations are not regional averages.
 - `colonial_labor_income_1774.csv`: free and total labor force, income, and population by region for 1774 from Table 1 of the same paper. Earlier regional labor-force observations are not fabricated where direct evidence is missing.
 - `colonial_regional_panel.csv`: derives approximate nominal personal income only where population and per-capita income share the exact same year and region. This is not GDP and no annual interpolation is applied.
 

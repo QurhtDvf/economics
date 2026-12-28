@@ -26,6 +26,14 @@ class ColonialReconstructionTests(unittest.TestCase):
         lower_south_1650 = next(r for r in data if r["year"] == "1650" and r["region"] == "Lower South")
         self.assertEqual(lower_south_1650["population_estimate_persons"], "")
 
+    def test_age_structure_benchmarks_are_not_mislabeled_as_region_aggregates(self):
+        data = rows("colonial_age_structure.csv")
+        ny = [r for r in data if r["region"] == "New York"]
+        self.assertEqual([r["year"] for r in ny], ["1703", "1723", "1746", "1749", "1756", "1771"])
+        self.assertTrue(all(r["geography"] == "colony" for r in ny))
+        all_colonies = next(r for r in data if r["geography"] == "all_colonies")
+        self.assertEqual(float(all_colonies["share_pct"]), 50.0)
+
     def test_derived_income_panel_uses_exact_year_matches_only(self):
         data = rows("colonial_regional_panel.csv")
         ne_1700 = next(r for r in data if r["year"] == "1700" and r["region"] == "New England")

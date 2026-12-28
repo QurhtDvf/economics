@@ -197,9 +197,12 @@ def main():
    source_points=[int(x["year"]) for x in colony_rows if x["colony_or_historical_unit"]==r["colony"] and x["population_estimate_persons"].strip()]
    colony_population_reconciled.append({"year":r["year"],"colony_or_historical_unit":r["colony"],"region":r["region"],
     "population_persons":r["population_persons"],
+    "black_population_persons_if_supported":r["black_population_persons_weight"],
+    "black_share_pct_if_supported":round(int(r["black_population_persons_weight"])/int(r["population_persons"])*100,4) if r["black_population_persons_weight"]!="" and int(r["population_persons"])>0 else "",
     "population_data_class":obs["data_class"] if obs else "historical_decennial_colony_estimate" if r["year"] in source_points else "regional_reconciled_annual_estimate",
     "population_source_id":obs["source_id"] if obs else "HSUS_Z1_19",
-    "method_note":"Colony allocation reconciled to regional annual population totals; direct Maryland census population anchors are preserved."})
+    "race_data_class":"published_or_interpolated_race_only_weight" if r["black_population_persons_weight"]!="" else "not_available",
+    "method_note":"Colony allocation reconciled to regional annual population totals; Maryland census population anchors are preserved. Black population is race-only and must not be read as enslaved population."})
  write("colonial_annual_population_by_colony.csv",colony_population_reconciled)
  write("colonial_colony_legal_status_reconstruction.csv",colony_legal_out)
  legal_reconciliation=[]
@@ -207,11 +210,13 @@ def main():
   anchor=next(x for x in labor_anchor if x["region"]==region)
   model_ens=sum(r["enslaved_population_persons_model"] for r in colony_legal_out if r["year"]==1774 and r["region"]==region and r["scenario"]=="base")
   lw_residual=int(anchor["enslaved_population_persons"])
+  black_total=regional_black1774.get(region,0); status_ratio=regional_status_ratio.get(region,0)
   legal_reconciliation.append({"year":1774,"region":region,"colony_estimate_enslaved_population":model_ens,
    "lindert_williamson_implied_enslaved_population":lw_residual,"difference_persons":model_ens-lw_residual,
+   "regional_black_population_1774":black_total,"enslaved_to_black_population_ratio":round(status_ratio,6),
    "colony_estimate_share_pct":round(model_ens/int(anchor["population_total_persons"])*100,3),
    "lw_implied_share_pct":round(lw_residual/int(anchor["population_total_persons"])*100,3),
-   "method_note":"The Lindert-Williamson value is the residual total population minus free population in their regional social table, not a direct colony-level slave census. It is shown as a comparison, not imposed as a hard legal-status constraint. Colony estimate extrapolates 1750/1770 published estimates; Maryland 1755 direct census is an intermediate anchor."})
+   "method_note":"The Lindert-Williamson regional enslaved-population residual is imposed as an aggregate 1774 benchmark; colony totals are allocated by estimated 1774 Black-population weights. Black population is a race category, not legal status. This is a transparent allocation proxy, not independent colony-level legal-status observation."})
  write("colonial_legal_status_reconciliation.csv",legal_reconciliation)
  pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out=[]
  for region,spec in REGIONS.items():

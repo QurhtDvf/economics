@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>China Historical Economic Data</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#101e2c;--line:#263b50;--muted:#9aadc0;--ink:#edf4fb;--accent:#65d6c8;--gold:#e7b96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#19384a 0,transparent 42%),var(--bg);color:var(--ink);font:14px/1.65 system-ui,sans-serif}
+header,main{max-width:1280px;margin:auto;padding:24px}header small{letter-spacing:.18em;color:var(--accent)}h1{font-size:clamp(32px,5vw,52px);margin:8px 0}h2{font-size:18px;margin:0 0 8px}.sub{color:var(--muted);max-width:900px}.metrics,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.grid{grid-template-columns:repeat(2,1fr)}.metric,.panel{background:linear-gradient(145deg,#14263a,#0d1926);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}.metric small{display:block;color:var(--muted)}.metric strong{font-size:23px}.chartbox{height:320px}.note{border-left:3px solid var(--gold);padding:12px 14px;background:#282318;color:#e3d5b7;font-size:12px}.status{color:var(--muted);font-size:12px}a{color:var(--accent)}@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.chartbox{height:250px}}
+</style>
+</head>
+<body>
+<header><small>HISTORICAL ECONOMIC DATA / CHINA</small><h1>China</h1><p class="sub">A long-run view of historical GDP and population estimates, post-1952 national-accounts output, capital stock and labour inputs. Source vintages and price bases remain separate.</p><a href="../">← East Asia</a></header>
+<main>
+<div class="metrics">
+<div class="metric"><small>Historical estimate coverage</small><strong id="coverage">—</strong></div>
+<div class="metric"><small>PWT coverage</small><strong id="pwtCoverage">—</strong></div>
+<div class="metric"><small>Latest PWT capital stock</small><strong id="capitalMetric">—</strong></div>
+<div class="metric"><small>2025 official GDP</small><strong id="nbsMetric">—</strong></div>
+</div>
+<div class="grid">
+<section class="panel"><h2>Historical GDP per capita</h2><p class="status">MPD 2023 · 2011 international dollars · annual interpolation identified</p><div class="chartbox"><canvas id="gdppc"></canvas></div></section>
+<section class="panel"><h2>Historical population</h2><p class="status">MPD 2023 · thousands of persons · annual interpolation identified</p><div class="chartbox"><canvas id="population"></canvas></div></section>
+<section class="panel"><h2>Real GDP</h2><p class="status">PWT 11.0 · national-accounts constant-price series · million 2021 USD</p><div class="chartbox"><canvas id="gdp"></canvas></div></section>
+<section class="panel"><h2>Capital stock</h2><p class="status">PWT 11.0 · constant national prices · million 2021 USD</p><div class="chartbox"><canvas id="capital"></canvas></div></section>
+<section class="panel"><h2>Employment and human capital</h2><p class="status">PWT 11.0 · employment in millions; human-capital index</p><div class="chartbox"><canvas id="labour"></canvas></div></section>
+<section class="panel"><h2>Investment share and depreciation</h2><p class="status">PWT 11.0 · investment share of GDP and depreciation rate</p><div class="chartbox"><canvas id="investment"></canvas></div></section>
+</div>
+<section class="panel"><h2>Data treatment</h2><div class="note">MPD and PWT are different statistical products and price bases. They are not added together or rebased by an undocumented shortcut. Pre-modern annual values are log-linear interpolations between published MPD anchors; no extrapolation is performed. Capital stock is shown only for years supplied by PWT. The 2025 NBS final GDP value is nominal RMB and is displayed separately.</div><p id="loadStatus" class="status">Loading archived datasets…</p><p><a href="../../../../../historical/countries/CHN/README.md">Data archive and methodology</a> · <a href="../../../../../historical/countries/CHN/data/historical/mpd2023_china.csv">MPD China extract</a> · <a href="../../../../../historical/countries/CHN/data/historical/pwt110_china.csv">PWT China extract</a> · <a href="../../../../../historical/countries/CHN/data/derived/china_long_run_annual.csv">Annual panel</a></p></section>
+</main>
+<script>
+const base='../../../../../historical/countries/CHN/data/';
+const parseCSV=s=>{const out=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));out.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));out.push(row)}const h=out.shift()||[];return out.filter(r=>r.length>1||r[0]).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])))};const n=x=>x===''||x==null?null:Number(x);async function csv(p){const r=await fetch(base+p);if(!r.ok)throw Error(p+' HTTP '+r.status);return parseCSV(await r.text())}
+function chart(id,label,rows,xkey,ykey,unit){const points=rows.map(r=>({x:n(r[xkey]),y:n(r[ykey])})).filter(p=>p.x!==null&&p.y!==null);new Chart(document.getElementById(id),{type:'line',data:{datasets:[{label,data:points,borderColor:'#65d6c8',backgroundColor:'rgba(101,214,200,.12)',borderWidth:2,pointRadius:0,tension:.15}]},options:{responsive:true,maintainAspectRatio:false,parsing:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#c9d7e5'}},tooltip:{callbacks:{label:c=>label+': '+c.parsed.y.toLocaleString(undefined,{maximumFractionDigits:2})+' '+unit}}},scales:{x:{type:'linear',ticks:{color:'#9aadc0'},grid:{color:'#263b50'}},y:{ticks:{color:'#9aadc0'},grid:{color:'#263b50'}}}}})}
+(async()=>{try{const [a,b,c]=await Promise.all([csv('derived/china_long_run_annual.csv'),csv('historical/pwt110_china.csv'),csv('historical/nbs_latest_gdp.csv')]);const hist=a.filter(r=>n(r.mpd_gdp_per_capita_2011_usd)!==null),pwt=a.filter(r=>n(r.pwt_rgdpna_million_2021_usd)!==null),cap=a.filter(r=>n(r.pwt_rkna_million_2021_usd)!==null);document.getElementById('coverage').textContent=hist[0].year+'–'+hist[hist.length-1].year;document.getElementById('pwtCoverage').textContent=pwt[0].year+'–'+pwt[pwt.length-1].year;document.getElementById('capitalMetric').textContent=(Number(cap[cap.length-1].pwt_rkna_million_2021_usd)/1e6).toFixed(1)+' tn';document.getElementById('nbsMetric').textContent=(Number(c[0].gdp_current_price_100m_cny)/10000).toLocaleString()+' tn CNY';chart('gdppc','GDP per capita',hist,'year','mpd_gdp_per_capita_2011_usd','2011 intl-$');chart('population','Population',hist,'year','mpd_population_thousand','thousand persons');chart('gdp','Real GDP',pwt,'year','pwt_rgdpna_million_2021_usd','million 2021 USD');chart('capital','Capital stock',cap,'year','pwt_rkna_million_2021_usd','million 2021 USD');chart('labour','Employment',pwt,'year','pwt_emp_million','million persons');chart('investment','Investment share',pwt,'year','pwt_csh_i','share');document.getElementById('loadStatus').textContent='Loaded '+a.length+' annual rows; '+b.length+' PWT source rows; '+c.length+' NBS release row. Charts are based on source-classified series.'}catch(e){document.getElementById('loadStatus').textContent='Data loading error: '+e.message;document.getElementById('loadStatus').style.color='#ffb58c'}})();
+</script>
+</body></html>

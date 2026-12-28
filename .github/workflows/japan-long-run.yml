@@ -28,6 +28,10 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python scripts/validate_historical_data.py
       - run: python scripts/run_long_run.py 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --check long-run/app.js && node --check en/long-run/app.js
       - uses: actions/upload-artifact@v4
         with:
           name: japan-long-run-estimates

@@ -13,10 +13,12 @@
 - Maryland 1704年：5,659人。National Park Serviceの歴史資料報告がMenardのMaryland国勢調査研究を再掲する値であり、原簿そのものの新規転写ではなく、二次史料に基づく植民地全体の推計である。
 - 1750年・1770年：13植民地別の公表値は黒人人口（Black population）であり、自由黒人を含み得るため法的身分のアンカーには使わない。MarylandとVirginiaの合計はNPS報告の同年の黒人人口推計とほぼ一致する。1770年Georgiaは公表黒人人口15,000人と印刷された45%比率から総人口33,333人を逆算した代替分母を人口アンカーに採用し、HSUS分母23,375人との差を分母注意フラグとして保持する。これらは奴隷人口ではなく、人種別人口の分布ウェイト・上限情報としてのみ使用する。
 - Maryland 1755年：153,505人の人口中、Mulatto enslaved 2,148人とNegro/African enslaved 41,347人、合計43,495人。自由・奉公・奴隷の区分がある直接の植民地人口表であり、高信頼度の法的身分アンカーである。
+- Connecticut 1774年：植民地政府の人口調査（Public Records of the Colony of Connecticut, vol. 14, pp. 483–491）に基づく5,098人。調査表は人種・年齢・性別の「Negro」区分であり、法的身分クロス表そのものではない。CT MirrorがYale Beinecke Libraryの研究者の解釈を引用して奴隷人口として示すため、植民地別の直接調査アンカーとして採用しつつ、分類上の留保を記録する。
+- Massachusetts 1754年：General Courtの命令に基づく町別返答の公表集計4,489人。16歳以上の奴隷化された男性・女性のみを数え、一部町・返答が欠落する。全人口ではなく成人奴隷人口の下限として扱い、1754年以降の推計に保守的な下限を適用する。
 - Virginia 1749年Fairfax CountyはNPS報告本文が奴隷化された人々906人／総人口2,013人と記す一方、同報告のTable 3.10は189 estateに1,812人と記す。内部矛盾を解消できないため両方を保存し、モデル較正には使わない。1760年Loudoun Countyは992人／132 estateである。いずれも郡単位の検証値であり、Virginia植民地全体へ外挿しない。
 - Virginiaのtithables、Washington estateの課税対象者リスト、South Carolinaのestate book・plantation ledger、New YorkのNaval Office shipping returnsは史料台帳に登録する。個人名・職業・資産・貨物を確認できる資料でも、原簿・転写の全数抽出が済んでいないものは植民地全体の人口数に変換しない。
 
-Marylandは1704年の奴隷人口5,659人（NPS報告がMenardの国勢調査研究を再掲）と1755年の直接観測43,495人を法的身分アンカーとして使う。その他の植民地では、黒人人口を奴隷人口と同一視せず、1774年Lindert–Williamson地域別奴隷人口ベンチマークを、1774年推計黒人人口の植民地別構成比で配分する。地域別の奴隷／黒人人口比率を各植民地の年次黒人人口系列に適用し、植民地別の年次法的身分推計を作る。Marylandは1704・1755年の法的身分アンカーを経由して1774年配分値へ接続する。低位・基準・高位は1774年以前の基準推計に対する±15%で、1774年は地域ベンチマークに収束する。その他の植民地の法的身分は直接観測ではなく、黒人人口をウェイトとする配分モデルである。自由黒人人口を残差で作らず、直接観測がない場合は欠測とする。
+Marylandは1704年の5,659人、1755年の43,495人を法的身分アンカーとして使う。Connecticutは1774年の5,098人の植民地調査値を優先し、以前の年はConnecticut固有の黒人人口系列を使って遡及する。Massachusettsは1754年の成人（16歳以上）奴隷4,489人を不完全な町別返答から得られた下限として保持し、1754年以降の推計値がこの下限を下回らないようにする。これは全人口の直接観測ではない。その他の植民地では黒人人口を法的身分と同一視せず、1774年の地域ベンチマークを黒人人口ウェイトで配分する。ただしConnecticutの直接値とMassachusettsの成人下限を優先するため、New Englandの合計はLindert–Williamsonの地域値3,996人を上回る。これはモデルの計算誤差ではなく、異なる史料・定義の間にある実質的な不整合である。`colonial_legal_status_reconciliation.csv` に差額と不整合フラグを残し、地域値へ無理に再調整しない。
 
 ## 3. 税簿・tithables・農園会計・港湾記録
 
@@ -28,7 +30,7 @@ Maryland・Virginiaの人口・農園記録については、NPSの歴史資料�
 
 ## 4. 1774年ベンチマークの照合
 
-Lindert–Williamson Table 1の1774年地域別総人口・自由人口・奴隷人口・労働力を地域ベンチマークとして使う。地域別奴隷人口は植民地別の直接集計ではないため、各植民地への配分は1774年黒人人口ウェイトによるモデル推計である。colonial_legal_status_reconciliation.csvには、地域ベンチマーク、推計黒人人口、奴隷／黒人人口比率、配分結果を記録する。1774年の地域別奴隷人口合計はベンチマークに一致するが、植民地別内訳は直接観測ではない。
+Lindert–Williamson Table 1の1774年地域別人口・労働力は比較ベンチマークとして保持するが、法的身分の地域値を絶対制約にはしない。直接の植民地調査が地域値と矛盾する場合、Connecticut 1774年とMassachusetts 1754年の史料アンカーを優先し、差額を明示する。未観測植民地のみ黒人人口ウェイトで配分する。
 
 ## 5. 労働力とGDP
 
@@ -46,7 +48,7 @@ Y_{r,t}=A_{r,t}K_{r,t}^{0.30}(L^{eff}_{r,t})^{0.70}
 
 colonial_colony_legal_status_evidence.csvは数値アンカーと史料の性格、colonial_colony_legal_status_reconstruction.csvは年次・植民地別の低位／基準／高位推計、colonial_archival_record_inventory.csvは税簿・農園会計・港湾記録の所蔵・利用可能性、colonial_chesapeake_slave_trade_flows.csvは到着フロー、colonial_legal_status_reconciliation.csvは1774年ベンチマークとの差を記録する。
 
-この段階で13植民地すべての年次法的身分が一次史料から直接復元されたわけではない。法的身分の直接アンカーは主にMarylandであり、他の植民地の内訳は1774年地域ベンチマークと人種別人口ウェイトを用いた配分推計である。1750・1770年の黒人人口は奴隷人口ではない。Virginiaの郡税簿やSouth Carolinaの農園帳簿、New York港湾記録も全件転写・数量抽出は未完了である。したがって本モデルは地域一律の法的身分シナリオを植民地別のウェイト付き配分モデルへ置き換えた段階であり、一次史料からの完全復元ではない。今後は郡・農園・港単位の原簿転写と標本抽出率の推計が必要である。
+13植民地すべての年次法的身分が一次史料から直接復元されたわけではない。ただし、Marylandの1704・1755年、Connecticutの1774年、Massachusettsの1754年の植民地別史料をモデルへ取り込み、地域平均の一律配分だけに依存する状態を改めた。New Englandでは直接資料とLindert–Williamsonの地域推計が一致しないため、差額を隠さず記録する。1750・1770年の黒人人口は奴隷人口ではない。Virginiaの郡税簿、South Carolinaの農園帳簿、New York港湾記録は全件転写・数量抽出が未完了であり、残る植民地の年次推計には依然として配分仮定がある。
 
 出典：U.S. Bureau of the Census, *Historical Statistics of the United States: Colonial Times to 1970*, Series Z 1–19 and Z 24–132; Lindert and Williamson, NBER Working Paper 19861 (2014); National Park Service, *African American Experience Before Emancipation: Historic Context Narrative* (2022); Library of Virginia archival finding aids; George Washington Papers, Financial Papers Project; College of Charleston Special Collections; Naval Office Shipping Lists catalog.
 

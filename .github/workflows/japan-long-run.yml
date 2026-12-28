@@ -6,6 +6,8 @@ on:
       - "japan/config/historical_sources.json"
       - "japan/src/estimation/long_run.py"
       - "japan/scripts/**"
+      - "japan/tests/**"
+      - "japan/data/processed/**"
       - ".github/workflows/japan-long-run.yml"
   pull_request:
     paths:

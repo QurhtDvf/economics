@@ -483,7 +483,8 @@ def main():
         DATA / "historical" / "mpd2023_china.csv",
         DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
-        DATA / "historical" / "nbs_official_annual.csv",\n        DATA / "historical" / "nbs_historical_gdp.csv",
+        DATA / "historical" / "nbs_official_annual.csv",
+        DATA / "historical" / "nbs_historical_gdp.csv",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

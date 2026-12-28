@@ -78,3 +78,8 @@ Colonial population estimates are decennial, not annual observations. Income val
 `scripts/colonial_labor_model.py` generates decennial estimates for four regions under three scenarios. It splits population into free and enslaved groups, adjusts status-specific labor participation for modeled working-age shares using the 1774 benchmark, and allocates workers to agriculture, crafts/manufacturing, and trade/services using explicit assumed shares.
 
 The 1650 status shares, age-65-plus share, and occupational shares are not observations. The 1774 South Atlantic labor benchmark is not split between Upper and Lower South, so the same participation rates are applied to both. Low/high are sensitivity scenarios, not statistical confidence intervals. All outputs are labeled `scenario_model_estimate` with low confidence and must not be treated as observed historical labor counts or definitive GDP inputs. See `docs/model-en.md` for equations and limitations.
+
+
+## Virginia county-tithable transcriptions
+
+Published transcriptions of Washington's 1760, 1769, and 1770 estate/parish tithable lists, plus selected annual River Farm lists reproduced by the NPS, are recorded in `data/virginia_tithable_observations.csv`. These are samples, not complete county tax rolls; hired/free and enslaved workers may be mixed. Every row is marked `validation_only` and is excluded from direct calibration of Virginia's population, enslaved population, or labor force. Validation is implemented in `scripts/build_virginia_tithables.py`. Full county-roll transcription and coverage estimation remain outstanding.

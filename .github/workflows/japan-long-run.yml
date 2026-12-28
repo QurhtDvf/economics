@@ -37,7 +37,7 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/refresh_wdi_data.py
       - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py
-      # Refresh JIP source on explicit [refresh-jip] pushes and scheduled runs.
+      # Re-import JIP 2026 after validating the 2023 partial-observation boundary.
       - name: Refresh JIP 2026 factor panel
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
         run: python scripts/refresh_jip2026_data.py

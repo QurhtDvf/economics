@@ -537,6 +537,14 @@ def main():
     nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
     nbs_gdp_rows, nbs_gdp_metadata = build_nbs_gdp_series(nbs_yearbook["gdp"])
     nbs_employment_rows, nbs_population_rows, nbs_population_employment_metadata = build_nbs_population_employment_series()
+    # Cross-check NBS 2025 OCR GDP growth indices against the structured
+    # 2012 NBS table. Only replace OCR outliers (>2% relative difference);
+    # this catches dropped first/second-column cells without replacing the
+    # newer 2025 vintage where the two official releases agree.
+    legacy_growth_url = "https://www.stats.gov.cn/sj/ndsj/2012/html/C0204e.htm"
+    legacy_growth_by_year = parse_nbs_html_series(
+        legacy_growth_url, value_index=2, target_year=2011, minimum_value=80
+    )
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
     source_manifest["nbs_gdp_long_run"] = nbs_gdp_metadata
     source_manifest["nbs_population_employment_long_run"] = nbs_population_employment_metadata
@@ -659,10 +667,20 @@ def main():
         gdp_observation = nbs_gdp_by_year.get(row["year"])
         row["nbs_yearbook_gdp_current_100m_cny"] = gdp_observation.get("gdp_current_100m_cny", "") if gdp_observation else ""
         real_growth_index = nbs_yearbook["real_gdp_growth"].get(row["year"])
+        growth_source = "NBS Statistical Yearbook 2025 table 3-4 OCR" if real_growth_index is not None else ""
+        legacy_growth = legacy_growth_by_year.get(row["year"])
+        if legacy_growth is not None and (
+            real_growth_index is None
+            or abs(real_growth_index - legacy_growth) / legacy_growth > 0.02
+        ):
+            real_growth_index = legacy_growth
+            growth_source = "NBS Statistical Yearbook 2012 table C0204e; fallback for 2025 OCR alignment anomaly"
         if row["year"] in nbs_by_year and nbs_by_year[row["year"]].get("real_gdp_growth_percent") not in (None, ""):
             real_growth_index = 100.0 + float(nbs_by_year[row["year"]]["real_gdp_growth_percent"])
+            growth_source = "NBS final-verified annual GDP release"
         row["nbs_real_gdp_growth_index_previous_year_100"] = fmt(real_growth_index)
         row["nbs_real_gdp_growth_percent"] = fmt(real_growth_index - 100.0) if real_growth_index is not None else ""
+        row["nbs_real_gdp_growth_source"] = growth_source
         population_observation = nbs_population_by_year.get(row["year"])
         row["nbs_official_population_10k_persons"] = population_observation.get("population_10k_persons", "") if population_observation else ""
         row["nbs_official_population_source"] = population_observation.get("source", "") if population_observation else ""
@@ -686,7 +704,7 @@ def main():
         row["nbs_official_fixed_asset_investment_100m_cny"] = nbs.get("fixed_asset_investment_100m_cny", "") if nbs and nbs.get("fixed_asset_investment_100m_cny") else fmt(yearbook_investment.get(row["year"]))
         row["nbs_official_fixed_asset_investment_class"] = "official_nbs_annual_communicate" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ("published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else "")
         row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
-        row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
+        row["nbs_release_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
         row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""
         row["nbs_employment_10k_persons"] = nbs.get("employment_10k", "") if nbs else ""
         row["nbs_fixed_asset_investment_100m_cny"] = nbs.get("fixed_asset_investment_100m_cny", "") if nbs else ""

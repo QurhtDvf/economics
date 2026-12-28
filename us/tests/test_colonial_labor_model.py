@@ -101,6 +101,11 @@ class ColonialLaborModelTests(unittest.TestCase):
                             for r in self.reconciliation))
         self.assertTrue(all(0 < float(r["enslaved_to_black_population_ratio"]) <= 1
                             for r in self.reconciliation))
+        for r in [x for x in self.colony_status
+                  if x["year"] == "1774" and x["scenario"] == "base"
+                  and x["black_population_persons_weight"] != ""]:
+            self.assertLessEqual(int(r["enslaved_population_persons_model"]),
+                                 int(r["black_population_persons_weight"]))
 
     def test_colony_population_allocations_reconcile_to_regional_totals(self):
         regional = read_rows("colonial_population_by_region_annual.csv")

@@ -83,7 +83,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1802,823.963245,30.714322,25307.472185,log_interpolated,interpolation_between_published_benchmarks
 1803,825.979157,30.707160,25363.474130,log_interpolated,interpolation_between_published_benchmarks
 1804,828.000000,30.700000,25419.600000,benchmark,saito_settsu_2024_table1
-1804,828.000000,30.700000,25419.600000,benchmark,saito_settsu_2024_table1
 1805,829.733045,30.734889,25501.753047,log_interpolated,interpolation_between_published_benchmarks
 1806,831.469717,30.769818,25584.171603,log_interpolated,interpolation_between_published_benchmarks
 1807,833.210024,30.804786,25666.856526,log_interpolated,interpolation_between_published_benchmarks
@@ -126,7 +125,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1844,900.227614,32.126937,28921.556029,log_interpolated,interpolation_between_published_benchmarks
 1845,902.111835,32.163448,29015.026971,log_interpolated,interpolation_between_published_benchmarks
 1846,904.000000,32.200000,29108.800000,benchmark,saito_settsu_2024_table1
-1846,904.000000,32.200000,29108.800000,benchmark,saito_settsu_2024_table1
 1847,907.682957,32.289423,29308.558503,log_interpolated,interpolation_between_published_benchmarks
 1848,911.380918,32.379093,29509.687845,log_interpolated,interpolation_between_published_benchmarks
 1849,915.093946,32.469013,29712.197433,log_interpolated,interpolation_between_published_benchmarks
@@ -155,7 +153,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1872,1004.796108,34.607516,34773.497656,log_interpolated,interpolation_between_published_benchmarks
 1873,1008.889715,34.703625,35012.130023,log_interpolated,interpolation_between_published_benchmarks
 1874,1013.000000,34.800000,35252.400000,benchmark,saito_settsu_2024_table1
-1874,1013.000000,34.800000,35252.400000,benchmark,saito_settsu_2024_table1
 1875,1021.944979,35.098726,35868.966349,log_interpolated,interpolation_between_published_benchmarks
 1876,1030.968945,35.400015,36496.316476,log_interpolated,interpolation_between_published_benchmarks
 1877,1040.072593,35.703891,37134.638990,log_interpolated,interpolation_between_published_benchmarks
@@ -171,7 +168,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1887,1135.649576,38.889878,44165.274008,log_interpolated,interpolation_between_published_benchmarks
 1888,1145.677574,39.223712,44937.726997,log_interpolated,interpolation_between_published_benchmarks
 1889,1155.794122,39.560411,45723.690229,log_interpolated,interpolation_between_published_benchmarks
-1890,1166.000000,39.900000,46523.400000,benchmark,saito_settsu_2024_table1
 1890,1166.000000,39.900000,46523.400000,benchmark,saito_settsu_2024_table1
 1891,1180.178178,40.329437,47595.921218,log_interpolated,interpolation_between_published_benchmarks
 1892,1194.528758,40.763496,48693.167666,log_interpolated,interpolation_between_published_benchmarks
@@ -192,7 +188,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1907,1431.963851,47.864148,68539.730303,log_interpolated,interpolation_between_published_benchmarks
 1908,1449.376062,48.379302,70119.802160,log_interpolated,interpolation_between_published_benchmarks
 1909,1467.000000,48.900000,71736.300000,benchmark,saito_settsu_2024_table1
-1909,1467.000000,48.900000,71736.300000,benchmark,saito_settsu_2024_table1
 1910,1499.729647,49.514449,74258.287068,log_interpolated,interpolation_between_published_benchmarks
 1911,1533.189512,50.136619,76868.938017,log_interpolated,interpolation_between_published_benchmarks
 1912,1567.395887,50.766606,79571.369947,log_interpolated,interpolation_between_published_benchmarks
@@ -204,7 +199,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1918,1789.270001,54.716295,97902.224464,log_interpolated,interpolation_between_published_benchmarks
 1919,1829.189685,55.403828,101344.110149,log_interpolated,interpolation_between_published_benchmarks
 1920,1870.000000,56.100000,104907.000000,benchmark,saito_settsu_2024_table1
-1920,1870.000000,56.100000,104907.000000,benchmark,saito_settsu_2024_table1
 1921,1891.547662,56.905862,107640.149463,log_interpolated,interpolation_between_published_benchmarks
 1922,1913.343614,57.723299,110444.505861,log_interpolated,interpolation_between_published_benchmarks
 1923,1935.390717,58.552479,113321.924353,log_interpolated,interpolation_between_published_benchmarks
@@ -214,7 +208,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1927,2026.149017,61.990031,125601.040774,log_interpolated,interpolation_between_published_benchmarks
 1928,2049.495956,62.880502,128873.333539,log_interpolated,interpolation_between_published_benchmarks
 1929,2073.111917,63.783763,132230.879578,log_interpolated,interpolation_between_published_benchmarks
-1930,2097.000000,64.700000,135675.900000,benchmark,saito_settsu_2024_table1
 1930,2097.000000,64.700000,135675.900000,benchmark,saito_settsu_2024_table1
 1931,2178.545170,65.386297,142447.001140,log_interpolated,interpolation_between_published_benchmarks
 1932,2263.261354,66.079873,149556.023831,log_interpolated,interpolation_between_published_benchmarks
@@ -226,7 +219,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1938,2845.401389,70.398591,200312.249313,log_interpolated,interpolation_between_published_benchmarks
 1939,2956.049334,71.145335,210309.120530,log_interpolated,interpolation_between_published_benchmarks
 1940,3071.000000,71.900000,220804.900000,benchmark,saito_settsu_2024_table1
-1940,3071.000000,71.900000,220804.900000,benchmark,saito_settsu_2024_table1
 1941,2823.396665,72.754628,205415.174404,log_interpolated,interpolation_between_published_benchmarks
 1942,2595.756669,73.619415,191098.086481,log_interpolated,interpolation_between_published_benchmarks
 1943,2386.470440,74.494480,177778.875210,log_interpolated,interpolation_between_published_benchmarks
@@ -234,10 +226,8 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1945,2017.159414,76.275939,153860.728948,log_interpolated,interpolation_between_published_benchmarks
 1946,1854.523335,77.182581,143136.898098,log_interpolated,interpolation_between_published_benchmarks
 1947,1705.000000,78.100000,133160.500000,benchmark,saito_settsu_2024_table1
-1947,1705.000000,78.100000,133160.500000,benchmark,saito_settsu_2024_table1
 1948,1820.645416,79.764283,145222.475850,log_interpolated,interpolation_between_published_benchmarks
 1949,1944.134739,81.464031,158377.052443,log_interpolated,interpolation_between_published_benchmarks
-1950,2076.000000,83.200000,172723.200000,benchmark,saito_settsu_2024_table1
 1950,2076.000000,83.200000,172723.200000,benchmark,saito_settsu_2024_table1
 1951,2215.941769,84.167743,186510.817209,log_interpolated,interpolation_between_published_benchmarks
 1952,2365.316919,85.146742,201399.029984,log_interpolated,interpolation_between_published_benchmarks
@@ -249,7 +239,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1958,3498.447052,91.264560,319284.232246,log_interpolated,interpolation_between_published_benchmarks
 1959,3734.275023,92.326106,344771.073475,log_interpolated,interpolation_between_published_benchmarks
 1960,3986.000000,93.400000,372292.400000,benchmark,saito_settsu_2024_table1
-1960,3986.000000,93.400000,372292.400000,benchmark,saito_settsu_2024_table1
 1961,4357.359323,94.382193,411257.128735,log_interpolated,interpolation_between_published_benchmarks
 1962,4763.316676,95.374715,454299.969420,log_interpolated,interpolation_between_published_benchmarks
 1963,5207.095415,96.377674,501847.743891,log_interpolated,interpolation_between_published_benchmarks
@@ -259,7 +248,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1967,7436.008160,100.496096,747289.792387,log_interpolated,interpolation_between_published_benchmarks
 1968,8128.790638,101.552912,825502.358764,log_interpolated,interpolation_between_published_benchmarks
 1969,8886.116827,102.620841,911900.779680,log_interpolated,interpolation_between_published_benchmarks
-1970,9714.000000,103.700000,1007341.800000,benchmark,saito_settsu_2024_table1
 1970,9714.000000,103.700000,1007341.800000,benchmark,saito_settsu_2024_table1
 1971,10033.660971,104.967915,1053212.470587,log_interpolated,interpolation_between_published_benchmarks
 1972,10363.841103,106.251332,1101171.924166,log_interpolated,interpolation_between_published_benchmarks
@@ -271,7 +259,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1978,12586.027777,114.288167,1438434.044298,log_interpolated,interpolation_between_published_benchmarks
 1979,13000.199267,115.685541,1503935.082979,log_interpolated,interpolation_between_published_benchmarks
 1980,13428.000000,117.100000,1572418.800000,benchmark,saito_settsu_2024_table1
-1980,13428.000000,117.100000,1572418.800000,benchmark,saito_settsu_2024_table1
 1981,13886.748366,117.734313,1634946.773673,log_interpolated,interpolation_between_published_benchmarks
 1982,14361.169212,118.372061,1699961.201649,log_interpolated,interpolation_between_published_benchmarks
 1983,14851.797966,119.013264,1767560.958953,log_interpolated,interpolation_between_published_benchmarks
@@ -282,7 +269,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1988,17568.116375,122.271758,2148084.469835,log_interpolated,interpolation_between_published_benchmarks
 1989,18168.305881,122.934085,2233504.059818,log_interpolated,interpolation_between_published_benchmarks
 1990,18789.000000,123.600000,2322320.400000,benchmark,saito_settsu_2024_table1
-1990,18789.000000,123.600000,2322320.400000,benchmark,saito_settsu_2024_table1
 1991,18953.190593,123.926101,2348795.011061,log_interpolated,interpolation_between_published_benchmarks
 1992,19118.815991,124.253062,2375571.434496,log_interpolated,interpolation_between_published_benchmarks
 1993,19285.888733,124.580886,2402653.110985,log_interpolated,interpolation_between_published_benchmarks
@@ -292,7 +278,6 @@ year,gdp_per_capita_1990_intl_usd,population_million,real_gdp_million_1990_intl_
 1997,19968.907751,125.900854,2514102.543387,log_interpolated,interpolation_between_published_benchmarks
 1998,20143.409151,126.233026,2542763.483972,log_interpolated,interpolation_between_published_benchmarks
 1999,20319.435459,126.566073,2571751.161237,log_interpolated,interpolation_between_published_benchmarks
-2000,20497.000000,126.900000,2601069.300000,benchmark,saito_settsu_2024_table1
 2000,20497.000000,126.900000,2601069.300000,benchmark,saito_settsu_2024_table1
 2001,20641.620725,127.019492,2621888.186791,log_interpolated,interpolation_between_published_benchmarks
 2002,20787.261851,127.139097,2642873.707377,log_interpolated,interpolation_between_published_benchmarks

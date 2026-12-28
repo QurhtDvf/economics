@@ -111,3 +111,4 @@ The primary GDP series now sums sectoral value added in agriculture, crafts/manu
 - `colonial_13_colony_national_gdp.csv`: annual 1650–1774 GDP scenarios aggregated from the colony accounts, with explicit colony coverage counts. Early predecessor-colony output is not allocated without evidence.
 - `colonial_sectoral_gdp_model.csv`: a separate regional three-sector calibration/comparison series, not the primary 13-colony account.
 - `colonial_commodity_export_observations.csv`: selected-year HSUS rice, South Carolina/Georgia indigo, and Virginia tobacco export quantities. These validate agricultural output; exports are not added directly to GDP.
+- `colonial_regional_trade_benchmarks.csv`: regional exports, imports, shipping earnings, and other invisible earnings for 1768–1772 from HSUS Z 286–290; nominal £ thousands, validation only, not allocated to colonies or added directly to GDP.

@@ -5,7 +5,7 @@ on:
       - 'uk/scripts/ingest_historical_data.py'
       - 'uk/scripts/extract_research_workbooks.py'
       - 'uk/scripts/build_historical_model_panel.py'
-      - 'uk/scripts/build_reconstructed_series.py'
+      - 'uk/scripts/build_reconstructed_series.py'\n      - 'uk/scripts/build_historical_gdp_series.py'
       - 'uk/scripts/calibrate_historical_model.py'
       - 'uk/models/dsge/calibration.py'
       - 'uk/models/dsge/core.py'
@@ -44,7 +44,7 @@ jobs:
         run: python uk/scripts/extract_research_workbooks.py
       - name: Map historical research workbooks into model series
         run: python uk/scripts/build_reconstructed_series.py
-      - name: Estimate historical DSGE calibration
+      - name: Build historical GDP series for the website\n        run: python uk/scripts/build_historical_gdp_series.py\n      - name: Estimate historical DSGE calibration
         run: python uk/scripts/calibrate_historical_model.py
       - name: Build source-preserving model input panel
         run: python uk/scripts/build_historical_model_panel.py

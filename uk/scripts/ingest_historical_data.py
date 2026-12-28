@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Download and normalize UK historical macroeconomic source data.
 
+This file is run by .github/workflows/uk-historical-data.yml on source changes.
+
 The pipeline preserves source observations and their original units. It does not
 interpolate missing years or silently splice incompatible territorial/price bases.
 """

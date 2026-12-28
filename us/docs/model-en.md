@@ -42,3 +42,18 @@ The 1774 labor-force ratio is not mechanically applied to 1650–1770 as if it w
 
 - Lindert and Williamson, “American Colonial Incomes, 1650–1774,” NBER WP 19861, Tables 1 and 7.
 - *Historical Statistics of the United States: Colonial and Pre-Federal Statistics*, Series Z 1–19.
+
+
+## 7. Labor-force reconstruction model, 1650–1770
+
+The new `scripts/colonial_labor_model.py` takes the decennial regional population panel and produces low, base, and high scenarios for free population, enslaved population, labor force, and occupational allocation. Its output is `data/colonial_labor_force_reconstruction.csv`.
+
+The calculation uses regional population (P_{r,t}), under-16 share (u_{r,t}), age-65-plus share (e_{r,t}), enslaved-population share (s_{r,t}), and status-specific labor-participation inputs (a^F_r,a^S_r). Free and enslaved populations are (P^F=P(1-s)) and (P^S=Ps). The modeled working-age share is (w=1-u-e); participation is adjusted by its ratio to the 1774 anchor, (w/w_{1774}). Thus (L^F=P^F a^F(w/w_{1774})), (L^S=P^S a^S(w/w_{1774})), and total labor force is (L=L^F+L^S).
+
+Occupations are allocated to agriculture, crafts/manufacturing, and trade/services. These shares are explicit structural priors, not direct counts from occupational records. They provide a first model layer and must later be replaced or constrained by quantitative evidence from colonial tax lists, occupational listings, port records, and commercial records.
+
+Inputs are exposed in `colonial_labor_model_assumptions.csv`. New York age observations are colony-level evidence, not a Middle Colonies regional observation. The 1774 source reports a combined South Atlantic labor benchmark, not separate Upper and Lower South participation rates; the same South Atlantic rates are therefore applied to both regions. The 1650 status shares, age-65-plus share, and occupational shares are priors rather than observed historical values.
+
+Low and high scenarios vary age composition, enslaved-population share, and status-specific participation. They are sensitivity scenarios, not statistical confidence intervals. Every output is labeled `scenario_model_estimate` with low confidence. Backcasting the regional enslaved-population shares and the occupational composition remains particularly uncertain. These estimates must not be represented as observed labor-force counts or definitive labor inputs for historical GDP.
+
+This stage establishes a reproducible framework that makes missing evidence and assumptions explicit. The next improvement is to incorporate region- and colony-specific white/Black population estimates, enslaved-population composition, sex/age distributions, tithables, and occupational records, replacing the current priors with source-constrained estimates.

@@ -70,4 +70,8 @@ The forecast base in `../processed/population_base.json` is the Statistics Burea
 `sna_latest_observations.csv` records the Cabinet Office second preliminary estimate for 2026 Q3 (released 8 December 2026) and FY2025 annual estimates. The quarterly figures are seasonally adjusted annual rates; real GDP uses 2020 chain-linked prices. Fiscal-year annual figures and quarterly annualized figures are deliberately kept as separate observations. These values are displayed separately from the historical 1990 international-dollar reconstruction and are not level-spliced into it.
 
 Source: Cabinet Office, National Accounts / Quarterly Estimates of GDP: https://www.esri.cao.go.jp/jp/sna/menu.html
-\n\n## Quarterly SNA growth bridge\n\n`data/processed/gdp_growth.csv` stores seasonally adjusted quarter-on-quarter real GDP growth rates from 2015 Q1 through 2026 Q3. The model chains these rates and scales the path so the average of 2025 Q1–Q4 equals the 2025 annual GDP index level. The result is `data/estimated/quarterly_sna_bridge.csv`. This is a transparent growth-rate bridge to the latest quarter; it does not assert that the SNA 2020 chain-linked yen level has been converted into 1990 international dollars. Official SNA real/nominal yen observations remain separately reported.\n
+
+
+## Quarterly SNA growth bridge
+
+`data/processed/gdp_growth.csv` stores seasonally adjusted quarter-on-quarter real GDP growth rates from 2015 Q1 through 2026 Q3. The model chains these rates and scales the path so the average of 2025 Q1–Q4 equals the 2025 annual GDP index level. The result is `data/estimated/quarterly_sna_bridge.csv`. This is a transparent growth-rate bridge to the latest quarter; it does not assert that the SNA 2020 chain-linked yen level has been converted into 1990 international dollars. Official SNA real/nominal yen observations remain separately reported.

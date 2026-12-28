@@ -5,12 +5,16 @@
     "forecast_horizon_quarters": 8,
     "population_projection_frequency": "annual",
     "base_year": null,
-    "last_observation": null
+    "last_observation": "2026-Q3",
+    "index_base_period": "2014-Q4"
   },
   "demographics": {
     "minimum_age": 0,
     "maximum_age": 100,
-    "sex_categories": ["female", "male"],
+    "sex_categories": [
+      "female",
+      "male"
+    ],
     "open_ended_terminal_age": true
   },
   "production": {
@@ -18,7 +22,9 @@
     "depreciation_rate_annual": 0.07
   },
   "business_cycle": {
-    "gap_ar1": 0.7
+    "gap_ar1": 0.7,
+    "hp_smoothing_lambda": 1600,
+    "forecast_horizon_quarters": 8
   },
   "data": {
     "raw_dir": "data/raw",

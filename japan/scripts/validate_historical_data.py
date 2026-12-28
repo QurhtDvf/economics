@@ -46,9 +46,15 @@ with jip_path.open(encoding="utf-8-sig",newline="") as f: jip=list(csv.DictReade
 jip_years=[int(r["year"]) for r in jip]
 if jip_years!=list(range(1994,2024)): raise SystemExit("JIP factor panel must cover 1994-2022 exactly once")
 for r in jip:
- for key in ("real_value_added_million_yen_2015","labour_input_index_2015_1","capital_input_index_2015_1","capital_stock_index_2015_1"):
-  if float(r[key])<=0: raise SystemExit(f"Non-positive JIP input {key} in {r['year']}")
- if int(r["year"])>1994:
+ year=int(r["year"])
+ for key in ("real_value_added_million_yen_2015","labour_input_index_2015_1"):
+  if not r[key] or float(r[key])<=0: raise SystemExit(f"Non-positive JIP input {key} in {year}")
+ if year<=2022:
+  for key in ("capital_input_index_2015_1","capital_stock_index_2015_1","capital_quality_index_2015_1"):
+   if not r[key] or float(r[key])<=0: raise SystemExit(f"Missing/non-positive JIP input {key} in {year}")
+ if 1995<=year<=2022:
   parts=[float(r[k]) for k in ("labour_hours_contribution_pp","labour_quality_contribution_pp","capital_stock_contribution_pp","capital_quality_contribution_pp","tfp_growth_pct","value_added_growth_pct")]
-  if abs(parts[-1]-sum(parts[:-1]))>.05: raise SystemExit(f"JIP growth accounting does not reconcile in {r['year']}")
+  if abs(parts[-1]-sum(parts[:-1]))>.05: raise SystemExit(f"JIP growth accounting does not reconcile in {year}")
+ if year==2023 and (r["value_added_growth_pct"] or r["tfp_growth_pct"] or r["capital_input_index_2015_1"]):
+  raise SystemExit("JIP 2023 row should contain output/labour only; capital and TFP growth are not published yet")
 print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")

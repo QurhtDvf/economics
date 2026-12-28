@@ -113,20 +113,36 @@
       "description": "UK mid-year population estimate"
     },
     {
-      "id": "gva_services_index",
-      "cdid": "L2NC",
-      "frequency": "annual",
-      "unit": "chained volume index, 2023=100",
-      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2nc/bb",
-      "description": "Total services GVA volume index"
+      "id": "employment_level",
+      "cdid": "MGRZ",
+      "frequency": "monthly",
+      "unit": "thousand persons, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz",
+      "description": "Number of people in employment aged 16 and over"
     },
     {
-      "id": "gross_capital_stock_cvm",
-      "cdid": "MLR2",
-      "frequency": "annual",
-      "unit": "£bn, chained volume measure",
-      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk",
-      "description": "Gross capital stock, total economy"
+      "id": "employment_rate_16_64",
+      "cdid": "LF24",
+      "frequency": "monthly",
+      "unit": "percent, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24",
+      "description": "Employment rate aged 16 to 64"
+    },
+    {
+      "id": "actual_weekly_hours_total",
+      "cdid": "YBUS",
+      "frequency": "monthly",
+      "unit": "million hours per week, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybus",
+      "description": "Total actual weekly hours worked"
+    },
+    {
+      "id": "actual_weekly_hours_average",
+      "cdid": "YBUV",
+      "frequency": "monthly",
+      "unit": "hours per worker per week, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybuv",
+      "description": "Average actual weekly hours worked per worker"
     },
     {
       "id": "gva_total_cvm_sa",
@@ -159,6 +175,22 @@
       "unit": "£m, chained volume measure",
       "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl9d/bb",
       "description": "Construction GVA"
+    },
+    {
+      "id": "gross_capital_stock_cvm",
+      "cdid": "MLR2",
+      "frequency": "annual",
+      "unit": "£bn, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk",
+      "description": "Gross capital stock, total economy"
+    },
+    {
+      "id": "gva_services_index",
+      "cdid": "L2NC",
+      "frequency": "annual",
+      "unit": "chained volume index, 2023=100",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2nc/bb",
+      "description": "Total services GVA volume index"
     }
   ],
   "territorial_breaks": [

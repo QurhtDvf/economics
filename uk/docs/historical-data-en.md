@@ -59,7 +59,7 @@ The registered modern series include real GDP (ABMI), real gross fixed capital f
 
 ## Territory and statistical bridges
 
-The 1086 Domesday observation is an England benchmark. Medieval reconstructions from 1270 primarily cover England; after the 1707 Union the relevant territory is Great Britain; after the 1801 Union it is the United Kingdom of Great Britain and Ireland. Some sources provide two alternative definitions for 1920, one including all Ireland and another aligned with the later Northern Ireland definition. Do not mechanically splice these to post-1922 UK data.
+The 1086 Domesday observation is an England benchmark. Medieval reconstructions from 1270 primarily cover England. Broadberry's GDP and population tables label a Great Britain aggregate from 1700; retain that source-defined aggregation for 1700–1706 without confusing it with the constitutional Union in 1707. For generic Bank of England territory labels, Great Britain begins after the 1707 Union; after the 1801 Union it is the United Kingdom of Great Britain and Ireland. Some sources provide two alternative definitions for 1920, one including all Ireland and another aligned with the later Northern Ireland definition. Do not mechanically splice these to post-1922 UK data.
 
 The 1841 Horrell, Humphries and Weale input-output table is included as a single-year benchmark for inter-industry structure, not as a continuous annual input-output series. ONS population estimates from 1838 to 2025 provide an official benchmark to cross-check the long-run Bank of England population series.
 

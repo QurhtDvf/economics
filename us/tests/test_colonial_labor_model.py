@@ -72,7 +72,7 @@ class ColonialLaborModelTests(unittest.TestCase):
                             {"published_1774_labor_force", "modeled_from_1774_rates_and_age"}
                             for r in self.rows))
         self.assertTrue(all(r["legal_status_data_class"] in
-                            {"colony_level_estimates_aggregated", "colony_specific_backcast_from_available_colony_anchors"}
+                            {"colony_level_direct_and_proxy_estimates_aggregated", "colony_specific_black_population_proxy_backcast"}
                             for r in self.status))
 
     def test_scenario_order_is_monotonic_for_labor_supply(self):
@@ -90,12 +90,16 @@ class ColonialLaborModelTests(unittest.TestCase):
             r = next(x for x in self.rows if x["year"] == "1774"
                      and x["region"] == anchor["region"] and x["scenario"] == "base")
             self.assertEqual(int(r["population_persons"]), int(anchor["population_total_persons"]))
+            self.assertEqual(int(r["nonenslaved_population_persons_model"]), int(anchor["population_free_persons"]))
+            self.assertEqual(int(r["enslaved_population_persons_model"]), int(anchor["enslaved_population_persons"]))
             self.assertEqual(int(r["total_labor_force_persons"]), int(anchor["total_labor_force_persons"]))
 
-    def test_1774_colony_status_is_not_forced_to_lw_regional_residual(self):
+    def test_1774_colony_status_allocation_matches_lw_regional_anchor(self):
         self.assertEqual(len(self.reconciliation), 3)
-        self.assertTrue(any(int(r["difference_persons"]) != 0 for r in self.reconciliation))
-        self.assertTrue(all("not imposed as a hard legal-status constraint" in r["method_note"]
+        self.assertTrue(all(int(r["difference_persons"]) == 0 for r in self.reconciliation))
+        self.assertTrue(all("allocated by estimated 1774 Black-population weights" in r["method_note"]
+                            for r in self.reconciliation))
+        self.assertTrue(all(0 < float(r["enslaved_to_black_population_ratio"]) <= 1
                             for r in self.reconciliation))
 
     def test_colony_population_allocations_reconcile_to_regional_totals(self):
@@ -125,7 +129,7 @@ class ColonialLaborModelTests(unittest.TestCase):
                  and x["year"] == "1704" and x["scenario"] == "base")
         self.assertEqual(int(r["enslaved_population_persons_model"]), 5659)
         self.assertEqual(int(r["population_persons"]), 36128)
-        self.assertEqual(r["status_data_class"], "published_secondary_colony_estimate")
+        self.assertEqual(r["status_data_class"], "published_colonial_census_anchor")
 
     def test_1774_gdp_is_exactly_calibrated_to_stated_benchmark(self):
         for r in [x for x in self.gdp if x["year"] == "1774"]:
@@ -155,12 +159,21 @@ class ColonialLaborModelTests(unittest.TestCase):
                    for r in self.evidence if r["geography"] == "colony"
                    and r["count_type"] == "enslaved_population"
                    and r["enslaved_persons_estimate"] != ""}
-        self.assertEqual(anchors[("1750", "Virginia")], 107100)
-        self.assertEqual(anchors[("1770", "Virginia")], 187600)
+        self.assertEqual(anchors[("1704", "Maryland")], 5659)
+        self.assertEqual(anchors[("1755", "Maryland")], 43495)
+        race = read_rows("colonial_population_by_race.csv")
+        black = {(r["year"], r["colony"]): int(r["black_population_persons"]) for r in race}
+        self.assertEqual(black[("1770", "Virginia")], 187600)
+        self.assertEqual(black[("1770", "Maryland")], 63818)
+        self.assertAlmostEqual(black[("1770", "Virginia")] + black[("1770", "Maryland")],
+                               251400, delta=50)
+        self.assertTrue(all(r["count_type"] == "black_population_not_legal_status"
+                            for r in self.evidence if r["year"] in {"1750", "1770"}
+                            and r["geography"] == "colony"))
 
     def test_unanchored_historical_units_are_flagged_as_unobserved(self):
         rows = [r for r in self.colony_status
-                if r["status_data_class"] == "no_colony_legal_status_anchor"]
+                if r["status_data_class"] == "no_colony_black_population_anchor"]
         self.assertTrue(rows)
         self.assertTrue(all("not evidence" in r["method_note"] for r in rows))
 

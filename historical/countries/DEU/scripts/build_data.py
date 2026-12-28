@@ -22,9 +22,9 @@ SOURCES = {
 PWT_COLUMNS = ["countrycode","country","year","rgdpna","rgdpo","rgdpe","rnna","rkna","pop","emp","avh","hc","delta","labsh","csh_i","rtfpna"]
 # Destatis annual indicators, publication vintage 2026-09-30; monetary units are EUR bn.
 OFFICIAL = [
- {"year":2023,"gdp_current_eur_bn":4254.930,"population_thousand":83287,"employment_thousand":45909,"gfcf_current_eur_bn":898.048,"gdp_chain_index_2020_100":104.83,"real_gdp_growth_percent":-0.3},
- {"year":2024,"gdp_current_eur_bn":4386.940,"population_thousand":83517,"employment_thousand":45960,"gfcf_current_eur_bn":898.273,"gdp_chain_index_2020_100":104.83,"real_gdp_growth_percent":-0.5},
- {"year":2025,"gdp_current_eur_bn":4529.710,"population_thousand":83513,"employment_thousand":45878,"gfcf_current_eur_bn":915.092,"gdp_chain_index_2020_100":105.07,"real_gdp_growth_percent":0.2},
+ {"year":2023,"gdp_current_eur_bn":4254.930,"population_thousand":83287,"employment_thousand":45909,"gfcf_current_eur_bn":898.048,"gdp_chain_index_2020_100":104.83},
+ {"year":2024,"gdp_current_eur_bn":4386.940,"population_thousand":83517,"employment_thousand":45960,"gfcf_current_eur_bn":898.273,"gdp_chain_index_2020_100":104.83},
+ {"year":2025,"gdp_current_eur_bn":4529.710,"population_thousand":83513,"employment_thousand":45878,"gfcf_current_eur_bn":915.092,"gdp_chain_index_2020_100":105.07},
 ]
 OFFICIAL_META = {"source":"German Federal Statistical Office (Destatis)","release_vintage":"2026-09-30","url":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/domestic-product-important-economic-indicators.html","classification":"official_national_accounts","notes":"Annual values as published in the 30 September 2026 indicator table. EUR bn at current prices; population and employment in thousands; chain-linked GDP index 2020=100. Do not splice nominal EUR levels to MPD/PWT real USD series."}
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -138,7 +138,7 @@ def main():
    "pwt_emp_million":pr.get("emp",""),"pwt_avh_hours":pr.get("avh",""),"pwt_hc_index":pr.get("hc",""),
    "pwt_delta":pr.get("delta",""),"pwt_labsh":pr.get("labsh",""),"pwt_csh_i":pr.get("csh_i",""),
    "destatis_gdp_current_eur_bn":"","destatis_population_thousand":"","destatis_employment_thousand":"",
-   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"","destatis_real_gdp_growth_percent":"",
+   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"",
    "data_class":"no_observation","gdp_source":"","population_source":"","capital_source":""}
   if pc is not None or pop is not None:out["data_class"]="mpd_published_or_interpolated"
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"

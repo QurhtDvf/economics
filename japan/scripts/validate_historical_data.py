@@ -47,7 +47,10 @@ jip_years=[int(r["year"]) for r in jip]
 if jip_years!=list(range(1994,2024)): raise SystemExit("JIP factor panel must cover 1994-2022 exactly once")
 for r in jip:
  year=int(r["year"])
- if not (0.5<float(r["labour_share"])<0.9 and 0.1<float(r["capital_share"])<0.5): raise SystemExit(f"JIP factor shares appear reversed or invalid in {year}: labour={r[\"labour_share\"]}, capital={r[\"capital_share\"]}")
+ labour=float(r["labour_share"])
+ capital=float(r["capital_share"])
+ if not (0.5<labour<0.9 and 0.1<capital<0.5):
+  raise SystemExit(f"JIP factor shares appear reversed or invalid in {year}: labour={labour}, capital={capital}")
  for key in ("real_value_added_million_yen_2015","labour_input_index_2015_1"):
   if not r[key] or float(r[key])<=0: raise SystemExit(f"Non-positive JIP input {key} in {year}")
  if year<=2022:

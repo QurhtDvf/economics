@@ -1,0 +1,6 @@
+year,colony,population_persons,data_class,source_id,source_url,notes
+1700,Maryland,34172,published_census_reconstruction,NPS_MARYLAND_CENSUS_1700_1712,https://irma.nps.gov/DataStore/DownloadFile/673096,"NPS Table 3.2 reproduces Maryland total population; 13,149 taxables are a separate taxable-unit count."
+1704,Maryland,36128,published_census_reconstruction,NPS_MARYLAND_CENSUS_1700_1712,https://irma.nps.gov/DataStore/DownloadFile/673096,"NPS Table 3.2 reproduces Maryland total population and 5,659 enslaved persons from Menard's census research."
+1710,Maryland,43683,published_census_reconstruction,NPS_MARYLAND_CENSUS_1700_1712,https://irma.nps.gov/DataStore/DownloadFile/673096,"NPS Table 3.2 reproduces Maryland total population; 7,879 Negroes are a race category, not a legal-status count."
+1712,Maryland,45784,published_census_reconstruction,NPS_MARYLAND_CENSUS_1700_1712,https://irma.nps.gov/DataStore/DownloadFile/673096,"NPS Table 3.2 reproduces Maryland total population; 8,385 Negroes are a race category, not a legal-status count."
+1755,Maryland,153505,direct_colonial_census,NPS_MARYLAND_CENSUS_1755,https://fraser.stlouisfed.org/files/docs/publications/histstatus/hstat1970_cen_1975_v2.pdf,"Direct Maryland 1755 census total used as a colony population anchor; legal-status cross-tab is in colonial_legal_status_observations.csv."

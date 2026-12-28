@@ -8,9 +8,9 @@ Historical statistics are maintained independently of country models. Distinguis
 
 [国別Historical GDP統合ビュー / Country-by-country Historical GDP Atlas](./)
 
-各国のHistorical GDPを独立した時系列グラフとして表示する。国ごとの価格基準・通貨・統計上の接続点を維持し、異なる実質価格系列や名目系列を同一水準として比較しない。中国・ドイツでは歴史的ベンチマークと各国公式統計を別系列で示し、米国では植民地期の実質推計と近代の名目GDPを分離する。
+各国の長期的な生産規模の推移を、歴史統計・国民経済計算・研究機関による歴史的推計に基づいて可視化する。系列ごとに対象期間、単位、価格基準、出典、推計上の位置づけを明示し、統計概念や価格基準の異なる系列は別々のグラフに表示する。表示値は各系列の初年を100とする指数であり、長期間の成長を読み取れるよう縦軸には対数目盛を用いる。このため、グラフは各系列の期間内の変化を示すものであり、異なる系列間のGDP水準を直接比較するものではない。中国・ドイツでは歴史的ベンチマークと各国公式統計を別々に表示し、米国では植民地期の実質推計と近代の名目GDPを分離する。
 
-The atlas renders a separate historical GDP chart for each country. It preserves source-specific price bases and statistical breaks rather than implying that incompatible GDP levels are directly comparable.
+The atlas presents long-run output trends using historical estimates and national accounts. Each source series is shown in its own chart with its period, unit, price basis, provenance, and estimation status. Values are indexed to 100 in each series' first year and plotted on a logarithmic scale so long-run changes remain visible. The charts describe within-series movements; they are not intended for direct comparison of GDP levels across series with different concepts or price bases.
 
 ## Independent country data archives
 

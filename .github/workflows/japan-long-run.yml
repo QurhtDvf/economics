@@ -40,7 +40,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - name: Refresh World Bank annual GDP and population data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: python scripts/refresh_wdi_data.py
       - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/refresh_jip2015_data.py
       # Re-import JIP 2026 after validating the 2023 partial-observation boundary.

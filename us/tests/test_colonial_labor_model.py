@@ -265,6 +265,10 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertIn("Albany and New York counties are missing", by_id["NY_1755_SLAVE_CENSUS"]["limitations"])
         self.assertIn("RI_1774_CENSUS", by_id)
         self.assertIn("does not distinguish free from enslaved", by_id["RI_1774_CENSUS"]["limitations"])
+        self.assertIn("NY_1755_KINGS_COUNTY_TOWN_TOTALS", by_id)
+        self.assertIn("312", by_id["NY_1755_KINGS_COUNTY_TOWN_TOTALS"]["purpose"])
+        self.assertIn("NY_1774_RACE_POP_ESTIMATE", by_id)
+        self.assertIn("blacks and slaves are not interchangeable", by_id["NY_1774_RACE_POP_ESTIMATE"]["limitations"])
 
     def test_virginia_county_and_estate_records_are_not_misused_as_colony_totals(self):
         local = [r for r in self.evidence if r["geography"] in {"county", "plantation"}]

@@ -19,6 +19,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -281,7 +282,7 @@ def download_nbs_yearbook_ocr():
             })
             with urllib.request.urlopen(req, timeout=120) as response:
                 payload = response.read()
-            if not payload.startswith(b"\\xff\\xd8"):
+            if not payload.startswith(b"\xff\xd8"):
                 raise RuntimeError(f"NBS yearbook table {spec['file']} is not a JPEG image")
             image_path.write_bytes(payload)
         if image_path.stat().st_size < 10_000:
@@ -294,7 +295,7 @@ def download_nbs_yearbook_ocr():
         (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
         rows = {}
         for line in ocr_text.splitlines():
-            tokens = re.findall(r"\\d[\\d,]*", line)
+            tokens = re.findall(r"\d[\d,]*", line)
             if len(tokens) < 2:
                 continue
             year_token = tokens[0].replace(",", "")
@@ -332,6 +333,8 @@ def download_nbs_yearbook_ocr():
 
 def main():
     source_manifest = download_sources()
+    nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
+    source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
     if not mpd_all:
@@ -509,6 +512,10 @@ def main():
         DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "employment.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",
+        RAW / "nbs_statistical_yearbook_2025" / "E03-01.jpg",
+        RAW / "nbs_statistical_yearbook_2025" / "E02-01.jpg",
+        RAW / "nbs_statistical_yearbook_2025" / "E04-02.jpg",
+        RAW / "nbs_statistical_yearbook_2025" / "E10-01.jpg",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

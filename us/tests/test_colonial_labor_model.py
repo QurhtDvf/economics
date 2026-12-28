@@ -255,6 +255,9 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertNotEqual(model["status_data_class"], "direct_colonial_census")
 
     def test_new_archival_inventory_rows_preserve_coverage_and_definition_limits(self):
+        with (DATA / "colonial_archival_record_inventory.csv").open(encoding="utf-8-sig", newline="") as f:
+            raw_inventory = list(csv.reader(f))
+        self.assertTrue(all(len(row) == len(raw_inventory[0]) for row in raw_inventory))
         inventory = read_rows("colonial_archival_record_inventory.csv")
         by_id = {r["record_id"]: r for r in inventory}
         self.assertIn("CT_1774_COLONIAL_CENSUS", by_id)

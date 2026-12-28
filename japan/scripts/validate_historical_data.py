@@ -21,4 +21,18 @@ if pop_years[0]>1721 or pop_years[-1]<1920: raise SystemExit("Population history
 for r in pop:
  if float(r["population_thousand"])<=0: raise SystemExit(f"Invalid population in {r['year']}")
  if not r["source_id"] or not r["series_type"]: raise SystemExit(f"Missing provenance in {r['year']}")
-print(f"Validated {len(rows)} factor-panel rows and {len(pop)} population benchmarks; missing values preserved.")
+gdp_path=ROOT/"data/historical/gdp_per_capita_benchmarks.csv"
+with gdp_path.open(encoding="utf-8-sig",newline="") as f: gdp=list(csv.DictReader(f))
+gdp_years=[int(r["year"]) for r in gdp]
+if len(gdp)!=17 or gdp_years!=sorted(set(gdp_years)): raise SystemExit("GDP benchmark file must contain 17 unique ascending benchmark years")
+for r in gdp:
+ if float(r["gdp_per_capita_1990_intl_usd"])<=0 or float(r["population_million"])<=0: raise SystemExit(f"Invalid GDP benchmark in {r['year']}")
+factor_path=ROOT/"data/historical/factor_panel_1937_1970.csv"
+with factor_path.open(encoding="utf-8-sig",newline="") as f: factors=list(csv.DictReader(f))
+factor_years=[int(r["year"]) for r in factors]
+if factor_years!=list(range(1937,1971)): raise SystemExit("Published factor panel must cover every year 1937-1970 exactly once")
+for r in factors:
+ shares=[float(r[k]) for k in ("labour_share","capital_share","land_share")]
+ if any(x<0 or x>1 for x in shares) or abs(sum(shares)-1)>.003: raise SystemExit(f"Factor shares do not sum to one in {r['year']}")
+ if any(float(r[k])<=0 for k in ("real_gdp_chain_million_yen_1970","employed_thousand","capital_stock_million_yen_1970","arable_land_thousand_ha","tfp_index")): raise SystemExit(f"Non-positive factor value in {r['year']}")
+print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks and {len(factors)} published factor rows; missing values preserved.")

@@ -392,5 +392,8 @@ def main():
    "benchmark_source_id":"LINDERT_WILLIAMSON_2014_TABLE1","population_source_id":"HSUS_Z1_19",
    "is_direct_gdp_observation":"false","method_note":"Aggregated base scenario from regional Cobb-Douglas model; not a direct historical GDP observation."})
  write("colonial_gdp_reconstruction.csv",aggregate)
- return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_population_reconciled),"colony_legal_status":len(colony_legal_out),"national_gdp":len(aggregate)}
+ # Replace the legacy population-scaled GDP path with sectoral value-added accounts.
+ from colonial_sectoral_gdp import main as build_sectoral_gdp
+ sectoral_counts=build_sectoral_gdp()
+ return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_population_reconciled),"colony_legal_status":len(colony_legal_out),"national_gdp":sectoral_counts["national_rows"],"sectoral_gdp":sectoral_counts["sectoral_rows"]}
 if __name__=="__main__": print(main())

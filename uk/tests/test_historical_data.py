@@ -1,5 +1,6 @@
-import csv, tempfile, unittest
+import csv, tempfile, unittest, sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.ingest_historical_data import territory_for, territory_for_series, price_basis_for, parse_ons_csv
 
 class HistoricalDataTests(unittest.TestCase):

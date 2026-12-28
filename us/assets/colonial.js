@@ -27,7 +27,7 @@ async function loadColonialData(){
   const raceRows=race.map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),fmt(r[5])+"%"]);
   const statusRows=statusEvidence.map(r=>[r[0],r[1],r[2],r[3],fmt(r[7]),r[8]]);
   const groups=new Map();laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!groups.has(k))groups.set(k,{});groups.get(k)[r[2]]=r;});
-  const laborRows=[...groups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[12]),fmt(b[12]),fmt(h[12]),fmt(b[9]),fmt(b[8]),fmt(b[10]),fmt(b[11]),fmt(b[18]),fmt(b[19]),fmt(b[20])];});
+  const laborRows=[...groups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[12]),fmt(b[12]),fmt(h[12]),fmt(b[9]),fmt(b[8]),fmt(b[10]),fmt(b[11]),fmt(b[22]),fmt(b[23]),fmt(b[18]),fmt(b[19]),fmt(b[20])];});
   const L=en?{
    population:"Regional colonial population estimates",populationNote:"HSUS Series Z 1–19 colony estimates aggregated by region. These are decennial historical benchmarks, not annual observations.",
    income:"Regional income-per-capita benchmarks",incomeNote:"Lindert–Williamson Table 7. Nominal current pounds sterling per person; these are period benchmarks, not GDP.",
@@ -40,7 +40,7 @@ async function loadColonialData(){
    gdp:"Integrated colonial real-GDP reconstruction",gdpNote:"Annual base scenario from a regional Cobb–Douglas production function calibrated to the approximate 1774 benchmark. It is a model estimate, not observed annual GDP.",
    laborModel:"Integrated labor-force reconstruction, 1650–1774",laborModelNote:"Low/base/high scenarios. 1774 population and labor-force totals match the Lindert–Williamson regional social table. Earlier legal-status, age, participation, and sector allocations are modeled scenarios. The 1774 occupation source is free household heads and is mapped to sectors as an explicit proxy.",
    labor:"1774 labor-force and income benchmark",laborNote:"Lindert–Williamson Table 1. Free and total labor force are distinguished; enslaved population and labor force are shown separately.",
-   year:"Year",region:"Region",population:"Population",incomePerPerson:"Income per person",unit:"Unit",className:"Class",derivedIncome:"Derived income (million GBP)",geography:"Geography",under16:"Under 16",free:"Non-enslaved population",enslaved:"Enslaved population",laborForce:"Labor force",low:"Low",base:"Base",high:"High",freeLF:"Non-enslaved labor force",ensLF:"Enslaved labor force",ag:"Agriculture workers",craft:"Craft/manufacturing",trade:"Trade/services"
+   year:"Year",region:"Region",population:"Population",incomePerPerson:"Income per person",unit:"Unit",className:"Class",derivedIncome:"Derived income (million GBP)",geography:"Geography",under16:"Under 16",free:"Non-enslaved population",enslaved:"Enslaved population",laborForce:"Labor force",low:"Low",base:"Base",high:"High",freeLF:"Non-enslaved labor force",ensLF:"Enslaved labor force",maleLF:"Male labor force (model)",femaleLF:"Female labor force (model)",ag:"Agriculture workers",craft:"Craft/manufacturing",trade:"Trade/services"
   }:{
    population:"植民地期の地域別人口推計",populationNote:"HSUS Series Z 1–19の植民地別推計を地域集計した10年刻みの歴史的ベンチマークであり、年次観測ではない。",
    income:"地域別1人当たり所得ベンチマーク",incomeNote:"Lindert–Williamson Table 7。名目ポンド建ての1人当たり所得であり、GDPではない。",
@@ -53,7 +53,7 @@ async function loadColonialData(){
    gdp:"植民地期の統合実質GDP再構成",gdpNote:"1774年の概算ベンチマークに較正した地域別Cobb–Douglas生産関数による年次基準シナリオ。実測GDPではなくモデル推計である。",
    laborModel:"植民地期の労働力統合モデル（1650〜1774年）",laborModelNote:"低位・基準・高位シナリオ。1774年の人口・労働力はLindert–Williamsonの地域別社会表に一致する。それ以前の法的身分・年齢・労働参加・部門配分はモデル推計である。1774年の職業表は自由世帯主を対象とするため、部門構成への変換は代理仮定である。",
    labor:"1774年の労働力・所得ベンチマーク",laborNote:"Lindert–Williamson Table 1。自由労働力と総労働力を区別し、奴隷化された人口・労働力を別表示する。",
-   year:"年",region:"地域",population:"人口",incomePerPerson:"1人当たり所得",unit:"単位",className:"区分",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",free:"非奴隷人口",enslaved:"奴隷人口",laborForce:"労働力",low:"低位",base:"基準",high:"高位",freeLF:"非奴隷労働力",ensLF:"奴隷労働力",ag:"農業従事者",craft:"工芸・製造業",trade:"商業・サービス"
+   year:"年",region:"地域",population:"人口",incomePerPerson:"1人当たり所得",unit:"単位",className:"区分",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",free:"非奴隷人口",enslaved:"奴隷人口",laborForce:"労働力",low:"低位",base:"基準",high:"高位",freeLF:"非奴隷労働力",ensLF:"奴隷労働力",maleLF:"男性労働力（モデル）",femaleLF:"女性労働力（モデル）",ag:"農業従事者",craft:"工芸・製造業",trade:"商業・サービス"
   };
   root.innerHTML='<div class="colonial-section"><h3>'+L.gdp+'</h3><p class="muted">'+L.gdpNote+'</p>'+table([L.year,L.population,'Real GDP per capita (2003 USD)','Real GDP (2003 USD)',L.className],gdpRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.population+'</h3><p class="muted">'+L.populationNote+'</p>'+table([L.year,...regions],popRows)+'</div>'+
@@ -64,7 +64,7 @@ async function loadColonialData(){
    '<div class="colonial-section"><h3>'+L.status+'</h3><p class="muted">'+L.statusNote+'</p>'+table([L.year,L.region,'Race/descent','Legal status',L.population,L.className],statusRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.occupation+'</h3><p class="muted">'+L.occupationNote+'</p>'+table([L.year,L.region,'Occupation group','Share'],occupationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.derived+'</h3><p class="muted">'+L.derivedNote+'</p>'+table([L.year,L.region,L.population,L.incomePerPerson,L.derivedIncome],panelRows)+'</div>'+
-   '<div class="colonial-section"><h3>'+L.laborModel+'</h3><p class="muted">'+L.laborModelNote+'</p>'+table([L.year,L.region,L.low+" LF",L.base+" LF",L.high+" LF",L.free,L.enslaved,L.freeLF,L.ensLF,L.ag,L.craft,L.trade],laborRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+L.laborModel+'</h3><p class="muted">'+L.laborModelNote+'</p>'+table([L.year,L.region,L.low+" LF",L.base+" LF",L.high+" LF",L.free,L.enslaved,L.freeLF,L.ensLF,L.maleLF,L.femaleLF,L.ag,L.craft,L.trade],laborRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.labor+'</h3><p class="muted">'+L.laborNote+'</p>'+table([L.region,"Free labor force","Total labor force","Enslaved labor force","Gross income (USD millions)","Enslaved population",L.population],labRows)+'</div>'+
    '<p class="status">'+(en?"Colonial data loaded: ":"植民地データを読み込みました： ")+pop.length+(en?" regional population rows / ":" 地域別人口行／")+inc.length+(en?" income benchmarks / ":" 所得ベンチマーク／")+laborModel.length+(en?" integrated labor scenario rows.":" 統合労働力シナリオ行。")+'</p>';
  }catch(e){root.innerHTML='<p class="status">'+(en?"Could not load colonial data: ":"植民地データを読み込めませんでした: ")+e.message+'</p>';}

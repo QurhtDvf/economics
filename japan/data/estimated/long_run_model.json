@@ -2451,6 +2451,1011 @@
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     }
   ],
+  "appendix1_factor_period": [
+    1885,
+    1940
+  ],
+  "appendix1_factor_diagnostics": [
+    {
+      "year": 1886,
+      "gdp_growth_log_pct": 6.219107312018846,
+      "capital_contribution_pp": 0.1919856340659788,
+      "labour_contribution_pp": 0.1269907846193532,
+      "land_contribution_pp": 0.05504878875659619,
+      "published_tfp_growth_pct": 5.485836055204676,
+      "accounting_gap_pp": 0.35924604937224025,
+      "capital_share": 0.15100000000000002,
+      "labour_share": 0.7015,
+      "land_share": 0.14750000000000002
+    },
+    {
+      "year": 1887,
+      "gdp_growth_log_pct": 1.690476660918946,
+      "capital_contribution_pp": 0.16717728089367362,
+      "labour_contribution_pp": 0.06093743505292168,
+      "land_contribution_pp": 0.07915828873447427,
+      "published_tfp_growth_pct": 1.2378584232639753,
+      "accounting_gap_pp": 0.14534523297390134,
+      "capital_share": 0.1725,
+      "labour_share": 0.691,
+      "land_share": 0.137
+    },
+    {
+      "year": 1888,
+      "gdp_growth_log_pct": -5.766062704624097,
+      "capital_contribution_pp": 0.42865491588783194,
+      "labour_contribution_pp": 0.5542183288649625,
+      "land_contribution_pp": 0.07525922290394238,
+      "published_tfp_growth_pct": -7.478415042006937,
+      "accounting_gap_pp": 0.654219869726103,
+      "capital_share": 0.177,
+      "labour_share": 0.6975,
+      "land_share": 0.1265
+    },
+    {
+      "year": 1889,
+      "gdp_growth_log_pct": 2.5353016475969343,
+      "capital_contribution_pp": 0.3684758216798933,
+      "labour_contribution_pp": 0.6169370551647811,
+      "land_contribution_pp": 0.026969058240868232,
+      "published_tfp_growth_pct": 0.7547205635382904,
+      "accounting_gap_pp": 0.7681991489731014,
+      "capital_share": 0.1925,
+      "labour_share": 0.6880000000000001,
+      "land_share": 0.12
+    },
+    {
+      "year": 1890,
+      "gdp_growth_log_pct": 6.735042837916339,
+      "capital_contribution_pp": 0.3825716138532605,
+      "labour_contribution_pp": 0.5371249943152107,
+      "land_contribution_pp": 0.05958063313536721,
+      "published_tfp_growth_pct": 5.1293294387550485,
+      "accounting_gap_pp": 0.6264361578574515,
+      "capital_share": 0.2015,
+      "labour_share": 0.6655,
+      "land_share": 0.133
+    },
+    {
+      "year": 1891,
+      "gdp_growth_log_pct": -4.669012344112498,
+      "capital_contribution_pp": 0.32752674693939837,
+      "labour_contribution_pp": 0.43888629503082444,
+      "land_contribution_pp": 0.06596748544723091,
+      "published_tfp_growth_pct": -5.505977718302743,
+      "accounting_gap_pp": 0.004584846772791806,
+      "capital_share": 0.189,
+      "labour_share": 0.6695,
+      "land_share": 0.14150000000000001
+    },
+    {
+      "year": 1892,
+      "gdp_growth_log_pct": 5.812177898110546,
+      "capital_contribution_pp": 0.2553233748362506,
+      "labour_contribution_pp": 0.4392269733463901,
+      "land_contribution_pp": 0.05234641595390479,
+      "published_tfp_growth_pct": 4.609110720026709,
+      "accounting_gap_pp": 0.45617041394729174,
+      "capital_share": 0.152,
+      "labour_share": 0.7115,
+      "land_share": 0.1365
+    },
+    {
+      "year": 1893,
+      "gdp_growth_log_pct": 0.17824825322770893,
+      "capital_contribution_pp": 0.29989004584549317,
+      "labour_contribution_pp": 0.38961741532086325,
+      "land_contribution_pp": 0.03596219734327349,
+      "published_tfp_growth_pct": -0.723330459352006,
+      "accounting_gap_pp": 0.17610905407008504,
+      "capital_share": 0.132,
+      "labour_share": 0.7304999999999999,
+      "land_share": 0.1375
+    },
+    {
+      "year": 1894,
+      "gdp_growth_log_pct": 10.29469714399468,
+      "capital_contribution_pp": 0.2906260025861058,
+      "labour_contribution_pp": 0.3655334889337817,
+      "land_contribution_pp": 0.07529075149845522,
+      "published_tfp_growth_pct": 9.349364887792683,
+      "accounting_gap_pp": 0.21388201318365496,
+      "capital_share": 0.166,
+      "labour_share": 0.6890000000000001,
+      "land_share": 0.1445
+    },
+    {
+      "year": 1895,
+      "gdp_growth_log_pct": 1.2787877003128283,
+      "capital_contribution_pp": 0.4305901778039621,
+      "labour_contribution_pp": 0.2769699154614267,
+      "land_contribution_pp": 0.0886423063712555,
+      "published_tfp_growth_pct": 0.33003330286566995,
+      "accounting_gap_pp": 0.15255199781051415,
+      "capital_share": 0.208,
+      "labour_share": 0.6479999999999999,
+      "land_share": 0.14350000000000002
+    },
+    {
+      "year": 1896,
+      "gdp_growth_log_pct": -5.205960764050991,
+      "capital_contribution_pp": 0.659503974023249,
+      "labour_contribution_pp": 0.3720663335457738,
+      "land_contribution_pp": 0.06514429254627534,
+      "published_tfp_growth_pct": -6.2892430230902505,
+      "accounting_gap_pp": -0.013432341076037524,
+      "capital_share": 0.22649999999999998,
+      "labour_share": 0.6419999999999999,
+      "land_share": 0.1315
+    },
+    {
+      "year": 1897,
+      "gdp_growth_log_pct": 0.7346159156698062,
+      "capital_contribution_pp": 0.777890705339083,
+      "labour_contribution_pp": 0.40928215690280295,
+      "land_contribution_pp": 0.07788968947106359,
+      "published_tfp_growth_pct": -0.7042282625412923,
+      "accounting_gap_pp": 0.173781626498149,
+      "capital_share": 0.22699999999999998,
+      "labour_share": 0.6455,
+      "land_share": 0.1275
+    },
+    {
+      "year": 1898,
+      "gdp_growth_log_pct": 17.65447049539258,
+      "capital_contribution_pp": 0.5613529264167446,
+      "labour_contribution_pp": 0.4350970847557814,
+      "land_contribution_pp": 0.08868027459086464,
+      "published_tfp_growth_pct": 16.41959677124409,
+      "accounting_gap_pp": 0.14974343838509796,
+      "capital_share": 0.21800000000000003,
+      "labour_share": 0.6405000000000001,
+      "land_share": 0.14150000000000001
+    },
+    {
+      "year": 1899,
+      "gdp_growth_log_pct": -5.178603291824032,
+      "capital_contribution_pp": 0.3695211299677933,
+      "labour_contribution_pp": 0.28143749391733996,
+      "land_contribution_pp": 0.14154733139386405,
+      "published_tfp_growth_pct": -6.024987944742508,
+      "accounting_gap_pp": 0.05387869763947695,
+      "capital_share": 0.21400000000000002,
+      "labour_share": 0.6485000000000001,
+      "land_share": 0.1375
+    },
+    {
+      "year": 1900,
+      "gdp_growth_log_pct": 2.2965845846297626,
+      "capital_contribution_pp": 0.578464766870394,
+      "labour_contribution_pp": 0.28307562432566685,
+      "land_contribution_pp": 0.05807240155318451,
+      "published_tfp_growth_pct": 1.2658396871923465,
+      "accounting_gap_pp": 0.11113210468817036,
+      "capital_share": 0.2365,
+      "labour_share": 0.643,
+      "land_share": 0.1205
+    },
+    {
+      "year": 1901,
+      "gdp_growth_log_pct": 3.159701239911055,
+      "capital_contribution_pp": 0.45604605747622035,
+      "labour_contribution_pp": 0.2974847239065533,
+      "land_contribution_pp": 0.0557176732796549,
+      "published_tfp_growth_pct": 2.1773799549560753,
+      "accounting_gap_pp": 0.1730728302925515,
+      "capital_share": 0.247,
+      "labour_share": 0.632,
+      "land_share": 0.121
+    },
+    {
+      "year": 1902,
+      "gdp_growth_log_pct": -6.366127420775531,
+      "capital_contribution_pp": 0.4428459905695167,
+      "labour_contribution_pp": 0.29958251721143864,
+      "land_contribution_pp": 0.04302097015274938,
+      "published_tfp_growth_pct": -7.1743904858841425,
+      "accounting_gap_pp": 0.022813587174906225,
+      "capital_share": 0.2365,
+      "labour_share": 0.645,
+      "land_share": 0.1185
+    },
+    {
+      "year": 1903,
+      "gdp_growth_log_pct": 10.966983523056836,
+      "capital_contribution_pp": 0.48135580172604736,
+      "labour_contribution_pp": 0.39018319120022166,
+      "land_contribution_pp": 0.0023839038882209978,
+      "published_tfp_growth_pct": 9.756158788478226,
+      "accounting_gap_pp": 0.33690183776411864,
+      "capital_share": 0.236,
+      "labour_share": 0.639,
+      "land_share": 0.125
+    },
+    {
+      "year": 1904,
+      "gdp_growth_log_pct": 0.1500477706153824,
+      "capital_contribution_pp": 0.4442659245479291,
+      "labour_contribution_pp": 0.3338886644688354,
+      "land_contribution_pp": 0.09494626085135534,
+      "published_tfp_growth_pct": -0.9036206063937445,
+      "accounting_gap_pp": 0.1805675271410071,
+      "capital_share": 0.24,
+      "labour_share": 0.6285000000000001,
+      "land_share": 0.1315
+    },
+    {
+      "year": 1905,
+      "gdp_growth_log_pct": -2.7247157335735785,
+      "capital_contribution_pp": 0.6164556762271493,
+      "labour_contribution_pp": 0.14963301884667662,
+      "land_contribution_pp": 0.039463277524374396,
+      "published_tfp_growth_pct": -3.5415556506896415,
+      "accounting_gap_pp": 0.011287944517862414,
+      "capital_share": 0.26749999999999996,
+      "labour_share": 0.6165,
+      "land_share": 0.11599999999999999
+    },
+    {
+      "year": 1906,
+      "gdp_growth_log_pct": 10.922875447937828,
+      "capital_contribution_pp": 0.9019449892343377,
+      "labour_contribution_pp": 0.2517205358482124,
+      "land_contribution_pp": 0.040489690051376294,
+      "published_tfp_growth_pct": 9.55951206810211,
+      "accounting_gap_pp": 0.16920816470179112,
+      "capital_share": 0.288,
+      "labour_share": 0.6045,
+      "land_share": 0.1075
+    },
+    {
+      "year": 1907,
+      "gdp_growth_log_pct": 2.5343864681466908,
+      "capital_contribution_pp": 0.8009402700172219,
+      "labour_contribution_pp": 0.3563444607082111,
+      "land_contribution_pp": 0.17761523757844191,
+      "published_tfp_growth_pct": 1.273902577742971,
+      "accounting_gap_pp": -0.07441607790015525,
+      "capital_share": 0.2625,
+      "labour_share": 0.6185,
+      "land_share": 0.119
+    },
+    {
+      "year": 1908,
+      "gdp_growth_log_pct": 1.1104055261393344,
+      "capital_contribution_pp": 0.7597331561375524,
+      "labour_contribution_pp": 0.2108598977529357,
+      "land_contribution_pp": 0.08966830366611289,
+      "published_tfp_growth_pct": -0.14074597678797174,
+      "accounting_gap_pp": 0.19089014537070512,
+      "capital_share": 0.247,
+      "labour_share": 0.6315,
+      "land_share": 0.1215
+    },
+    {
+      "year": 1909,
+      "gdp_growth_log_pct": 0.25153291048326326,
+      "capital_contribution_pp": 0.887119439956702,
+      "labour_contribution_pp": 0.10177905361360642,
+      "land_contribution_pp": 0.18900479898655398,
+      "published_tfp_growth_pct": -1.133156600954997,
+      "accounting_gap_pp": 0.20678621888139792,
+      "capital_share": 0.2555,
+      "labour_share": 0.6335,
+      "land_share": 0.1115
+    },
+    {
+      "year": 1910,
+      "gdp_growth_log_pct": 0.5167970158442597,
+      "capital_contribution_pp": 0.8182584781463316,
+      "labour_contribution_pp": 0.17010900072287838,
+      "land_contribution_pp": 0.08403575721629919,
+      "published_tfp_growth_pct": -0.7147993265287285,
+      "accounting_gap_pp": 0.15919310628747907,
+      "capital_share": 0.26849999999999996,
+      "labour_share": 0.6305000000000001,
+      "land_share": 0.1015
+    },
+    {
+      "year": 1911,
+      "gdp_growth_log_pct": 4.957601073644944,
+      "capital_contribution_pp": 1.025154077894943,
+      "labour_contribution_pp": 0.30812201092486363,
+      "land_contribution_pp": 0.10205247149999298,
+      "published_tfp_growth_pct": 3.523972813230236,
+      "accounting_gap_pp": -0.0017002999050919065,
+      "capital_share": 0.272,
+      "labour_share": 0.618,
+      "land_share": 0.11
+    },
+    {
+      "year": 1912,
+      "gdp_growth_log_pct": 2.0092703096768325,
+      "capital_contribution_pp": 0.9978210283369192,
+      "labour_contribution_pp": 0.42784223114909137,
+      "land_contribution_pp": 0.11944409052025225,
+      "published_tfp_growth_pct": 0.276625349289011,
+      "accounting_gap_pp": 0.1875376103815588,
+      "capital_share": 0.262,
+      "labour_share": 0.6105,
+      "land_share": 0.1275
+    },
+    {
+      "year": 1913,
+      "gdp_growth_log_pct": 1.8102353371475675,
+      "capital_contribution_pp": 1.0949800306030066,
+      "labour_contribution_pp": 0.42010318412873116,
+      "land_contribution_pp": 0.055407385343526266,
+      "published_tfp_growth_pct": 0.0,
+      "accounting_gap_pp": 0.2397447370723034,
+      "capital_share": 0.2615,
+      "labour_share": 0.607,
+      "land_share": 0.1315
+    },
+    {
+      "year": 1914,
+      "gdp_growth_log_pct": -1.329497430321067,
+      "capital_contribution_pp": 0.7709594777046427,
+      "labour_contribution_pp": 0.4474937955909039,
+      "land_contribution_pp": 0.055050791430705265,
+      "published_tfp_growth_pct": -2.6593589573447787,
+      "accounting_gap_pp": 0.05635746229745964,
+      "capital_share": 0.277,
+      "labour_share": 0.6105,
+      "land_share": 0.1125
+    },
+    {
+      "year": 1915,
+      "gdp_growth_log_pct": 7.902554064041525,
+      "capital_contribution_pp": 0.7211015890575505,
+      "labour_contribution_pp": 0.4127340621627745,
+      "land_contribution_pp": 0.06588232489173551,
+      "published_tfp_growth_pct": 5.249824190549059,
+      "accounting_gap_pp": 1.4530118973804056,
+      "capital_share": 0.313,
+      "labour_share": 0.595,
+      "land_share": 0.0925
+    },
+    {
+      "year": 1916,
+      "gdp_growth_log_pct": 13.147329581746469,
+      "capital_contribution_pp": 1.0465764239090902,
+      "labour_contribution_pp": 0.5548794622026106,
+      "land_contribution_pp": 0.07517066146921884,
+      "published_tfp_growth_pct": 11.072965607288431,
+      "accounting_gap_pp": 0.3977374268771179,
+      "capital_share": 0.35650000000000004,
+      "labour_share": 0.5549999999999999,
+      "land_share": 0.089
+    },
+    {
+      "year": 1917,
+      "gdp_growth_log_pct": 4.908787873908015,
+      "capital_contribution_pp": 1.6431608599863203,
+      "labour_contribution_pp": 0.4154022079297848,
+      "land_contribution_pp": 0.08219466250021588,
+      "published_tfp_growth_pct": 2.4986427782730534,
+      "accounting_gap_pp": 0.26938736521864026,
+      "capital_share": 0.3765,
+      "labour_share": 0.531,
+      "land_share": 0.0925
+    },
+    {
+      "year": 1918,
+      "gdp_growth_log_pct": 1.97375108617302,
+      "capital_contribution_pp": 1.9713339141211272,
+      "labour_contribution_pp": 0.3318718330040388,
+      "land_contribution_pp": 0.11620382500797927,
+      "published_tfp_growth_pct": -1.8980403722518697,
+      "accounting_gap_pp": 1.4523818862917446,
+      "capital_share": 0.344,
+      "labour_share": 0.547,
+      "land_share": 0.10899999999999999
+    },
+    {
+      "year": 1919,
+      "gdp_growth_log_pct": 8.937811903034573,
+      "capital_contribution_pp": 1.7616476093074482,
+      "labour_contribution_pp": 0.049986177855397294,
+      "land_contribution_pp": 0.06422108943844912,
+      "published_tfp_growth_pct": 7.050868812407514,
+      "accounting_gap_pp": 0.01108821402576421,
+      "capital_share": 0.28300000000000003,
+      "labour_share": 0.5895,
+      "land_share": 0.1275
+    },
+    {
+      "year": 1920,
+      "gdp_growth_log_pct": -6.352440749923952,
+      "capital_contribution_pp": 1.43102132569059,
+      "labour_contribution_pp": 0.28976832811369757,
+      "land_contribution_pp": 0.050981789210170506,
+      "published_tfp_growth_pct": -8.134563945395252,
+      "accounting_gap_pp": 0.010351752456841723,
+      "capital_share": 0.2565,
+      "labour_share": 0.6305000000000001,
+      "land_share": 0.113
+    },
+    {
+      "year": 1921,
+      "gdp_growth_log_pct": 8.845085401610374,
+      "capital_contribution_pp": 0.9655447566304699,
+      "labour_contribution_pp": 0.3294382736317035,
+      "land_contribution_pp": 0.004525377209054875,
+      "published_tfp_growth_pct": 7.462668920520758,
+      "accounting_gap_pp": 0.08290807361838759,
+      "capital_share": 0.2475,
+      "labour_share": 0.662,
+      "land_share": 0.0905
+    },
+    {
+      "year": 1922,
+      "gdp_growth_log_pct": 1.2991855507667516,
+      "capital_contribution_pp": 0.802802500205243,
+      "labour_contribution_pp": 0.5370231774628466,
+      "land_contribution_pp": 0.007744837420026937,
+      "published_tfp_growth_pct": -0.4504512121104541,
+      "accounting_gap_pp": 0.40206624778908917,
+      "capital_share": 0.2475,
+      "labour_share": 0.6745000000000001,
+      "land_share": 0.07750000000000001
+    },
+    {
+      "year": 1923,
+      "gdp_growth_log_pct": 1.1820215512276002,
+      "capital_contribution_pp": 0.5200326835525876,
+      "labour_contribution_pp": 0.5102916624353155,
+      "land_contribution_pp": -0.05172522455183327,
+      "published_tfp_growth_pct": -1.8223738956451612,
+      "accounting_gap_pp": 2.0257963254366915,
+      "capital_share": 0.27,
+      "labour_share": 0.658,
+      "land_share": 0.07200000000000001
+    },
+    {
+      "year": 1924,
+      "gdp_growth_log_pct": 3.533931547615983,
+      "capital_contribution_pp": 0.589761824210493,
+      "labour_contribution_pp": 0.5600586766986914,
+      "land_contribution_pp": -0.050408034184006495,
+      "published_tfp_growth_pct": 3.167685665357033,
+      "accounting_gap_pp": -0.7331665844662281,
+      "capital_share": 0.2805,
+      "labour_share": 0.639,
+      "land_share": 0.081
+    },
+    {
+      "year": 1925,
+      "gdp_growth_log_pct": 4.657830179321867,
+      "capital_contribution_pp": 0.6477702634458117,
+      "labour_contribution_pp": 0.5096520310025464,
+      "land_contribution_pp": -0.018115031347178647,
+      "published_tfp_growth_pct": 3.070416634397989,
+      "accounting_gap_pp": 0.44810628182269907,
+      "capital_share": 0.279,
+      "labour_share": 0.6385,
+      "land_share": 0.0825
+    },
+    {
+      "year": 1926,
+      "gdp_growth_log_pct": -0.4031676097259584,
+      "capital_contribution_pp": 0.7733237936245864,
+      "labour_contribution_pp": 0.6063139257998637,
+      "land_contribution_pp": -0.003805496910397852,
+      "published_tfp_growth_pct": -2.183492860320007,
+      "accounting_gap_pp": 0.4044930280799963,
+      "capital_share": 0.272,
+      "labour_share": 0.653,
+      "land_share": 0.07500000000000001
+    },
+    {
+      "year": 1927,
+      "gdp_growth_log_pct": 1.3005417781195459,
+      "capital_contribution_pp": 0.7766029190862667,
+      "labour_contribution_pp": 0.5963444323011521,
+      "land_contribution_pp": 0.009813204496248817,
+      "published_tfp_growth_pct": 0.0,
+      "accounting_gap_pp": -0.0822187777641217,
+      "capital_share": 0.2645,
+      "labour_share": 0.671,
+      "land_share": 0.0645
+    },
+    {
+      "year": 1928,
+      "gdp_growth_log_pct": 7.324353561550071,
+      "capital_contribution_pp": 0.6950312062554361,
+      "labour_contribution_pp": 0.5619188955830035,
+      "land_contribution_pp": 0.01605938896653165,
+      "published_tfp_growth_pct": 5.9975144622727035,
+      "accounting_gap_pp": 0.05382960847239637,
+      "capital_share": 0.26849999999999996,
+      "labour_share": 0.672,
+      "land_share": 0.0595
+    },
+    {
+      "year": 1929,
+      "gdp_growth_log_pct": 4.444120105998527,
+      "capital_contribution_pp": 0.7322786504273634,
+      "labour_contribution_pp": 0.5597560519166386,
+      "land_contribution_pp": 0.005607005023118316,
+      "published_tfp_growth_pct": 2.7679880957005545,
+      "accounting_gap_pp": 0.3784903029308522,
+      "capital_share": 0.291,
+      "labour_share": 0.6535,
+      "land_share": 0.05550000000000001
+    },
+    {
+      "year": 1930,
+      "gdp_growth_log_pct": -8.208882376255348,
+      "capital_contribution_pp": 0.685181834921981,
+      "labour_contribution_pp": 0.6616635280241586,
+      "land_contribution_pp": 0.014952971058814168,
+      "published_tfp_growth_pct": -9.987061334785672,
+      "accounting_gap_pp": 0.4163806245253703,
+      "capital_share": 0.322,
+      "labour_share": 0.633,
+      "land_share": 0.044500000000000005
+    },
+    {
+      "year": 1931,
+      "gdp_growth_log_pct": 1.8461431862906077,
+      "capital_contribution_pp": 0.5723737681943655,
+      "labour_contribution_pp": 0.7011017325527611,
+      "land_contribution_pp": 0.023819154648043944,
+      "published_tfp_growth_pct": 0.44593161967648975,
+      "accounting_gap_pp": 0.10291691121894742,
+      "capital_share": 0.33199999999999996,
+      "labour_share": 0.629,
+      "land_share": 0.038500000000000006
+    },
+    {
+      "year": 1932,
+      "gdp_growth_log_pct": 7.463028470436171,
+      "capital_contribution_pp": 0.619169792099319,
+      "labour_contribution_pp": 0.5490220617517648,
+      "land_contribution_pp": 0.028099129587832308,
+      "published_tfp_growth_pct": 6.3564743499240155,
+      "accounting_gap_pp": -0.08973686292675964,
+      "capital_share": 0.3275,
+      "labour_share": 0.628,
+      "land_share": 0.0445
+    },
+    {
+      "year": 1933,
+      "gdp_growth_log_pct": 8.462841538142722,
+      "capital_contribution_pp": 0.8107825033311576,
+      "labour_contribution_pp": 0.9384401722346475,
+      "land_contribution_pp": 0.03055083404634007,
+      "published_tfp_growth_pct": 6.074741913960766,
+      "accounting_gap_pp": 0.6083261145698104,
+      "capital_share": 0.3235,
+      "labour_share": 0.6265000000000001,
+      "land_share": 0.05
+    },
+    {
+      "year": 1934,
+      "gdp_growth_log_pct": 0.6847438470907274,
+      "capital_contribution_pp": 1.0283418347876734,
+      "labour_contribution_pp": 0.8259454365968075,
+      "land_contribution_pp": 0.011010611874385933,
+      "published_tfp_growth_pct": -1.8840418461914528,
+      "accounting_gap_pp": 0.7034878100233133,
+      "capital_share": 0.331,
+      "labour_share": 0.6174999999999999,
+      "land_share": 0.051500000000000004
+    },
+    {
+      "year": 1935,
+      "gdp_growth_log_pct": 3.1677275835038787,
+      "capital_contribution_pp": 1.2235028169047428,
+      "labour_contribution_pp": 1.075899493948419,
+      "land_contribution_pp": 0.014920852916471323,
+      "published_tfp_growth_pct": 0.1000500333583622,
+      "accounting_gap_pp": 0.7533543863758835,
+      "capital_share": 0.345,
+      "labour_share": 0.6014999999999999,
+      "land_share": 0.053500000000000006
+    },
+    {
+      "year": 1936,
+      "gdp_growth_log_pct": 5.215228610289015,
+      "capital_contribution_pp": 1.2698497693177586,
+      "labour_contribution_pp": 0.777268257715549,
+      "land_contribution_pp": 0.02359003061110084,
+      "published_tfp_growth_pct": 3.0529205034822793,
+      "accounting_gap_pp": 0.09160004916232722,
+      "capital_share": 0.3465,
+      "labour_share": 0.598,
+      "land_share": 0.055499999999999994
+    },
+    {
+      "year": 1937,
+      "gdp_growth_log_pct": 2.8917031606910797,
+      "capital_contribution_pp": 1.314989994661146,
+      "labour_contribution_pp": 0.179906700721836,
+      "land_contribution_pp": 0.01075619638780789,
+      "published_tfp_growth_pct": 0.6766579708874121,
+      "accounting_gap_pp": 0.7093922980328777,
+      "capital_share": 0.35,
+      "labour_share": 0.5955,
+      "land_share": 0.055
+    },
+    {
+      "year": 1938,
+      "gdp_growth_log_pct": 4.841628679822592,
+      "capital_contribution_pp": 1.6226820195537404,
+      "labour_contribution_pp": 0.24181830460490042,
+      "land_contribution_pp": -0.015261709960605075,
+      "published_tfp_growth_pct": 2.473960617575575,
+      "accounting_gap_pp": 0.5184294480489817,
+      "capital_share": 0.367,
+      "labour_share": 0.5815000000000001,
+      "land_share": 0.052000000000000005
+    },
+    {
+      "year": 1939,
+      "gdp_growth_log_pct": 12.485346914576136,
+      "capital_contribution_pp": 2.3873236708965186,
+      "labour_contribution_pp": 0.6438273082929624,
+      "land_contribution_pp": -0.0008818486179473451,
+      "published_tfp_growth_pct": 9.068569609821125,
+      "accounting_gap_pp": 0.3865081741834757,
+      "capital_share": 0.3685,
+      "labour_share": 0.5775,
+      "land_share": 0.054
+    },
+    {
+      "year": 1940,
+      "gdp_growth_log_pct": 1.8079534217428868,
+      "capital_contribution_pp": 2.33120277914233,
+      "labour_contribution_pp": 0.5084339618540302,
+      "land_contribution_pp": -0.0009391588424309987,
+      "published_tfp_growth_pct": -1.3829088151045248,
+      "accounting_gap_pp": 0.35216465469348224,
+      "capital_share": 0.368,
+      "labour_share": 0.575,
+      "land_share": 0.057499999999999996
+    }
+  ],
+  "appendix1_factor_diagnostic_rows": 55,
+  "appendix1_annual_gdp": [
+    {
+      "year": 1885,
+      "gdp_per_capita_1990_intl_usd": 1087.0,
+      "population_thousand": 38230.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1886,
+      "gdp_per_capita_1990_intl_usd": 1152.0,
+      "population_thousand": 38343.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1887,
+      "gdp_per_capita_1990_intl_usd": 1162.0,
+      "population_thousand": 38681.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1888,
+      "gdp_per_capita_1990_intl_usd": 1084.0,
+      "population_thousand": 39136.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1889,
+      "gdp_per_capita_1990_intl_usd": 1103.0,
+      "population_thousand": 39571.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1890,
+      "gdp_per_capita_1990_intl_usd": 1166.0,
+      "population_thousand": 39876.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1891,
+      "gdp_per_capita_1990_intl_usd": 1100.0,
+      "population_thousand": 40219.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1892,
+      "gdp_per_capita_1990_intl_usd": 1158.0,
+      "population_thousand": 40558.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1893,
+      "gdp_per_capita_1990_intl_usd": 1152.0,
+      "population_thousand": 40915.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1894,
+      "gdp_per_capita_1990_intl_usd": 1268.0,
+      "population_thousand": 41302.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1895,
+      "gdp_per_capita_1990_intl_usd": 1272.0,
+      "population_thousand": 41714.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1896,
+      "gdp_per_capita_1990_intl_usd": 1198.0,
+      "population_thousand": 42172.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1897,
+      "gdp_per_capita_1990_intl_usd": 1198.0,
+      "population_thousand": 42634.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1898,
+      "gdp_per_capita_1990_intl_usd": 1404.0,
+      "population_thousand": 43116.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1899,
+      "gdp_per_capita_1990_intl_usd": 1324.0,
+      "population_thousand": 43636.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1900,
+      "gdp_per_capita_1990_intl_usd": 1335.0,
+      "population_thousand": 44174.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1901,
+      "gdp_per_capita_1990_intl_usd": 1359.0,
+      "population_thousand": 44731.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1902,
+      "gdp_per_capita_1990_intl_usd": 1266.0,
+      "population_thousand": 45296.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1903,
+      "gdp_per_capita_1990_intl_usd": 1386.0,
+      "population_thousand": 45835.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1904,
+      "gdp_per_capita_1990_intl_usd": 1370.0,
+      "population_thousand": 46330.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1905,
+      "gdp_per_capita_1990_intl_usd": 1328.0,
+      "population_thousand": 46812.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1906,
+      "gdp_per_capita_1990_intl_usd": 1465.0,
+      "population_thousand": 47286.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1907,
+      "gdp_per_capita_1990_intl_usd": 1483.0,
+      "population_thousand": 47788.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1908,
+      "gdp_per_capita_1990_intl_usd": 1482.0,
+      "population_thousand": 48337.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1909,
+      "gdp_per_capita_1990_intl_usd": 1467.0,
+      "population_thousand": 48948.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1910,
+      "gdp_per_capita_1990_intl_usd": 1457.0,
+      "population_thousand": 49603.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1911,
+      "gdp_per_capita_1990_intl_usd": 1509.0,
+      "population_thousand": 50293.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1912,
+      "gdp_per_capita_1990_intl_usd": 1522.0,
+      "population_thousand": 51002.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1913,
+      "gdp_per_capita_1990_intl_usd": 1529.0,
+      "population_thousand": 51727.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1914,
+      "gdp_per_capita_1990_intl_usd": 1483.0,
+      "population_thousand": 52446.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1915,
+      "gdp_per_capita_1990_intl_usd": 1580.0,
+      "population_thousand": 53135.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1916,
+      "gdp_per_capita_1990_intl_usd": 1779.0,
+      "population_thousand": 53743.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1917,
+      "gdp_per_capita_1990_intl_usd": 1849.0,
+      "population_thousand": 54273.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1918,
+      "gdp_per_capita_1990_intl_usd": 1870.0,
+      "population_thousand": 54864.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1919,
+      "gdp_per_capita_1990_intl_usd": 2025.0,
+      "population_thousand": 55464.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1920,
+      "gdp_per_capita_1990_intl_usd": 1870.0,
+      "population_thousand": 56090.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1921,
+      "gdp_per_capita_1990_intl_usd": 2040.0,
+      "population_thousand": 56785.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1922,
+      "gdp_per_capita_1990_intl_usd": 2040.0,
+      "population_thousand": 57510.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1923,
+      "gdp_per_capita_1990_intl_usd": 2040.0,
+      "population_thousand": 58305.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1924,
+      "gdp_per_capita_1990_intl_usd": 2086.0,
+      "population_thousand": 59088.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1925,
+      "gdp_per_capita_1990_intl_usd": 2147.0,
+      "population_thousand": 59986.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1926,
+      "gdp_per_capita_1990_intl_usd": 2112.0,
+      "population_thousand": 60969.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1927,
+      "gdp_per_capita_1990_intl_usd": 2105.0,
+      "population_thousand": 61891.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1928,
+      "gdp_per_capita_1990_intl_usd": 2235.0,
+      "population_thousand": 62810.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1929,
+      "gdp_per_capita_1990_intl_usd": 2305.0,
+      "population_thousand": 63706.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1930,
+      "gdp_per_capita_1990_intl_usd": 2097.0,
+      "population_thousand": 64700.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1931,
+      "gdp_per_capita_1990_intl_usd": 2089.0,
+      "population_thousand": 65699.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1932,
+      "gdp_per_capita_1990_intl_usd": 2220.0,
+      "population_thousand": 66681.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1933,
+      "gdp_per_capita_1990_intl_usd": 2382.0,
+      "population_thousand": 67649.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1934,
+      "gdp_per_capita_1990_intl_usd": 2362.0,
+      "population_thousand": 68543.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1935,
+      "gdp_per_capita_1990_intl_usd": 2406.0,
+      "population_thousand": 69466.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1936,
+      "gdp_per_capita_1990_intl_usd": 2507.0,
+      "population_thousand": 70242.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1937,
+      "gdp_per_capita_1990_intl_usd": 2563.0,
+      "population_thousand": 70725.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1938,
+      "gdp_per_capita_1990_intl_usd": 2677.0,
+      "population_thousand": 71103.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1939,
+      "gdp_per_capita_1990_intl_usd": 3021.0,
+      "population_thousand": 71517.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    },
+    {
+      "year": 1940,
+      "gdp_per_capita_1990_intl_usd": 3071.0,
+      "population_thousand": 71869.0,
+      "source_id": "fukao_makino_settsu_2019_appendix_table1"
+    }
+  ],
   "factor_period": [
     1937,
     1970

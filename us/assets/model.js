@@ -37,9 +37,6 @@ function drawChart(){
   ctx.fillStyle="currentColor";ctx.fillText(String(recent[0].year),p.l,H-8);ctx.fillText(String(base.year),X(recent.length-1)-12,H-8);ctx.fillText(String(forecast.at(-1).year),W-p.r-32,H-8);
 }
 function render(){
-  const series=state.series, last=latest(series);
-  document.querySelector("#latest").textContent=last?fmt(last.value,2):"Not loaded";
-  document.querySelector("#latest-date").textContent=last?last.date:"";
   const gdp=latest("GDPC1"),cpi=latest("CPIAUCSL"),un=latest("UNRATE"),rate=latest("FEDFUNDS"),pop=latest("POPTHM");
   document.querySelector("#gdp").textContent=gdp?fmt(gdp.value,1)+" bn USD":"—";
   document.querySelector("#cpi").textContent=cpi?fmt(cpi.value,1):"—";

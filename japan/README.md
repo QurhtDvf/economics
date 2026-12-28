@@ -2,32 +2,31 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-日本のマクロ経済モデルを、現代の四半期GDP循環モデルから歴史的な供給側長期モデルへ拡張する。
-
 ## 実行画面
 - [日本語版](index.html)
 - [English version](en/index.html)
+- [長期GDP・成長会計モデル（日本語）](long-run/index.html)
+- [Long-run GDP and growth-accounting model (English)](en/long-run/index.html)
 
 ## モデル構成
-- **四半期景気循環モデル**：内閣府四半期GDPから実質GDP、潜在トレンド、GDPギャップ、条件付き予測を推計する。
-- **長期歴史モデル**：人口は1721年からの歴史推計を収録。GDP・労働・資本・TFPは1874年以降の歴史統計を対象とするが、各変数の年次カバレッジと定義断絶を保持する。
-- **供給側成長会計**：生産関数、資本蓄積、労働投入を接続する。詳細は[日本語設計書](docs/long-run-model-ja.md)と[英語設計書](docs/long-run-model-en.md)。
+- **四半期景気循環モデル**：四半期GDPの成長率、トレンド、GDPギャップ、条件付き予測。
+- **歴史GDP再構成**：Saito and Settsu (2024) の17ベンチマークから1721～2010年の年次系列を作成。ベンチマーク間は対数線形補間であり、補間値は年次実績ではない。
+- **歴史的成長会計**：Fukao, Makino and Settsu (2019) Appendix Table 2から1937～1970年のGDP・労働・資本・土地・TFPを取り込み、寄与度と残差を再計算。
+- **条件付き予測**：2026年を基準年として人口・労働・資本・TFPの仮定からGDP指数を予測。
 
-## 歴史データと証拠区分
-人口ベンチマークは `data/historical/population_benchmarks.csv`、年次要素投入パネルは `data/historical/annual_factor_panel.csv` に置く。空欄は欠測でありゼロではない。出典と対象期間は `data/historical/README.md` と `config/historical_sources.json` に記録する。
-
-人口は江戸期まで遡る。GDP・要素投入の歴史推計は一橋大学LTESおよび公表済み成長会計研究を基礎に1874年以降を対象とする。すべての変数が全期間で観測されるわけではない。価格基準、地域範囲、要素定義、SNA改定を明示的に接続する。
+## データと推計結果
+主要データは `data/historical/gdp_per_capita_benchmarks.csv`、`factor_panel_1937_1970.csv`、人口系列 `population_benchmarks.csv` に格納する。推計結果は `data/estimated/` に出力する。単位・出典・系列断絶は `data/historical/README.md` と設計書に記載する。
 
 ## 実行方法
 ```bash
 cd japan
 python -m pip install -r requirements.txt
 python scripts/validate_historical_data.py
-python scripts/run_long_run.py 10
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/build_long_run.py
 ```
-推計結果は `data/estimated/long_run_model.json` に出力する。完全な要素投入データが2年分未満の場合は、GDP系列を捏造せず不足状態を返す。
 
-## 自動化の現状
-GitHub Actionsは、パネルの変更時、PR時、毎月の定期実行、手動実行でデータ検証と再推定を行い、結果をArtifactとして保存する。
+GitHub Actionsはpush/PR/月次/手動実行で検証、テスト、再推計を行う。現在の自動処理はリポジトリに格納されたデータの再計算であり、LTES/JIP/SNA原データの完全自動取得ではない。
 
-**重要：** LTES/JIPワークブックと歴史SNAビンテージの完全自動取得・調和処理はまだ有効化していない。各ファイルの構造と統計定義を検証してから安全なアダプターを実装する。現在の定期処理は検証済みパネルから再推定するものであり、全ソースの自動更新を意味しない。
+## 未完了の統計作業
+1874～1940年のAppendix Table 1の全行・全列転記、1971年以降のJIP・SNAとの価格基準・領域・定義のブリッジ、現代四半期GDPとの接続は未完了である。未取得期間を実績値として補完したことにはしない。

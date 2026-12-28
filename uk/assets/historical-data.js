@@ -28,7 +28,7 @@ async function loadHistoricalData(){
   const extracted=workbookData.filter(x=>x.extraction_status==="extracted").length;
   if(panelStatus){
    panelStatus.textContent=panelData
-    ? \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Explicitly mapped historical rows: \${reconstructionData?reconstructionData.reconstructed_rows.toLocaleString():"pending"}; 1841 I-O cells: \${reconstructionData?reconstructionData.input_output_cells.toLocaleString():"pending"}. Model-panel rows: \${panelData.rows.toLocaleString()}.\`
+    ? \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Explicitly mapped historical rows: \${reconstructionData?reconstructionData.reconstructed_rows.toLocaleString():"pending"}; 1841 I-O cells: \${reconstructionData?reconstructionData.input_output_cells.toLocaleString():"pending"}; 17-sector coefficients: \${reconstructionData?reconstructionData.input_output_coefficient_cells.toLocaleString():"pending"}; 4-sector coefficients: \${reconstructionData?reconstructionData.four_sector_io_cells.toLocaleString():"pending"}. Model-panel rows: \${panelData.rows.toLocaleString()}.\`
     : \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Model panel has not yet been generated.\`;
   }
   if(calibrationStatus){

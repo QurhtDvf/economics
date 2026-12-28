@@ -1,8 +1,8 @@
 year,population_thousand,series_type,source_id,notes
-1721,31278.5,historical_estimate,IPSS Table 1.5; Kito (2000)
-1786,30103.8,historical_estimate,IPSS Table 1.5; Kito (2000)
-1792,29869.7,historical_estimate,IPSS Table 1.5; Kito (2000)
-1846,32297.2,historical_estimate,IPSS Table 1.5; Kito (2000)
+1721,31278.5,historical_estimate,IPSS Table 1.5; Kito (2000),
+1786,30103.8,historical_estimate,IPSS Table 1.5; Kito (2000),
+1792,29869.7,historical_estimate,IPSS Table 1.5; Kito (2000),
+1846,32297.2,historical_estimate,IPSS Table 1.5; Kito (2000),
 1847,30195,historical_estimate,Morita (1944), reproduced in IPSS Table 1.6
 1848,30367,historical_estimate,Morita (1944), reproduced in IPSS Table 1.6
 1849,30540,historical_estimate,Morita (1944), reproduced in IPSS Table 1.6
@@ -76,5 +76,5 @@ year,population_thousand,series_type,source_id,notes
 1918,54739,official_historical_estimate,Statistics Bureau Yearbook 2027 Table 2-1; annual January 1 estimate, Japan proper
 1919,55033,official_historical_estimate,Statistics Bureau Yearbook 2027 Table 2-1; annual January 1 estimate, Japan proper
 1920,55473,official_historical_estimate,Statistics Bureau Yearbook 2027 Table 2-1; annual January 1 estimate, Japan proper
-1925,59737,census,Statistics Bureau 2015 Population Census historical series; October 1 census
-1930,64450,census,Statistics Bureau 2015 Population Census historical series; October 1 census
+1925,59737,census,Statistics Bureau 2015 Population Census historical series; October 1 census,
+1930,64450,census,Statistics Bureau 2015 Population Census historical series; October 1 census,

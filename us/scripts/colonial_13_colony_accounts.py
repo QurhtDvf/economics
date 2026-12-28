@@ -36,12 +36,12 @@ def main():
         elif c=="tobacco" and e["geography"]=="Virginia":
             evidence.setdefault((y,"Virginia"),{})["tobacco_exports_virginia_lb"]=e["quantity_primary"]
             evidence[(y,"Virginia")]["tobacco_export_source_id"]=e["source_id"]
-    # Maine is a historical unit in the source table but belongs within Massachusetts
+    # Maine and Plymouth are historical units in the source table but belong within Massachusetts
     # for the original-thirteen geography. Preserve its population while keeping its
     # colony-specific legal-status count unobserved (the source placeholder is not evidence).
     p={}
     for r in pop:
-        c="Massachusetts" if r["colony_or_historical_unit"]=="Maine" else r["colony_or_historical_unit"]
+        c="Massachusetts" if r["colony_or_historical_unit"] in ("Maine","Plymouth") else r["colony_or_historical_unit"]
         if c not in COLONIES: continue
         key=(int(r["year"]),c)
         if key not in p:
@@ -51,18 +51,18 @@ def main():
             p[key]["population_source_id"]=p[key]["population_source_id"]+";"+r["population_source_id"]
     st={}
     for r in status:
-        c="Massachusetts" if r["colony"]=="Maine" else r["colony"]
+        c="Massachusetts" if r["colony"] in ("Maine","Plymouth") else r["colony"]
         if c not in COLONIES: continue
         key=(int(r["year"]),c,r["scenario"])
         if key not in st:
             st[key]=dict(r); st[key]["colony"]=c
-            if r["colony"]=="Maine": st[key]["legal_status_note"]="Maine legal-status split unavailable; retained as unallocated within Massachusetts."
+            if r["colony"] in ("Maine","Plymouth"): st[key]["legal_status_note"]="Maine/Plymouth legal-status split unavailable; retained as unallocated within Massachusetts."
         else:
             x=st[key]
             for field in ("population_persons","enslaved_population_persons_model","nonenslaved_population_persons_model"):
                 x[field]=str(int(x[field])+int(r[field]))
             x["status_anchor_source_ids"]=x.get("status_anchor_source_ids","")+";"+r.get("status_anchor_source_ids","")
-            x["legal_status_note"]="Maine population is included in Massachusetts; no independent Maine legal-status observation is available."
+            x["legal_status_note"]="Maine/Plymouth populations are included in Massachusetts; separate legal-status observations are unavailable."
     reg={(int(r["year"]),r["region"],r["scenario"]):r for r in regional}
     # Calibrate four regional-sector labor productivities to 1774 regional GDP and colony sector shares.
     # Colony sector shares aggregate to regional target shares through colony 1774 labor weights.

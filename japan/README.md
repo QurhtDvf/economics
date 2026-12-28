@@ -17,7 +17,7 @@
 - **最新SNA実績**：内閣府の2026年7–9月期2次速報と2025年度年次推計を、歴史的な1990年国際ドル系列とは別系列で表示。
 
 ## データと推計結果
-主要データは `data/historical/gdp_per_capita_benchmarks.csv`、`gdp_wdi_link.csv`、`factor_panel_1937_1970.csv`、`factor_panel_jip.csv`、人口系列 `population_benchmarks.csv`、最新SNA実績 `sna_latest_observations.csv` に格納する。推計結果は `data/estimated/` に出力する。Appendix Table 1の原表は `data/historical/ltes_appendix_table1_1874_1940.csv`、派生した成長会計は `data/estimated/growth_accounting_1885_1940.csv` に出力する。単位・出典・系列の定義は `data/historical/README.md` と設計書に記載する。
+主要データは `data/historical/gdp_per_capita_benchmarks.csv`、`gdp_wdi_link.csv`、`ltes_appendix_table1_1874_1940.csv`、`factor_panel_1885_1940.csv`、`factor_panel_1937_1970.csv`、`factor_panel_jip2015_1970_2012.csv`、`jip2015_growth_accounting_periods.csv`、`factor_panel_jip.csv`、人口系列 `population_benchmarks.csv`、最新SNA実績 `sna_latest_observations.csv` に格納する。推計結果は `data/estimated/` に出力する。Appendix Table 1の原表は `data/historical/ltes_appendix_table1_1874_1940.csv`、派生した成長会計は `data/estimated/growth_accounting_1885_1940.csv` に出力する。単位・出典・系列の定義は `data/historical/README.md` と設計書に記載する。
 
 ## 統計系列の読み方
 長期GDPの年次系列には、原資料に掲載されたベンチマーク、ベンチマーク間の補間値、世界銀行の実質GDP成長率を基準年に連鎖した値が含まれる。これらは `data_class` で区別し、補間値や成長率接続値を独立した年次実績として扱わない。成長会計についても、原資料が年次で公表する値と期間平均で公表する値を区別し、期間平均を年次値に置き換えない。価格基準・対象地域・統計定義が異なる系列は、定義を確認せずに水準接続しない。各系列の対象期間、単位、出典および接続上の扱いは長期モデル設計書に示す。

@@ -24,6 +24,17 @@ class RevolutionaryEraScenarioTests(unittest.TestCase):
             self.assertAlmostEqual(float(series[0]["real_per_capita_income_index_1774_100"]), 100.0)
             self.assertAlmostEqual(float(series[-1]["real_per_capita_income_index_1774_100"]), endpoint)
 
+    def test_independent_published_revolutionary_benchmarks_are_preserved_separately(self):
+        with (DATA / "revolutionary_era_source_benchmarks.csv").open(encoding="utf-8", newline="") as f:
+            benchmarks = list(csv.DictReader(f))
+        war = next(r for r in benchmarks if r["measure"] == "aggregate_gdp_change")
+        income = next(r for r in benchmarks if r["measure"] == "real_per_capita_income_change_conditional_range")
+        self.assertEqual(float(war["low_value"]), -15.0)
+        self.assertEqual(float(war["high_value"]), -15.0)
+        self.assertEqual(float(income["low_value"]), -39.0)
+        self.assertEqual(float(income["high_value"]), -28.0)
+        self.assertNotEqual(war["measure"], income["measure"])
+
     def test_scenarios_are_ordered_and_not_mislabeled_as_observations(self):
         for year in range(1774, 1791):
             values = {r["scenario"]: float(r["real_per_capita_income_index_1774_100"])

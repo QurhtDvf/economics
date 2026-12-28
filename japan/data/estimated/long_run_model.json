@@ -3309,6 +3309,13 @@
     }
   ],
   "jip_factor_diagnostic_rows": 28,
+  "jip_latest_partial": {
+    "year": 2023,
+    "real_value_added_million_yen_2015": 517792061.1448693,
+    "labour_input_index_2015_1": 1.0879694068189079,
+    "capital_input_available": false,
+    "tfp_growth_available": false
+  },
   "forecast_base_year": 2026,
   "forecast_population_base_million": 122.595,
   "forecast": [

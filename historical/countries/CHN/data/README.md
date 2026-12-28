@@ -9,8 +9,9 @@ The automated build writes:
 - historical/pwt110_china.csv: China rows from PWT 11.0, retaining original selected variables.
 - raw/nbs_statistical_yearbook_2025/: original NBS Yearbook 2025 table images used for historical GDP and real-GDP-growth transcription.
 - historical/nbs_yearbook_ocr/: OCR text for GDP and real-GDP-growth retained for audit; OCR-derived points are explicitly classified and not interpolated.
-- historical/nbs_official_annual.csv: latest official NBS GDP, population, employment and fixed-asset-investment observations.
-- historical/nbs_gdp_long_run.csv: NBS GDP at current prices, combining the 2012 Yearbook HTML table with identifiable 2025 Yearbook observations.
+- historical/nbs_official_annual.csv: latest official NBS GDP, population, employment, total fixed-asset-investment and excluding-rural-households values.
+- historical/nbs_gdp_long_run.csv: NBS GDP at current prices, combining the 2016 revision table, 2012 Yearbook HTML table and identifiable 2025 Yearbook observations.
+- historical/nbs_fixed_asset_investment_long_run.csv: NBS fixed-asset-investment observations for 1995–2025, with 1997/2011 scope breaks and post-2011 excluding-rural-households coverage.
 - historical/nbs_population_long_run.csv: historical Yearbook population anchors and annual NBS SDDS observations (2005–2025).
 - historical/nbs_employment_long_run.csv: historical Yearbook employment anchors and annual NBS SDDS observations (2005–2025).
 - derived/china_long_run_annual.csv: annual bridge with distinct historical MPD and modern PWT columns, including separate published-anchor and interpolated classifications for GDP per capita and population.
@@ -21,9 +22,9 @@ MPD, PWT and NBS use different concepts and price bases and are deliberately kep
 
 ## Official NBS coverage
 
-- Current-price GDP: 1978–2024 historical Yearbook observations plus 2023–2025 revised/final releases.
-- Real GDP volume index: 1978–2025, chained from NBS annual growth indices to 2020=100.
+- Current-price GDP: 1952–2025, combining NBS 2016 revision data, 2012/2025 Yearbook tables and latest revised/final releases.
+- Real GDP volume index: 1952–2025, chained from official NBS annual growth indices to 2020=100.
 - Population: historical Yearbook observations from 1949 onward and annual SDDS observations 2005–2025.
 - Employment: historical Yearbook anchors from 1952 onward and annual SDDS observations 2005–2025.
-- Fixed-asset investment: 2024–2025 official observations only; not national-accounts GFCF.
+- Fixed-asset investment: 1995–2025, with source-defined breaks in 1997 and 2011; post-2011 values exclude rural households. Not national-accounts GFCF.
 - No official NBS capital-stock series is included; PWT `rnna` is kept separately.

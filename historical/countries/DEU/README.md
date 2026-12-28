@@ -6,7 +6,7 @@ This archive is an independent, reproducible country-level data collection for G
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita (2011 international dollars) and population. Original workbook and source register are retained. Sparse published observations are converted to an annual display series using log-linear interpolation strictly between non-missing anchors; no extrapolation is performed.
 - **Penn World Table 11.0 (PWT 11.0):** real GDP, capital stock, population, employment, annual hours, human capital, depreciation, labour share and investment share where reported. The PWT workbook is retained. PWT capital stock is `rnna`; `rkna` is a capital-services index, not capital stock.
-- **German Federal Statistical Office (Destatis):** official 2023–2025 annual indicators in the 30 September 2026 publication vintage, including nominal GDP, population, employment, gross fixed capital formation, chain-linked GDP index and real growth.
+- **German Federal Statistical Office (Destatis):** official long-run national-accounts tables for nominal GDP and gross fixed capital formation (1970–2025), plus population and labour-participation data (2016–2025). The 2023–2025 detailed annual-indicator vintage is retained separately for higher-precision cross-checks.
 
 ## Important comparability limits
 
@@ -15,10 +15,10 @@ Germany's historical territorial scope is not constant. The MPD series represent
 The price bases are intentionally not spliced:
 - MPD GDP per capita: 2011 international dollars.
 - PWT real GDP and capital stock: million 2021 US dollars.
-- Destatis nominal GDP and GFCF: current-price EUR billion.
+- Destatis long-run nominal GDP and GFCF: current-price EUR billion. The 1970–1990 values refer to the former territory of the Federal Republic; 1991 onward refers to unified Germany.
 - Destatis chain-linked GDP index: 2020 = 100.
 
-MPD interpolation is an analytical bridge for charting and annual model inputs, not a newly observed annual historical series. The class columns identify published estimates versus interpolated years. PWT values remain source observations. Destatis values remain a distinct official benchmark.
+MPD interpolation is an analytical bridge for charting and annual model inputs, not a newly observed annual historical series. The class columns identify published estimates versus interpolated years. PWT values remain source observations. Destatis values remain a distinct official benchmark. The annual panel includes separate `destatis_longrun_*` fields; official GDP and GFCF cover 1970–2025, while the currently integrated population/labour table covers 2016–2025. The population/labour definition is national concept and is not interchangeable with the domestic-concept employment series.
 
 ## Rebuild
 
@@ -37,7 +37,8 @@ The GitHub Actions workflow `.github/workflows/germany-historical-data.yml` rebu
 - `data/historical/mpd2023_germany.csv`: Germany MPD extract.
 - `data/historical/mpd2023_sources.csv`: MPD source register.
 - `data/historical/pwt110_germany.csv`: PWT extract.
-- `data/historical/destatis_annual_indicators.csv`: Destatis annual indicators.
+- `data/historical/destatis_annual_indicators.csv`: high-precision recent Destatis annual indicators.
+- `data/historical/destatis_long_run_annual.csv`: Destatis long-run GDP and GFCF (1970–2025) and population/labour series (2016–2025).
 - `data/derived/germany_long_run_annual.csv`: annual panel; source price bases remain separate.
 - `data/metadata/build_summary.json`, `data/manifest.json`: build summary and file checksums.
 - Dashboard: [Germany Historical Data Explorer](https://qurhtdvf.github.io/economics/models/national/europe/central-europe/germany/historical-dashboard.html).
@@ -46,4 +47,7 @@ The GitHub Actions workflow `.github/workflows/germany-historical-data.yml` rebu
 
 - Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution of the world economy: A new 2023 update,” *Journal of Economic Surveys*. https://doi.org/10.1111/joes.12618
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182.
+- German Federal Statistical Office (Destatis), GDP and use of GDP long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html
+- German Federal Statistical Office (Destatis), gross fixed capital formation long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html
+- German Federal Statistical Office (Destatis), population and labour participation (national concept): https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html
 - German Federal Statistical Office (Destatis), National accounts — important economic indicators, publication vintage 30 September 2026: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/domestic-product-important-economic-indicators.html

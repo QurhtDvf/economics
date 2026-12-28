@@ -16,10 +16,11 @@ class LongRunReconstructionTests(unittest.TestCase):
 
     def test_benchmark_levels(self):
         result=run(horizon=5)
-        first,last=result["history"][0],result["history"][-1]
+        first=result["history"][0]
+        benchmark_2010=next(r for r in result["history"] if r["year"]==2010)
         self.assertAlmostEqual(first["gdp_per_capita_1990_intl_usd"],676)
-        self.assertAlmostEqual(last["gdp_per_capita_1990_intl_usd"],21990)
-        self.assertAlmostEqual(last["population_million"],128.1)
+        self.assertAlmostEqual(benchmark_2010["gdp_per_capita_1990_intl_usd"],21990)
+        self.assertAlmostEqual(benchmark_2010["population_million"],128.1)
         final=result["history"][-1]
         self.assertEqual(final["year"],2025)
         self.assertEqual(final["data_class"],"wdi_growth_linked")

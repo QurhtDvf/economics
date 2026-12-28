@@ -20,7 +20,9 @@ cd uk
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
 python scripts/build_reconstructed_series.py
+python scripts/calibrate_historical_model.py
 python scripts/build_historical_model_panel.py
+python scripts/run_model.py --scenario baseline --years 40 --calibration historical
 python -m unittest discover -s tests -v
 ```
 

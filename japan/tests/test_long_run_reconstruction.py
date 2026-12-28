@@ -55,6 +55,18 @@ class LongRunReconstructionTests(unittest.TestCase):
         for row in rows:
             self.assertAlmostEqual(row["difference_pp"],row["reference_growth_pct"]-row["wdi_growth_pct"],places=10)
 
+    def test_jip_wdi_sna_growth_bridge_diagnostics(self):
+        result=run(horizon=5)
+        rows=result["growth_bridge_diagnostics"]
+        self.assertEqual(result["growth_bridge_diagnostic_rows"],46)
+        self.assertEqual(sum(r["comparison"]=="JIP2015_period_vs_WDI" for r in rows),8)
+        self.assertEqual(sum(r["comparison"]=="JIP2026_annual_vs_WDI" for r in rows),28)
+        self.assertEqual(sum(r["comparison"]=="SNA_annual_vs_WDI" for r in rows),10)
+        last_period=next(r for r in rows if r["comparison"]=="JIP2015_period_vs_WDI" and r["period"]=="2005-12")
+        self.assertEqual(last_period["period_end"],2012)
+        for row in rows:
+            self.assertAlmostEqual(row["difference_pp"],row["reference_growth_pct"]-row["wdi_growth_pct"],places=10)
+
     def test_quarterly_sna_bridge_is_anchored_to_2025_annual_index(self):
         result=run(horizon=5)
         rows=result["quarterly_sna_bridge"]

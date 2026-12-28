@@ -248,7 +248,9 @@ def main():
         out = {
             "year": year,
             "mpd_gdp_per_capita_2011_usd": "",
+            "mpd_gdp_per_capita_class": "",
             "mpd_population_thousand": "",
+            "mpd_population_class": "",
             "mpd_real_gdp_million_2011_usd": "",
             "pwt_rgdpna_million_2021_usd": "",
             "pwt_rnna_million_2021_usd": "",
@@ -270,8 +272,10 @@ def main():
             pop, pop_class = interpolate_log(pop_anchors, year)
             if pc is not None:
                 out["mpd_gdp_per_capita_2011_usd"] = fmt(pc)
+                out["mpd_gdp_per_capita_class"] = pc_class
             if pop is not None:
                 out["mpd_population_thousand"] = fmt(pop)
+                out["mpd_population_class"] = pop_class
             if pop is not None:
                 out["population_source"] = "MPD2023:pop"
             if pc is not None:

@@ -1,0 +1,37 @@
+# China (CHN) — Historical Macroeconomic Data Archive
+
+This archive keeps long-run Chinese GDP, population, capital-stock and labour-input series with their source vintages, price bases and estimation classes.
+
+## Source architecture
+
+- **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained under \`data/raw/\`; the China-only extract is \`data/historical/mpd2023_china.csv\`.
+- **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained under \`data/raw/\`; the China-only extract is \`data/historical/pwt110_china.csv\`.
+- **National Bureau of Statistics of China (NBS):** 2025 final GDP verification, published 2026-12-28, separately recorded in \`data/historical/nbs_latest_gdp.csv\`.
+
+## Interpretation and limits
+
+1. MPD values are historical reconstructions, not direct annual statistical observations. The source extract preserves the published non-missing anchor years. The derived annual panel uses log-linear interpolation only between observed MPD anchors, never extrapolates beyond the first or last anchor, and marks interpolated years explicitly.
+2. MPD GDP per capita and population are in 2011 international dollars and thousands of persons. GDP is derived as GDP per capita multiplied by population and converted to million international dollars.
+3. PWT national-accounts GDP (\`rgdpna\`) and capital stock (\`rkna\`) are kept in their own constant 2021 national-price units (millions of 2021 US dollars). They are not spliced onto the MPD series.
+4. PWT population and employment are in millions; average annual hours, human-capital index, depreciation rate and factor shares retain PWT definitions.
+5. No pre-1952 capital stock is fabricated. The archive records the modern capital-stock series only where PWT supplies it.
+6. NBS's latest final GDP value is nominal RMB and its real growth rate is a separate official statistic. It is not mechanically chained to PWT's 2023 endpoint.
+
+## Reproducibility
+
+Run:
+
+\`\`\`bash
+python -m pip install -r historical/countries/CHN/scripts/requirements.txt
+python historical/countries/CHN/scripts/build_data.py
+\`\`\`
+
+The build downloads the fixed MPD 2023 and PWT 11.0 workbooks from DataverseNL, verifies the MPD SHA-1 published by DataverseNL, retains the original workbooks, extracts China rows and writes checksummed outputs to \`data/manifest.json\`.
+
+## Citations
+
+- Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution of the world economy: A new 2023 update,” *Journal of Economic Surveys*. DOI: [10.1111/joes.12618](https://doi.org/10.1111/joes.12618). MPD 2023, CC BY 4.0. The MPD release requires citation of the original country papers listed in its Sources sheet when charting or analysing fewer than 12 countries; consult \`data/raw/mpd2023_web.xlsx\`, Sources sheet.
+- Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182. PWT 11.0, CC BY 4.0.
+- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
+
+Data vintages are not silently merged. The original workbooks and generated extracts are retained so future model development can reproduce the transformations.

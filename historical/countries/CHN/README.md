@@ -85,6 +85,8 @@ Database references:
 - National Bureau of Statistics of China, China Statistical Yearbook 2025, historical GDP and real-GDP-growth tables: [Yearbook 2025](https://www.stats.gov.cn/sj/ndsj/2025/indexeh.htm).
 - National Bureau of Statistics of China, China Statistical Yearbook 2012, GDP at current prices: [table C0201e](https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm).
 - National Bureau of Statistics of China, China Statistical Yearbook 2012, population and its composition: [table D0301e](https://www.stats.gov.cn/sj/ndsj/2012/html/D0301e.htm).
+- National Bureau of Statistics of China, China Statistical Yearbook 2012, total investment in fixed assets (1995–2011): [table F0502e](https://www.stats.gov.cn/sj/ndsj/2012/html/F0502e.htm). The CSV records the annual communiqué URL for each 2012–2025 observation.
+- National Bureau of Statistics of China, latest fixed-asset-investment releases: [2023](https://www.stats.gov.cn/english/PressRelease/202402/t20240228_1947918.html), [2024](https://www.stats.gov.cn/english/PressRelease/202502/t20250228_1958822.html), [2025](https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html).
 - National Bureau of Statistics of China, China Statistical Yearbook 2009, table 4-3 (historical employment): [table 4-3](https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm).
 - National Bureau of Statistics of China, SDDS Real Sector: Time Series Data, annual population and employment 2005–2025: [SDDS annual data](https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html).
 - National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2024,” 2025-12-26: [NBS 2024 release](https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html).

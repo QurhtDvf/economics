@@ -20,6 +20,22 @@ def main():
     status=read("colonial_colony_legal_status_reconstruction.csv")
     regional=read("colonial_labor_force_reconstruction.csv")
     ass={r["colony"]:r for r in read("colonial_colony_sector_assumptions.csv")}
+    commodity=read("colonial_commodity_export_observations.csv")
+    evidence={}
+    for e in commodity:
+        y=int(e["year"]); c=e["commodity"]
+        if c=="rice" and e["geography"] in ("Carolinas/Georgia","South Carolina ports"):
+            evidence.setdefault((y,"South Carolina"),{})["rice_exports_regional_carolinas_georgia_lb"]=e["quantity_primary"]
+            evidence[(y,"South Carolina")]["rice_export_source_id"]=e["source_id"]
+        elif c=="indigo":
+            evidence.setdefault((y,"South Carolina"),{})["indigo_exports_lb"]=e["quantity_primary"]
+            evidence[(y,"South Carolina")]["indigo_export_source_id"]=e["source_id"]
+            if e["quantity_secondary"]:
+                evidence.setdefault((y,"Georgia"),{})["indigo_exports_lb"]=e["quantity_secondary"]
+                evidence[(y,"Georgia")]["indigo_export_source_id"]=e["source_id"]
+        elif c=="tobacco" and e["geography"]=="Virginia":
+            evidence.setdefault((y,"Virginia"),{})["tobacco_exports_virginia_lb"]=e["quantity_primary"]
+            evidence[(y,"Virginia")]["tobacco_export_source_id"]=e["source_id"]
     p={(int(r["year"]),r["colony_or_historical_unit"]):r for r in pop if r["colony_or_historical_unit"] in COLONIES}
     st={(int(r["year"]),r["colony"],r["scenario"]):r for r in status if r["colony"] in COLONIES}
     reg={(int(r["year"]),r["region"],r["scenario"]):r for r in regional}

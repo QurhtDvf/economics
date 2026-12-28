@@ -139,7 +139,7 @@ def main() -> None:
     metadata["colonial_labor_model_rows"] = labor_model_count
     metadata["colonial_gdp_reconstruction_rows"] = colonial_gdp_count
     metadata["colonial_gdp_labor_model_rows"] = integrated_counts["gdp"]
-    metadata["colonial_method"] = "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs."
+    metadata["colonial_method"] = "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed by summing agricultural, crafts/manufacturing, and trade-services value added. Sector shares and productivity growth remain explicit calibration assumptions pending archival output and price series."
     metadata["colonial_integrated_model"] = integrated_counts
     metadata["virginia_tithable_validation_rows"] = virginia_tithable_count
     metadata["archival_microdata"] = archival_microdata_counts

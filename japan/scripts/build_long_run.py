@@ -173,8 +173,6 @@ def run(horizon=20):
             "labour_share":fnum(r["labour_share"]),"capital_share":fnum(r["capital_share"])})
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
     forecast_base_year=max(2026,history[-1]["year"])
-    if int(wdi[-1]["year"])>=forecast_base_year:
-        popbase={**popbase,"groups":{"total":float(wdi[-1]["population_million"])},"source":"World Bank WDI population total through "+str(forecast_base_year)}
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
         "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",

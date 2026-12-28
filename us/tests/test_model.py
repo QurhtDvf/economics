@@ -20,6 +20,15 @@ class ColonialReconstructionTests(unittest.TestCase):
         vermont = next(r for r in source if r["year"] == "1770" and r["colony_or_historical_unit"] == "Vermont")
         self.assertEqual(vermont["included_in_original_13"], "false")
 
+    def test_population_source_totals_are_reconciled_and_residuals_preserved(self):
+        data = rows("colonial_population_reconciliation.csv")
+        for r in data:
+            self.assertEqual(
+                int(r["source_table_total_persons"]) - int(r["out_of_scope_VT_KY_TN_persons"]),
+                int(r["original_13_region_sum_persons"]) + int(r["reconciliation_residual_persons"])
+            )
+        self.assertEqual(max(abs(int(r["reconciliation_residual_persons"])) for r in data), 50)
+
     def test_population_is_regional_and_not_annualized(self):
         data = rows("colonial_population_by_region.csv")
         years = sorted({int(r["year"]) for r in data})

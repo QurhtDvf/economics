@@ -11,6 +11,16 @@
 - 観測・史料復元・較正・シナリオを分離する歴史データスキーマと出典台帳
 - Level/Shape分解とRidgeを使うFLAIR着想の独立予測実験器
 
+## 歴史データの実取込
+
+Bank of England Millennium v3.1、Broadberry・Feinsteinの歴史研究資料、ONSのGDP・人口・投資・産業別GVA・資本ストック系列を取り込むパイプラインを追加した。取得手順と制約は [歴史データ仕様](docs/historical-data-ja.md) を参照。
+
+```bash
+cd uk
+python scripts/ingest_historical_data.py
+python -m unittest discover -s tests -v
+```
+
 ## 実行
 Python 3.10以上。コアは標準ライブラリのみ。
 ```bash

@@ -49,6 +49,13 @@ class HistoricalDataTests(unittest.TestCase):
         self.assertEqual([r["frequency"] for r in rows],["annual","quarterly","quarterly"])
         self.assertEqual([r["period"] for r in rows],["1948","1948-Q1","1948-Q2"])
 
+
+    def test_ons_parser_preserves_monthly_and_rolling_periods(self):
+        payload = b"Title,Test series\nCDID,YBUS\n1984 JUN,814.8\n2026 AUG-OCT,1097.5\n"
+        series = {"cdid":"YBUS","id":"hours","frequency":"monthly","unit":"million hours","description":"Actual weekly hours","url":"https://www.ons.gov.uk/test"}
+        rows = parse_ons_csv(payload,series)
+        self.assertEqual([r["frequency"] for r in rows],["monthly","rolling_3_month"])
+
     def test_ons_parser_keeps_observed_units_and_status(self):
         payload = b"Title,Test series\nCDID,ABMI\nYear,Value\n2024,100.5\n2025,102.0\n"
         series = {"cdid":"ABMI","id":"gdp","frequency":"annual","unit":"index","description":"GDP","url":"https://www.ons.gov.uk/test"}

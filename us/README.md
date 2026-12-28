@@ -21,7 +21,7 @@
 
 地域集計は本プロジェクトによる再集計であり、元資料の地理的範囲に合わせてVermont、Kentucky、Tennesseeを除外する。Maineは元表の注記に従い、Massachusettsに含まれる期間と独立行の期間を区別する。Plymouthは1691年のMassachusetts編入前まで別途加算する。先住民人口は元推計の対象外である。
 
-## 植民地期の実質GDP再構成
+## 植民地期の追加史料・実質GDP再構成
 
 - `colonial_age_sex_observations.csv`：HSUS Series Z 24–132からNew York、Rhode Island、Vermontの実際に掲載された年齢・性別・人種別セルを転記。年齢区分は原表の「under 16」「children」「adults」「10 years and over」等を維持し、共通年齢区分へ無理に変換しない。
 - `colonial_occupation_mix_1774.csv`：Lindert–Williamsonの1774年自由世帯主の職業構成を地域別に収録。農業経営者、専門職・商業・手工業、職業不詳だが資産あり、日雇い労働者・資産なしの4区分。全人口や総労働力の構成比ではない。

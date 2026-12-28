@@ -106,7 +106,8 @@ def fetch_series(series: str) -> list[dict[str, str]]:
     return rows
 
 def main() -> None:
-    population_region_count = build_colonial_population_regions()\n    colonial_count = build_colonial_panel()
+    population_region_count = build_colonial_population_regions()
+    colonial_count = build_colonial_panel()
     all_rows = []
     failures = []
     for series in SERIES:
@@ -123,7 +124,8 @@ def main() -> None:
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     metadata["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["observation_count"] = len(all_rows)
-    metadata["colonial_population_region_rows"] = population_region_count\n    metadata["colonial_benchmark_rows"] = colonial_count
+    metadata["colonial_population_region_rows"] = population_region_count
+    metadata["colonial_benchmark_rows"] = colonial_count
     metadata["colonial_method"] = "Exact-year joins only; no annual interpolation; derived income is not GDP."
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, and {len(all_rows)} FRED observations.")

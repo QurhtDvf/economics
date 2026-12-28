@@ -47,3 +47,9 @@ The 1721–2010 GDP benchmarks are expressed in 1990 international dollars; post
 `scripts/refresh_wdi_data.py` refreshes GDP and population from the World Bank API; `scripts/refresh_jip2026_data.py` extracts the latest RIETI JIP 2026 workbook. `scripts/build_long_run.py` reconstructs historical GDP, calculates growth-accounting diagnostics for 1937–1970 and 1995–2022, and generates a conditional path from the year after the latest historical observation. Outputs are `data/estimated/long_run_model.json`, `long_run_annual.csv`, `growth_accounting_1937_1970.csv` and `jip_growth_accounting.csv`. GitHub Actions refreshes WDI monthly, validates data, runs unit tests, rebuilds estimates, checks JavaScript syntax and commits revised inputs/outputs to main.
 
 The scheduled workflow automatically refreshes World Bank GDP and population series through its API. It does not yet automatically ingest or vintage-track the complete LTES and SNA source series. Source adapters will be added only after workbook columns, price bases and publication vintages are verified.
+
+
+## 6. Cohort-based population and labour scenario
+The forecast splits the base population into children, working-age people and older people. Each year, one fifteenth of children move into the working-age group and one fiftieth of working-age people move into the older group. Group-specific mortality is applied; births are added to children; net migration is allocated 10%, 75% and 15% across the three groups. Labour input is derived from the working-age population relative to its base level, multiplied by a participation/hours adjustment index, and passed to the Cobb–Douglas production function. This is a simplified grouped-cohort scenario: it has no within-group age distribution and assumes uniform 15- and 50-year transitions. It is not an official population projection.
+
+Births, mortality and migration are scenario assumptions, not observed future population values.

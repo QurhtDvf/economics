@@ -34,7 +34,7 @@ async function loadHistoricalData(){
   if(calibrationStatus){
    const p=calibrationData?.estimated_parameters||{};
    calibrationStatus.textContent=calibrationData
-    ? \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, K/Y \${num(p.capital_output_ratio?.value)}, net investment share \${fmt(p.net_investment_share?.value)}, participation \${fmt(p.participation?.value)}, TFP growth \${fmt(p.tfp_growth_since_1990?.value)}, population growth \${fmt(p.population_growth_2000_2025?.value)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
+    ? \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, K/Y \${num(p.capital_output_ratio?.value)}, net investment share \${fmt(p.net_investment_share?.value)}, participation \${fmt(p.participation?.value)}, hours/worker \${num(p.hours_per_worker_2025?.value)}, employment rate \${fmt(p.employment_rate_16_64_2025?.value)}, TFP growth \${fmt(p.tfp_growth_since_1990?.value)}, population growth \${fmt(p.population_growth_2000_2025?.value)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
     : "Historical calibration and calibrated model path are awaiting the next successful data refresh.";
   }
  }catch(error){

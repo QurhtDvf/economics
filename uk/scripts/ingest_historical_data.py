@@ -29,7 +29,7 @@ def read_csv_bytes(payload: bytes):
 def territory_for(year: int) -> str:
     if year == 1086:
         return "England (Domesday benchmark)"
-    if year < 1700:
+    if year < 1707:
         return "England"
     if year <= 1800:
         return "Great Britain"

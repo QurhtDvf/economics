@@ -67,7 +67,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/historical/ltes_appendix_table1_1874_1940.csv data/historical/factor_panel_1885_1940.csv data/historical/gdp_wdi_link.csv data/historical/factor_panel_jip.csv data/historical/factor_panel_jip2015_1970_2012.csv data/historical/jip2015_growth_accounting_periods.csv data/estimated/long_run_model.json data/estimated/long_run_annual.csv data/estimated/growth_accounting_1885_1940.csv data/estimated/growth_accounting_1937_1970.csv data/estimated/jip_growth_accounting.csv data/estimated/jip2015_growth_accounting_periods.csv
+          git add data/historical/gdp_wdi_link.csv data/historical/factor_panel_jip.csv data/historical/factor_panel_jip2015_1970_2012.csv data/historical/jip2015_growth_accounting_periods.csv data/estimated/long_run_model.json data/estimated/long_run_annual.csv data/estimated/growth_accounting_1885_1940.csv data/estimated/growth_accounting_1937_1970.csv data/estimated/jip_growth_accounting.csv data/estimated/jip2015_growth_accounting_periods.csv
+          git add -f data/historical/ltes_appendix_table1_1874_1940.csv data/historical/factor_panel_1885_1940.csv
           if git diff --cached --quiet; then
             echo "No WDI revisions or estimate changes to commit."
           else

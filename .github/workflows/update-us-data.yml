@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "23 8 * * 1"
 concurrency:
-  group: us-economic-data-refresh
+  group: us-economic-data-refresh-v2
   cancel-in-progress: true
 permissions:
   contents: write

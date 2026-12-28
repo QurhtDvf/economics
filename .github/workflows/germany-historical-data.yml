@@ -26,6 +26,6 @@ jobs:
             echo "No generated data changes"
           else
             git commit -m "Build Germany long-run historical macroeconomic series"
-            git pull --rebase origin main
+            git pull --rebase -X theirs origin main
             git push
           fi

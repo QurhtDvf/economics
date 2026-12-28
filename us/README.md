@@ -78,3 +78,8 @@ python -m unittest discover -s tests -v
 `scripts/colonial_labor_model.py` が人口系列と明示的な仮定表から、10年刻み・4地域・3シナリオの労働力を生成する。年齢構成と自由／奴隷人口の比率を使って人口を分解し、1774年の身分別労働力／人口比を基準に年齢構成で調整する。職業別人数は農業、手工業・製造業、商業・サービスへ仮定シェアで配分する。
 
 この段階での1650年の身分別人口比率、65歳以上比率、職業別比率は観測値ではない。1774年の南部労働力データはSouth Atlantic一括であるため、Upper SouthとLower Southに同一参加率を適用する。低位・高位は統計的信頼区間ではなく感度シナリオである。出力はすべて `scenario_model_estimate`、信頼度 `low` としており、確定した歴史的労働力やGDP投入量として扱わない。モデル式と制約は `docs/model-ja.md` を参照。
+
+
+## Virginia郡別tithablesの転写データ
+
+公開転写から確認できるWashingtonの1760年・1769年・1770年の教区／農園別tithablesと、NPS刊行資料のRiver Farm年次標本を `data/virginia_tithable_observations.csv` に収録した。これらは郡全体の完全な税簿ではなく、雇用労働者と奴隷化された人々が混在する標本であるため、全件を `validation_only` とし、Virginia全体の人口・奴隷人口・労働力の較正には直接使用しない。検証スクリプトは `scripts/build_virginia_tithables.py`。郡別の完全な税簿の転写と捕捉率推定は未完了である。

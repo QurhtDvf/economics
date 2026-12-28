@@ -51,14 +51,24 @@ PWT_COLUMNS = [
     "rnna", "rkna", "pop", "emp", "avh", "hc", "delta", "labsh",
     "csh_i", "rtfpna",
 ]
-NBS_2025 = {
-    "year": 2025,
-    "gdp_current_price_100m_cny": 1400573,
-    "real_gdp_growth_percent": 5.0,
-    "release_date": "2026-12-28",
-    "classification": "official_final_verification",
-    "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
-}
+NBS_RELEASES = [
+    {
+        "year": 2024,
+        "gdp_current_price_100m_cny": 1348066,
+        "real_gdp_growth_percent": 5.0,
+        "release_date": "2025-12-26",
+        "classification": "official_final_verification",
+        "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
+    },
+    {
+        "year": 2025,
+        "gdp_current_price_100m_cny": 1400573,
+        "real_gdp_growth_percent": 5.0,
+        "release_date": "2026-12-28",
+        "classification": "official_final_verification",
+        "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
+    },
+]
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -350,7 +360,7 @@ def main():
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
         "release_date", "classification", "source_id",
     ]
-    write_csv(DATA / "historical" / "nbs_latest_gdp.csv", nbs_fields, [NBS_2025])
+    write_csv(DATA / "historical" / "nbs_latest_gdp.csv", nbs_fields, NBS_RELEASES)
 
     summary = {
         "country": "CHN",

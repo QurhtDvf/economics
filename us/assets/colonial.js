@@ -33,7 +33,7 @@ async function loadColonialData(){
    income:"Regional income-per-capita benchmarks",incomeNote:"Lindert–Williamson Table 7. Nominal current pounds sterling per person; these are period benchmarks, not GDP.",
    age:"Age-structure benchmarks",ageNote:"Under-16 population shares. New York values are colony-level observations, not regional averages; regional 1774 values are published summaries or explicit proxies.",
    race:"Colony-level race population benchmarks",raceNote:"HSUS Series Z 1–19, 1680/1720/1740/1750 only. White is derived from combined White-and-Negro totals less Negro counts. Race is not legal status.",
-   ageSex:"Original age/sex/race/legal-status census cells",ageSexNote:"HSUS Series Z 24–132. Original age categories are preserved. Most censuses do not report legal status; Maryland 1755 explicitly does.",
+   ageSex:"Original age/sex/race/legal-status census cells",ageSexNote:"HSUS Series Z 24–132. Original age categories are preserved. Most censuses do not report legal status; Maryland 1755 reports a detailed free/servant/slave cross-tab, and New Hampshire 1775 provides a separate validation count outside the model period.",
    status:"Direct legal-status evidence",statusNote:"Maryland 1755 counts distinguish free, servant, and enslaved by descent category. 1774 entries are regional Lindert–Williamson population anchors, not colony-level counts.",
    occupation:"1774 occupational mix among free household heads",occupationNote:"Published household-head shares are not total labor-force shares.",
    derived:"Matched-year approximate nominal personal income",derivedNote:"Computed only where regional population and per-capita income share a benchmark year. This is personal income, not GDP.",

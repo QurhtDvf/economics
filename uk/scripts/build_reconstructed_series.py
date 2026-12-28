@@ -189,10 +189,50 @@ def build_horrell_io():
             account.append({"year":1841,"industry":name,"variable":field,"value":0.0 if v is None else v,"unit":unit,"source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
     return output,account
 
+
+def build_io_coefficients(io,accounts):
+    industries=list(dict.fromkeys(r["source_industry"] for r in io if r["destination_industry"] not in ("Consumption","Investment","Exports")))
+    flows={(r["source_industry"],r["destination_industry"]):float(r["value"]) for r in io if r["destination_industry"] in industries}
+    va={r["industry"]:float(r["value"]) for r in accounts if r["variable"]=="value_added"}
+    gross_output={}
+    for destination in industries:
+        intermediate=sum(flows.get((supplier,destination),0.0) for supplier in industries)
+        gross_output[destination]=intermediate+va.get(destination,0.0)
+    coeff=[]
+    for supplier in industries:
+        for destination in industries:
+            denominator=gross_output[destination]
+            flow=flows.get((supplier,destination),0.0)
+            coeff.append({"year":1841,"source_industry":supplier,"destination_industry":destination,
+                "intermediate_input_million_gbp":flow,"destination_gross_output_million_gbp":denominator,
+                "technical_coefficient":flow/denominator if denominator>0 else None,
+                "value_added_share":va.get(destination,0.0)/denominator if denominator>0 else None,
+                "source_id":"horrell_humphries_weale_io_1841"})
+    groups={
+        "Agriculture":["Agriculture"],
+        "Industry":["Mining and Quarrying","Food, drink and tobacco","Metal Manufacture","Soap, candles and dyes","Textiles, clothing and leather goods","Metal goods","Bricks, pottery and glass","Other manufacturing","Gas and water"],
+        "Construction":["Construction"],
+        "Services":["Transport","Distribution","Domestic service","Other service","Public, administration and defence","Housing services"]
+    }
+    grouped_output={g:sum(gross_output.get(name,0.0) for name in members) for g,members in groups.items()}
+    grouped_va={g:sum(va.get(name,0.0) for name in members) for g,members in groups.items()}
+    coeff4=[]
+    for supplier_group,suppliers in groups.items():
+        for destination_group,destinations in groups.items():
+            flow=sum(flows.get((supplier,destination),0.0) for supplier in suppliers for destination in destinations)
+            denominator=grouped_output[destination_group]
+            coeff4.append({"year":1841,"source_sector":supplier_group,"destination_sector":destination_group,
+                "intermediate_input_million_gbp":flow,"destination_gross_output_million_gbp":denominator,
+                "technical_coefficient":flow/denominator if denominator>0 else None,
+                "value_added_share":grouped_va[destination_group]/denominator if denominator>0 else None,
+                "source_id":"horrell_humphries_weale_io_1841"})
+    return coeff,coeff4
+
 def main():
     out=[]
     build_broadberry(out);build_feinstein(out);build_capital(out);build_sefton(out);build_bluebook(out);build_population_ons(out);build_ons_current_price_sector_gva(out)
     io,accounts=build_horrell_io()
+    io_coeff,io_coeff4=build_io_coefficients(io,accounts)
     for account in accounts:
         var=account["variable"]
         label=f"{var.replace('_',' ').title()}, {account['industry']}"
@@ -202,7 +242,9 @@ def main():
         w=csv.DictWriter(f,fieldnames=OUT_FIELDS);w.writeheader();w.writerows(out)
     for name,rows,fields in [
       ("input_output_1841.csv",io,["year","source_industry","destination_industry","value","unit","source_id","status"]),
-      ("industry_accounts_1841.csv",accounts,["year","industry","variable","value","unit","source_id","status"])]:
+      ("industry_accounts_1841.csv",accounts,["year","industry","variable","value","unit","source_id","status"]),
+      ("input_output_coefficients_1841.csv",io_coeff,["year","source_industry","destination_industry","intermediate_input_million_gbp","destination_gross_output_million_gbp","technical_coefficient","value_added_share","source_id"]),
+      ("input_output_coefficients_1841_4sector.csv",io_coeff4,["year","source_sector","destination_sector","intermediate_input_million_gbp","destination_gross_output_million_gbp","technical_coefficient","value_added_share","source_id"])]:
         with (DATA/name).open("w",encoding="utf-8-sig",newline="") as f:
             w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
     base=DATA/"observations_long.csv"
@@ -214,7 +256,7 @@ def main():
         with (DATA/"ons_series.csv").open(encoding="utf-8-sig",newline="") as in_f:
             for row in csv.DictReader(in_f):writer.writerow(row)
         writer.writerows(out)
-    summary={"reconstructed_rows":len(out),"input_output_cells":len(io),"industry_account_rows":len(accounts),"combined_rows":len(out)+sum(1 for _ in csv.DictReader(base.open(encoding="utf-8-sig",newline="")))+sum(1 for _ in csv.DictReader((DATA/"ons_series.csv").open(encoding="utf-8-sig",newline=""))),"sources":{"broadberry":sum(x["source_id"]=="broadberry" for x in out),"feinstein":sum(x["source_id"]=="feinstein" for x in out),"capital":sum(x["source_id"]=="capital" for x in out),"sefton":sum(x["source_id"]=="sefton" for x in out),"ons_bluebook":sum(x["source_id"]=="ons_bluebook" for x in out),"ons_population":sum(x["source_id"]=="ons_population" for x in out),"ons_bluebook_current_price":sum(x["source_id"]=="ons_bluebook_current_price" for x in out),"horrell":sum(x["source_id"]=="horrell" for x in out)}}
+    summary={"reconstructed_rows":len(out),"input_output_cells":len(io),"industry_account_rows":len(accounts),"input_output_coefficient_cells":len(io_coeff),"four_sector_io_cells":len(io_coeff4),"combined_rows":len(out)+sum(1 for _ in csv.DictReader(base.open(encoding="utf-8-sig",newline="")))+sum(1 for _ in csv.DictReader((DATA/"ons_series.csv").open(encoding="utf-8-sig",newline=""))),"sources":{"broadberry":sum(x["source_id"]=="broadberry" for x in out),"feinstein":sum(x["source_id"]=="feinstein" for x in out),"capital":sum(x["source_id"]=="capital" for x in out),"sefton":sum(x["source_id"]=="sefton" for x in out),"ons_bluebook":sum(x["source_id"]=="ons_bluebook" for x in out),"ons_population":sum(x["source_id"]=="ons_population" for x in out),"ons_bluebook_current_price":sum(x["source_id"]=="ons_bluebook_current_price" for x in out),"horrell":sum(x["source_id"]=="horrell" for x in out)}}
     (DATA/"reconstruction_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Historical workbook mappings:",json.dumps(summary,ensure_ascii=False))
     if summary["sources"]["broadberry"]<1000 or summary["sources"]["feinstein"]<100 or summary["sources"]["capital"]<100 or summary["sources"]["sefton"]<100 or summary["sources"]["ons_population"]<100:

@@ -71,9 +71,16 @@ jobs:
             echo "No source revisions or estimate changes to commit."
           else
             git commit -m "chore(model): rebuild long-run outputs [auto-model-build]"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push raced with another main update (attempt \${attempt}/5); retrying."
+              sleep 2
+            done
+            exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:

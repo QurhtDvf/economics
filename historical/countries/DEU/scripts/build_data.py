@@ -10,6 +10,8 @@ from __future__ import annotations
 import csv, hashlib, json, math, shutil, urllib.error, urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
+from html.parser import HTMLParser
+import re
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +114,7 @@ def interp(anchors,y):
  f=(y-y0)/(y1-y0)
  return math.exp(math.log(v0)+f*(math.log(v1)-math.log(v0))),"log_linear_interpolation"
 def fmt(v):return "" if v is None else f"{v:.10g}"
-class TableHTMLParser(__import__("html.parser").HTMLParser):
+class TableHTMLParser(HTMLParser):
  def __init__(self):
   super().__init__(); self.tables=[]; self.table=None; self.row=None; self.cell=None
  def handle_starttag(self,tag,attrs):
@@ -139,7 +141,7 @@ def fetch_text(url):
   return response.read().decode("utf-8","replace")
 
 def parse_euro_number(value):
- value=value.replace("\\u00a0"," ").replace(" ","").replace(",","")
+ value=value.replace("\u00a0"," ").replace(" ","").replace(",","")
  if value in ("","-","–","—","X"):return None
  try:return float(value)
  except ValueError:return None
@@ -150,7 +152,7 @@ def parse_year_value_table(url):
  for table in parser.tables:
   for row in table:
    if len(row)<2:continue
-   m=__import__("re").fullmatch(r"\\s*(19\\d{2}|20\\d{2})\\s*",row[0])
+   m=re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*",row[0])
    if not m:continue
    value=parse_euro_number(row[1])
    if value is not None:out[int(m.group(1))]=value
@@ -163,12 +165,12 @@ def parse_year_columns_table(url):
  for table in parser.tables:
   year_row=None
   for row in table:
-   years={i:int(v) for i,v in enumerate(row) if __import__("re").fullmatch(r"20\\d{2}",v.strip())}
+   years={i:int(v) for i,v in enumerate(row) if re.fullmatch(r"20\d{2}",v.strip())}
    if len(years)>=5:year_row=years;break
   if not year_row:continue
   for row in table:
    if not row:continue
-   label=row[0].strip().lower()
+   label=re.sub(r"\\d+$","",row[0].strip().lower())
    if label not in ("population","economically active population","unemployed person","employed persons","employees","self-employed"):continue
    for i,year in year_row.items():
     if i<len(row):
@@ -224,8 +226,7 @@ def main():
  pwt_fields=[c for c in PWT_COLUMNS if c in pwt_headers]
  if not pwt:raise RuntimeError("PWT 11.0 contains no DEU rows")
  write_csv(DATA/"historical"/"pwt110_germany.csv",pwt_fields,pwt)
- write_csv(DATA/"historical"/"destatis_annual_indicators.csv",
-  DATA/"historical"/"destatis_long_run_annual.csv",list(OFFICIAL[0]),OFFICIAL)
+ write_csv(DATA/"historical"/"destatis_annual_indicators.csv",list(OFFICIAL[0]),OFFICIAL)
  with (DATA/"historical"/"destatis_source_metadata.json").open("w",encoding="utf-8") as f:json.dump(OFFICIAL_META,f,ensure_ascii=False,indent=2)
  ga=sorted((int(float(r["year"])),number(r.get("gdppc"))) for r in mpd if number(r.get("gdppc")) is not None)
  pa=sorted((int(float(r["year"])),number(r.get("pop"))) for r in mpd if number(r.get("pop")) is not None)

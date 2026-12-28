@@ -123,7 +123,7 @@ def run(horizon=20):
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
-        "forecast_base_year":forecast_base_year,"forecast":forecast_rows,
+        "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(popbase["groups"].values()),"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
             "population_growth_pct":-.4,

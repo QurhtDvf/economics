@@ -8,6 +8,8 @@ on:
       - 'uk/scripts/build_reconstructed_series.py'
       - 'uk/scripts/calibrate_historical_model.py'
       - 'uk/models/dsge/calibration.py'
+      - 'uk/models/dsge/core.py'
+      - 'uk/data/parameters/calibration.json'
       - 'uk/scenarios/run.py'
       - 'uk/scripts/run_model.py'
       - 'uk/requirements.txt'

@@ -29,7 +29,9 @@ python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
 python scripts/build_reconstructed_series.py
+python scripts/calibrate_historical_model.py
 python scripts/build_historical_model_panel.py
+python scripts/run_model.py --scenario baseline --years 40 --calibration historical
 python -m unittest discover -s tests -v
 ```
 
@@ -41,6 +43,9 @@ Outputs:
 - `research_tables/`: cell-preserving CSV extraction by worksheet
 - `reconstructed_observations.csv`: explicitly mapped Broadberry, Feinstein, Sefton-Weale, legacy ONS Blue Book and ONS population series
 - `historical_observations_long.csv`: merged ledger retaining source-level provenance
+- `historical_calibration.json`: auditable parameter estimates from income, capital, labour and population data
+- `tfp_residual_history.csv`: annual long-run productivity residual estimates
+- `data/derived/baseline_historical_calibrated.json`: 40-year DSGE path using historical-data calibration
 - `input_output_1841.csv` and `industry_accounts_1841.csv`: 1841 inter-industry matrix and industry accounts
 - `historical_model_panel.csv` and `.json`: source-separated candidate model-input panel
 - `research_table_inventory.json`: worksheet names, dimensions and extraction status

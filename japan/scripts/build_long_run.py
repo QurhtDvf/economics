@@ -73,6 +73,32 @@ def growth_accounting(rows):
             "capital_share":alpha,"labour_share":beta,"land_share":gamma})
     return out
 
+def growth_accounting_appendix1(rows):
+    """Annual macro growth accounting from Appendix Table 1 (1934-36 price basis)."""
+    out = []
+    for a, b in zip(rows[:-1], rows[1:]):
+        if int(b["year"]) != int(a["year"]) + 1:
+            continue
+        keys = ("real_gdp_chain_million_yen_1934_36", "capital_stock_million_yen_1934_36",
+                "employed_thousand", "arable_land_thousand_ha", "tfp_index")
+        values = {k: (fnum(a.get(k)), fnum(b.get(k))) for k in keys}
+        if any(x is None or y is None or x <= 0 or y <= 0 for x, y in values.values()):
+            continue
+        alpha = (fnum(a["capital_share"]) + fnum(b["capital_share"])) / 2
+        beta = (fnum(a["labour_share"]) + fnum(b["labour_share"])) / 2
+        gamma = (fnum(a["land_share"]) + fnum(b["land_share"])) / 2
+        growth = math.log(values[keys[0]][1] / values[keys[0]][0]) * 100
+        capital = math.log(values[keys[1]][1] / values[keys[1]][0]) * 100
+        labour = math.log(values[keys[2]][1] / values[keys[2]][0]) * 100
+        land = math.log(values[keys[3]][1] / values[keys[3]][0]) * 100
+        tfp = math.log(values[keys[4]][1] / values[keys[4]][0]) * 100
+        out.append({"year": int(b["year"]), "gdp_growth_log_pct": growth,
+            "capital_contribution_pp": alpha * capital, "labour_contribution_pp": beta * labour,
+            "land_contribution_pp": gamma * land, "published_tfp_growth_pct": tfp,
+            "accounting_gap_pp": growth - alpha * capital - beta * labour - gamma * land - tfp,
+            "capital_share": alpha, "labour_share": beta, "land_share": gamma})
+    return out
+
 def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
              fertility_multiplier=None, net_migration_million=None,
@@ -176,6 +202,8 @@ def run(horizon=20):
             "real_gdp_million_1990_intl_usd":linked_gdp,
             "data_class":"wdi_growth_linked",
             "source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
+    appendix1=read_csv(DATA/"factor_panel_1885_1940.csv")
+    appendix1_diagnostics=growth_accounting_appendix1(appendix1)
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)
     jip=read_csv(DATA/"factor_panel_jip.csv")
@@ -217,7 +245,7 @@ def run(horizon=20):
         "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
-        "history":history,"factor_period":[1937,1970],
+        "history":history,"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
         "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "jip2015_factor_period":[int(jip2015_indices[0]["year"]),int(jip2015_indices[-1]["year"])],"jip2015_factor_indices":jip2015_index_rows,"jip2015_factor_index_rows":len(jip2015_index_rows),"jip2015_growth_accounting_periods":jip2015_period_rows,"jip2015_growth_accounting_period_rows":len(jip2015_period_rows),
@@ -241,6 +269,10 @@ def write_outputs(result):
     with (OUT/"long_run_annual.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(result["history"][0].keys()))
         w.writeheader(); w.writerows(result["history"])
+    with (OUT/"growth_accounting_1885_1940.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["appendix1_factor_diagnostics"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     with (OUT/"growth_accounting_1937_1970.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["factor_diagnostics"]
         if rows:

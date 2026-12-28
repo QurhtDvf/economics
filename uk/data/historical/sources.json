@@ -58,6 +58,33 @@
       "territory": "United Kingdom; 1920 dual-definition bridge must be retained",
       "status": "reconstructed",
       "publisher": "James Sefton and Martin Weale; ESCoE"
+    },
+    {
+      "id": "ons_population_1838_2025",
+      "title": "UK Population Estimates 1838 to 2025",
+      "url": "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fpopulationandmigration%2Fpopulationestimates%2Fdatasets%2Fpopulationestimatesforukenglandandwalesscotlandandnorthernireland%2Fukpopulationestimates1838to2025%2Fukpopulationestimates18382025.xlsx",
+      "format": "xlsx",
+      "territory": "UK; workbook tables may provide constituent-country detail",
+      "status": "observed",
+      "publisher": "Office for National Statistics"
+    },
+    {
+      "id": "horrell_humphries_weale_io_1841",
+      "title": "1841 Input-output table - Horrell, Humphries and Weale",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/19131605/1841-Input-output-table-Horrell-Humphries-and-Weale.xlsx",
+      "format": "xlsx",
+      "territory": "United Kingdom historical economy; source-specific scope",
+      "status": "reconstructed",
+      "publisher": "Sara Horrell, Jane Humphries and Martin Weale; ESCoE"
+    },
+    {
+      "id": "ons_pre_esa95_bluebook_1948_1997",
+      "title": "Fifty Years of UK National Accounts - Blue Book data 1948 to 1997",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/16202313/Anne-Harrison-BB97.xlsx",
+      "format": "xlsx",
+      "territory": "United Kingdom; pre-ESA95 national accounts",
+      "status": "observed_reconstructed",
+      "publisher": "Anne Harrison / ONS; hosted by ESCoE"
     }
   ],
   "ons_series": [

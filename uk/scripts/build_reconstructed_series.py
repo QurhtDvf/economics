@@ -18,6 +18,7 @@ SOURCES={
  "sefton":"https://www.escoe.ac.uk/research/historical-data/national-accounts-2/",
  "ons_population":"https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland",
  "ons_bluebook":"https://www.escoe.ac.uk/research/historical-data/national-accounts-2/",
+ "ons_bluebook_current_price":"https://www.ons.gov.uk/economy/grossdomesticproductgdp",
  "horrell":"https://www.escoe.ac.uk/research/historical-data/industry-and-the-supply-side/"
 }
 def read_sheet(rel):
@@ -36,7 +37,7 @@ def year_value(value):
 def add(out,period,year,freq,vid,label,value,unit,territory,status,source,price="",method="Explicit workbook table/column mapping; original source values preserved."):
     v=number(value)
     if v is None:return
-    out.append({"period":str(period),"year":int(year),"frequency":freq,"variable_id":vid,"variable":label,"value":v,"unit":unit,"territory":territory,"price_basis":price,"status":status,"source_id":source,"source_url":SOURCES[source.split("_")[0]] if source.split("_")[0] in SOURCES else SOURCES.get(source,""),"method":method})
+    out.append({"period":str(period),"year":int(year),"frequency":freq,"variable_id":vid,"variable":label,"value":v,"unit":unit,"territory":territory,"price_basis":price,"status":status,"source_id":source,"source_url":SOURCES.get(source,SOURCES.get(source.split("_")[0],"")),"method":method})
 
 def build_broadberry(out):
     src="broadberry_1270_1870"
@@ -146,6 +147,23 @@ def build_population_ons(out):
                 if value is None:continue
                 add(out,f"Mid-{y}",y,"annual",f"ons_population_{territory.lower().replace(' ','_')}_{age_group}",f"Population by age {age}, sex {sex}",value*scale,"persons",territory,"observed","ons_population","mid-year population estimate",f"ONS Table {file.split('_')[1].split('.')[0]}; age group {age}; sex {sex}; original table units scaled to persons.")
 
+
+def build_ons_current_price_sector_gva(out):
+    path=DATA/"raw"/"ons_bluebook_current_price_sector_gva_1990_2025.csv"
+    method=("ONS UK National Accounts, Blue Book 2026 annual current-price GVA time-series tables; "
+            "directly transcribed from the official ONS series tables. Aggregate ABML validation values "
+            "are from the 22 December 2026 Quarterly National Accounts.")
+    with path.open(encoding="utf-8-sig",newline="") as f:
+        for r in csv.DictReader(f):
+            y=year_value(r.get("year"))
+            if y is None:continue
+            cdid=(r.get("cdid") or "").lower()
+            vid=f"ons_gva_current_price_{cdid}"
+            add(out,y,y,"annual",vid,r.get("variable"),r.get("value"),"£ million, current prices",
+                r.get("territory") or "United Kingdom","observed","ons_bluebook_current_price",
+                "current prices",method)
+            out[-1]["source_url"]=r.get("source_url") or out[-1]["source_url"]
+
 def build_horrell_io():
     rows=read_sheet("horrell_humphries_weale_io_1841/Sheet1.csv")
     header=next(r for r in rows if (r.get("col_1") or "").strip()=="" and (r.get("col_2") or "").strip()=="" and (r.get("col_3") or "").strip()=="Agriculture")
@@ -173,7 +191,7 @@ def build_horrell_io():
 
 def main():
     out=[]
-    build_broadberry(out);build_feinstein(out);build_capital(out);build_sefton(out);build_bluebook(out);build_population_ons(out)
+    build_broadberry(out);build_feinstein(out);build_capital(out);build_sefton(out);build_bluebook(out);build_population_ons(out);build_ons_current_price_sector_gva(out)
     io,accounts=build_horrell_io()
     for account in accounts:
         var=account["variable"]
@@ -196,7 +214,7 @@ def main():
         with (DATA/"ons_series.csv").open(encoding="utf-8-sig",newline="") as in_f:
             for row in csv.DictReader(in_f):writer.writerow(row)
         writer.writerows(out)
-    summary={"reconstructed_rows":len(out),"input_output_cells":len(io),"industry_account_rows":len(accounts),"combined_rows":len(out)+sum(1 for _ in csv.DictReader(base.open(encoding="utf-8-sig",newline="")))+sum(1 for _ in csv.DictReader((DATA/"ons_series.csv").open(encoding="utf-8-sig",newline=""))),"sources":{"broadberry":sum(x["source_id"]=="broadberry" for x in out),"feinstein":sum(x["source_id"]=="feinstein" for x in out),"capital":sum(x["source_id"]=="capital" for x in out),"sefton":sum(x["source_id"]=="sefton" for x in out),"ons_bluebook":sum(x["source_id"]=="ons_bluebook" for x in out),"ons_population":sum(x["source_id"]=="ons_population" for x in out),"horrell":sum(x["source_id"]=="horrell" for x in out)}}
+    summary={"reconstructed_rows":len(out),"input_output_cells":len(io),"industry_account_rows":len(accounts),"combined_rows":len(out)+sum(1 for _ in csv.DictReader(base.open(encoding="utf-8-sig",newline="")))+sum(1 for _ in csv.DictReader((DATA/"ons_series.csv").open(encoding="utf-8-sig",newline=""))),"sources":{"broadberry":sum(x["source_id"]=="broadberry" for x in out),"feinstein":sum(x["source_id"]=="feinstein" for x in out),"capital":sum(x["source_id"]=="capital" for x in out),"sefton":sum(x["source_id"]=="sefton" for x in out),"ons_bluebook":sum(x["source_id"]=="ons_bluebook" for x in out),"ons_population":sum(x["source_id"]=="ons_population" for x in out),"ons_bluebook_current_price":sum(x["source_id"]=="ons_bluebook_current_price" for x in out),"horrell":sum(x["source_id"]=="horrell" for x in out)}}
     (DATA/"reconstruction_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Historical workbook mappings:",json.dumps(summary,ensure_ascii=False))
     if summary["sources"]["broadberry"]<1000 or summary["sources"]["feinstein"]<100 or summary["sources"]["capital"]<100 or summary["sources"]["sefton"]<100 or summary["sources"]["ons_population"]<100:

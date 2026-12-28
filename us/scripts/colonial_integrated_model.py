@@ -88,8 +88,8 @@ def main():
  # Legal-status evidence and race-only population weights are kept separate.
  legal_status_anchors={}
  for r in evidence_rows:
-  if r["geography"]=="colony" and r["count_type"]=="enslaved_population" and r["enslaved_persons_estimate"]!="":
-   legal_status_anchors.setdefault(r["colony"],[]).append((int(r["year"]),int(r["enslaved_persons_estimate"]),r["estimate_type"],r["source_id"]))
+  if r["geography"]=="colony" and r["count_type"]=="enslaved_population" and r["count_estimate_persons"]!="":
+   legal_status_anchors.setdefault(r["colony"],[]).append((int(r["year"]),int(r["count_estimate_persons"]),r["estimate_type"],r["source_id"]))
  black_points_by_colony={}
  for colony in colony_pop_points:
   black_points_by_colony[colony]=sorted((int(r["year"]),int(r["black_population_persons"])) for r in race_rows if r["colony"]==colony and r["black_population_persons"].strip() and int(r["black_population_persons"])>0)

@@ -101,6 +101,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         r = next(x for x in self.colony_status if x["colony"] == "Maryland"
                  and x["year"] == "1704" and x["scenario"] == "base")
         self.assertEqual(int(r["enslaved_population_persons_model"]), 5659)
+        self.assertEqual(int(r["population_persons"]), 36128)
         self.assertEqual(r["status_data_class"], "published_secondary_colony_estimate")
 
     def test_1774_gdp_is_exactly_calibrated_to_stated_benchmark(self):

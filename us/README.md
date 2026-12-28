@@ -23,6 +23,8 @@
 
 ## 植民地期の実質GDP再構成
 
+- `colonial_age_sex_observations.csv`：HSUS Series Z 24–132からNew York、Rhode Island、Vermontの実際に掲載された年齢・性別・人種別セルを転記。年齢区分は原表の「under 16」「children」「adults」「10 years and over」等を維持し、共通年齢区分へ無理に変換しない。
+- `colonial_occupation_mix_1774.csv`：Lindert–Williamsonの1774年自由世帯主の職業構成を地域別に収録。農業経営者、専門職・商業・手工業、職業不詳だが資産あり、日雇い労働者・資産なしの4区分。全人口や総労働力の構成比ではない。
 - `colonial_gdp_reconstruction.csv`：HSUS Cambridge Edition Chapter Eg, Tables Eg217–222の公表ベンチマークに基づく実質GDP再構成。1774年頃の実質GDP per capita約1,430ドル（2003年価格）を起点に、公表された年率0.6%の複利率で1650〜1770年へ遡及し、HSUS Series Z 1–19から復元した10年刻み人口を乗じる。これは史料に基づくベンチマーク遡及推計であり、各年の独立したGDP観測値ではない。植民地経済にも景気循環があったため、0.6%は長期トレンドであって各期間の成長率を表さない。
 - `scripts/build_historical_evidence.py` がGDP系列を生成し、通常の `scripts/build_data.py` からも呼び出す。
 - `colonial_source_coverage.csv`：人種別人口・年齢性別人口・自由／奴隷身分・職業資料の所在と収録範囲を整理。Cambridge HSUS Table Eg1–59は植民地別のWhite / Black / Totalを持つが、画像表のため、検証済み転記が完了するまでは値をモデル入力に流し込まない。Black人口は自由黒人を含み得るため奴隷人口と同一視しない。

@@ -99,6 +99,53 @@ def growth_accounting_appendix1(rows):
             "capital_share": alpha, "labour_share": beta, "land_share": gamma})
     return out
 
+def quarterly_sna_bridge(history):
+    """Link quarterly SNA growth to the 2025 annual historical index anchor.
+
+    Quarterly QoQ seasonally-adjusted growth rates determine the path. The
+    average of 2025 quarterly levels is normalized to the 2025 annual level.
+    Levels are therefore growth-linked index equivalents, not SNA chain-volume
+    levels converted into 1990 international dollars.
+    """
+    source = read_csv(ROOT / "data" / "processed" / "gdp_growth.csv")
+    if not source:
+        raise RuntimeError("Quarterly SNA growth series is empty")
+    annual = next((r for r in history if int(r["year"]) == 2025), None)
+    if annual is None:
+        raise RuntimeError("Quarterly SNA bridge requires a 2025 annual anchor")
+    relative = 1.0
+    staged = []
+    previous = None
+    for row in source:
+        quarter = row["quarter"]
+        year = int(quarter[:4])
+        q = int(quarter[-1])
+        if previous is not None:
+            py, pq = previous
+            expected = (py + 1, 1) if pq == 4 else (py, pq + 1)
+            if (year, q) != expected:
+                raise RuntimeError(f"Quarterly SNA growth series has a gap before {quarter}")
+        growth = fnum(row["gdp_qoq_sa_percent"])
+        if growth is None or growth <= -100:
+            raise RuntimeError(f"Invalid quarterly GDP growth in {quarter}")
+        relative *= 1 + growth / 100
+        staged.append({"quarter": quarter, "year": year, "quarter_number": q,
+            "qoq_growth_pct": growth, "relative_level": relative})
+        previous = (year, q)
+    anchor_quarters = [r for r in staged if r["year"] == 2025]
+    if len(anchor_quarters) != 4 or {r["quarter_number"] for r in anchor_quarters} != {1,2,3,4}:
+        raise RuntimeError("Quarterly SNA bridge must contain all four quarters of 2025")
+    anchor_level = float(annual["real_gdp_million_1990_intl_usd"])
+    scale = anchor_level / (sum(r["relative_level"] for r in anchor_quarters) / 4)
+    result = []
+    for row in staged:
+        result.append({"quarter": row["quarter"], "year": row["year"],
+            "quarter_number": row["quarter_number"], "qoq_growth_pct": row["qoq_growth_pct"],
+            "real_gdp_index_million_1990_intl_usd_equivalent": row["relative_level"] * scale,
+            "data_class": "sna_quarterly_growth_linked",
+            "source_id": "cabinet_office_sna_qoq_sa_growth"})
+    return result
+
 def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
              fertility_multiplier=None, net_migration_million=None,
@@ -276,13 +323,13 @@ def run(horizon=20):
     jip2015_period_rows=[]
     for r in jip2015_periods:
         jip2015_period_rows.append({"period":r["period"],**{k:fnum(v) for k,v in r.items() if k not in ("period","source_id","quality_flag")}})
-    forecast_base_year=max(2026,history[-1]["year"])
+    quarterly=quarterly_sna_bridge(history)\n    forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
         "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation through 1970; 1971-2010 annual WDI growth rates distributed within each historical benchmark interval while preserving both endpoint GDP and population benchmarks; post-2010 levels linked directly by WDI real GDP growth.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
-        "history":history,"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],
+        "history":history,"quarterly_sna_bridge":quarterly,"quarterly_sna_bridge_period":[quarterly[0]["quarter"],quarterly[-1]["quarter"]],"quarterly_sna_bridge_rows":len(quarterly),"quarterly_sna_anchor_year":2025,"quarterly_sna_anchor_annual_gdp_million_1990_intl_usd":next(r["real_gdp_million_1990_intl_usd"] for r in history if r["year"]==2025),"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
         "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "jip2015_factor_period":[int(jip2015_indices[0]["year"]),int(jip2015_indices[-1]["year"])],"jip2015_factor_indices":jip2015_index_rows,"jip2015_factor_index_rows":len(jip2015_index_rows),"jip2015_growth_accounting_periods":jip2015_period_rows,"jip2015_growth_accounting_period_rows":len(jip2015_period_rows),
@@ -306,7 +353,7 @@ def write_outputs(result):
     with (OUT/"long_run_annual.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(result["history"][0].keys()))
         w.writeheader(); w.writerows(result["history"])
-    with (OUT/"growth_accounting_1885_1940.csv").open("w",encoding="utf-8",newline="") as f:
+    with (OUT/"quarterly_sna_bridge.csv").open("w",encoding="utf-8",newline="") as f:\n        rows=result["quarterly_sna_bridge"]\n        if rows:\n            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)\n    with (OUT/"growth_accounting_1885_1940.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["appendix1_factor_diagnostics"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

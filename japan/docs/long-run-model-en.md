@@ -1,15 +1,47 @@
-# Japan Long-Run Economic Model: Historical Extension
+# Japan Long-Run Economic Model: Historical GDP, Growth Accounting and Conditional Forecasts
 
-The existing quarterly GDP/cycle model is retained and complemented by an annual supply-side model linking population, labour, capital and productivity.
+## 1. Historical GDP reconstruction
 
-Population benchmarks reach back to 1721: selected Edo-period estimates, annual 1847–1870 estimates reproduced by IPSS from Yuzo Morita, and official historical population estimates from 1872 onward. Definitions, territory and statistical systems differ; source classes are preserved.
+The historical GDP path covers 1721–2010 and uses the 17 benchmark observations in Table 1 of Saito and Settsu (2024). GDP per capita is measured in 1990 international dollars and population in millions. Aggregate real GDP in million 1990 international dollars is calculated as GDP per capita multiplied by population. Benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
 
-GDP, employment, capital and TFP are targeted from 1874 using Hitotsubashi University's Long-Term Economic Statistics and historical growth-accounting research by Fukao, Makino and Settsu. Early years do not contain every variable. Missing observations remain missing and are never treated as zero or as modern SNA-quality observations.
+GDP per capita and population are separately log-linearly interpolated between adjacent benchmarks. The resulting 290 annual rows contain 17 published benchmark years and 273 interpolated years. Interpolated values are not observed annual GDP. The output's `data_class` field distinguishes `benchmark` from `log_interpolated`.
 
-The production function is (Y_t=A_tK_t^{\alpha_t}L_t^{1-\alpha_t}), with growth accounting (\Delta\ln Y=\Delta\ln A+\alpha\Delta\ln K+(1-\alpha)\Delta\ln L). Capital evolves by the perpetual-inventory method (K_t=(1-\delta_t)K_{t-1}+I_t). Population is converted to labour input through age/sex-specific participation, employment and hours, not used directly as labour. Land and sectoral reallocation should be included for agricultural historical periods where data permit.
+## 2. Factor inputs and growth accounting, 1937–1970
 
-The normalized factor panel records source, units, price base, geography, vintage and evidence class. Observations, benchmark estimates, interpolations, backcasts and model estimates are distinguished. Historical fixed-price series must not be blindly spliced to modern chain-volume GDP.
+Annual observations for 1937–1970 are transcribed from Appendix Table 2 of Fukao, Makino and Settsu (2019): chain-linked real GDP (1970 prices), population, working-age population (missing for selected years), gainfully occupied persons, capital stock (1970 prices), arable land, labour/capital/land income shares and TFP indices. Missing working-age observations remain missing.
 
-Scheduled automation should archive new source files, validate schemas and ranges, update the normalized panel, re-estimate and extend forecasts. A failed download, schema change, missing-data spike or major revision must stop the workflow instead of overwriting results.
+Annual contributions are recalculated from adjacent-year log changes and average factor shares. GDP growth is compared with capital-share-weighted capital growth, labour-share-weighted employment growth, land-share-weighted arable-land growth and published TFP growth. The accounting residual is retained rather than forced to zero; it includes aggregation, sectoral reallocation, definitional and measurement differences.
 
-This initial extension adds historical population benchmarks, source metadata, a normalized annual factor panel and a supply-side estimation engine. Full automatic LTES/JIP workbook adapters remain gated until each workbook's sheet and column definitions are verified.
+Appendix Table 1 of the same paper covers 1874–1940 and provides important early observations, but its full 37-column, 67-year table has not yet been completely transcribed into machine-readable form. The model does not claim full factor coverage for 1874–1940.
+
+## 3. Production function and forecast
+
+The supply-side model uses a Cobb–Douglas production function:
+
+[
+Y_t=A_tK_t^{\alpha}L_t^{1-\alpha}
+]
+
+Capital follows the perpetual-inventory equation:
+
+[
+K_t=(1-\delta)K_{t-1}+I_t
+]
+
+Growth accounting is:
+
+[
+\Delta\ln Y_t=\Delta\ln A_t+\alpha\Delta\ln K_t+(1-\alpha)\Delta\ln L_t
+]
+
+The conditional forecast uses 2026 as its base year and normalizes GDP, capital, TFP and labour-input indices to 100. Population growth is kept separate from the participation/hours adjustment to labour-input growth. Users can vary investment growth, depreciation, capital share, TFP growth, population growth and participation/hours adjustment. Initial investment is not observed and is provisionally set to initial capital index multiplied by depreciation. The resulting path is a conditional scenario, not an official forecast.
+
+## 4. Price bases, geography and statistical breaks
+
+The 1721–2010 benchmark GDP series is expressed in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen. Historical sources also differ in territorial coverage, population reference dates, treatment of Okinawa, employment definitions and GDP concepts across prewar and postwar periods. These panels are retained separately; no direct level splice is performed. They are also not directly spliced to modern SNA chain-volume GDP.
+
+## 5. Automation and outputs
+
+`scripts/build_long_run.py` reconstructs annual GDP from benchmarks, calculates the 1937–1970 growth-accounting diagnostics and generates a conditional path from 2026. Outputs are `data/estimated/long_run_model.json`, `long_run_annual.csv` and `growth_accounting_1937_1970.csv`. GitHub Actions validates data, runs unit tests, rebuilds the estimates and checks JavaScript syntax.
+
+The scheduled workflow currently recalculates committed data; it does not automatically download and vintage-track LTES, JIP or SNA source files. Source adapters will be added only after workbook columns, price bases and publication vintages are verified.

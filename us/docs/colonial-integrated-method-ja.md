@@ -110,3 +110,5 @@ VirginiaではNorfolk Countyの1766年Joseph Hutchings作成のEast Division一�
 
 ### 史料系列の追加：商品輸出量
 HSUS Series Z 481–485の米輸出量（1698～1774年の掲載年）、South Carolina・Georgiaの藍輸出量（1747～1767年）、Virginiaのタバコ輸出量（掲載年のみ）を `colonial_commodity_export_observations.csv` に収録した。これらは農業生産の外部検証系列であり、輸出数量をそのまま生産量や付加価値に読み替えない。米はCarolinas・Georgiaの港湾集計であり、North Carolina産がSouth Carolina経由で含まれる可能性がある。年末日・単位換算・再輸出の問題があるため、植民地別生産への配分には追加調整が必要である。
+
+交易サービスの検証用として、HSUS Series Z 286–290から1768～1772年の地域別輸出入・海運収入・その他無形収入を `colonial_regional_trade_benchmarks.csv` に収録した。単位は当時の名目千ポンドであり、地域内・地域間の沿岸取引を含むため純輸出ではない。海運収入等は交易サービス部門の外部検証に使い、為替・価格基準を統一するまでは2003年ドルGDPへ直接加算しない。植民地別ではなく地域別の観測であるため、植民地へ恣意的に按分しない。

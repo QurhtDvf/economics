@@ -121,6 +121,13 @@ def main():
     if hours_per_worker is None and employment_anchor and total_hours.get(base_year):
         hours_per_worker=total_hours[base_year]/employment_anchor*1000
     employment_rate=annual_series(rows,"ons_lf24","employment_rate_16_64").get(base_year)
+    total_hours_growth=growth_rates(total_hours,1990,2025)
+    if total_hours_growth and pop_growth:
+        labour_growth_log=mean_or_none(total_hours_growth.values())-mean_or_none(pop_growth.values())
+    elif employment_growth and pop_growth:
+        labour_growth_log=mean_or_none(employment_growth.values())-mean_or_none(pop_growth.values())
+    else:
+        labour_growth_log=mean_or_none(employment_growth.values()) if employment_growth else None
     gross_investment_share=anchors["gfcf_to_gdp_ratio"]
     net_investment_share=(gross_investment_share-depreciation*capital_output_ratio) if gross_investment_share is not None and capital_output_ratio is not None else None
     report={
@@ -140,6 +147,8 @@ def main():
         "tfp_growth_since_1990":{"value":tfp_recent,"method":"Same residual restricted to 1990 onward."},
         "population_growth_2000_2025":{"value":mean_or_none(pop_growth.values()),"method":"Mean annual log growth in ONS mid-year UK population estimates.","observations":len(pop_growth)},
         "employment_growth_1990_2025":{"value":mean_or_none(employment_growth.values()),"method":"Mean annual log growth in ONS employment level; Bank of England employment used only if ONS series is unavailable.","observations":len(employment_growth)},
+        "total_hours_growth_1990_2025":{"value":mean_or_none(total_hours_growth.values()),"method":"Mean annual log growth in ONS total actual weekly hours worked.","observations":len(total_hours_growth)},
+        "labour_input_growth_net_of_population":{"value":labour_growth_log,"method":"Total actual weekly hours growth less population growth; this is the growth rate applied to the model's employment-to-population ratio."},
         "real_gdp_growth_1995_2025":{"value":mean_or_none(real_gdp_growth.values()),"method":"Mean annual log growth in ONS annual GDP CVM series.","observations":len(real_gdp_growth)},
         "employment_to_population_ratio_2025":{"value":employment_population_ratio,"method":"ONS employment level (thousand persons) divided by ONS UK population (persons), 2025."},
         "employment_rate_16_64_2025":{"value":employment_rate/100 if employment_rate is not None else None,"method":"ONS Labour Force Survey employment rate for ages 16-64, 2025."},
@@ -147,10 +156,10 @@ def main():
         "gross_investment_share_2025":{"value":gross_investment_share,"method":"ONS gross fixed capital formation CVM divided by real GDP CVM, 2025."},
         "net_investment_share_2025":{"value":net_investment_share,"method":"Gross investment share less estimated depreciation times observed capital-output ratio."}
       },
-      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation,"capital_output_ratio":capital_output_ratio,"net_investment_share":net_investment_share},"households":{"participation":employment_population_ratio,"hours_per_worker":hours_per_worker}},
+      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation,"capital_output_ratio":capital_output_ratio,"net_investment_share":net_investment_share},"households":{"participation":employment_population_ratio}},
       "scenario_growth_inputs":{
         "population_growth":(math.exp(mean_or_none(pop_growth.values()))-1) if pop_growth else None,
-        "labour_growth":(math.exp(mean_or_none(employment_growth.values()))-1) if employment_growth else None,
+        "labour_growth":(math.exp(labour_growth_log)-1) if labour_growth_log is not None else None,
         "tfp_growth":(math.exp(tfp_recent if tfp_recent is not None else tfp_long)-1) if (tfp_recent is not None or tfp_long is not None) else None
       },
       "source_selection":{

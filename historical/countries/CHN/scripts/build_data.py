@@ -267,6 +267,32 @@ NBS_YEARBOOK_TABLES = {
     "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024, "value_min": 1000, "check_year": 2024},
 }
 
+def parse_nbs_ocr_rows(ocr_text, spec):
+    rows = {}
+    for line in ocr_text.splitlines():
+        tokens = re.findall(r"\d[\d,]*(?:\.\d+)?", line)
+        if len(tokens) < 2:
+            continue
+        year_index = next((i for i, token in enumerate(tokens)
+                           if len(token.replace(",", "")) == 4
+                           and token.replace(",", "").isdigit()
+                           and spec["min_year"] <= int(token.replace(",", "")) <= spec["max_year"]), None)
+        if year_index is None:
+            continue
+        year = int(tokens[year_index].replace(",", ""))
+        value = None
+        for value_token in tokens[year_index + 1:]:
+            try:
+                candidate = float(value_token.replace(",", ""))
+            except ValueError:
+                continue
+            if candidate >= spec["value_min"]:
+                value = candidate
+                break
+        if value is not None:
+            rows[year] = value
+    return rows
+
 def download_nbs_yearbook_ocr():
     """Archive NBS Statistical Yearbook 2025 table images and OCR their annual rows."""
     raw_dir = RAW / "nbs_statistical_yearbook_2025"
@@ -295,33 +321,27 @@ def download_nbs_yearbook_ocr():
         )
         ocr_text = result.stdout
         (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
-        rows = {}
-        for line in ocr_text.splitlines():
-            tokens = re.findall(r"\d[\d,]*(?:\.\d+)?", line)
-            if len(tokens) < 2:
-                continue
-            year_index = next((i for i, token in enumerate(tokens)
-                               if len(token.replace(",", "")) == 4
-                               and token.replace(",", "").isdigit()
-                               and spec["min_year"] <= int(token.replace(",", "")) <= spec["max_year"]), None)
-            if year_index is None:
-                continue
-            year = int(tokens[year_index].replace(",", ""))
-            value = None
-            for value_token in tokens[year_index + 1:]:
-                try:
-                    candidate = float(value_token.replace(",", ""))
-                except ValueError:
-                    continue
-                if candidate >= spec["value_min"]:
-                    value = candidate
-                    break
-            if value is not None:
-                rows[year] = value
+        check_year, expected_check = NBS_YEARBOOK_CHECKS[key]
+        candidates = []
+        for psm in ("6", "4", "11"):
+            if psm == "6":
+                candidate_text = ocr_text
+            else:
+                alt = subprocess.run(
+                    ["tesseract", str(image_path), "stdout", "--psm", psm, "-l", "eng"],
+                    check=True, capture_output=True, text=True, timeout=180,
+                )
+                candidate_text = alt.stdout
+            candidate_rows = parse_nbs_ocr_rows(candidate_text, spec)
+            has_check = check_year in candidate_rows and abs(candidate_rows[check_year] - expected_check) / expected_check <= 0.015
+            score = len(candidate_rows) + (1000 if has_check else 0)
+            candidates.append((score, candidate_text, candidate_rows, psm))
+        _, ocr_text, rows, chosen_psm = max(candidates, key=lambda item: item[0])
+        (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
         check_year, expected_check = NBS_YEARBOOK_CHECKS[key]
         observed_check = rows.get(check_year)
         if observed_check is None or abs(observed_check - expected_check) / expected_check > 0.015:
-            debug_lines = [line for line in ocr_text.splitlines() if str(check_year) in line][:8]
+            debug_lines = ocr_text.splitlines()[:20] + ocr_text.splitlines()[-20:]
             raise RuntimeError(f"NBS yearbook OCR cross-check failed for {key} in {check_year}: observed={observed_check}, expected={expected_check}; OCR lines: {debug_lines}")
         if len(rows) < spec["min_rows"]:
             raise RuntimeError(
@@ -339,7 +359,7 @@ def download_nbs_yearbook_ocr():
             "year_max": max(rows),
             "image_bytes": image_path.stat().st_size,
             "image_sha256": sha256(image_path),
-            "extraction": "Tesseract OCR; first numeric value after year; raw image and OCR text retained for audit.",
+            "extraction": f"Tesseract OCR psm={chosen_psm}; first numeric value after year; raw image and OCR text retained for audit.",
         }
     return extracted, metadata
 

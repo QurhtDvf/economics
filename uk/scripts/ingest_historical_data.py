@@ -22,6 +22,7 @@ def download(url: str, dest: Path, attempts: int = 5) -> bytes:
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_error = None
     for attempt in range(attempts):
+        retry_delay=0
         req = urllib.request.Request(url, headers={
             "User-Agent": USER_AGENT,
             "Accept": "text/csv,application/vnd.ms-excel,application/octet-stream,*/*",
@@ -45,7 +46,7 @@ def download(url: str, dest: Path, attempts: int = 5) -> bytes:
         except (URLError, TimeoutError) as exc:
             last_error = exc
         if attempt + 1 < attempts:
-            time.sleep(max(locals().get('retry_delay',0), min(45, 5 * (2 ** attempt))))
+            time.sleep(max(retry_delay, min(45, 5 * (2 ** attempt))))
     raise RuntimeError(f"Download failed after {attempts} attempts: {url}: {last_error}")
 def read_csv_bytes(payload: bytes):
     text = payload.decode("utf-8-sig", errors="replace")

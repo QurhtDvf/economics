@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Build a provenance-preserving long-run China macroeconomic archive.
+
+Sources:
+- Maddison Project Database 2023, Full data sheet (China, CHN).
+- Penn World Table 11.0, Data sheet (China, CHN).
+- National Bureau of Statistics of China, final verification of 2025 GDP,
+  published 2026-12-28.
+
+The historical MPD and modern PWT price bases are deliberately kept in
+separate columns. MPD's sparse pre-modern estimates are log-linearly
+interpolated only between published non-missing anchors; no extrapolation
+is performed. Every generated annual row carries an explicit data class.
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import math
+import shutil
+import sys
+import urllib.error
+import urllib.request
+from datetime import UTC, datetime
+from pathlib import Path
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+RAW = DATA / "raw"
+USER_AGENT = "economics-china-historical-series/1.0"
+DATASETS = {
+    "mpd2023_web.xlsx": {
+        "url": "https://dataverse.nl/api/access/datafile/421302",
+        "sheet": "Full data",
+        "source": "Maddison Project Database 2023",
+        "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
+    },
+    "pwt110.xlsx": {
+        "url": "https://dataverse.nl/api/access/datafile/554105",
+        "sheet": "Data",
+        "source": "Penn World Table 11.0",
+        "sha1": None,
+    },
+}
+PWT_COLUMNS = [
+    "countrycode", "country", "year", "rgdpna", "rgdpo", "rgdpe",
+    "rkna", "rnna", "pop", "emp", "avh", "hc", "delta", "labsh",
+    "csh_i", "rtfpna",
+]
+NBS_2025 = {
+    "year": 2025,
+    "gdp_current_price_100m_cny": 1400573,
+    "real_gdp_growth_percent": 5.0,
+    "release_date": "2026-12-28",
+    "classification": "official_final_verification",
+    "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
+}
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def sha1(path: Path) -> str:
+    h = hashlib.sha1()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def resolve_dataverse(url: str) -> str:
+    opener = urllib.request.build_opener(NoRedirect)
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+    try:
+        with opener.open(req, timeout=90) as response:
+            return response.headers.get("Location") or url
+    except urllib.error.HTTPError as exc:
+        location = exc.headers.get("Location")
+        if location:
+            return location
+        raise
+
+def download_sources() -> dict:
+    RAW.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    for filename, spec in DATASETS.items():
+        target = RAW / filename
+        if not target.exists():
+            url = resolve_dataverse(spec["url"])
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            tmp = target.with_suffix(target.suffix + ".part")
+            with urllib.request.urlopen(req, timeout=600) as response, tmp.open("wb") as out:
+                shutil.copyfileobj(response, out)
+            if tmp.stat().st_size < 100_000:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"{filename}: download is unexpectedly small")
+            tmp.replace(target)
+        if target.read_bytes()[:2] != b"PK":
+            raise RuntimeError(f"{filename}: downloaded file is not an XLSX/ZIP workbook")
+        actual_sha1 = sha1(target)
+        if spec["sha1"] and actual_sha1.lower() != spec["sha1"].lower():
+            raise RuntimeError(f"{filename}: SHA-1 mismatch: {actual_sha1}")
+        manifest[filename] = {
+            "source": spec["source"],
+            "url": spec["url"],
+            "sheet": spec["sheet"],
+            "bytes": target.stat().st_size,
+            "sha256": sha256(target),
+            "sha1": actual_sha1,
+            "retrieved_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+    return manifest
+
+def as_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value).strip()
+
+def load_country_rows(path: Path, sheet_name: str) -> tuple[list[str], list[dict]]:
+    wb = load_workbook(path, read_only=True, data_only=True)
+    if sheet_name not in wb.sheetnames:
+        raise RuntimeError(f"{path.name}: sheet {sheet_name!r} not found; sheets={wb.sheetnames}")
+    ws = wb[sheet_name]
+    header_row = None
+    headers = []
+    for row in ws.iter_rows(min_row=1, max_row=25, values_only=True):
+        vals = [as_text(v) for v in row]
+        normalized = [v.lower().replace(" ", "").replace("_", "") for v in vals]
+        if "countrycode" in normalized and "year" in normalized:
+            header_row = normalized.index("countrycode")
+            headers = vals
+            break
+    if not headers:
+        raise RuntimeError(f"{path.name}: could not locate countrycode/year header")
+    rows = []
+    header_map = {h.strip(): i for i, h in enumerate(headers) if h.strip()}
+    cc_idx = next(i for i, h in enumerate(headers) if h.lower().replace(" ", "").replace("_", "") == "countrycode")
+    year_idx = next(i for i, h in enumerate(headers) if h.lower().replace(" ", "").replace("_", "") == "year")
+    start_row = 1
+    for n, row in enumerate(ws.iter_rows(values_only=True), start=1):
+        if n <= start_row:
+            continue
+        vals = list(row)
+        if cc_idx >= len(vals) or year_idx >= len(vals):
+            continue
+        if as_text(vals[cc_idx]).upper() != "CHN":
+            continue
+        item = {}
+        for h, i in header_map.items():
+            item[h] = as_text(vals[i]) if i < len(vals) else ""
+        if item.get("year", ""):
+            rows.append(item)
+    wb.close()
+    return headers, rows
+
+def number(value):
+    if value is None or value == "":
+        return None
+    try:
+        x = float(value)
+        return x if math.isfinite(x) else None
+    except (TypeError, ValueError):
+        return None
+
+def write_csv(path: Path, fieldnames: list[str], rows: list[dict]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+def interpolate_log(anchors: list[tuple[int, float]], year: int):
+    if not anchors:
+        return None, "missing"
+    for y, v in anchors:
+        if y == year:
+            return v, "published_estimate"
+    left = None
+    right = None
+    for point in anchors:
+        if point[0] < year:
+            left = point
+        elif point[0] > year:
+            right = point
+            break
+    if left is None or right is None:
+        return None, "outside_anchor_range"
+    y0, v0 = left
+    y1, v1 = right
+    if v0 <= 0 or v1 <= 0:
+        return None, "nonpositive_anchor"
+    fraction = (year - y0) / (y1 - y0)
+    return math.exp(math.log(v0) + fraction * (math.log(v1) - math.log(v0))), "log_linear_interpolation"
+
+def fmt(value):
+    if value is None:
+        return ""
+    return f"{value:.10g}"
+
+def main():
+    source_manifest = download_sources()
+
+    mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
+    if not mpd_all:
+        raise RuntimeError("Maddison workbook contains no CHN rows")
+    mpd_fields = ["countrycode", "country", "region", "year", "gdppc", "pop"]
+    mpd_rows = []
+    for row in mpd_all:
+        mpd_rows.append({k: row.get(k, "") for k in mpd_fields})
+    mpd_rows.sort(key=lambda r: int(float(r["year"])))
+    write_csv(DATA / "historical" / "mpd2023_china.csv", mpd_fields, mpd_rows)
+
+    pwt_headers, pwt_all = load_country_rows(RAW / "pwt110.xlsx", "Data")
+    if not pwt_all:
+        raise RuntimeError("PWT workbook contains no CHN rows")
+    available = [c for c in PWT_COLUMNS if c in pwt_headers]
+    if "year" not in available or "countrycode" not in available:
+        raise RuntimeError(f"PWT columns missing required identifiers: {pwt_headers[:20]}")
+    pwt_rows = [{k: row.get(k, "") for k in available} for row in pwt_all]
+    pwt_rows.sort(key=lambda r: int(float(r["year"])))
+    write_csv(DATA / "historical" / "pwt110_china.csv", available, pwt_rows)
+
+    gdppc_anchors = sorted(
+        (int(float(r["year"])), number(r.get("gdppc"))) for r in mpd_rows
+        if number(r.get("gdppc")) is not None
+    )
+    pop_anchors = sorted(
+        (int(float(r["year"])), number(r.get("pop"))) for r in mpd_rows
+        if number(r.get("pop")) is not None
+    )
+    pwt_by_year = {int(float(r["year"])): r for r in pwt_rows}
+    mpd_by_year = {int(float(r["year"])): r for r in mpd_rows}
+    years = range(1, max([2023, *pwt_by_year.keys(), *mpd_by_year.keys()]) + 1)
+    annual = []
+    for year in years:
+        out = {
+            "year": year,
+            "mpd_gdp_per_capita_2011_usd": "",
+            "mpd_population_thousand": "",
+            "mpd_real_gdp_million_2011_usd": "",
+            "pwt_rgdpna_million_2021_usd": "",
+            "pwt_rkna_million_2021_usd": "",
+            "pwt_pop_million": "",
+            "pwt_emp_million": "",
+            "pwt_avh_hours": "",
+            "pwt_hc_index": "",
+            "pwt_delta": "",
+            "pwt_labsh": "",
+            "pwt_csh_i": "",
+            "data_class": "no_observation",
+            "gdp_source": "",
+            "population_source": "",
+            "capital_source": "",
+        }
+        if year <= 1950:
+            pc, pc_class = interpolate_log(gdppc_anchors, year)
+            pop, pop_class = interpolate_log(pop_anchors, year)
+            if pc is not None:
+                out["mpd_gdp_per_capita_2011_usd"] = fmt(pc)
+            if pop is not None:
+                out["mpd_population_thousand"] = fmt(pop)
+            if pc is not None and pop is not None:
+                out["mpd_real_gdp_million_2011_usd"] = fmt(pc * pop / 1000.0)
+                out["data_class"] = "mpd2023_published_estimate" if pc_class == "published_estimate" and pop_class == "published_estimate" else "mpd2023_log_interpolated"
+                out["gdp_source"] = "MPD2023:gdppc*pop"
+                out["population_source"] = "MPD2023:pop"
+        if year in pwt_by_year:
+            r = pwt_by_year[year]
+            mapping = {
+                "pwt_rgdpna_million_2021_usd": "rgdpna",
+                "pwt_rkna_million_2021_usd": "rkna",
+                "pwt_pop_million": "pop",
+                "pwt_emp_million": "emp",
+                "pwt_avh_hours": "avh",
+                "pwt_hc_index": "hc",
+                "pwt_delta": "delta",
+                "pwt_labsh": "labsh",
+                "pwt_csh_i": "csh_i",
+            }
+            for dest, src in mapping.items():
+                out[dest] = r.get(src, "")
+            out["data_class"] = "pwt110_published_estimate"
+            out["gdp_source"] = "PWT11:rgdpna"
+            out["population_source"] = "PWT11:pop"
+            out["capital_source"] = "PWT11:rkna"
+            # Do not mix MPD values into the modern national-accounts panel.
+            out["mpd_gdp_per_capita_2011_usd"] = ""
+            out["mpd_population_thousand"] = ""
+            out["mpd_real_gdp_million_2011_usd"] = ""
+        annual.append(out)
+
+    annual_fields = list(annual[0].keys())
+    write_csv(DATA / "derived" / "china_long_run_annual.csv", annual_fields, annual)
+
+    nbs_fields = [
+        "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
+        "release_date", "classification", "source_id",
+    ]
+    write_csv(DATA / "historical" / "nbs_latest_gdp.csv", nbs_fields, [NBS_2025])
+
+    summary = {
+        "country": "CHN",
+        "country_name": "China",
+        "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "mpd_rows": len(mpd_rows),
+        "mpd_gdppc_values": sum(number(r.get("gdppc")) is not None for r in mpd_rows),
+        "mpd_population_values": sum(number(r.get("pop")) is not None for r in mpd_rows),
+        "pwt_rows": len(pwt_rows),
+        "pwt_year_min": min(int(float(r["year"])) for r in pwt_rows),
+        "pwt_year_max": max(int(float(r["year"])) for r in pwt_rows),
+        "annual_rows": len(annual),
+        "annual_year_min": annual[0]["year"],
+        "annual_year_max": annual[-1]["year"],
+        "capital_stock_source": "PWT 11.0 rkna, available only in the modern panel",
+        "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
+        "source_files": source_manifest,
+    }
+    (DATA / "metadata").mkdir(parents=True, exist_ok=True)
+    (DATA / "metadata" / "build_summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    output_files = [
+        DATA / "historical" / "mpd2023_china.csv",
+        DATA / "historical" / "pwt110_china.csv",
+        DATA / "historical" / "nbs_latest_gdp.csv",
+        DATA / "derived" / "china_long_run_annual.csv",
+        DATA / "metadata" / "build_summary.json",
+    ]
+    manifest = {
+        "country": "CHN",
+        "generated_at": summary["built_at"],
+        "method": "Original source workbooks retained; country extracts and annual bridge generated by build_data.py.",
+        "files": {
+            str(p.relative_to(DATA)): {
+                "bytes": p.stat().st_size,
+                "sha256": sha256(p),
+                "rows": max(0, sum(1 for _ in p.open(encoding="utf-8")) - 1) if p.suffix == ".csv" else None,
+            }
+            for p in output_files
+        },
+    }
+    (DATA / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(f"Generated {len(output_files)} outputs; annual panel {annual[0]['year']}–{annual[-1]['year']}.")
+
+if __name__ == "__main__":
+    main()

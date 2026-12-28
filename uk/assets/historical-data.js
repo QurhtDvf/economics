@@ -34,7 +34,7 @@ async function loadHistoricalData(){
   if(calibrationStatus){
    const p=calibrationData?.estimated_parameters||{};
    calibrationStatus.textContent=calibrationData
-    ? \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, TFP growth \${fmt(p.tfp_growth_since_1990?.value)}, population growth \${fmt(p.population_growth_2000_2025?.value)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
+    ? \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, K/Y \${num(p.capital_output_ratio?.value)}, net investment share \${fmt(p.net_investment_share?.value)}, participation \${fmt(p.participation?.value)}, TFP growth \${fmt(p.tfp_growth_since_1990?.value)}, population growth \${fmt(p.population_growth_2000_2025?.value)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
     : "Historical calibration and calibrated model path are awaiting the next successful data refresh.";
   }
  }catch(error){
@@ -44,5 +44,6 @@ async function loadHistoricalData(){
  }
 }
 function fmt(value){return typeof value==="number"?(value*100).toFixed(2)+"%":"not available";}
+function num(value){return typeof value==="number"?value.toFixed(2):"not available";}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 loadHistoricalData();

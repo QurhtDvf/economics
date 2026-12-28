@@ -1,13 +1,7 @@
-# Data conventions / データ管理方針
+# Data directory
 
-Keep source observations, transformed series, release vintages, estimates, and forecasts in separate locations. Do not commit personal or licensed data without confirming redistribution rights.
+- `processed/gdp_growth.csv`: Cabinet Office real GDP, seasonally adjusted, quarter-on-quarter percentage change. Current published vintage, 2015 Q1–2026 Q3, transcribed from the second preliminary time-series table published in December 2026.
+- `processed/population_base.json`: July 1, 2026 final population estimates by broad age group. Births, mortality and net migration are scenario parameters, not official forecasts.
+- `raw/`, `vintages/`, `estimated/`: reserved for downloaded source snapshots, release vintages and model outputs.
 
-Suggested layout:
-- raw/: immutable source files, with source URL and retrieval date
-- processed/: normalized quarterly/annual series and documented transformations
-- vintages/: snapshots of data available at each release date
-- estimated/: model outputs, latent states, and forecast distributions
-
-Every series should have an identifier, unit, frequency, seasonal-adjustment status, price basis (nominal/real), reference period, release date, revision status, source, and transformation notes. GDP series must distinguish chain-linked real values from nominal values and record the benchmark/base-year methodology.
-
-Initial source candidates include Cabinet Office National Accounts, Statistics Bureau population estimates, Ministry of Health, Labour and Welfare vital statistics, and Ministry of Internal Affairs and Communications labor statistics. Exact series and API/download methods must be documented before ingestion.
+GDP seasonal adjustment is recalculated with each release. Therefore the current series must not be interpreted as the values known at each historical date. The current release is cited in the project's README.

@@ -4,7 +4,7 @@ async function loadData(){
   const status=document.querySelector("#status");
   try{
     const dataBase=document.documentElement.lang==="en"?"../data/":"./data/";
-    const r=await fetch(dataBase+"fred_observations.csv?v=0d1934e");
+    const r=await fetch(dataBase+"fred_observations.csv?v=1414058");
     if(!r.ok) throw new Error("FRED data file not yet generated. Run scripts/build_data.py.");
     const rows=(await r.text()).trim().split(/\r?\n/).slice(1).map(line=>{const [date,series,value]=line.split(",");return {date,year:+date.slice(0,4),series,value:+value};});
     state.data=rows.filter(x=>Number.isFinite(x.value));

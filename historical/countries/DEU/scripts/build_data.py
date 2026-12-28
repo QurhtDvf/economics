@@ -186,6 +186,52 @@ def parse_year_columns_table(url):
 DESTSTATIS_POPULATION_YEAR_END = [[1950,50958125],[1951,51434777],[1952,51863761],[1953,52453806],[1954,52943295],[1955,53517683],[1956,53339626],[1957,54064365],[1958,54719159],[1959,55257088],[1960,55958321],[1961,56589148],[1962,57247246],[1963,57864509],[1964,58587451],[1965,59296591],[1966,59792934],[1967,59948474],[1968,60463033],[1969,61194591],[1970,61001164],[1971,61502503],[1972,61809378],[1973,62101369],[1974,61991475],[1975,61644624],[1976,61441996],[1977,61352745],[1978,61321663],[1979,61439342],[1980,61657945],[1981,61712689],[1982,61546101],[1983,61306669],[1984,61049256],[1985,61020474],[1986,61140461],[1987,61238079],[1988,61715103],[1989,62679035],[1990,79753227],[1991,80274564],[1992,80974632],[1993,81338093],[1994,81538603],[1995,81817499],[1996,82012162],[1997,82057379],[1998,82037011],[1999,82163475],[2000,82259540],[2001,82440309],[2002,82536680],[2003,82531671],[2004,82500849],[2005,82437995],[2006,82314906],[2007,82217837],[2008,82002356],[2009,81802257],[2010,81751602],[2011,80327900],[2012,80523746],[2013,80767463],[2014,81197537],[2015,82175684],[2016,82521653],[2017,82792351],[2018,83019213],[2019,83166711],[2020,83155031],[2021,83237124],[2022,83118501],[2023,83456045],[2024,83577140],[2025,83467117]]
 DESTSTATIS_EMPLOYMENT_LONG_RUN = [[1991,38915,38873],[1992,38367,38362],[1993,37848,37865],[1994,37847,37881],[1995,37956,38046],[1996,37964,38062],[1997,37940,38045],[1998,38389,38500],[1999,39004,39125],[2000,39835,39976],[2001,39706,39865],[2002,39521,39674],[2003,39113,39246],[2004,39238,39370],[2005,39200,39322],[2006,39520,39608],[2007,40210,40281],[2008,40813,40851],[2009,40876,40903],[2010,41089,41099],[2011,41568,41570],[2012,42048,42065],[2013,42361,42378],[2014,42734,42756],[2015,43088,43137],[2016,43613,43686],[2017,44190,44290],[2018,44757,44878],[2019,45156,45291],[2020,44852,44966],[2021,44909,45041],[2022,45461,45622],[2023,45755,45909],[2024,45801,45960],[2025,45725,45878]]
 
+# Official price-adjusted GDP chain index. Pre-1991 is the former Federal Republic
+# (Destatis 2022 long-run report, revision-2005 segment); 1991-2014 is the
+# Destatis 2019-revision segment (2015=100); 2015-2025 is the latest GENESIS
+# 81000-0001 vintage (2020=100). Historical segments are rebased, not spliced
+# as nominal levels. The territorial/statistical break at 1991 is retained.
+DESTATIS_REAL_GDP_PRE1991 = [56.82,58.60,61.12,64.04,64.61,64.05,67.22,69.47,71.56,74.53,75.58,75.98,75.68,76.87,79.04,80.88,82.73,83.89,87.00,90.39,95.14]
+DESTATIS_REAL_GDP_1991_2014 = [73.32,74.73,74.00,75.77,76.94,77.56,78.95,80.54,82.06,84.45,85.87,85.70,85.10,86.10,86.73,90.04,92.72,93.61,88.28,91.97,95.58,95.98,96.40,98.53]
+DESTATIS_REAL_GDP_2015_2025 = [96.74,98.95,101.82,103.08,104.20,100.00,103.96,105.90,104.83,104.83,105.07]
+
+def build_destatis_real_gdp():
+ # Link the older 2015=100 and 1991=100 index segments to the current
+ # 2020=100 index at the published overlap years; no fabricated volume levels.
+ current_2015 = DESTATIS_REAL_GDP_2015_2025[0]
+ current_1991 = DESTATIS_REAL_GDP_1991_2014[0] * current_2015 / 100.0
+ rows=[]
+ for i,value in enumerate(DESTATIS_REAL_GDP_PRE1991):
+  year=1970+i
+  rows.append({"year":year,"real_gdp_chain_index_2020_100":fmt(value*current_1991/100.0),
+   "real_gdp_growth_pct":"","series_segment":"former_federal_republic_pre1991",
+   "source_vintage":"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",
+   "territory_definition":"former_federal_republic_including_west_berlin",
+   "index_link_method":"1991=100 historical chain index rebased via overlapping 1991 index"})
+ for i,value in enumerate(DESTATIS_REAL_GDP_1991_2014):
+  year=1991+i
+  rows.append({"year":year,"real_gdp_chain_index_2020_100":fmt(value*current_2015/100.0),
+   "real_gdp_growth_pct":"","series_segment":"unified_germany_1991_2014",
+   "source_vintage":"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",
+   "territory_definition":"unified_germany",
+   "index_link_method":"2015=100 historical chain index rebased using current 2015=100 overlap"})
+ for i,value in enumerate(DESTATIS_REAL_GDP_2015_2025):
+  year=2015+i
+  rows.append({"year":year,"real_gdp_chain_index_2020_100":fmt(value),
+   "real_gdp_growth_pct":"","series_segment":"unified_germany_2015_onward",
+   "source_vintage":"Destatis GENESIS table 81000-0001; status 2026-11-20",
+   "territory_definition":"unified_germany",
+   "index_link_method":"published current-vintage 2020=100 chain index"})
+ by_year={r["year"]:r for r in rows}
+ for year in sorted(by_year):
+  prev=by_year.get(year-1)
+  if prev:
+   a=float(prev["real_gdp_chain_index_2020_100"]);b=float(by_year[year]["real_gdp_chain_index_2020_100"])
+   by_year[year]["real_gdp_growth_pct"]=fmt((b/a-1)*100.0)
+ rows=[by_year[y] for y in sorted(by_year)]
+ write_csv(DATA/"historical"/"destatis_real_gdp_annual.csv",list(rows[0]),rows)
+ return rows
+
 def build_destatis_long_run():
  # Use public Destatis HTML/GENESIS tables; no credentials or third-party macro series.
  urls={
@@ -238,7 +284,7 @@ def build_destatis_long_run():
 
 def main():
  manifest=download_sources()
- destatis_longrun, destatis_urls = build_destatis_long_run()
+ destatis_longrun, destatis_urls = build_destatis_long_run()\n destatis_real_gdp = build_destatis_real_gdp()
  mpd_n=export_sources(RAW/"mpd2023_web.xlsx")
  _,mpd=extract(RAW/"mpd2023_web.xlsx","Full data","DEU")
  if not mpd:raise RuntimeError("MPD 2023 contains no DEU rows")
@@ -267,7 +313,7 @@ def main():
    "pwt_emp_million":pr.get("emp",""),"pwt_avh_hours":pr.get("avh",""),"pwt_hc_index":pr.get("hc",""),
    "pwt_delta":pr.get("delta",""),"pwt_labsh":pr.get("labsh",""),"pwt_csh_i":pr.get("csh_i",""),
    "destatis_gdp_current_eur_bn":"","destatis_population_thousand":"","destatis_employment_thousand":"",
-   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"",
+   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"",\n   "destatis_real_gdp_chain_index_2020_100":"", "destatis_real_gdp_growth_pct":"",
    "data_class":"no_observation","gdp_source":"","population_source":"","capital_source":""}
   if pc is not None or pop is not None:out["data_class"]="mpd_published_or_interpolated"
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
@@ -276,7 +322,7 @@ def main():
   for key in longrun_keys:
    out["destatis_longrun_"+key]=longrun.get(key,"") if longrun else ""
   out["destatis_longrun_data_class"]="destatis_published_observation" if longrun and any(longrun.get(k) not in (None,"") for k in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_year_end_thousand","employed_persons_national_concept_thousand")) else ""
-  official=next((x for x in OFFICIAL if x["year"]==y),None)
+  real=next((x for x in destatis_real_gdp if x["year"]==y),None)\n  if real:\n   out["destatis_real_gdp_chain_index_2020_100"]=real["real_gdp_chain_index_2020_100"]\n   out["destatis_real_gdp_growth_pct"]=real["real_gdp_growth_pct"]\n  official=next((x for x in OFFICIAL if x["year"]==y),None)
   if official:
    for k,v in official.items():
     if k!="year":out["destatis_"+k.replace("gdp_current_eur_bn","gdp_current_eur_bn")]=fmt(v)
@@ -294,7 +340,7 @@ def main():
   "destatis_population_rows":len(DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_min":min(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_max":max(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),
   "destatis_employment_rows":len(DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_min":min(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_max":max(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),
   "destatis_long_run_rows":len(destatis_longrun),"destatis_long_run_year_min":min(x["year"] for x in destatis_longrun),"destatis_long_run_year_max":max(x["year"] for x in destatis_longrun),
-  "destatis_long_run_sources":destatis_urls}
+  "destatis_long_run_sources":destatis_urls,\n  "destatis_real_gdp_rows":len(destatis_real_gdp),"destatis_real_gdp_year_min":min(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_year_max":max(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_sources":{"pre_1991":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2005 historical segment","1991_2014":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2019 segment","2015_2025":"Destatis GENESIS 81000-0001, current 2020=100 index, 20 Nov 2026"}}
  (DATA/"metadata").mkdir(parents=True,exist_ok=True)
  with (DATA/"metadata"/"build_summary.json").open("w",encoding="utf-8") as f:json.dump(summary,f,ensure_ascii=False,indent=2)
  manifest_out={"country":"DEU","sources":manifest,"generated_files":{

@@ -15,10 +15,7 @@ function jipFactors(m){let d=m.jip_factor_diagnostics||[];if(!d.length)return;$(
 function scenario(){
 let H=+$("horizon").value,alpha=+$("alpha").value,delta=+$("delta").value/100,ig=+$("investment").value/100,ag=+$("tfp").value/100,adj=+$("participation").value/100;
 let cohorts=popBase.age_sex, male=cohorts.map(x=>+x.male_million), female=cohorts.map(x=>+x.female_million);
-const asfr=[0,0,.0025,.021,.063,.078,.045,.0098,.0008,0,0,0,0,0,0,0,0,0,0,0,0];
-const sm=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015];
-const sf=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035];
-const migAge=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002],migSum=migAge.reduce((a,b)=>a+b,0);
+const assumptions=popBase.assumptions,asfr=assumptions.age_specific_fertility_rates_per_woman_year,sm=assumptions.male_five_year_survival,sf=assumptions.female_five_year_survival,migAge=assumptions.net_migration_age_shares,migSum=migAge.reduce((a,b)=>a+b,0);
 const fertility=+$("births").value,migration=+$("migration").value;
 const agg=(m,f)=>({p:m.reduce((a,b)=>a+b,0)+f.reduce((a,b)=>a+b,0),c:m.slice(0,3).reduce((a,b)=>a+b,0)+f.slice(0,3).reduce((a,b)=>a+b,0),w:m.slice(3,13).reduce((a,b)=>a+b,0)+f.slice(3,13).reduce((a,b)=>a+b,0),e:m.slice(13).reduce((a,b)=>a+b,0)+f.slice(13).reduce((a,b)=>a+b,0)});
 const base=agg(male,female), points=[[0,male.slice(),female.slice()]], blocks=Math.ceil(H/5);

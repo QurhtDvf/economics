@@ -76,7 +76,7 @@ def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
     result=[]
     for step in range(1, int(horizon)+1):
         year=2026+step
-        pop*=math.exp(labour_growth_pct/100)
+        pop*=math.exp(population_growth_pct/100)
         labour*=math.exp(labour_growth_pct/100)
         inv*=1+investment_growth_pct/100
         k=(1-depreciation)*k+inv
@@ -103,7 +103,7 @@ def run(horizon=20):
         "forecast_base_year":2026,"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
-            "labour_growth_pct":-.2,"initial_capital_index":100,
+            "population_growth_pct":-.4,"labour_growth_pct":-.2,"initial_capital_index":100,
             "initial_tfp_index":100,"initial_labour_index":100,
             "population_base_source":popbase["source"]},
         "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",

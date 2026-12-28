@@ -75,9 +75,13 @@ def main():
         for sector in SECTORS:
             va_share=sum(int(x["population_persons"])*float(ass[c][sector+"_va_share_1774"]) for c,x in zip(members,anchor_rows))/max(1,total_pop)
             workers=0.0
+            regional_anchor=reg[(1774,region,"base")]
+            free_rate=int(regional_anchor["nonenslaved_labor_force_persons"])/max(1,int(regional_anchor["nonenslaved_population_persons_model"]))
+            ens_rate=int(regional_anchor["enslaved_labor_force_persons"])/max(1,int(regional_anchor["enslaved_population_persons_model"]))
             for c,x in zip(members,anchor_rows):
-                a=ass[c]; regional_anchor=reg[(1774,region,"base")]
-                lf=int(regional_anchor["total_labor_force_persons"])*int(x["population_persons"])/max(1,int(regional_anchor["population_persons"]))
+                a=ass[c]
+                free=int(x["population_persons"])-int(x["enslaved_population_persons_model"])
+                lf=free*free_rate+int(x["enslaved_population_persons_model"])*ens_rate
                 workers += lf*float(a[sector+"_labor_share"])
             reg_prod[(region,sector)]=target_gdp*va_share/max(1,workers)
     out=[]

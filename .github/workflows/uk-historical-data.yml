@@ -59,6 +59,14 @@ jobs:
           git add uk/data/historical uk/data/derived/baseline_historical_calibrated.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh UK historical economic data"
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push raced with another main-branch update; retrying ($attempt/5)"
+              sleep $((attempt * 2))
+            done
+            echo "Could not push refreshed historical data after five attempts"
+            exit 1
           fi

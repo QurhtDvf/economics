@@ -148,16 +148,22 @@ def parse_euro_number(value):
 
 def parse_year_value_table(url):
  parser=TableHTMLParser(); parser.feed(fetch_text(url))
- out={}
+ candidates=[]
  for table in parser.tables:
+  out={}
   for row in table:
    if len(row)<2:continue
    m=re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*",row[0])
    if not m:continue
    value=parse_euro_number(row[1])
    if value is not None:out[int(m.group(1))]=value
- if not out:raise RuntimeError(f"Destatis table yielded no annual year/value rows: {url}")
- return out
+  if out:candidates.append(out)
+ # Destatis long-run pages expose both level tables and percentage-change
+ # tables. Select the level table by its 2025 nominal value, not the last
+ # matching table (which is the growth-rate table).
+ levels=[x for x in candidates if x.get(2025,0)>100]
+ if not levels:raise RuntimeError(f"Destatis current-price level table not found: {url}")
+ return max(levels,key=lambda x:x[2025])
 
 def parse_year_columns_table(url):
  parser=TableHTMLParser(); parser.feed(fetch_text(url))

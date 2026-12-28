@@ -6,7 +6,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained in data/raw; the China-only extract is data/historical/mpd2023_china.csv. The workbook's complete Sources sheet is preserved as data/historical/mpd2023_sources.csv.
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
-- **National Bureau of Statistics of China (NBS):** 2025 final GDP verification, published 2026-12-28, separately recorded in data/historical/nbs_latest_gdp.csv.
+- **National Bureau of Statistics of China (NBS):** 2024 and 2025 final GDP verifications, published 2025-12-26 and 2026-12-28, separately recorded in data/historical/nbs_latest_gdp.csv (2024–2025).
 
 ## Interpretation and limits
 
@@ -40,6 +40,6 @@ Database references:
 
 - Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution of the world economy: A new 2023 update,” *Journal of Economic Surveys*. DOI: [10.1111/joes.12618](https://doi.org/10.1111/joes.12618). MPD 2023, CC BY 4.0.
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182. PWT 11.0, CC BY 4.0.
-- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
+- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2024,” 2025-12-26, and “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
 
 Data vintages are not silently merged. The original workbooks, source-reference sheet and generated extracts are retained so future model development can reproduce the transformations.

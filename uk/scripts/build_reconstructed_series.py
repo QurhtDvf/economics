@@ -62,7 +62,17 @@ def build_feinstein(out):
     for r in rows:
         y=year_value(r["col_1"])
         if y is None:continue
-        for col,vid,label in [("col_10","feinstein_gdp_factor_cost","GDP at factor cost"),("col_12","feinstein_gnp_market_prices","Gross national product at market prices"),("col_14","feinstein_nnp_factor_cost","Net national product at factor cost")]:
+        for col,vid,label in [
+          ("col_2","feinstein_employment_income","Income from employment"),
+          ("col_3","feinstein_self_employment_income","Income from self-employment"),
+          ("col_4","feinstein_private_trading_profits","Trading profits of companies"),
+          ("col_5","feinstein_public_corporation_surplus","Trading surplus of public corporations"),
+          ("col_6","feinstein_public_enterprise_surplus","Trading surplus of other public enterprises"),
+          ("col_7","feinstein_rent_income","Rent income"),
+          ("col_8","feinstein_total_domestic_income","Total domestic income"),
+          ("col_10","feinstein_gdp_factor_cost","GDP at factor cost"),
+          ("col_12","feinstein_gnp_market_prices","Gross national product at market prices"),
+          ("col_14","feinstein_nnp_factor_cost","Net national product at factor cost")]:
             add(out,y,y,"annual",vid,label,r[col],"£ million, current prices","United Kingdom (source-specific historical definition)","reconstructed","feinstein","current prices","Feinstein (1972), Table 1; factor-income account.")
 def build_capital(out):
     rows=read_sheet("feinstein_capital_1750_1920/Table_I.csv")

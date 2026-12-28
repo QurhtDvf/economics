@@ -46,7 +46,7 @@ Outputs:
 - `historical_calibration.json`: auditable parameter estimates from income, capital, labour and population data
 - `tfp_residual_history.csv`: annual long-run productivity residual estimates
 - `data/derived/baseline_historical_calibrated.json`: 40-year DSGE path using historical-data calibration
-- `input_output_1841.csv` and `industry_accounts_1841.csv`: 1841 inter-industry matrix and industry accounts
+- `input_output_1841.csv`, `industry_accounts_1841.csv`, `input_output_coefficients_1841.csv` and `input_output_coefficients_1841_4sector.csv`: 1841 inter-industry matrix and industry accounts
 - `historical_model_panel.csv` and `.json`: source-separated candidate model-input panel
 - `research_table_inventory.json`: worksheet names, dimensions and extraction status
 - `observations_long.csv` and `summary.json`: provenance-aware observation ledger and coverage

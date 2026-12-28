@@ -41,4 +41,4 @@ wdi_years=[int(r["year"]) for r in wdi]
 if wdi_years!=list(range(2010,2026)): raise SystemExit("WDI bridge must cover 2010-2025 exactly once")
 for r in wdi:
  if float(r["gdp_constant_2015_usd"])<=0 or float(r["population_million"])<=0: raise SystemExit(f"Invalid WDI bridge value in {r['year']}")
-print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks and {len(factors)} published factor rows; missing values preserved.")
+print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")

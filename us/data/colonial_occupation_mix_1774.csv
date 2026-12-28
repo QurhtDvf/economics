@@ -1,0 +1,13 @@
+year,region,occupation_group,share_of_free_household_heads_pct,data_class,source_id,source_note
+1774,New England,farm_operators,43.9,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Share of free household heads; not share of total population or total labor force."
+1774,New England,professions_commerce_crafts,11.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined group in published regional summary; detailed subgroups are separately defined in the underlying reconstruction."
+1774,New England,no_occupation_some_wealth,16.7,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Household heads with no stated occupation but positive wealth."
+1774,New England,menial_laborers_and_no_wealth,28.4,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined menial laborers and household heads with no wealth."
+1774,Middle Colonies,farm_operators,25.8,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Share of free household heads; Delaware included in Middle Colonies."
+1774,Middle Colonies,professions_commerce_crafts,32.5,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined group in published regional summary; detailed subgroups are separately defined in the underlying reconstruction."
+1774,Middle Colonies,no_occupation_some_wealth,28.7,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Household heads with no stated occupation but positive wealth."
+1774,Middle Colonies,menial_laborers_and_no_wealth,13.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined menial laborers and household heads with no wealth."
+1774,Southern Colonies,farm_operators,72.7,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Share of free household heads; source groups Southern colonies and does not separate Upper and Lower South here."
+1774,Southern Colonies,professions_commerce_crafts,14.3,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined group in published regional summary; detailed subgroups are separately defined in the underlying reconstruction."
+1774,Southern Colonies,no_occupation_some_wealth,11.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Household heads with no stated occupation but positive wealth."
+1774,Southern Colonies,menial_laborers_and_no_wealth,1.9,published_historical_benchmark,LINDERT_WILLIAMSON_2014_OCCUPATION_MIX,"Combined menial laborers and household heads with no wealth."

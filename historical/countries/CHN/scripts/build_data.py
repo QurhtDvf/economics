@@ -519,9 +519,14 @@ def download_nbs_yearbook_ocr():
 
 def build_nbs_gdp_series(yearbook_gdp_ocr):
     html_url = "https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm"
+    legacy_url = "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899178.html"
     ocr_url = NBS_YEARBOOK_TABLES["gdp"]["url"]
     historical_html = parse_nbs_html_series(html_url, value_index=2, target_year=2011, minimum_value=10000)
+    legacy_nominal = parse_nbs_html_series(legacy_url, value_index=1, target_year=1977, minimum_value=100)
     merged = {}
+    for year, value in legacy_nominal.items():
+        if year <= 1977:
+            merged[year] = (value, "NBS 2016 GDP revision announcement", legacy_url, "published_nbs_official_historical_observation_2016_vintage")
     for year, value in yearbook_gdp_ocr.items():
         merged[year] = (value, "NBS China Statistical Yearbook 2025 OCR", ocr_url, "published_nbs_yearbook_observation_ocr")
     for year, value in historical_html.items():
@@ -535,14 +540,48 @@ def build_nbs_gdp_series(yearbook_gdp_ocr):
     write_csv(DATA / "historical" / "nbs_gdp_long_run.csv", list(rows[0]), rows)
     metadata = {
         "yearbook_2012_source_url": html_url,
+        "nbs_2016_historical_source_url": legacy_url,
         "yearbook_2025_ocr_source_url": ocr_url,
         "rows": len(rows),
         "year_min": rows[0]["year"],
         "year_max": rows[-1]["year"],
+        "nbs_2016_pre_1978_count": sum(r["data_class"] == "published_nbs_official_historical_observation_2016_vintage" for r in rows),
         "yearbook_2012_html_count": sum(r["data_class"] == "published_nbs_yearbook_observation" for r in rows),
         "yearbook_2025_ocr_count": sum(r["data_class"] == "published_nbs_yearbook_observation_ocr" for r in rows),
         "units": "100 million yuan, current prices",
-        "method": "NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for other identifiable years; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation.",
+        "method": "NBS 2016 GDP revision table for 1952-1977; NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for 2012-2024; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation.",
+    }
+    return rows, metadata
+
+
+def build_nbs_real_gdp_growth_history():
+    url = "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899178.html"
+    values = parse_nbs_html_series(url, value_index=4, target_year=2015, minimum_value=-100)
+    checks = {1953: 15.6, 1977: 7.6, 2015: 6.9}
+    for year, expected in checks.items():
+        observed = values.get(year)
+        if observed is None or abs(observed - expected) > 0.11:
+            raise RuntimeError(f"NBS historical GDP growth cross-check failed for {year}: observed={observed}, expected={expected}")
+    rows = [
+        {
+            "year": year,
+            "real_gdp_growth_percent": fmt(value),
+            "real_gdp_growth_index_previous_year_100": fmt(100.0 + value),
+            "source": "NBS 2016 GDP revision announcement; growth at constant prices",
+            "source_url": url,
+            "data_class": "published_nbs_official_historical_growth_2016_vintage",
+        }
+        for year, value in sorted(values.items()) if 1953 <= year <= 2015
+    ]
+    write_csv(DATA / "historical" / "nbs_real_gdp_growth_1953_2015.csv", list(rows[0]), rows)
+    metadata = {
+        "source_url": url,
+        "rows": len(rows),
+        "year_min": rows[0]["year"],
+        "year_max": rows[-1]["year"],
+        "preferred_use": "1953-1977 official pre-1978 growth rates; 1978-2015 values retained for comparison and OCR anomaly checks only",
+        "cross_checks": checks,
+        "units": "annual real GDP growth percent at constant prices",
     }
     return rows, metadata
 
@@ -550,6 +589,7 @@ def main():
     source_manifest = download_sources()
     nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
     nbs_gdp_rows, nbs_gdp_metadata = build_nbs_gdp_series(nbs_yearbook["gdp"])
+    nbs_real_gdp_history_rows, nbs_real_gdp_history_metadata = build_nbs_real_gdp_growth_history()
     nbs_employment_rows, nbs_population_rows, nbs_population_employment_metadata = build_nbs_population_employment_series()
     # Cross-check NBS 2025 OCR GDP growth indices against the structured
     # 2012 NBS table. Only replace OCR outliers (>2% relative difference);
@@ -561,6 +601,7 @@ def main():
     )
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
     source_manifest["nbs_gdp_long_run"] = nbs_gdp_metadata
+    source_manifest["nbs_real_gdp_growth_history"] = nbs_real_gdp_history_metadata
     source_manifest["nbs_population_employment_long_run"] = nbs_population_employment_metadata
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
@@ -682,13 +723,17 @@ def main():
         row["nbs_yearbook_gdp_current_100m_cny"] = gdp_observation.get("gdp_current_100m_cny", "") if gdp_observation else ""
         real_growth_index = nbs_yearbook["real_gdp_growth"].get(row["year"])
         growth_source = "NBS Statistical Yearbook 2025 table 3-4 OCR" if real_growth_index is not None else ""
-        legacy_growth = legacy_growth_by_year.get(row["year"])
-        if legacy_growth is not None and (
+        legacy_growth_row = next((r for r in nbs_real_gdp_history_rows if int(r["year"]) == int(row["year"])), None)
+        legacy_growth = number(legacy_growth_row.get("real_gdp_growth_percent")) if legacy_growth_row else None
+        if row["year"] <= 1977 and legacy_growth is not None:
+            real_growth_index = 100.0 + legacy_growth
+            growth_source = "NBS 2016 GDP revision announcement (pre-1978 historical growth vintage)"
+        elif legacy_growth is not None and row["year"] <= 2015 and (
             real_growth_index is None
-            or abs(real_growth_index - legacy_growth) / legacy_growth > 0.02
+            or abs(real_growth_index - (100.0 + legacy_growth)) / (100.0 + legacy_growth) > 0.02
         ):
-            real_growth_index = legacy_growth
-            growth_source = "NBS Statistical Yearbook 2012 table C0204e; fallback for 2025 OCR alignment anomaly"
+            real_growth_index = 100.0 + legacy_growth
+            growth_source = "NBS 2016 GDP revision announcement; fallback for 2025 Yearbook OCR alignment anomaly"
         if row["year"] in nbs_by_year and nbs_by_year[row["year"]].get("real_gdp_growth_percent") not in (None, ""):
             real_growth_index = 100.0 + float(nbs_by_year[row["year"]]["real_gdp_growth_percent"])
             growth_source = "NBS final-verified annual GDP release"
@@ -748,7 +793,7 @@ def main():
     for year in range(2021, max(growth_by_year) + 1):
         if year in growth_by_year and year - 1 in volume_index:
             volume_index[year] = volume_index[year - 1] * growth_by_year[year] / 100.0
-    for year in range(2019, min(growth_by_year) - 1, -1):
+    for year in range(2019, min(growth_by_year) - 2, -1):
         next_year = year + 1
         if next_year in growth_by_year and next_year in volume_index:
             volume_index[year] = volume_index[next_year] / (growth_by_year[next_year] / 100.0)
@@ -769,7 +814,7 @@ def main():
         "fixed_asset_investment": sum(bool(row.get("nbs_official_fixed_asset_investment_100m_cny")) for row in annual),
         "real_gdp_volume": sum(bool(row.get("nbs_real_gdp_2020_100m_cny")) for row in annual),
     }
-    minimum_coverage = {"gdp": 40, "population": 30, "employment": 30, "fixed_asset_investment": 2, "real_gdp_volume": 40}
+    minimum_coverage = {"gdp": 70, "population": 30, "employment": 30, "fixed_asset_investment": 2, "real_gdp_volume": 70}
     for series, minimum in minimum_coverage.items():
         if official_coverage[series] < minimum:
             raise RuntimeError(
@@ -800,12 +845,12 @@ def main():
             "source": "National Bureau of Statistics of China",
             "yearbook_tables": nbs_yearbook_metadata,
             "GDP": "NBS current-price GDP observations from the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
-            "real_GDP": "NBS annual GDP volume indices (preceding year=100), Statistical Yearbook 2025 table 3-4, 1978-2024; OCR outliers are cross-checked against NBS Statistical Yearbook 2012 table C0204e and only replaced when they differ by more than 2%; 2025 final-verified growth rate; chained to 2020=100 and scaled by the latest NBS 2020 current-price GDP anchor to obtain 2020-price CNY. Pre-1978 historical estimates remain a separate MPD series.",
+            "real_GDP": "Official NBS real-GDP growth rates for 1953-1977 from the 2016 GDP revision announcement; 1978-2024 volume indices from Statistical Yearbook 2025 table 3-4, with OCR anomalies cross-checked against the 2016 table; 2025 final-verified growth rate. Chained to 2020=100 and scaled by the latest NBS 2020 current-price GDP anchor to obtain 2020-price CNY. The 1952 volume level is back-chained from the 1953 growth rate.",
             "population_employment": "Population: NBS 2012 Yearbook historical observations before 2005 and annual SDDS observations 2005-2025. Employment: NBS 2009 Yearbook historical anchors before 2005 and annual SDDS observations 2005-2025. Latest 2023-2025 values are overlaid from NBS annual communiqués.",
             "gdp_long_run": nbs_gdp_metadata,
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-            "coverage_warning": "NBS real-GDP volume series begins in 1978 in the published annual index table; pre-1978 historical GDP remains a separate MPD reconstruction. Population and employment before 2005 are sparse historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated.",
+            "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated.",
         },
         "source_files": source_manifest,
     }

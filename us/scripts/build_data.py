@@ -125,7 +125,7 @@ def parse_measuringworth_nominal_gdp(html):
     parser.feed(html)
     observations = {}
     for cells in parser.rows:
-        if len(cells) < 2 or not re.fullmatch(r"\\d{4}", cells[0]):
+        if len(cells) < 2 or not re.fullmatch(r"\d{4}", cells[0]):
             continue
         year = int(cells[0])
         if not 1790 <= year <= 2020:
@@ -218,7 +218,7 @@ def main() -> None:
     historical_gdp_rows = build_historical_nominal_gdp(all_rows)
     historical_rows = read_csv(DATA / "historical_gdp_nominal_1790_present.csv")
     all_rows.extend({"date": str(r["year"]) + "-01-01", "series": "GDPHIST",
-                     "value": str(r["gdp_nominal_billion_usd")} for r in historical_rows)
+                     "value": str(r["gdp_nominal_billion_usd"])} for r in historical_rows)
     all_rows.sort(key=lambda x: (x["date"], x["series"]))
     write_csv(DATA / "fred_observations.csv", all_rows, ["date", "series", "value"])
     metadata_path = DATA / "series_metadata.json"

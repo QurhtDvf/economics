@@ -6,17 +6,27 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained in data/raw; the China-only extract is data/historical/mpd2023_china.csv. The workbook's complete Sources sheet is preserved as data/historical/mpd2023_sources.csv.
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
-- **National Bureau of Statistics of China (NBS):** 2023 GDP revised after the Fifth National Economic Census, 2024 and 2025 final-verified GDP, and official year-end population/employment observations for 2023–2025, and total fixed-asset investment for 2024–2025. These are recorded in `data/historical/nbs_official_annual.csv` and overlaid in the annual panel as distinct official-statistics fields. The 2025 final verification is the 1400573 hundred-million-yuan value published on 2026-12-28.
+- **National Bureau of Statistics of China (NBS):** historical GDP, population and fixed-asset-investment tables from the China Statistical Yearbook 2025; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
 
 ## Interpretation and limits
 
-1. MPD values are historical reconstructions, not direct annual statistical observations. The source extract preserves the published non-missing anchor years. The derived annual panel uses log-linear interpolation only between published MPD anchors, never extrapolates beyond the first or last anchor, and marks GDP-per-capita and population classifications separately.
+1. MPD values are historical reconstructions, not direct annual statistical observations. The derived annual panel uses log-linear interpolation only between published MPD anchors, never extrapolates beyond the first or last anchor, and marks GDP-per-capita and population classifications separately.
 2. MPD GDP per capita and population are in 2011 international dollars and thousands of persons. GDP is derived as GDP per capita multiplied by population and converted to million international dollars.
-3. PWT national-accounts GDP (rgdpna) and capital stock (rnna) are kept in their own constant 2021 national-price units (millions of 2021 US dollars). They are not spliced onto the MPD series.
-4. PWT population and employment are in millions; average annual hours, human-capital index, depreciation rate and factor shares retain PWT definitions. PWT rkna is the capital-services index (2021=1), not the capital stock.
-5. No pre-1952 capital stock is fabricated. The archive records the modern capital-stock series only where PWT supplies it.
-6. NBS official GDP values are current-price RMB; real growth is a separate official statistic. They are not mechanically chained to PWT constant-price GDP or MPD international-dollar GDP. NBS population and employment are retained as independent official observations and do not overwrite PWT series. Total fixed-asset investment is also stored separately; it is not the same concept as national-accounts gross fixed capital formation (GFCF).
-7. The NBS overlay currently contains a revised 2023 GDP value, final-verified 2024–2025 GDP, and year-end population/employment for 2023–2025 and fixed-asset investment for 2024–2025. This is not yet a complete annual NBS historical panel. The official Yearbook tables contain longer historical runs and must be transcribed/imported before the archive can claim full official-statistics coverage. Missing NBS years remain missing and must not be represented as zero or silently filled from PWT/MPD.
+3. PWT national-accounts GDP (`rgdpna`) and capital stock (`rnna`) are kept in their own constant 2021 national-price units (millions of 2021 US dollars). They are not spliced onto the MPD series.
+4. PWT population and employment are in millions; average annual hours, human-capital index, depreciation rate and factor shares retain PWT definitions. PWT `rkna` is the capital-services index (2021=1), not the capital stock.
+5. NBS GDP is current-price RMB. The Yearbook table contributes published historical observations only; it is not converted into a fabricated annual series. The 2023 value reflects the Fifth National Economic Census revision, and 2024–2025 use final-verified NBS values. These nominal values are not mechanically chained to PWT constant-price GDP or MPD international-dollar GDP.
+6. NBS population and employment are separate official series. The NBS SDDS table provides annual observations for 2005–2025. Before 2005, only identifiable historical Yearbook observations are retained; no missing years are interpolated. The 2011–2019 population and employment observations in the SDDS table are marked as revised after the Seventh National Population Census.
+7. NBS total fixed-asset investment is kept separate from national-accounts gross fixed capital formation (GFCF); the two concepts are not interchangeable. Historical Yearbook observations and the 2024–2025 official releases retain their own source classifications.
+8. Original Yearbook table images and their OCR text are preserved under `data/raw/nbs_statistical_yearbook_2025/` and `data/historical/nbs_yearbook_ocr/`. OCR-derived observations carry an explicit `published_nbs_yearbook_observation_ocr` class; they are not silently treated as exact machine-readable source values.
+9. The archive is not a complete annual NBS macroeconomic panel for every indicator back to 1949. Missing observations remain blank and are never represented as zero or silently filled from PWT/MPD.
+
+## Official NBS extracts
+
+- `data/historical/nbs_official_annual.csv`: latest NBS GDP, population, employment and fixed-asset-investment releases.
+- `data/historical/nbs_population_long_run.csv`: historical Yearbook population anchors and annual SDDS observations for 2005–2025.
+- `data/historical/nbs_employment_long_run.csv`: historical Yearbook employment anchors and annual SDDS observations for 2005–2025.
+- `data/historical/nbs_yearbook_ocr/`: retained OCR text for the GDP, population and fixed-asset-investment Yearbook tables.
+- `data/raw/nbs_statistical_yearbook_2025/`: original NBS Yearbook table images.
 
 ## Reproducibility
 
@@ -43,6 +53,9 @@ Database references:
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182. PWT 11.0, CC BY 4.0.
 - National Bureau of Statistics of China, “Bulletin on the Revision of Annual GDP Data for 2023,” 2024-12-27: [NBS 2023 revision](https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html).
 - National Bureau of Statistics of China, “Statistical Communiqué on the 2024 National Economic and Social Development,” 2025-02-28: [NBS 2024 communiqué](https://www.stats.gov.cn/english/PressRelease/202502/t20250228_1958822.html).
+- National Bureau of Statistics of China, China Statistical Yearbook 2025, historical tables: [Yearbook 2025](https://www.stats.gov.cn/sj/ndsj/2025/indexeh.htm).
+- National Bureau of Statistics of China, China Statistical Yearbook 2009, table 4-3 (historical employment): [table 4-3](https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm).
+- National Bureau of Statistics of China, SDDS Real Sector: Time Series Data, annual population and employment 2005–2025: [SDDS annual data](https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html).
 - National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2024,” 2025-12-26: [NBS 2024 release](https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html).
 - National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS 2025 release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
 

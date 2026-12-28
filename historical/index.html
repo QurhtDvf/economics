@@ -39,8 +39,7 @@ function chart(series){
  let out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Historical GDP index, logarithmic scale">';
  for(let k=lo;k<=hi;k++){const val=Math.pow(10,k),yy=y(val);out+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'"/><text class="axis" x="'+(L-9)+'" y="'+(yy+3)+'" text-anchor="end">'+fmt(val)+'</text>';}
  for(const t of [...new Set([xmin,Math.round((xmin+xmax)/2),xmax])])out+='<text class="axis" x="'+x(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
- const d=pts.map((p,j)=>(j?'L':'M')+x(p.year).toFixed(2)+','+y(p.plot).toFixed(2)).join(' ');
- out+='<path class="curve" stroke="'+COLORS[0]+'" d="'+d+'"/>';
+ const bridge=p=>/bridge|scenario/.test(p.status);const solid=[],dashed=[];for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j],seg='M'+x(a.year).toFixed(2)+','+y(a.plot).toFixed(2)+'L'+x(b.year).toFixed(2)+','+y(b.plot).toFixed(2);(bridge(a)||bridge(b)?dashed:solid).push(seg);}const band=pts.filter(p=>p.lower!==null&&p.upper!==null);if(band.length){const poly=band.map(p=>x(p.year).toFixed(2)+','+y(p.upper).toFixed(2)).concat(band.slice().reverse().map(p=>x(p.year).toFixed(2)+','+y(p.lower).toFixed(2))).join(' ');out+='<polygon points="'+poly+'" fill="#e9bd75" opacity=".14"/>';}for(const seg of solid)out+='<path class="curve" stroke="'+COLORS[0]+'" d="'+seg+'"/>';for(const seg of dashed)out+='<path class="curve" stroke="#e9bd75" stroke-dasharray="5 4" d="'+seg+'"/>';
  return out+'</svg><div class="desc" style="margin-top:2px">指数（'+series.points[0].year+'年=100） · 対数目盛 · 破線=史料制約付き接続シナリオ</div>';
 }
 function render(){

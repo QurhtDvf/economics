@@ -264,3 +264,14 @@ if __name__ == "__main__":
         self.assertEqual(sc_rice["commodity_export_use"], "validation_only_not_added_to_GDP")
         va_tobacco = next(r for r in colonies if r["year"] == "1750" and r["colony"] == "Virginia" and r["scenario"] == "base")
         self.assertEqual(int(va_tobacco["tobacco_exports_virginia_lb"]), 43710300)
+
+    def test_thirteen_colony_geography_includes_maine_with_massachusetts(self):
+        rows = read_rows("colonial_13_colony_sectoral_accounts.csv")
+        base = [r for r in rows if r["year"] == "1774" and r["scenario"] == "base"
+                and r["gdp_value_added_2003_usd"] != ""]
+        mass = next(r for r in base if r["colony"] == "Massachusetts")
+        self.assertEqual(int(mass["population_context_persons"]), 308823)
+        self.assertEqual(sum(int(r["population_context_persons"]) for r in base), 2376399)
+        national = read_rows("colonial_13_colony_national_gdp.csv")
+        n = next(r for r in national if r["year"] == "1774" and r["scenario"] == "base")
+        self.assertEqual(int(n["colonies_with_estimates"]), 13)

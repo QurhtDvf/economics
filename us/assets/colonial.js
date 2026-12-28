@@ -15,13 +15,14 @@ async function loadColonialData(){
  const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(undefined,{maximumFractionDigits:3});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
-  const [pop,inc,lab,panel,age,laborModel]=await Promise.all([
+  const [pop,inc,lab,panel,age,laborModel,gdp]=await Promise.all([
    fetchRows("colonial_population_by_region.csv"),
    fetchRows("colonial_income_per_capita.csv"),
    fetchRows("colonial_labor_income_1774.csv"),
    fetchRows("colonial_regional_panel.csv"),
    fetchRows("colonial_age_structure.csv"),
-   fetchRows("colonial_labor_force_reconstruction.csv")
+   fetchRows("colonial_labor_force_reconstruction.csv"),
+   fetchRows("colonial_gdp_reconstruction.csv")
   ]);
   const years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const regions=["New England","Middle Colonies","Upper South","Lower South"];
@@ -31,6 +32,7 @@ async function loadColonialData(){
   const panelRows=panel.filter(r=>r[4]!=="").map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4])]);
   const labRows=lab.map(r=>[r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),fmt(r[9]),fmt(r[11]),fmt(r[12])]);
   const ageRows=age.map(r=>[r[0],r[1],r[2],fmt(r[4])+"%",en?"Published benchmark":"歴史的ベンチマーク"]);
+  const gdpRows=gdp.map(r=>[r[0],fmt(r[1]),"$"+fmt(r[2]),"$"+fmt(r[3]),r[5]]);
   const laborGroups=new Map();
   laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!laborGroups.has(k))laborGroups.set(k,{});laborGroups.get(k)[r[2]]=r;});
   const laborRows=[...laborGroups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[14]),fmt(b[14]),fmt(h[14]),fmt(b[10]),fmt(b[11]),(Number(b[17])*100).toFixed(1)+"%",(Number(b[18])*100).toFixed(1)+"%",(Number(b[19])*100).toFixed(1)+"%"];});
@@ -43,6 +45,8 @@ async function loadColonialData(){
    ageNote:"Under-16 population shares. New York values are colony-level observations, not regional averages. 1774 entries are regional/all-colonies summaries reported in the paper.",
    derived:"Matched-year approximate nominal personal income",
    derivedNote:"Computed only where regional population and per-capita income share the same benchmark year. This is personal income, not GDP; no annual interpolation.",
+   gdp:"Colonial real GDP reconstruction",
+   gdpNote:"Published c.1774 benchmark (about $1,430 per person in 2003 dollars) backcast at the published 0.6% annual compound rate and multiplied by decennial population. Historical benchmark/backcast, not an observed annual GDP series.",
    labor:"1774 labor-force and income benchmark",
    laborModel:"Modeled colonial labor force, 1650–1770",
    laborModelNote:"Low/base/high scenario estimates. Population totals are historical estimates; age structure, free/enslaved population split, labor participation, and occupational shares are explicit model assumptions. These are not observed labor-force counts; confidence is low. The 1774 South Atlantic participation rate is applied to both southern regions because the source does not split the labor-force benchmark.",
@@ -58,6 +62,8 @@ async function loadColonialData(){
    ageNote:"16歳未満人口の比率。New Yorkの値は植民地単位の観測であり地域平均ではない。1774年の値は論文に記載された地域・全植民地の要約値である。",
    derived:"一致年データから算出した名目個人所得の近似値",
    derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではなく、年次補間も行っていない。",
+   gdp:"植民地期の実質GDP再構成",
+   gdpNote:"1774年頃の公表ベンチマーク（2003年価格で1人当たり約1,430ドル）を、公表された年率0.6%で遡及し、10年刻み人口を乗じたもの。実測年次GDPではなく、歴史的ベンチマークと遡及推計である。",
    labor:"1774年の労働力・所得ベンチマーク",
    laborModel:"植民地期の労働力モデル推計（1650〜1770年）",
    laborModelNote:"低位・基準・高位のシナリオ推計。人口総数は歴史的推計値だが、年齢構成、自由人／奴隷人口の比率、労働参加率、職業構成は明示的なモデル仮定である。実測された労働力ではなく、信頼度は低い。1774年の原表は南部を一括しているため、South Atlanticの参加率をUpper SouthとLower Southの双方に適用している。",
@@ -65,7 +71,7 @@ async function loadColonialData(){
    year:"年",region:"地域",populationCol:"人口",laborForceFree:"自由労働力",laborForceTotal:"総労働力",laborForceEnslaved:"奴隷化された労働力",enslavedPopulation:"奴隷化された人口",grossIncome:"総所得（百万ドル）",
    incomeValue:"1人当たり所得",unit:"単位",className:"区分",populationRows:" 地域年レコード／所得 ",incomeRows:" ベンチマーク／労働力 ",laborRows:" 地域レコード。",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",low:"低位",base:"基準",high:"高位",freePop:"自由人口（モデル）",slavePop:"奴隷人口（モデル）",agriculture:"農業",craft:"手工業・製造業",trade:"商業・サービス"
   };
-  root.innerHTML='<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
+  root.innerHTML='<div class="colonial-section"><h3>'+labels.gdp+'</h3><p class="muted">'+labels.gdpNote+'</p>'+table([labels.year,labels.populationCol,'Real GDP per capita (2003 USD)','Real GDP (2003 USD)','Class'],gdpRows)+'</div>'+\n   '<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,labels.region,labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.age+'</h3><p class="muted">'+labels.ageNote+'</p>'+table([labels.year,labels.geography,labels.region,labels.under16,labels.className],ageRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,labels.region,labels.populationCol,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+

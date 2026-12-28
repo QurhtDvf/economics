@@ -1,7 +1,7 @@
 """Refresh annual World Bank GDP and population observations.
 
 The refresh is fail-closed: it requires a common, continuous year range beginning
-in 2010 and refuses to replace a newer committed dataset with an older response.
+in 1970 and refuses to replace a newer committed dataset with an older response.
 """
 from __future__ import annotations
 import csv

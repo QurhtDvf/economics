@@ -11,12 +11,15 @@
 ## Model components
 - **Quarterly business-cycle model:** quarterly GDP growth, trend, output gap and conditional forecasts.
 - **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to 2025. Values between benchmarks through 2010 are log-linear interpolations; 2011 onward through the latest common year are linked using World Bank real GDP growth rates.
-- **Historical growth accounting:** factor inputs and TFP for 1937–1970 from Fukao, Makino and Settsu (2019), plus 1994–2023 RIETI JIP 2026 data; annual contributions are recalculated through 2022.
+- **Historical growth accounting:** factor inputs and TFP for 1937–1970 from Fukao, Makino and Settsu (2019), annual factor indices and period-average contributions from RIETI JIP 2015, and factor inputs/TFP from JIP 2026.
 - **Conditional forecast:** a five-year age/sex cohort-component model starting from the latest official population base, linked to labour, capital and TFP.
 - **Latest SNA observations:** Cabinet Office Q3 2026 second preliminary and FY2025 annual estimates, displayed separately from the historical 1990 international-dollar series.
 
 ## Data and outputs
-Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `gdp_wdi_link.csv`, `factor_panel_1937_1970.csv`, `factor_panel_jip.csv` and the separate population series `population_benchmarks.csv`, and latest official SNA observations in `sna_latest_observations.csv`. Model outputs are written to `data/estimated/`. Units, sources and statistical breaks are documented in `data/historical/README.md` and the model design document.
+Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `gdp_wdi_link.csv`, `factor_panel_1937_1970.csv`, `factor_panel_jip.csv`, the population series `population_benchmarks.csv`, and latest official SNA observations in `sna_latest_observations.csv`. Model outputs are written to `data/estimated/`. Units, sources and series definitions are documented in `data/historical/README.md` and the model design document.
+
+## Interpreting the statistical series
+The annual long-run GDP series combines published benchmark observations, interpolated values between benchmarks, and values chained from the benchmark level using World Bank real GDP growth. The `data_class` field distinguishes these categories; interpolated and growth-linked values are not independent annual observations. Growth-accounting data likewise retain the original publication frequency: annual observations are distinguished from period-average contributions, and period averages are not presented as annual estimates. Series with different price bases, geographic coverage or statistical definitions are not level-spliced without a documented reconciliation. Coverage, units, sources and treatment of statistical breaks are described in the long-run model documentation.
 
 ## Run
 ```bash
@@ -30,12 +33,7 @@ python -m unittest discover -s tests -p "test_*.py"
 python scripts/build_long_run.py
 ```
 
-GitHub Actions refreshes World Bank GDP/population and RIETI JIP 2015/2026 data monthly, validates and rebuilds the estimates, and commits updated inputs and outputs to main. LTES/JIP/SNA source ingestion is not yet automated.
-
-## Remaining statistical work
-The full row/column transcription of Appendix Table 1 (1874–1940), price-base/geography/definition bridges to JIP and SNA from 1971 onward, and a link to the modern quarterly GDP series remain incomplete. Missing periods are not represented as observed values.
-
-
+GitHub Actions refreshes World Bank GDP and population through its API, validates the data, runs tests, rebuilds estimates and commits updated inputs and outputs to main. JIP, LTES and SNA source data are incorporated through update procedures that account for the published vintage and statistical definitions.
 
 ## Population model
 The initial population is the 1 July 2026 final estimate in 21 five-year age bands by sex. A five-year cohort-component model applies explicit age-specific fertility, male/female survival and age-specific migration assumptions to produce annual population and working-age estimates. These scenario assumptions are not the official IPSS projection.

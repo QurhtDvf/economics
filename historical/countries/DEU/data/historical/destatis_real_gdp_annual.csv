@@ -1,57 +1,57 @@
 year,real_gdp_chain_index_2020_100,real_gdp_growth_pct,series_segment,source_vintage,territory_definition,index_link_method
-1970,40.302294,,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1971,41.564844,3.132700,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1972,43.352274,4.300341,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1973,45.423423,4.777487,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1974,45.827723,0.890069,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1975,45.430516,-0.866739,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1976,47.678990,4.949258,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1977,49.274910,3.347218,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1978,50.757342,3.008493,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1979,52.863956,4.150363,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1980,53.608719,1.408829,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1981,53.892438,0.529241,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1982,53.679648,-0.394841,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1983,54.523713,1.572410,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1984,56.062889,2.822948,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1985,57.367996,2.327935,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1986,58.680197,2.287339,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1987,59.502982,1.402152,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1988,61.708898,3.707236,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1989,64.113417,3.896552,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1990,67.482581,5.255006,former_federal_republic_pre1991,Destatis 2022; VGR revision 2005,former Federal Republic incl. West Berlin,1991=100 historical index rebased via 1991 overlap
-1991,70.929768,,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1992,72.293802,1.923077,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1993,71.587600,-0.976850,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1994,73.299898,2.391892,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1995,74.431756,1.544147,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1996,75.031544,0.805823,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1997,76.376230,1.792161,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1998,77.914396,2.013933,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-1999,79.384844,1.887261,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2000,81.696930,2.912503,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2001,83.070638,1.681468,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2002,82.906180,-0.197974,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2003,82.325740,-0.700117,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2004,83.293140,1.175088,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2005,83.902602,0.731707,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2006,87.104696,3.816442,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2007,89.697328,2.976455,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2008,90.558314,0.959879,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2009,85.402072,-5.693836,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2010,88.971778,4.179882,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2011,92.464092,3.925193,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2012,92.851052,0.418498,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2013,93.257360,0.437591,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2014,95.317922,2.209544,unified_germany_1991_2014,Destatis 2022; VGR revision 2019,unified Germany,2015=100 historical index rebased using current 2015=100 overlap
-2015,96.740000,,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2016,98.950000,2.284474,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2017,101.820000,2.900455,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2018,103.080000,1.237478,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2019,104.200000,1.086535,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2020,100.000000,-4.030710,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2021,103.960000,3.960000,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2022,105.900000,1.866102,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2023,104.830000,-1.010387,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2024,104.830000,0.000000,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
-2025,105.070000,0.228942,unified_germany_2015_onward,Destatis GENESIS 81000-0001; 2026-11-20,unified Germany,published current-vintage 2020=100 index
+1970,40.30229418,,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1971,41.56484405,3.132699752,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1972,43.3522742,4.300341288,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1973,45.42342343,4.777486921,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1974,45.8277231,0.8900686903,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1975,45.4305164,-0.8667388933,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1976,47.67899005,4.949258402,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1977,49.27490983,3.34721809,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1978,50.75734198,3.008492872,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1979,52.86395609,4.150363332,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1980,53.60871865,1.408828652,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1981,53.89243773,0.5292405548,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1982,53.67964842,-0.3948407587,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1983,54.52371266,1.57241015,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1984,56.06288863,2.822947842,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1985,57.36799636,2.32793522,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1986,58.68019707,2.287339271,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1987,59.50298238,1.402151579,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1988,61.70889816,3.707235657,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1989,64.1134173,3.896551732,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1990,67.48258128,5.255006084,former_federal_republic_pre1991,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2005 segment",former_federal_republic_including_west_berlin,1991=100 historical chain index rebased via overlapping 1991 index
+1991,70.929768,,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1992,72.293802,1.923076923,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1993,71.5876,-0.9768499933,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1994,73.299898,2.391891892,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1995,74.431756,1.54414676,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1996,75.031544,0.805822719,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1997,76.37623,1.792160908,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1998,77.914396,2.013932869,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+1999,79.384844,1.887260988,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2000,81.69693,2.912503047,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2001,83.070638,1.681468324,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2002,82.90618,-0.1979736811,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2003,82.32574,-0.7001166861,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2004,83.29314,1.175088132,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2005,83.902602,0.7317073171,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2006,87.104696,3.816441831,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2007,89.697328,2.976454909,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2008,90.558314,0.9598792062,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2009,85.402072,-5.693836129,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2010,88.971778,4.179882193,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2011,92.464092,3.925192998,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2012,92.851052,0.4184975936,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2013,93.25736,0.4375911648,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2014,95.317922,2.209543568,unified_germany_1991_2014,"Destatis Fachserie 18 Reihe 1.5, 2022; VGR revision 2019 segment",unified_germany,2015=100 historical chain index rebased using current 2015=100 overlap
+2015,96.74,,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2016,98.95,2.284473847,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2017,101.82,2.900454775,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2018,103.08,1.237477902,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2019,104.2,1.08653473,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2020,100,-4.030710173,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2021,103.96,3.96,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2022,105.9,1.866102347,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2023,104.83,-1.010387158,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2024,104.83,0,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index
+2025,105.07,0.2289420967,unified_germany_2015_onward,Destatis GENESIS table 81000-0001; status 2026-11-20,unified_germany,published current-vintage 2020=100 chain index

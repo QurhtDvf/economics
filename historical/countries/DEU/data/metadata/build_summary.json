@@ -1,7 +1,7 @@
 {
   "country": "DEU",
   "country_name": "Germany",
-  "built_at": "2026-12-28T11:56:38Z",
+  "built_at": "2026-12-28T12:48:11Z",
   "mpd_rows": 776,
   "mpd_gdppc_anchors": 523,
   "mpd_population_anchors": 208,
@@ -31,5 +31,13 @@
     "population_labour": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
     "population_year_end": "https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001",
     "employment_long_run": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html"
+  },
+  "destatis_real_gdp_rows": 56,
+  "destatis_real_gdp_year_min": 1970,
+  "destatis_real_gdp_year_max": 2025,
+  "destatis_real_gdp_sources": {
+    "pre_1991": "Destatis Fachserie 18 Reihe 1.5 (2022), revision-2005 historical segment",
+    "1991_2014": "Destatis Fachserie 18 Reihe 1.5 (2022), revision-2019 segment",
+    "2015_2025": "Destatis GENESIS 81000-0001, current 2020=100 index, 20 Nov 2026"
   }
 }

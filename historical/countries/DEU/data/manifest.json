@@ -23,45 +23,9 @@
       "sha256": "4265c6939ea81cf6083d72411f1be209dff3f4fa95ce68330a504f6d62fab539",
       "bytes": 1671
     },
-    "derived/germany_long_run_annual.csv": {
-      "sha256": "e29951597625ca0e485acfef37e6a262cf83b3e43d104542ae7888a3755c9898",
-      "bytes": 254284
-    },
-    "metadata/build_summary.json": {
-      "sha256": "f61471e668e856f92a838275d09b2a89ed690a38c930cd26a0de088276424b33",
-      "bytes": 2011
-    },
-    "raw/pwt110.xlsx": {
-      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
-      "bytes": 5839841
-    },
-    "raw/mpd2023_web.xlsx": {
-      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
-      "bytes": 4903804
-    },
-    "historical/mpd2023_germany.csv": {
-      "sha256": "07185e75ebb3a8ffb5e877f337df9b9c24270a30e7ee74abfac4dc2f96bfc72e",
-      "bytes": 35840
-    },
-    "historical/mpd2023_sources.csv": {
-      "sha256": "f70971398cb670893c924040028a4e46a68ccca1a28c2624298042526192dc98",
-      "bytes": 21627
-    },
-    "historical/destatis_annual_indicators.csv": {
-      "sha256": "1f3874f3b634d9054e32828e8b418509850d5daa1a938a8ecd722a56b0519c92",
-      "bytes": 233
-    },
     "historical/destatis_long_run_annual.csv": {
       "sha256": "5aac74f5cb9f225c094bdfc95e36aa74be1b5092ac0091612b68d27112c66ee9",
       "bytes": 29340
-    },
-    "historical/pwt110_germany.csv": {
-      "sha256": "fccad5ba1019e55b5ceaa68fa1de9329beb306e2219e48e4eae13bae38db1322",
-      "bytes": 14883
-    },
-    "historical/destatis_population_year_end.csv": {
-      "sha256": "b15d2d4f6f5da5c5592a740835654f7c404de764dddc2c1847e75019577c97da",
-      "bytes": 11061
     },
     "historical/destatis_employment_long_run.csv": {
       "sha256": "1cff3074a52e9c72e22d071410d8eb54cd7cc0816e6e0216014aa6f1aad1e403",
@@ -70,12 +34,52 @@
     "historical/destatis_source_metadata.json": {
       "sha256": "ab28b9e67a008d04ed4761fac744bf0faa21b2218e393143933a7d9cc207c51e",
       "bytes": 538
+    },
+    "historical/mpd2023_sources.csv": {
+      "sha256": "f70971398cb670893c924040028a4e46a68ccca1a28c2624298042526192dc98",
+      "bytes": 21627
+    },
+    "historical/mpd2023_germany.csv": {
+      "sha256": "07185e75ebb3a8ffb5e877f337df9b9c24270a30e7ee74abfac4dc2f96bfc72e",
+      "bytes": 35840
+    },
+    "historical/pwt110_germany.csv": {
+      "sha256": "fccad5ba1019e55b5ceaa68fa1de9329beb306e2219e48e4eae13bae38db1322",
+      "bytes": 14883
+    },
+    "historical/destatis_real_gdp_annual.csv": {
+      "sha256": "dfd637613017ad8676a69df6df2b189ac7e19016083a763baa6375a16886215c",
+      "bytes": 12004
+    },
+    "historical/destatis_annual_indicators.csv": {
+      "sha256": "1f3874f3b634d9054e32828e8b418509850d5daa1a938a8ecd722a56b0519c92",
+      "bytes": 233
+    },
+    "historical/destatis_population_year_end.csv": {
+      "sha256": "b15d2d4f6f5da5c5592a740835654f7c404de764dddc2c1847e75019577c97da",
+      "bytes": 11061
+    },
+    "metadata/build_summary.json": {
+      "sha256": "c2d754dfea3a199742082e76d37f72999da03aecc29263827f1ae14aabd2ec22",
+      "bytes": 2415
+    },
+    "derived/germany_long_run_annual.csv": {
+      "sha256": "f38914bf0f55524f9066c2aeb905086f3f1bcfbc74984fd2729aac0bac0e432f",
+      "bytes": 259477
+    },
+    "raw/pwt110.xlsx": {
+      "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+      "bytes": 5839841
+    },
+    "raw/mpd2023_web.xlsx": {
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "bytes": 4903804
     }
   },
   "build_summary": {
     "country": "DEU",
     "country_name": "Germany",
-    "built_at": "2026-12-28T11:56:38Z",
+    "built_at": "2026-12-28T12:48:11Z",
     "mpd_rows": 776,
     "mpd_gdppc_anchors": 523,
     "mpd_population_anchors": 208,
@@ -105,6 +109,14 @@
       "population_labour": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
       "population_year_end": "https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001",
       "employment_long_run": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html"
+    },
+    "destatis_real_gdp_rows": 56,
+    "destatis_real_gdp_year_min": 1970,
+    "destatis_real_gdp_year_max": 2025,
+    "destatis_real_gdp_sources": {
+      "pre_1991": "Destatis Fachserie 18 Reihe 1.5 (2022), revision-2005 historical segment",
+      "1991_2014": "Destatis Fachserie 18 Reihe 1.5 (2022), revision-2019 segment",
+      "2015_2025": "Destatis GENESIS 81000-0001, current 2020=100 index, 20 Nov 2026"
     }
   }
 }

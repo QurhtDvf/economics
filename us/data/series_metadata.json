@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T04:52:01.849697+00:00",
+  "generated_at_utc": "2026-12-28T05:17:36.062740+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -53,5 +53,16 @@
     "colony_population": 1621,
     "colony_legal_status": 4863,
     "national_gdp": 125
+  },
+  "virginia_tithable_validation_rows": 13,
+  "archival_microdata": {
+    "validated_source_rows": {
+      "virginia_county_tithable_register.csv": 6,
+      "south_carolina_plantation_ledger_entries.csv": 0,
+      "new_york_naval_office_entries.csv": 0,
+      "colonial_new_york_slave_trade_flows.csv": 42
+    },
+    "gdp_value_added_bridge_rows": 0,
+    "new_york_slave_trade_flow_observations": 42
   }
 }

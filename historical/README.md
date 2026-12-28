@@ -9,4 +9,4 @@ Subdirectories: database, countries, historical-regions, economic-regions, data,
 
 ## Independent country data archives
 
-The complete existing country-model `data/` directories are copied, without modifying source files, to `countries/JPN/`, `countries/USA/`, and `countries/GBR/`. Each archive has a `manifest.json` with exact source-to-copy paths and original blob SHAs. The country-model folders provide interactive `data.html` dashboards that read from these copied archives. The copies are independent archives; model execution paths have not yet been switched to them.
+The existing Japan, UK and US model data are archived independently. China (CHN) has a source-based historical archive built from MPD 2023, PWT 11.0 and the NBS 2025 final GDP release. The original workbooks, China extracts, annual bridge, source metadata and checksums are retained. Each archive has a `manifest.json` with exact source-to-copy paths and original blob SHAs. The country-model folders provide interactive `data.html` dashboards that read from these copied archives. The copies are independent archives; model execution paths have not yet been switched to them.

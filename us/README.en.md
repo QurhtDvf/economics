@@ -55,6 +55,7 @@ The script rebuilds the colonial panel using exact-year joins before updating pu
 | Historical estimate | Colonial population | Decennial estimates aggregated by region |
 | Published benchmark | Regional income and labor | Preserve source periods and definitions |
 | Derived estimate | Matched-year income × population | Approximate nominal personal income, not GDP |
+| Historical GDP backcast | 1774 GDP-per-capita benchmark and 0.6% long-run trend | Source-constrained backcast, not annual observed GDP |
 | Official / published series | FRED series | Preserve frequency, units, seasonal adjustment |
 | Scenario | Future paths | Assumptions, never historical observations |
 

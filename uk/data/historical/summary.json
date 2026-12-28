@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-28T08:56:49.495898+00:00",
-  "row_count": 84968,
-  "series_count": 147,
+  "generated_at_utc": "2026-12-28T09:26:17.042497+00:00",
+  "row_count": 87842,
+  "series_count": 159,
   "series": {
     "10-year-medium-term-government-bond-yields__annual": {
       "variable": "10 year/medium-term government bond yields",
@@ -43,6 +43,90 @@
       ],
       "sources": [
         "boe_millennium_v3_1"
+      ]
+    },
+    "actual_weekly_hours_average__annual": {
+      "variable": "Average actual weekly hours worked per worker",
+      "unit": "hours per worker per week, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1992,
+      "last_year": 2025,
+      "observations": 34,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybuv"
+      ]
+    },
+    "actual_weekly_hours_average__monthly": {
+      "variable": "Average actual weekly hours worked per worker",
+      "unit": "hours per worker per week, seasonally adjusted",
+      "frequency": "monthly",
+      "first_year": 1992,
+      "last_year": 2026,
+      "observations": 414,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybuv"
+      ]
+    },
+    "actual_weekly_hours_average__quarterly": {
+      "variable": "Average actual weekly hours worked per worker",
+      "unit": "hours per worker per week, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1992,
+      "last_year": 2026,
+      "observations": 138,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybuv"
+      ]
+    },
+    "actual_weekly_hours_total__annual": {
+      "variable": "Total actual weekly hours worked",
+      "unit": "million hours per week, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1971,
+      "last_year": 2025,
+      "observations": 55,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybus"
+      ]
+    },
+    "actual_weekly_hours_total__monthly": {
+      "variable": "Total actual weekly hours worked",
+      "unit": "million hours per week, seasonally adjusted",
+      "frequency": "monthly",
+      "first_year": 1971,
+      "last_year": 2026,
+      "observations": 668,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybus"
+      ]
+    },
+    "actual_weekly_hours_total__quarterly": {
+      "variable": "Total actual weekly hours worked",
+      "unit": "million hours per week, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1971,
+      "last_year": 2026,
+      "observations": 223,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ybus"
       ]
     },
     "aggregate-credit-1921-2015__monthly": {
@@ -423,6 +507,48 @@
         "boe_millennium_v3_1"
       ]
     },
+    "employment_level__annual": {
+      "variable": "Number of people in employment aged 16 and over",
+      "unit": "thousand persons, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1971,
+      "last_year": 2025,
+      "observations": 55,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_mgrz"
+      ]
+    },
+    "employment_level__monthly": {
+      "variable": "Number of people in employment aged 16 and over",
+      "unit": "thousand persons, seasonally adjusted",
+      "frequency": "monthly",
+      "first_year": 1971,
+      "last_year": 2026,
+      "observations": 668,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_mgrz"
+      ]
+    },
+    "employment_level__quarterly": {
+      "variable": "Number of people in employment aged 16 and over",
+      "unit": "thousand persons, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1971,
+      "last_year": 2026,
+      "observations": 223,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_mgrz"
+      ]
+    },
     "export-prices__annual": {
       "variable": "Export prices",
       "unit": "2013=100",
@@ -661,6 +787,20 @@
         "boe_millennium_v3_1"
       ]
     },
+    "gross_capital_stock_cvm__annual": {
+      "variable": "Gross capital stock, total economy",
+      "unit": "£bn, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1995,
+      "last_year": 2025,
+      "observations": 31,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_mlr2"
+      ]
+    },
     "gva_agriculture_index__annual": {
       "variable": "Agriculture, forestry and fishing GVA volume index",
       "unit": "chained volume index, 2023=100",
@@ -701,6 +841,34 @@
       ],
       "sources": [
         "ons_l2kx"
+      ]
+    },
+    "gva_total_cvm_sa__annual": {
+      "variable": "Gross value added at basic prices, total",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1948,
+      "last_year": 2025,
+      "observations": 78,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_abmm"
+      ]
+    },
+    "gva_total_cvm_sa__quarterly": {
+      "variable": "Gross value added at basic prices, total",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1955,
+      "last_year": 2026,
+      "observations": 287,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_abmm"
       ]
     },
     "house-price-index__annual": {

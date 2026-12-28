@@ -1,0 +1,15 @@
+{
+  "reconstructed_rows": 43330,
+  "input_output_cells": 340,
+  "industry_account_rows": 51,
+  "combined_rows": 134922,
+  "sources": {
+    "broadberry": 3966,
+    "feinstein": 960,
+    "capital": 573,
+    "sefton": 1491,
+    "ons_bluebook": 294,
+    "ons_population": 35995,
+    "horrell": 51
+  }
+}

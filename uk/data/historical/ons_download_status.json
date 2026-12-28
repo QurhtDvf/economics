@@ -1,17 +1,51 @@
 {
-  "successful_series": 6,
+  "successful_series": 11,
+  "cached_series": [
+    "ABMI",
+    "NPQT",
+    "UKPOP",
+    "L2KL",
+    "L2KX",
+    "L2N8"
+  ],
+  "fresh_series": [
+    "MGRZ",
+    "YBUS",
+    "YBUV",
+    "MLR2",
+    "ABMM"
+  ],
   "failed_series": [
+    {
+      "series_id": "gva_agriculture_cvm",
+      "cdid": "KL8S",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8s/bb",
+      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8s/bb: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "series_id": "gva_manufacturing_cvm",
+      "cdid": "KL8V",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8v/bb",
+      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8v/bb: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "series_id": "gva_construction_cvm",
+      "cdid": "KL9D",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl9d/bb",
+      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl9d/bb: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "series_id": "employment_rate_16_64",
+      "cdid": "LF24",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms",
+      "error": "Optional series skipped in fast recovery mode"
+    },
     {
       "series_id": "gva_services_index",
       "cdid": "L2NC",
       "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2nc/bb",
-      "error": "Download failed after 2 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2nc/bb: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "series_id": "gross_capital_stock_cvm",
-      "cdid": "MLR2",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk",
-      "error": "Download failed after 2 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk: HTTP Error 429: Too Many Requests"
+      "error": "Optional series skipped in fast recovery mode"
     }
-  ]
+  ],
+  "mode": "fast_cached"
 }

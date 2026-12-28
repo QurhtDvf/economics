@@ -1,18 +1,118 @@
 {
   "reference_date": "2026-07-01",
-  "source": "Statistics Bureau of Japan, Population Estimates, July 1, 2026 final estimates (released December 21, 2026)",
+  "source": "Statistics Bureau of Japan, Population Estimates, July 1, 2026 final estimates; 2025 Population Census base (released 2026-12-21)",
   "unit": "million persons",
-  "groups": {
-    "children_0_14": 13.111,
-    "working_age_15_64": 73.33,
-    "elderly_65_plus": 36.154
-  },
+  "age_sex": [
+    {
+      "age": "0-4",
+      "male_million": 1.84,
+      "female_million": 1.76
+    },
+    {
+      "age": "5-9",
+      "male_million": 2.267,
+      "female_million": 2.163
+    },
+    {
+      "age": "10-14",
+      "male_million": 2.602,
+      "female_million": 2.479
+    },
+    {
+      "age": "15-19",
+      "male_million": 2.838,
+      "female_million": 2.689
+    },
+    {
+      "age": "20-24",
+      "male_million": 3.185,
+      "female_million": 3.052
+    },
+    {
+      "age": "25-29",
+      "male_million": 3.36,
+      "female_million": 3.204
+    },
+    {
+      "age": "30-34",
+      "male_million": 3.283,
+      "female_million": 3.12
+    },
+    {
+      "age": "35-39",
+      "male_million": 3.376,
+      "female_million": 3.233
+    },
+    {
+      "age": "40-44",
+      "male_million": 3.748,
+      "female_million": 3.643
+    },
+    {
+      "age": "45-49",
+      "male_million": 4.152,
+      "female_million": 4.055
+    },
+    {
+      "age": "50-54",
+      "male_million": 4.892,
+      "female_million": 4.811
+    },
+    {
+      "age": "55-59",
+      "male_million": 4.496,
+      "female_million": 4.477
+    },
+    {
+      "age": "60-64",
+      "male_million": 3.832,
+      "female_million": 3.887
+    },
+    {
+      "age": "65-69",
+      "male_million": 3.497,
+      "female_million": 3.667
+    },
+    {
+      "age": "70-74",
+      "male_million": 3.555,
+      "female_million": 3.937
+    },
+    {
+      "age": "75-79",
+      "male_million": 3.976,
+      "female_million": 4.801
+    },
+    {
+      "age": "80-84",
+      "male_million": 2.355,
+      "female_million": 3.32
+    },
+    {
+      "age": "85-89",
+      "male_million": 1.518,
+      "female_million": 2.572
+    },
+    {
+      "age": "90-94",
+      "male_million": 0.655,
+      "female_million": 1.549
+    },
+    {
+      "age": "95-99",
+      "male_million": 0.137,
+      "female_million": 0.51
+    },
+    {
+      "age": "100+",
+      "male_million": 0.014,
+      "female_million": 0.091
+    }
+  ],
   "assumptions": {
-    "annual_births_million": 0.67,
     "annual_net_migration_million": 0.3,
-    "child_mortality_rate": 0.0005,
-    "working_mortality_rate": 0.002,
-    "elderly_mortality_rate": 0.045
+    "fertility_multiplier": 1,
+    "participation_hours_adjustment_pct": 0.2
   },
-  "notes": "Population stocks are baseline estimates; future births, mortality and migration are scenario assumptions."
+  "method": "Five-year age-group, sex-specific cohort-component scenario. Five-year survival, age-specific fertility schedule and age/sex-distributed net migration are explicit model assumptions; not an official IPSS projection."
 }

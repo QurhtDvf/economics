@@ -10,6 +10,7 @@
 
 - `colonial_population_by_region.csv`：Historical Statistics of the United StatesのSeries Z 1–19から、植民地別人口推計を抽出し、New England、Middle Colonies、Upper South、Lower Southの4地域に集計。1650〜1780年の10年刻み。元資料に存在しない値は空欄としゼロに置き換えない。
 - `colonial_income_per_capita.csv`：Lindert–Williamson (2014) NBER WP 19861 Table 7から、1650〜1774年の地域別所得ベンチマークを抽出。現在ポンド建ての1人当たり名目所得であり、実質GDPではない。期間平均と後方外挿を含む。
+- `colonial_age_structure.csv`：New Yorkの1703、1723、1746、1749、1756、1771年の16歳未満人口比率と、1774年のNew England・Lower South・全植民地の要約値を抽出。New Yorkの値を地域平均として扱わない。
 - `colonial_labor_income_1774.csv`：同論文Table 1から1774年の地域別自由労働力・総労働力・所得・人口を抽出。1774年以前の労働力は、直接の地域別観測が不足するため未推計。
 - `colonial_regional_panel.csv`：所得と人口が同一年・同一地域で一致する場合のみ、1人当たり所得×人口で名目個人所得の近似値を算出。これはGDPではなく、年次補間も行わない。
 

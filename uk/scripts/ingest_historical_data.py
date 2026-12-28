@@ -110,7 +110,7 @@ def parse_ons_csv(payload: bytes, series):
             continue
         period = row[period_col].strip()
         raw = row[value_col].strip().replace(",","")
-        if not re.match(r"^(18|19|20)\\d{2}", period):
+        if not re.match(r"^(18|19|20)\d{2}", period):
             continue
         if not raw or raw in (":","..","-"):
             continue
@@ -118,7 +118,7 @@ def parse_ons_csv(payload: bytes, series):
             value = float(raw)
         except ValueError:
             continue
-        m = re.search(r"(18|19|20)\\d{2}", period)
+        m = re.search(r"(18|19|20)\d{2}", period)
         if not m:
             continue
         year = int(m.group(0))

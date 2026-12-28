@@ -48,7 +48,7 @@ DATASETS = {
 }
 PWT_COLUMNS = [
     "countrycode", "country", "year", "rgdpna", "rgdpo", "rgdpe",
-    "rkna", "rnna", "pop", "emp", "avh", "hc", "delta", "labsh",
+    "rnna", "rkna", "pop", "emp", "avh", "hc", "delta", "labsh",
     "csh_i", "rtfpna",
 ]
 NBS_2025 = {
@@ -240,7 +240,7 @@ def main():
         (int(float(r["year"])), number(r.get("pop"))) for r in mpd_rows
         if number(r.get("pop")) is not None
     )
-    pwt_by_year = {int(float(r["year"])): r for r in pwt_rows}
+    pwt_by_year = {int(float(r["year"])): r for r in pwt_rows if number(r.get("rgdpna")) is not None}
     mpd_by_year = {int(float(r["year"])): r for r in mpd_rows}
     years = range(1, max([2023, *pwt_by_year.keys(), *mpd_by_year.keys()]) + 1)
     annual = []
@@ -251,7 +251,8 @@ def main():
             "mpd_population_thousand": "",
             "mpd_real_gdp_million_2011_usd": "",
             "pwt_rgdpna_million_2021_usd": "",
-            "pwt_rkna_million_2021_usd": "",
+            "pwt_rnna_million_2021_usd": "",
+            "pwt_rkna_capital_services_index": "",
             "pwt_pop_million": "",
             "pwt_emp_million": "",
             "pwt_avh_hours": "",
@@ -271,16 +272,23 @@ def main():
                 out["mpd_gdp_per_capita_2011_usd"] = fmt(pc)
             if pop is not None:
                 out["mpd_population_thousand"] = fmt(pop)
+            if pop is not None:
+                out["population_source"] = "MPD2023:pop"
+            if pc is not None:
+                out["gdp_source"] = "MPD2023:gdppc*pop"
             if pc is not None and pop is not None:
                 out["mpd_real_gdp_million_2011_usd"] = fmt(pc * pop / 1000.0)
                 out["data_class"] = "mpd2023_published_estimate" if pc_class == "published_estimate" and pop_class == "published_estimate" else "mpd2023_log_interpolated"
-                out["gdp_source"] = "MPD2023:gdppc*pop"
-                out["population_source"] = "MPD2023:pop"
+            elif pop is not None:
+                out["data_class"] = "mpd2023_population_estimate" if pop_class == "published_estimate" else "mpd2023_population_log_interpolated"
+            elif pc is not None:
+                out["data_class"] = "mpd2023_gdppc_estimate" if pc_class == "published_estimate" else "mpd2023_gdppc_log_interpolated"
         if year in pwt_by_year:
             r = pwt_by_year[year]
             mapping = {
                 "pwt_rgdpna_million_2021_usd": "rgdpna",
-                "pwt_rkna_million_2021_usd": "rkna",
+                "pwt_rnna_million_2021_usd": "rnna",
+                "pwt_rkna_capital_services_index": "rkna",
                 "pwt_pop_million": "pop",
                 "pwt_emp_million": "emp",
                 "pwt_avh_hours": "avh",
@@ -318,12 +326,12 @@ def main():
         "mpd_gdppc_values": sum(number(r.get("gdppc")) is not None for r in mpd_rows),
         "mpd_population_values": sum(number(r.get("pop")) is not None for r in mpd_rows),
         "pwt_rows": len(pwt_rows),
-        "pwt_year_min": min(int(float(r["year"])) for r in pwt_rows),
-        "pwt_year_max": max(int(float(r["year"])) for r in pwt_rows),
+        "pwt_year_min": min(int(float(r["year"])) for r in pwt_rows if number(r.get("rgdpna")) is not None),
+        "pwt_year_max": max(int(float(r["year"])) for r in pwt_rows if number(r.get("rgdpna")) is not None),
         "annual_rows": len(annual),
         "annual_year_min": annual[0]["year"],
         "annual_year_max": annual[-1]["year"],
-        "capital_stock_source": "PWT 11.0 rkna, available only in the modern panel",
+        "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as the capital-services index.",
         "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
         "source_files": source_manifest,
     }

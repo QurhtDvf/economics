@@ -20,6 +20,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         cls.status = read_rows("colonial_population_status_reconstruction.csv")
         cls.gdp = read_rows("colonial_gdp_labor_model.csv")
         cls.colony_status = read_rows("colonial_colony_legal_status_reconstruction.csv")
+        cls.colony_population = read_rows("colonial_annual_population_by_colony.csv")
         cls.evidence = read_rows("colonial_colony_legal_status_evidence.csv")
         cls.reconciliation = read_rows("colonial_legal_status_reconciliation.csv")
 
@@ -96,6 +97,18 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertTrue(any(int(r["difference_persons"]) != 0 for r in self.reconciliation))
         self.assertTrue(all("not imposed as a hard legal-status constraint" in r["method_note"]
                             for r in self.reconciliation))
+
+    def test_maryland_census_population_anchors_enter_colony_population_panel(self):
+        for year, population in [("1700", 34172), ("1704", 36128),
+                                 ("1710", 43683), ("1712", 45784),
+                                 ("1755", 153505)]:
+            r = next(x for x in self.colony_population
+                     if x["colony_or_historical_unit"] == "Maryland"
+                     and x["year"] == year)
+            self.assertEqual(int(r["population_persons"]), population)
+            self.assertEqual(r["population_data_class"],
+                             "published_colony_population_observation"
+                             if year != "1755" else "published_colony_population_observation")
 
     def test_maryland_1704_archival_synthesis_anchor_is_used(self):
         r = next(x for x in self.colony_status if x["colony"] == "Maryland"

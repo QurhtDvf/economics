@@ -393,6 +393,7 @@ NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "real
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 5, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
+    # Table 3-4 columns are GNI first, GDP second after the year; select GDP.
     "real_gdp_growth": {"file": "E03-04.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-04.jpg", "min_rows": 40, "min_year": 1978, "max_year": 2024, "value_min": 80, "value_offset": 2, "check_year": 2024},
 }
 

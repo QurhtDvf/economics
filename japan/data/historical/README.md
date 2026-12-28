@@ -12,6 +12,15 @@ The model expands the benchmark series to annual frequency using log-linear inte
 
 The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full row-level extraction is not yet part of the machine-readable panel; this repository does not claim that every 1874–1940 factor series has been imported. The 1937–1970 panel is one of two historical factor panels now used for annual growth-accounting diagnostics.
 
+## JIP 2015 factor indices and period growth accounting, 1970–2012
+
+`factor_panel_jip2015_1970_2012.csv` is extracted from the RIETI JIP 2015 archive. It contains annual labour-input, man-hours, labour-quality, capital-services, real capital-stock and capital-quality indices for the macro economy excluding housing and activities not elsewhere classified. All indices use 2000=1.0.
+
+`jip2015_growth_accounting_periods.csv` preserves the eight published macro growth-accounting periods: 1970–75, 1975–80, 1980–85, 1985–90, 1990–95, 1995–2000, 2000–05 and 2005–12. Each period includes real GDP growth, labour and capital contributions, man-hours, labour quality, capital quantity, capital quality and TFP growth. These are period averages; no annual TFP values are inferred from them.
+
+Source archive: https://www.rieti.go.jp/en/database/JIP2015/data/4.zip
+Database description: https://www.rieti.go.jp/en/database/JIP2015/
+
 ## JIP 2026 factor panel, 1994–2023
 
 `factor_panel_jip.csv` is extracted from the official RIETI JIP 2026 workbook. It contains macro aggregate code 201 (excluding housing and unclassified industries), with real value added in 2015 chained prices, labour input, man-hours, labour quality, capital input, capital stock, capital quality and labour share. The full capital/TFP set covers 1994–2022; the 2023 row contains value added and labour input but no capital or TFP growth data.
@@ -35,7 +44,7 @@ Database description: https://www.rieti.go.jp/jp/database/JIP2026/
 
 ## Units and breaks
 
-The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. The 1937–1970 factor panel uses 1970-price yen; JIP 2026 uses 2015 chained-price yen. The 1971–1993 factor panel is not yet complete. Annual SNA and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.
+The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. The 1937–1970 factor panel uses 1970-price yen; JIP 2015 indices use a 2000 base; JIP 2026 uses 2015 chained-price yen. JIP 2015 supplies annual factor-input indices and period-average growth accounting over this interval, but not annual TFP contributions. Period averages are not disaggregated into annual observations. Annual SNA and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.
 
 ## 2011 onward World Bank growth-linked extension
 
@@ -49,7 +58,7 @@ World Bank sources:
 
 ## Automatic source refresh
 
-The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes the RIETI JIP 2026 workbook. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
+The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes both RIETI JIP 2015 and JIP 2026 workbooks. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
 
 
 ## Cohort scenario implementation

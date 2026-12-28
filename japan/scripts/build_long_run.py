@@ -128,9 +128,10 @@ def run(horizon=20):
             "initial_tfp_index":100,"initial_labour_index":100,
             "population_base_source":popbase["source"]},
         "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",
-            Historical GDP benchmarks use 1990 international dollars. 2011-2025 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
+            "Historical GDP benchmarks use 1990 international dollars. 2011-2025 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
             "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
-            "The 2026 onward path is a conditional normalized scenario, not an official forecast.",\n            "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."]}
+            "The 2026 onward path is a conditional normalized scenario, not an official forecast.",
+            "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."]}
 
 def write_outputs(result):
     OUT.mkdir(parents=True,exist_ok=True)

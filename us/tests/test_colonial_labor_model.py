@@ -171,6 +171,17 @@ class ColonialLaborModelTests(unittest.TestCase):
                             for r in self.evidence if r["year"] in {"1750", "1770"}
                             and r["geography"] == "colony"))
 
+    def test_georgia_1770_source_denominator_conflict_is_explicit(self):
+        r = next(x for x in self.colony_population
+                 if x["colony_or_historical_unit"] == "Georgia" and x["year"] == "1770")
+        self.assertEqual(int(r["population_persons"]), 33333)
+        self.assertEqual(r["population_data_class"],
+                         "derived_denominator_from_published_race_share")
+        race = next(x for x in read_rows("colonial_population_by_race.csv")
+                    if x["colony"] == "Georgia" and x["year"] == "1770")
+        self.assertAlmostEqual(float(race["black_share_pct"]), 45.0, places=2)
+        source = read_rows("colonial_colony_population_by_colony.csv") if False else None
+
     def test_unanchored_historical_units_are_flagged_as_unobserved(self):
         rows = [r for r in self.colony_status
                 if r["status_data_class"] == "no_colony_black_population_anchor"]

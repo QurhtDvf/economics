@@ -92,15 +92,24 @@ class ColonialLaborModelTests(unittest.TestCase):
             r = next(x for x in self.rows if x["year"] == "1774"
                      and x["region"] == anchor["region"] and x["scenario"] == "base")
             self.assertEqual(int(r["population_persons"]), int(anchor["population_total_persons"]))
-            self.assertEqual(int(r["nonenslaved_population_persons_model"]), int(anchor["population_free_persons"]))
-            self.assertEqual(int(r["enslaved_population_persons_model"]), int(anchor["enslaved_population_persons"]))
+            self.assertEqual(int(r["nonenslaved_population_persons_model"])
+                             + int(r["enslaved_population_persons_model"]),
+                             int(anchor["population_total_persons"]))
             self.assertEqual(int(r["total_labor_force_persons"]), int(anchor["total_labor_force_persons"]))
+            if anchor["region"] != "New England":
+                self.assertEqual(int(r["nonenslaved_population_persons_model"]), int(anchor["population_free_persons"]))
+                self.assertEqual(int(r["enslaved_population_persons_model"]), int(anchor["enslaved_population_persons"]))
 
-    def test_1774_colony_status_allocation_matches_lw_regional_anchor(self):
+    def test_1774_colony_status_direct_anchors_override_conflicting_regional_benchmark(self):
         self.assertEqual(len(self.reconciliation), 3)
-        self.assertTrue(all(int(r["difference_persons"]) == 0 for r in self.reconciliation))
-        self.assertTrue(all("allocated by estimated 1774 Black-population weights" in r["method_note"]
-                            for r in self.reconciliation))
+        ne = next(r for r in self.reconciliation if r["region"] == "New England")
+        self.assertGreater(int(ne["difference_persons"]), 0)
+        self.assertEqual(ne["regional_benchmark_conflict"], "true")
+        self.assertIn("Connecticut's 1774 census count", ne["method_note"])
+        for region in ("Middle Colonies", "South Atlantic"):
+            r = next(x for x in self.reconciliation if x["region"] == region)
+            self.assertEqual(int(r["difference_persons"]), 0)
+            self.assertEqual(r["regional_benchmark_conflict"], "false")
         self.assertTrue(all(0 < float(r["enslaved_to_black_population_ratio"]) <= 1
                             for r in self.reconciliation))
         for r in [x for x in self.colony_status
@@ -108,6 +117,21 @@ class ColonialLaborModelTests(unittest.TestCase):
                   and x["black_population_persons_weight"] != ""]:
             self.assertLessEqual(int(r["enslaved_population_persons_model"]),
                                  int(r["black_population_persons_weight"]))
+
+    def test_connecticut_direct_1774_census_and_massachusetts_1754_adult_floor_are_used(self):
+        ct = next(r for r in self.colony_status if r["colony"] == "Connecticut"
+                  and r["year"] == "1774" and r["scenario"] == "base")
+        self.assertEqual(int(ct["enslaved_population_persons_model"]), 5098)
+        self.assertEqual(ct["status_data_class"], "direct_colonial_census")
+        self.assertEqual(ct["direct_colony_status_observation"], "true")
+        ma = [r for r in self.colony_status if r["colony"] == "Massachusetts"
+              and r["year"] in {"1754", "1774"} and r["scenario"] in {"low", "base"}]
+        self.assertTrue(ma)
+        self.assertTrue(all(int(r["enslaved_population_persons_model"]) >= 4489 for r in ma))
+        self.assertTrue(all(r["status_data_class"] == "direct_adult_enslaved_lower_bound_carried_forward"
+                            for r in ma))
+        self.assertTrue(all(int(r["observed_enslaved_adults_16_plus_lower_bound"]) == 4489
+                            for r in ma))
 
     def test_colony_population_allocations_reconcile_to_regional_totals(self):
         regional = read_rows("colonial_population_by_region_annual.csv")

@@ -44,6 +44,13 @@ class ColonialReconstructionTests(unittest.TestCase):
         lower_south_1650 = next(r for r in data if r["year"] == "1650" and r["region"] == "Lower South")
         self.assertEqual(lower_south_1650["population_estimate_persons"], "")
 
+    def test_welfare_ratio_is_a_separate_real_purchasing_power_measure(self):
+        data = rows("colonial_welfare_ratio.csv")
+        ne_1650 = next(r for r in data if r["year"] == "1650" and r["region"] == "New England")
+        self.assertAlmostEqual(float(ne_1650["welfare_ratio_barebones_baskets_per_family_of_four"]), 1.13)
+        all_1774 = next(r for r in data if r["year"] == "1774" and r["region"] == "All 13 Colonies")
+        self.assertAlmostEqual(float(all_1774["welfare_ratio_barebones_baskets_per_family_of_four"]), 3.29)
+
     def test_age_structure_benchmarks_are_not_mislabeled_as_region_aggregates(self):
         data = rows("colonial_age_structure.csv")
         ny = [r for r in data if r["region"] == "New York"]

@@ -14,9 +14,9 @@ Following the source notes, the Lower South c1725 estimate actually refers to 17
 
 ## 3. Labor force and the 1774 social table
 
-`data/colonial_labor_income_1774.csv` transcribes Table 1 of the same paper. The estimated total labor force in 1774 is 800,021 and the free labor force is 538,812. Regional total labor force is 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. South Atlantic combines the Upper and Lower South in the source table.
+`data/colonial_labor_income_1774.csv` transcribes Table 1 of the same paper. The estimated total labor force in 1774 is 800,021, including 538,812 free workers and 261,209 enslaved workers. The free population is 1,959,577 and the enslaved population is 416,822. Regional total labor force is 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. South Atlantic combines the Upper and Lower South in the source table.
 
-The total labor force includes enslaved workers; it is kept distinct from the free labor force. Slave retained earnings are stored as a separate income component. Indigenous populations are excluded. The paper distinguishes full-time-equivalent income using a 313-day labor year from its part-time assumptions; these income measures remain separate.
+Enslaved population and labor force are derived as the differences between total and free counts and are stored separately. Slave retained earnings are stored as a separate income component. Indigenous populations are excluded. The paper distinguishes full-time-equivalent income using a 313-day labor year from its part-time assumptions; these income measures remain separate.
 
 ## 4. Derived regional panel
 

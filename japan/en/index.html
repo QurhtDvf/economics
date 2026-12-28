@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japan Economic Model</title>
+<style>
+:root{color-scheme:light;--ink:#182431;--muted:#637282;--line:#dce3e9;--accent:#245b78;--paper:#f4f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#152b3b;color:#fff;padding:42px max(24px,calc((100vw - 1080px)/2))}.eyebrow{letter-spacing:.14em;color:#a9c5d5;font-size:11px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}header p{max-width:720px;color:#d4e0e7;margin:0}
+main{max-width:1080px;margin:28px auto;padding:0 22px 60px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}nav a{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
+h2{font-size:19px;margin:0 0 8px}article p{color:var(--muted);margin:0}.notice{margin-top:18px;padding:16px 18px;border-left:3px solid #c28b3e;background:#fff}footer{color:var(--muted);font-size:12px;margin-top:28px}
+</style></head><body><header><div class="eyebrow">ECONOMETRIC FRAMEWORK · JAPAN</div><h1>Japan Economic Model</h1><p>A macroeconometric framework to estimate and update Japan's potential growth and business cycle, anchored in real GDP and demographic dynamics.</p></header>
+<main><nav><a href="../README.en.md">English documentation</a><a href="../README.md">日本語ドキュメント</a><a href="../">日本語 overview</a></nav>
+<section class="grid">
+<article><h2>01 / Demographics</h2><p>Update population structure using age-sex cohorts, births, deaths, and migration.</p></article>
+<article><h2>02 / Potential Output</h2><p>Connect labor input, capital stock, and productivity to construct potential GDP.</p></article>
+<article><h2>03 / Business Cycle</h2><p>Separate the real-GDP trend from the output gap and update latent states.</p></article>
+<article><h2>04 / Rolling Updates</h2><p>Revise estimates as statistical releases arrive and extend the forecast horizon.</p></article>
+</section>
+<div class="notice"><strong>Development status:</strong> This is an initial model foundation. Estimation and calibration using official statistics, as well as forecast backtesting, are not yet complete. No data-based forecast is presented at this stage.</div>
+<footer>Japan Economic Model · Python model core · Browser-based project overview</footer></main></body></html>

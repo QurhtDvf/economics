@@ -8,7 +8,7 @@ A long-run historical and structural macroeconomic project covering the formatio
 
 ## Implemented foundation
 
-- Colonial history: register the Lindert–Williamson 1650–1774 estimates and the *Historical Statistics of the United States* colonial chapter as benchmark sources. Missing annual observations are never presented as observed data.
+- Colonial history: download and preserve the original GPIH research workbooks for the Chesapeake backcast to 1675, New England backcast to 1650, and the 1774/1800 social tables. Register the *Historical Statistics of the United States* colonial chapter as a benchmark source. Missing annual observations are never presented as observed data.
 - Modern data: download real GDP, CPI, unemployment, policy rate, and population series from public FRED graph CSV endpoints.
 - Estimation: calculate a transparent log-linear trend, cyclical component, and conditional scenario baseline.
 - Structural theory: specify DSGE/HANK/OLG, endogenous growth, and financial-friction extensions. A complete HANK-DSGE solver is not claimed to be implemented at this stage.
@@ -23,7 +23,7 @@ python scripts/build_data.py
 python -m unittest discover -s tests -v
 ```
 
-The public FRED graph CSV endpoints normally require no API key. Network access is required. A failed download must not be silently represented as a current observation.
+The public FRED graph CSV endpoints and GPIH research workbooks normally require no API key. Network access is required. Original colonial workbooks are preserved under `data/raw/colonial/`; they are not automatically converted into annual GDP without validating their worksheet definitions. A failed download must not be silently represented as a current observation.
 
 ## Data layers
 

@@ -28,6 +28,7 @@ cd uk
 python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
+python scripts/build_reconstructed_series.py
 python scripts/build_historical_model_panel.py
 python -m unittest discover -s tests -v
 ```
@@ -38,6 +39,9 @@ python -m unittest discover -s tests -v
 - `ons_download_status.json`：ONS系列ごとの成功・失敗記録
 - `research_workbook_inventory.json`：研究ブックの取得状況
 - `research_tables/`：ワークシート単位のセル値抽出CSV
+- `reconstructed_observations.csv`：Broadberry、Feinstein、Sefton-Weale、旧ONS Blue Book、ONS人口表から列を明示して復元した系列
+- `historical_observations_long.csv`：BoE・ONS・歴史研究資料を出典別に保持した統合台帳
+- `input_output_1841.csv` / `industry_accounts_1841.csv`：1841年産業連関・産業別付加価値・雇用・資本
 - `historical_model_panel.csv` / `historical_model_panel.json`：出典を混ぜずに整理したモデル入力候補パネル
 - `research_table_inventory.json`：シート名・行列数・抽出状況
 - `observations_long.csv` と `summary.json`：出典情報付き観測台帳・カバレッジ

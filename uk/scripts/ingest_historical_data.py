@@ -187,8 +187,19 @@ def parse_ons_csv(payload: bytes, series):
             value = float(raw)
         except ValueError:
             continue
+        period_upper=period.upper()
+        if re.search(r"Q[1-4]",period_upper):
+            row_frequency="quarterly"
+        elif re.search(r"\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\s*-\s*(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b",period_upper):
+            row_frequency="rolling_3_month"
+        elif re.search(r"\b(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b",period_upper):
+            row_frequency="monthly"
+        elif re.search(r"-\d{2}$",period) and series["frequency"]=="monthly":
+            row_frequency="monthly"
+        else:
+            row_frequency="annual"
         out.append({
-            "period":period,"year":year,"frequency":("quarterly" if re.search(r"Q[1-4]",period.upper()) else ("monthly" if re.search(r"-\d{2}$",period) and series["frequency"]=="monthly" else "annual")),
+            "period":period,"year":year,"frequency":row_frequency,
             "variable_id":series["id"],"variable":series["description"],
             "value":value,"unit":series["unit"],
             "territory":"United Kingdom (ONS statistical geography)",

@@ -27,3 +27,13 @@ The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full
 ## Units and breaks
 
 The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. Annual SNA after 1970 and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.
+
+## 2011–2025 World Bank growth-linked extension
+
+`gdp_wdi_link_2010_2025.csv` contains annual GDP at constant 2015 US dollars and annual population from the World Bank World Development Indicators. The 2010 value is used only as a growth-rate anchor. For 2011–2025, the model multiplies the 2010 historical GDP level (million 1990 international dollars) by the ratio of the World Bank constant-2015-dollar GDP level to its 2010 value. Population is taken from the corresponding World Bank annual series. This creates a continuous growth-linked level in the historical index unit; it does not mean that World Bank GDP was originally measured in 1990 international dollars.
+
+The linked years are marked `wdi_growth_linked`, distinct from the 17 published historical GDP-per-capita benchmarks and the 273 interpolated years through 2010. This is a transparent bridge across the statistical source change, not a direct level splice. The separate quarterly GDP dataset from 2015 onward remains available in the quarterly model and is not yet reconciled quarter-by-quarter with the WDI annual series.
+
+World Bank sources:
+- GDP, constant 2015 US dollars (NY.GDP.MKTP.KD): https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=JP
+- Population, total (SP.POP.TOTL): https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP

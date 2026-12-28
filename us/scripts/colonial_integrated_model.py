@@ -143,6 +143,7 @@ def main():
     cpop=(p1770+(p1774-p1770)*(year-1770)/4) if p1770 is not None and p1774 is not None else None
    if cpop is None or cpop<=0: continue
    blackpop=trend_value(black_points,year)
+   if colony=="Georgia" and year>=1770: blackpop=cpop*.45
    if blackpop is not None and colony!="Maryland": blackpop=min(blackpop,cpop)
    if colony=="Maryland" and legal_anchors:
     md_points=[(y,n) for y,n,kind,sid in legal_anchors]

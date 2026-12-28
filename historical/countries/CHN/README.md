@@ -6,7 +6,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained in data/raw; the China-only extract is data/historical/mpd2023_china.csv. The workbook's complete Sources sheet is preserved as data/historical/mpd2023_sources.csv.
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
-- **National Bureau of Statistics of China (NBS):** historical GDP from the 2012 Statistical Yearbook HTML table (1978–2011) and identifiable 2025 Yearbook OCR observations, real-GDP-growth indices from the 2025 Yearbook, and historical population from the 2012 Statistical Yearbook; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
+- **National Bureau of Statistics of China (NBS):** current-price GDP from the 2016 GDP revision table (1952–1977), the 2012 Statistical Yearbook HTML table (1978–2011), 2025 Yearbook OCR observations (2012–2024), and latest releases; real-GDP growth rates from the 2016 revision table (1953–1977), the 2025 Yearbook (1978–2024), and the final-verified 2025 release; historical population from the 2012 Statistical Yearbook; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
 
 ## Official real-GDP bridge
 
@@ -36,14 +36,14 @@ The official real-GDP series is constructed separately from nominal GDP and from
 
 | Indicator | Official NBS coverage in this archive | Treatment |
 |---|---|---|
-| Current-price GDP | 1978–2024 Yearbook observations, plus 2023–2025 revised/final releases | 1978–2011 HTML table; 2012–2024 Yearbook OCR observations; latest releases override overlapping years |
-| Real GDP volume | 1978–2025 | Annual NBS volume indices (previous year=100), chained to 2020=100 |
+| Current-price GDP | 1952–2025 | 1952–1977 NBS 2016 revision table; 1978–2011 Yearbook HTML; 2012–2024 Yearbook OCR; 2023–2025 latest releases override overlapping years |
+| Real GDP volume | 1952–2025 | 1953–1977 NBS 2016 revision growth rates; 1978–2024 NBS Yearbook 2025 indices; 2025 final-verified growth; chained to 2020=100 |
 | Population | 1949–2025 | Historical Yearbook observations before 2005; annual SDDS series from 2005 |
 | Employment | 1952–2025 | Historical Yearbook anchors before 2005; annual SDDS series from 2005 |
 | Fixed-asset investment | 2024–2025 | Latest verified NBS releases only; historical Yearbook table not yet transcribed |
 | Capital stock | No long-run NBS capital-stock series currently integrated | PWT `rnna` remains a separate international-database estimate; it is not labelled as NBS data |
 
-The NBS current-price GDP series does not extend to 1952 in this archive. Before 1978, the long-run GDP reconstruction remains MPD-based and is kept separate from the NBS national-accounts series. Historical population and employment before 2005 are published benchmark observations, not a complete annual series. The source and data-class columns make these distinctions explicit.
+The NBS official real-GDP chain now covers 1952–2025. The pre-1978 growth observations use the NBS 2016 revision vintage, while 1978 onward uses the newer Yearbook 2025 index series; the source-vintage distinction remains explicit. MPD historical reconstructions are retained separately before 1952. Historical population and employment before 2005 are published benchmark observations, not a complete annual series. The source and data-class columns make these distinctions explicit.
 
 ## Official NBS extracts
 
@@ -52,6 +52,7 @@ The NBS current-price GDP series does not extend to 1952 in this archive. Before
 - `data/derived/china_long_run_annual.csv`: annual master panel with historical NBS GDP, population, employment and fixed-asset-investment observations alongside separately labelled MPD and PWT series.
 - `data/historical/nbs_population_long_run.csv`: 2012 Yearbook population anchors and annual SDDS observations for 2005–2025.
 - `data/historical/nbs_employment_long_run.csv`: historical Yearbook employment anchors and annual SDDS observations for 2005–2025.
+- `data/historical/nbs_real_gdp_growth_1953_2015.csv`: structured NBS 2016 historical real-GDP growth rates, retained with source URLs and data-vintage labels.
 - `data/historical/nbs_yearbook_ocr/`: retained OCR text for the GDP and real-GDP-growth Yearbook tables.
 - `data/raw/nbs_statistical_yearbook_2025/`: original NBS Yearbook table images.
 

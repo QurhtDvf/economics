@@ -55,6 +55,7 @@ python -m unittest discover -s tests -v
 | Historical estimate | 植民地別人口推計 | 10年刻み。地域集計値 |
 | Published benchmark | 地域別所得・労働力 | 原資料の基準年・定義を保持 |
 | Derived estimate | 一致年の所得×人口 | 名目個人所得の近似。GDPではない |
+| Historical GDP backcast | 1774年GDP per capitaベンチマークと0.6%長期トレンド | 史料ベンチマークを再現した遡及推計。年次実測ではない |
 | Official / published series | FRED配信系列 | 頻度・単位・季節調整を保持 |
 | Scenario | 将来経路 | 仮定値。実績と別表示 |
 

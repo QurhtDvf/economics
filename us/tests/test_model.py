@@ -11,6 +11,15 @@ def rows(name):
         return list(csv.DictReader(f))
 
 class ColonialReconstructionTests(unittest.TestCase):
+    def test_colony_source_rows_reproduce_1650_new_england_aggregate(self):
+        source = rows("colonial_population_by_colony.csv")
+        vals = [int(r["population_estimate_persons"]) for r in source
+                if r["year"] == "1650" and r["colony_or_historical_unit"] in
+                {"Maine", "New Hampshire", "Plymouth", "Massachusetts", "Rhode Island", "Connecticut"}]
+        self.assertEqual(sum(vals), 22832)
+        vermont = next(r for r in source if r["year"] == "1770" and r["colony_or_historical_unit"] == "Vermont")
+        self.assertEqual(vermont["included_in_original_13"], "false")
+
     def test_population_is_regional_and_not_annualized(self):
         data = rows("colonial_population_by_region.csv")
         years = sorted({int(r["year"]) for r in data})

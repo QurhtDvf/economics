@@ -10,6 +10,7 @@ The automated build writes:
 - raw/nbs_statistical_yearbook_2025/: original NBS Yearbook 2025 table images used for historical GDP and real-GDP-growth transcription.
 - historical/nbs_yearbook_ocr/: OCR text for GDP and real-GDP-growth retained for audit; OCR-derived points are explicitly classified and not interpolated.
 - historical/nbs_official_annual.csv: latest official NBS GDP, population, employment and fixed-asset-investment observations.
+- historical/nbs_gdp_long_run.csv: NBS GDP at current prices, combining the 2012 Yearbook HTML table with identifiable 2025 Yearbook observations.
 - historical/nbs_population_long_run.csv: historical Yearbook population anchors and annual NBS SDDS observations (2005–2025).
 - historical/nbs_employment_long_run.csv: historical Yearbook employment anchors and annual NBS SDDS observations (2005–2025).
 - derived/china_long_run_annual.csv: annual bridge with distinct historical MPD and modern PWT columns, including separate published-anchor and interpolated classifications for GDP per capita and population.

@@ -36,7 +36,7 @@ async function loadColonialData(){
    derivedNote:"Computed only where regional population and per-capita income share the same benchmark year. This is personal income, not GDP; no annual interpolation.",
    labor:"1774 labor-force and income benchmark",
    laborNote:"Lindert–Williamson Table 1. Free and total labor force are distinguished. Slave retained earnings are a separate item and are not treated as free-labor wages.",
-   year:"Year",laborForceFree:"Free labor force",laborForceTotal:"Total labor force",grossIncome:"Gross income (USD millions)",population:"Population",
+   year:"Year",region:"Region",populationCol:"Population",laborForceFree:"Free labor force",laborForceTotal:"Total labor force",grossIncome:"Gross income (USD millions)",population:"Population",
    incomeValue:"Income per person",unit:"Unit",className:"Class",populationRows:" regional-year population records / ",incomeRows:" income benchmarks / ",laborRows:" labor-force region records.",
    derivedIncome:"Derived income (million GBP)"
   }:{
@@ -48,14 +48,14 @@ async function loadColonialData(){
    derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではなく、年次補間も行っていない。",
    labor:"1774年の労働力・所得ベンチマーク",
    laborNote:"Lindert–Williamson Table 1。自由労働力と総労働力を区別。奴隷のretained earningsは別項目であり、自由労働者の賃金と同一視しない。",
-   year:"年",laborForceFree:"自由労働力",laborForceTotal:"総労働力",grossIncome:"総所得（百万ドル）",population:"人口",
+   year:"年",region:"地域",populationCol:"人口",laborForceFree:"自由労働力",laborForceTotal:"総労働力",grossIncome:"総所得（百万ドル）",population:"人口",
    incomeValue:"1人当たり所得",unit:"単位",className:"区分",populationRows:" 地域年レコード／所得 ",incomeRows:" ベンチマーク／労働力 ",laborRows:" 地域レコード。",
    derivedIncome:"推計所得（百万ポンド）"
   };
   root.innerHTML='<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
-   '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,"Region",labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
-   '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,"Region",labels.population,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+
-   '<div class="colonial-section"><h3>'+labels.labor+'</h3><p class="muted">'+labels.laborNote+'</p>'+table(["Region",labels.laborForceFree,labels.laborForceTotal,labels.grossIncome,labels.population],labRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,labels.region,labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,labels.region,labels.populationCol,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.labor+'</h3><p class="muted">'+labels.laborNote+'</p>'+table([labels.region,labels.laborForceFree,labels.laborForceTotal,labels.grossIncome,labels.population],labRows)+'</div>'+
    '<p class="status">'+(en?"Colonial data loaded: ":"植民地データを読み込みました： ")+pop.length+labels.populationRows+inc.length+labels.incomeRows+lab.length+labels.laborRows+'</p>';
  }catch(e){root.innerHTML='<p class="status">'+(en?"Could not load colonial data: ":"植民地データを読み込めませんでした: ")+e.message+'</p>';}
 }

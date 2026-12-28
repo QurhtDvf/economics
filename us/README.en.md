@@ -21,6 +21,12 @@ A long-run historical, macroeconomic, and structural-model project covering colo
 
 Regional aggregation follows the original thirteen-colony geography and excludes Vermont, Kentucky, and Tennessee. Maine is treated according to the source footnote: included with Massachusetts in the specified years and separate where separately reported. Plymouth is added only before its 1691 merger into Massachusetts. Indigenous populations are outside the underlying colonial estimates.
 
+## Colonial real-GDP reconstruction
+
+- `colonial_gdp_reconstruction.csv` adds a source-constrained historical GDP reconstruction based on HSUS Cambridge Edition Chapter Eg, Tables Eg217–222. The published c.1774 real GDP-per-capita benchmark (about $1,430 in 2003 dollars) is projected backward to 1650–1770 at the published 0.6% compound annual rate, then multiplied by the decennial population estimates from HSUS Series Z 1–19. This is a historical benchmark/backcast, not an independently observed GDP value for each year. The source explicitly notes colonial business cycles; 0.6% is a long-run trend, not the growth rate in every interval.
+- `scripts/build_historical_evidence.py` generates this panel and is called by the standard `scripts/build_data.py` pipeline.
+- `colonial_source_coverage.csv` catalogs the sources and coverage for race, age/sex, legal status, occupation, and GDP. Cambridge HSUS Table Eg1–59 provides colony-level White / Black / Total population, but it is an image-based table; values will not enter the model until verified transcription is complete. Black population must not be treated as synonymous with enslaved population because free Black people are included.
+
 ## Implemented foundation
 
 - Modern data: retrieve real GDP, CPI, unemployment, policy rate, and population from public FRED graph CSV endpoints.
@@ -61,7 +67,7 @@ The 1774 Lindert–Williamson social table estimates a total labor force of 800,
 
 ## Limitations and next steps
 
-Colonial population estimates are decennial, not annual observations. Income values are research benchmarks whose period coverage and estimation methods differ by region. The 1774 labor-force table is detailed, but equivalent regional labor-force observations are not available at the same quality for 1650–1770. The next stage is to add age, sex, free/enslaved status, and occupational evidence and reconstruct labor supply with explicit assumptions. A GDP bridge must wait for concept, price-basis, and geographic-coverage diagnostics.
+Colonial population estimates are decennial, not annual observations. Income values are research benchmarks whose period coverage and estimation methods differ by region. The 1774 labor-force table is detailed, but equivalent regional labor-force observations are not available at the same quality for 1650–1770. The next stage is to transcribe and reconcile colony-level White / Black / Total values from Cambridge HSUS Table Eg1–59, then extract age, sex, race, and free/enslaved-status cells from HSUS Series Z 24–132. Census years differ by colony, so interpolated values must remain model estimates rather than observations. Occupational composition must be assembled from local tax lists, probate inventories, wage records, and agricultural records and linked to the 1774 social table. A first colonial GDP benchmark/backcast has now been added; subsequent work must bridge it to post-independence historical national-income estimates and modern national accounts, preserving GDP/GNI concepts, geography, and price bases.
 
 ## Labor-force model, 1650–1770
 

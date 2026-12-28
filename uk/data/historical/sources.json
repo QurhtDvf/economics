@@ -151,6 +151,38 @@
       "unit": "£bn, chained volume measure",
       "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk",
       "description": "Gross capital stock, total economy"
+    },
+    {
+      "id": "gva_total_cvm_sa",
+      "cdid": "ABMM",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmm/pn2",
+      "description": "Gross value added at basic prices, total"
+    },
+    {
+      "id": "gva_agriculture_cvm",
+      "cdid": "KL8S",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl8s/bb",
+      "description": "Agriculture, forestry and fishing GVA"
+    },
+    {
+      "id": "gva_manufacturing_cvm",
+      "cdid": "KL8V",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl8v/bb",
+      "description": "Manufacturing GVA"
+    },
+    {
+      "id": "gva_construction_cvm",
+      "cdid": "KL9D",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl9d/bb",
+      "description": "Construction GVA"
     }
   ],
   "territorial_breaks": [

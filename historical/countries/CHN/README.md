@@ -48,7 +48,8 @@ The NBS official real-GDP chain now covers 1952–2025. The pre-1978 growth obse
 ## Official NBS extracts
 
 - `data/historical/nbs_official_annual.csv`: latest NBS GDP, population, employment and fixed-asset-investment releases.
-- `data/historical/nbs_gdp_long_run.csv`: NBS current-price GDP observations from the 2012 HTML table and 2025 Yearbook OCR.
+- `data/historical/nbs_gdp_long_run.csv`: NBS current-price GDP observations from the 2016 revision table, 2012 Yearbook HTML table and 2025 Yearbook OCR.
+- `data/historical/nbs_fixed_asset_investment_long_run.csv`: NBS fixed-asset-investment observations, with source-defined coverage breaks.
 - `data/derived/china_long_run_annual.csv`: annual master panel with historical NBS GDP, population, employment and fixed-asset-investment observations alongside separately labelled MPD and PWT series.
 - `data/historical/nbs_population_long_run.csv`: 2012 Yearbook population anchors and annual SDDS observations for 2005–2025.
 - `data/historical/nbs_employment_long_run.csv`: historical Yearbook employment anchors and annual SDDS observations for 2005–2025.

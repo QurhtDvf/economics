@@ -50,3 +50,7 @@ World Bank sources:
 ## Automatic source refresh
 
 The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes the RIETI JIP 2026 workbook. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
+
+
+## Cohort scenario implementation
+The interactive long-run model advances the three baseline groups annually. Children-to-working-age and working-age-to-elderly transitions are approximated as 1/15 and 1/50 of the respective groups. Births, mortality by group and net migration are explicit user inputs; migration is allocated 10/75/15 percent across groups. Labour input follows the working-age population and a separate participation/hours adjustment. This is a compact scenario model, not an age-sex cohort-component reconstruction. The historical GDP annual series remains a benchmark interpolation/growth-linked reconstruction, not a full set of annual observed national accounts.

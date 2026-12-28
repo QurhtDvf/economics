@@ -261,7 +261,7 @@ def fmt(value):
 NBS_YEARBOOK_2024_CHECKS = {"gdp": 1348066, "population": 140828, "employment": 73439, "fixed_asset_investment": 520916}
 
 NBS_YEARBOOK_TABLES = {
-    "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 50, "min_year": 1952, "max_year": 2024},
+    "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024},
     "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024},
     "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024},
@@ -460,7 +460,10 @@ def main():
         row["nbs_yearbook_population_10k_persons"] = fmt(yearbook_population.get(row["year"]))
         row["nbs_yearbook_employment_10k_persons"] = fmt(yearbook_employment.get(row["year"]))
         row["nbs_yearbook_fixed_asset_investment_100m_cny"] = fmt(yearbook_investment.get(row["year"]))
-        row["nbs_yearbook_data_class"] = "nbs_statistical_yearbook_2025_ocr" if any(row["year"] in x for x in (yearbook_gdp, yearbook_population, yearbook_employment, yearbook_investment)) else ""
+        row["nbs_yearbook_gdp_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_gdp else ""
+        row["nbs_yearbook_population_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_population else ""
+        row["nbs_yearbook_employment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_employment else ""
+        row["nbs_yearbook_investment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else ""
         row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
         row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
         row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""

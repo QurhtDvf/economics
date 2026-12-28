@@ -617,6 +617,7 @@ def main():
         row["nbs_official_population_class"] = "official_nbs_annual_communicate" if nbs and nbs.get("population_10k") else (population_observation.get("data_class", "") if population_observation else "")
         if nbs and nbs.get("population_10k"):
             row["nbs_official_population_10k_persons"] = nbs.get("population_10k")
+            row["nbs_official_population_source"] = "NBS annual communiqué"
         employment_observation = nbs_employment_by_year.get(row["year"])
         row["nbs_official_employment_10k_persons"] = employment_observation.get("employment_10k_persons", "") if employment_observation else ""
         row["nbs_official_employment_source"] = employment_observation.get("source", "") if employment_observation else ""
@@ -626,6 +627,7 @@ def main():
         row["nbs_official_employment_class"] = "official_nbs_annual_communicate" if nbs and nbs.get("employment_10k") else (employment_observation.get("data_class", "") if employment_observation else "")
         if nbs and nbs.get("employment_10k"):
             row["nbs_official_employment_10k_persons"] = nbs.get("employment_10k")
+            row["nbs_official_employment_source"] = "NBS annual communiqué"
         row["nbs_yearbook_investment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else ""
         row["nbs_official_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs and nbs.get("gdp_current_price_100m_cny") else fmt(yearbook_gdp.get(row["year"]))
         row["nbs_official_gdp_class"] = nbs.get("classification", "") if nbs and nbs.get("gdp_current_price_100m_cny") else ("published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_gdp else "")

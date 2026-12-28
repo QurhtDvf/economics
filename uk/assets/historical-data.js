@@ -1,8 +1,10 @@
 async function loadHistoricalData(){
  const base=new URL("../data/historical/",document.currentScript.src);
+ const derived=new URL("../data/derived/",document.currentScript.src);
  const status=document.querySelector("#historical-data-status");
  const body=document.querySelector("#historical-series");
  const panelStatus=document.querySelector("#historical-model-panel-status");
+ const calibrationStatus=document.querySelector("#historical-calibration-status");
  if(!status||!body)return;
  try{
   const response=await fetch(new URL("summary.json",base));
@@ -11,24 +13,36 @@ async function loadHistoricalData(){
   const entries=Object.entries(summary.series||{});
   status.textContent=\`Loaded \${summary.row_count.toLocaleString()} base observations across \${summary.series_count} source series. Generated \${summary.generated_at_utc}.\`;
   body.innerHTML=entries.map(([id,s])=>\`<tr><td>\${escapeHtml(id)}</td><td>\${escapeHtml(s.variable)}</td><td>\${s.first_year}–\${s.last_year}</td><td>\${s.observations.toLocaleString()}</td><td>\${escapeHtml(s.unit)}</td><td>\${escapeHtml(s.statuses.join(", "))}</td></tr>\`).join("");
-  if(panelStatus){
-   const [workbookResponse,panelResponse,reconstructionResponse]=await Promise.all([
+  const [workbookResponse,panelResponse,reconstructionResponse,calibrationResponse,modelResponse]=await Promise.all([
     fetch(new URL("research_table_inventory.json",base)),
     fetch(new URL("historical_model_panel.json",base)),
-    fetch(new URL("reconstruction_summary.json",base))
-   ]);
-   const workbookData=workbookResponse.ok?await workbookResponse.json():[];
-   const panelData=panelResponse.ok?await panelResponse.json():null;
-   const reconstructionData=reconstructionResponse.ok?await reconstructionResponse.json():null;
-   const extracted=workbookData.filter(x=>x.extraction_status==="extracted").length;
+    fetch(new URL("reconstruction_summary.json",base)),
+    fetch(new URL("historical_calibration.json",base)),
+    fetch(new URL("baseline_historical_calibrated.json",derived))
+  ]);
+  const workbookData=workbookResponse.ok?await workbookResponse.json():[];
+  const panelData=panelResponse.ok?await panelResponse.json():null;
+  const reconstructionData=reconstructionResponse.ok?await reconstructionResponse.json():null;
+  const calibrationData=calibrationResponse.ok?await calibrationResponse.json():null;
+  const modelData=modelResponse.ok?await modelResponse.json():null;
+  const extracted=workbookData.filter(x=>x.extraction_status==="extracted").length;
+  if(panelStatus){
    panelStatus.textContent=panelData
-    ? \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Explicitly mapped historical rows: \${reconstructionData?reconstructionData.reconstructed_rows.toLocaleString():"pending"}; 1841 I-O cells: \${reconstructionData?reconstructionData.input_output_cells.toLocaleString():"pending"}. Model-panel rows: \${panelData.rows.toLocaleString()}. Source series remain separate pending formal splicing/calibration.\`
+    ? \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Explicitly mapped historical rows: \${reconstructionData?reconstructionData.reconstructed_rows.toLocaleString():"pending"}; 1841 I-O cells: \${reconstructionData?reconstructionData.input_output_cells.toLocaleString():"pending"}. Model-panel rows: \${panelData.rows.toLocaleString()}.\`
     : \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Model panel has not yet been generated.\`;
+  }
+  if(calibrationStatus){
+   const p=calibrationData?.estimated_parameters||{};
+   calibrationStatus.textContent=calibrationData
+    ? \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, TFP growth \${fmt(p.tfp_growth_since_1990?.value)}, population growth \${fmt(p.population_growth_2000_2025?.value)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
+    : "Historical calibration and calibrated model path are awaiting the next successful data refresh.";
   }
  }catch(error){
   status.textContent="Historical source data have not yet been generated in this deployment. Run the ingestion workflow or the Python command in the documentation.";
   if(panelStatus)panelStatus.textContent="Workbook extraction and historical model panel are awaiting the data refresh.";
+  if(calibrationStatus)calibrationStatus.textContent="Historical calibration is awaiting the data refresh.";
  }
 }
+function fmt(value){return typeof value==="number"?(value*100).toFixed(2)+"%":"not available";}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 loadHistoricalData();

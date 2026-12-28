@@ -112,7 +112,7 @@ def run(horizon=20):
             "source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)
-    jip=read_csv(DATA/"factor_panel_jip_1994_2022.csv")
+    jip=read_csv(DATA/"factor_panel_jip.csv")
     jip_diagnostics=[]
     for r in jip:
         if fnum(r.get("value_added_growth_pct")) is None: continue
@@ -143,7 +143,7 @@ def run(horizon=20):
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
-        "jip_factor_period":[1994,2022],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
+        "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(popbase["groups"].values()),"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
@@ -167,7 +167,7 @@ def write_outputs(result):
         rows=result["factor_diagnostics"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-    with (OUT/"jip_growth_accounting_1994_2022.csv").open("w",encoding="utf-8",newline="") as f:
+    with (OUT/"jip_growth_accounting.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["jip_factor_diagnostics"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

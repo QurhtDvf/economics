@@ -221,7 +221,7 @@ def main():
     "black_population_persons_if_supported":r["black_population_persons_weight"],
     "black_share_pct_if_supported":round(int(r["black_population_persons_weight"])/int(r["population_persons"])*100,4) if r["black_population_persons_weight"]!="" and int(r["population_persons"])>0 else "",
     "population_data_class":obs["data_class"] if obs else "historical_decennial_colony_estimate" if r["year"] in source_points else "regional_reconciled_annual_estimate",
-    "population_source_id":obs["source_id"] if obs else "HSUS_Z1_19",
+    "population_source_id":"LINDERT_WILLIAMSON_2014_TABLE1;HSUS_Z1_19" if r["year"]==1774 else obs["source_id"] if obs else "HSUS_Z1_19",
     "race_data_class":"published_or_interpolated_race_only_weight" if r["black_population_persons_weight"]!="" else "not_available",
     "method_note":"Colony allocation reconciled to regional annual population totals; Maryland census population anchors are preserved. Black population is race-only and must not be read as enslaved population."})
  write("colonial_annual_population_by_colony.csv",colony_population_reconciled)

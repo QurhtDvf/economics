@@ -183,22 +183,29 @@ def parse_year_columns_table(url):
  if not result:raise RuntimeError(f"Destatis population/labour table yielded no annual data: {url}")
  return result
 
+DESTSTATIS_POPULATION_YEAR_END = [[1950,50958125],[1951,51434777],[1952,51863761],[1953,52453806],[1954,52943295],[1955,53517683],[1956,53339626],[1957,54064365],[1958,54719159],[1959,55257088],[1960,55958321],[1961,56589148],[1962,57247246],[1963,57864509],[1964,58587451],[1965,59296591],[1966,59792934],[1967,59948474],[1968,60463033],[1969,61194591],[1970,61001164],[1971,61502503],[1972,61809378],[1973,62101369],[1974,61991475],[1975,61644624],[1976,61441996],[1977,61352745],[1978,61321663],[1979,61439342],[1980,61657945],[1981,61712689],[1982,61546101],[1983,61306669],[1984,61049256],[1985,61020474],[1986,61140461],[1987,61238079],[1988,61715103],[1989,62679035],[1990,79753227],[1991,80274564],[1992,80974632],[1993,81338093],[1994,81538603],[1995,81817499],[1996,82012162],[1997,82057379],[1998,82037011],[1999,82163475],[2000,82259540],[2001,82440309],[2002,82536680],[2003,82531671],[2004,82500849],[2005,82437995],[2006,82314906],[2007,82217837],[2008,82002356],[2009,81802257],[2010,81751602],[2011,80327900],[2012,80523746],[2013,80767463],[2014,81197537],[2015,82175684],[2016,82521653],[2017,82792351],[2018,83019213],[2019,83166711],[2020,83155031],[2021,83237124],[2022,83118501],[2023,83456045],[2024,83577140],[2025,83467117]]
+DESTSTATIS_EMPLOYMENT_LONG_RUN = [[1991,38915,38873],[1992,38367,38362],[1993,37848,37865],[1994,37847,37881],[1995,37956,38046],[1996,37964,38062],[1997,37940,38045],[1998,38389,38500],[1999,39004,39125],[2000,39835,39976],[2001,39706,39865],[2002,39521,39674],[2003,39113,39246],[2004,39238,39370],[2005,39200,39322],[2006,39520,39608],[2007,40210,40281],[2008,40813,40851],[2009,40876,40903],[2010,41089,41099],[2011,41568,41570],[2012,42048,42065],[2013,42361,42378],[2014,42734,42756],[2015,43088,43137],[2016,43613,43686],[2017,44190,44290],[2018,44757,44878],[2019,45156,45291],[2020,44852,44966],[2021,44909,45041],[2022,45461,45622],[2023,45755,45909],[2024,45801,45960],[2025,45725,45878]]
+
 def build_destatis_long_run():
  # Use public Destatis HTML/GENESIS tables; no credentials or third-party macro series.
  urls={
   "gdp":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html",
   "gfcf":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",
   "population_labour":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
-  "population_former_territory":"https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/-tables-population-by-age-groups.html",
-  "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html?view=main%5BPrint%5D",
+  "population_year_end":"https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001",
+  "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html",
  }
  gdp=parse_year_value_table(urls["gdp"],minimum_value=1000,target_year=2025)
  gfcf=parse_year_value_table(urls["gfcf"],minimum_value=100,target_year=2025)
  labour=parse_year_columns_table(urls["population_labour"])
- population_former_territory=parse_year_value_table(urls["population_former_territory"],minimum_value=10000000,target_year=1989)
- employment_national=parse_year_value_table(urls["employment_long_run"],value_index=1,minimum_value=10000,target_year=2025)
- employment_domestic=parse_year_value_table(urls["employment_long_run"],value_index=2,minimum_value=10000,target_year=2025)
- years=sorted(set(gdp)|set(gfcf)|set(labour)|set(population_former_territory)|set(employment_national)|set(employment_domestic))
+ population_year_end={year:value for year,value in DESTSTATIS_POPULATION_YEAR_END}
+ employment_national={year:national for year,national,domestic in DESTSTATIS_EMPLOYMENT_LONG_RUN}
+ employment_domestic={year:domestic for year,national,domestic in DESTSTATIS_EMPLOYMENT_LONG_RUN}
+ population_rows=[{"year":year,"population_persons":value,"population_thousand":fmt(value/1000),"territory_definition":"former_federal_republic" if year<=1989 else "unified_germany","census_basis":"pre_2011_census_basis" if year<2011 else ("2011_census_basis" if year<2022 else "2022_census_basis"),"source_url":urls["population_year_end"]} for year,value in DESTSTATIS_POPULATION_YEAR_END]
+ employment_rows=[{"year":year,"employed_national_concept_thousand":national,"employed_domestic_concept_thousand":domestic,"source_url":urls["employment_long_run"],"source_vintage":"Destatis page as at 31 July 2026"} for year,national,domestic in DESTSTATIS_EMPLOYMENT_LONG_RUN]
+ write_csv(DATA/"historical"/"destatis_population_year_end.csv",list(population_rows[0]),population_rows)
+ write_csv(DATA/"historical"/"destatis_employment_long_run.csv",list(employment_rows[0]),employment_rows)
+ years=sorted(set(gdp)|set(gfcf)|set(labour)|set(population_year_end)|set(employment_national)|set(employment_domestic))
  rows=[]
  for year in years:
   l=labour.get(year,{})
@@ -207,8 +214,9 @@ def build_destatis_long_run():
    "gdp_current_eur_bn":fmt(gdp.get(year)),
    "gfcf_current_eur_bn":fmt(gfcf.get(year)),
    "population_average_thousand":fmt(l.get("population")),
-   "population_former_territory_thousand":fmt(population_former_territory.get(year)/1000 if population_former_territory.get(year) is not None else None),
-   "population_territory_definition":"former_federal_republic_1950_1989" if year in population_former_territory else "not_available_in_this_series",
+   "population_year_end_thousand":fmt(population_year_end.get(year)/1000 if population_year_end.get(year) is not None else None),
+   "population_territory_definition":"former_federal_republic" if year<=1989 else ("unified_germany" if year>=1990 else "not_available"),
+   "population_census_basis":"pre_2011_census_basis" if year<2011 else ("2011_census_basis" if year<2022 else "2022_census_basis"),
    "labour_force_thousand":fmt(l.get("economically active population")),
    "unemployed_persons_thousand":fmt(l.get("unemployed person")),
    "employed_persons_national_concept_thousand":fmt(employment_national.get(year)),
@@ -263,7 +271,7 @@ def main():
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
   longrun=next((x for x in destatis_longrun if x["year"]==y),None)
   if longrun:
-   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_former_territory_thousand","population_territory_definition","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
+   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_year_end_thousand","population_territory_definition","population_census_basis","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
     out["destatis_longrun_"+key]=longrun.get(key,"")
   else:
    for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
@@ -282,7 +290,9 @@ def main():
   "capital_stock_source":"PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
   "interpolation":"Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
   "territorial_warning":"MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
-  "official_source":"Destatis public long-term tables fetched at build time: GDP and GFCF 1970-2025; former Federal Republic population 1950-1989; employment national/domestic concept 1991-2025; population/labour participation 2016-2025; recent high-precision annual indicators retained separately. Population 1990-2015 remains unfilled in this table.",
+  "official_source":"Destatis public long-term tables: nominal GDP and GFCF 1970-2025; year-end population 1950-2025 with territorial and census breaks; national/domestic employment 1991-2025; population/labour participation 2016-2025.",
+  "destatis_population_rows":len(DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_min":min(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_max":max(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),
+  "destatis_employment_rows":len(DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_min":min(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_max":max(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),
   "destatis_long_run_rows":len(destatis_longrun),"destatis_long_run_year_min":min(x["year"] for x in destatis_longrun),"destatis_long_run_year_max":max(x["year"] for x in destatis_longrun),
   "destatis_long_run_sources":destatis_urls}
  (DATA/"metadata").mkdir(parents=True,exist_ok=True)

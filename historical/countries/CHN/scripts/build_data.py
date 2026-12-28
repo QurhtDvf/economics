@@ -54,16 +54,16 @@ PWT_COLUMNS = [
 NBS_RELEASES = [
     {
         "year": 2023, "gdp_current_price_100m_cny": 1294272,
-        "real_gdp_growth_percent": "", "population_10k": "",
-        "employment_10k": "", "release_date": "2024-12-27",
+        "real_gdp_growth_percent": "", "population_10k": 140967,
+        "employment_10k": 74041, "fixed_asset_investment_100m_cny": "", "release_date": "2024-12-27",
         "classification": "official_census_revised_gdp",
         "source_id": "NBS_2023_GDP_FIFTH_CENSUS_REVISION_2024-12-27",
-        "source_url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html",
+        "source_url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html; https://www.stats.gov.cn/english/PressRelease/202402/t20240228_1947918.html",
     },
     {
         "year": 2024, "gdp_current_price_100m_cny": 1348066,
         "real_gdp_growth_percent": 5.0, "population_10k": 140828,
-        "employment_10k": 73439, "release_date": "2025-12-26",
+        "employment_10k": 73439, "fixed_asset_investment_100m_cny": 520916, "release_date": "2025-12-26",
         "classification": "official_final_verification",
         "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
         "source_url": "https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html",
@@ -71,7 +71,7 @@ NBS_RELEASES = [
     {
         "year": 2025, "gdp_current_price_100m_cny": 1400573,
         "real_gdp_growth_percent": 5.0, "population_10k": 140489,
-        "employment_10k": 72504, "release_date": "2026-12-28",
+        "employment_10k": 72504, "fixed_asset_investment_100m_cny": 491109, "release_date": "2026-12-28",
         "classification": "official_final_verification",
         "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
         "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
@@ -361,7 +361,7 @@ def main():
 
     nbs_fields = [
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
-        "population_10k", "employment_10k", "release_date",
+        "population_10k", "employment_10k", "fixed_asset_investment_100m_cny", "release_date",
         "classification", "source_id", "source_url",
     ]
     write_csv(DATA / "historical" / "nbs_official_annual.csv", nbs_fields, NBS_RELEASES)
@@ -374,6 +374,7 @@ def main():
         row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
         row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""
         row["nbs_employment_10k_persons"] = nbs.get("employment_10k", "") if nbs else ""
+        row["nbs_fixed_asset_investment_100m_cny"] = nbs.get("fixed_asset_investment_100m_cny", "") if nbs else ""
         row["nbs_observation_class"] = nbs.get("classification", "") if nbs else ""
         row["nbs_source_id"] = nbs.get("source_id", "") if nbs else ""
         row["nbs_source_url"] = nbs.get("source_url", "") if nbs else ""
@@ -382,6 +383,7 @@ def main():
         row["official_nominal_gdp_source"] = "NBS" if nbs and nbs.get("gdp_current_price_100m_cny") else ""
         row["official_population_source"] = "NBS" if nbs and nbs.get("population_10k") else ""
         row["official_employment_source"] = "NBS" if nbs and nbs.get("employment_10k") else ""
+        row["official_fixed_asset_investment_source"] = "NBS" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ""
     annual_fields = list(annual[0].keys())
     write_csv(DATA / "derived" / "china_long_run_annual.csv", annual_fields, annual)
 
@@ -404,7 +406,8 @@ def main():
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
             "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
-            "population_employment": "Official year-end population and employment for 2024-2025; separately labelled in the annual panel.",
+            "population_employment": "Official year-end population and employment for 2023-2025; separately labelled in the annual panel.",
+            "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
             "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
         },
         "source_files": source_manifest,

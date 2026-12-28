@@ -1,0 +1,128 @@
+"""Build a transparent annual long-run GDP history and conditional forecast.
+
+Historical GDP per capita is benchmarked in 1990 international dollars and
+log-interpolated between published benchmark years. It is not presented as
+annual observed national accounts. The 1937-1970 factor panel is retained in
+its original 1970-price yen basis and used for growth-accounting diagnostics.
+"""
+from __future__ import annotations
+import csv, json, math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "historical"
+OUT = ROOT / "data" / "estimated"
+
+def read_csv(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def fnum(v):
+    return None if v is None or str(v).strip() in ("", "—", "-") else float(v)
+
+def interpolate_benchmarks(rows, first, last):
+    rows = sorted(rows, key=lambda r: int(r["year"]))
+    out = []
+    for left, right in zip(rows[:-1], rows[1:]):
+        y0, y1 = int(left["year"]), int(right["year"])
+        p0, p1 = float(left["gdp_per_capita_1990_intl_usd"]), float(right["gdp_per_capita_1990_intl_usd"])
+        n0, n1 = float(left["population_million"]), float(right["population_million"])
+        for year in range(y0, y1 + 1):
+            t = (year-y0)/(y1-y0)
+            pc = math.exp(math.log(p0)+(math.log(p1)-math.log(p0))*t)
+            pop = math.exp(math.log(n0)+(math.log(n1)-math.log(n0))*t)
+            exact = year in (y0, y1)
+            out.append({
+                "year": year,
+                "gdp_per_capita_1990_intl_usd": pc,
+                "population_million": pop,
+                "real_gdp_million_1990_intl_usd": pc*pop,
+                "data_class": "benchmark" if exact else "log_interpolated",
+                "source_id": left["source_id"] if exact else "interpolation_between_published_benchmarks",
+            })
+    return [r for r in out if first <= r["year"] <= last]
+
+def growth_accounting(rows):
+    out=[]
+    for a,b in zip(rows[:-1], rows[1:]):
+        if int(b["year"]) != int(a["year"])+1:
+            continue
+        fields=("real_gdp_chain_million_yen_1970","capital_stock_million_yen_1970",
+                "employed_thousand","arable_land_thousand_ha","tfp_index")
+        vals={k:(fnum(a.get(k)),fnum(b.get(k))) for k in fields}
+        if any(x is None or y is None or x<=0 or y<=0 for x,y in vals.values()):
+            continue
+        alpha=(fnum(a["capital_share"])+fnum(b["capital_share"]))/2
+        beta=(fnum(a["labour_share"])+fnum(b["labour_share"]))/2
+        gamma=(fnum(a["land_share"])+fnum(b["land_share"]))/2
+        dy=math.log(vals[fields[0]][1]/vals[fields[0]][0])*100
+        dk=math.log(vals[fields[1]][1]/vals[fields[1]][0])*100
+        dl=math.log(vals[fields[2]][1]/vals[fields[2]][0])*100
+        dt=math.log(vals[fields[3]][1]/vals[fields[3]][0])*100
+        da=math.log(vals[fields[4]][1]/vals[fields[4]][0])*100
+        out.append({"year":int(b["year"]),"gdp_growth_log_pct":dy,
+            "capital_contribution_pp":alpha*dk,"labour_contribution_pp":beta*dl,
+            "land_contribution_pp":gamma*dt,"published_tfp_growth_pct":da,
+            "accounting_gap_pp":dy-alpha*dk-beta*dl-gamma*dt-da,
+            "capital_share":alpha,"labour_share":beta,"land_share":gamma})
+    return out
+
+def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
+             investment_growth_pct=2.0, tfp_growth_pct=1.0,
+             labour_growth_pct=-0.2):
+    pop=sum(population_base["groups"].values())
+    working=float(population_base["groups"]["working_age_15_64"])
+    k=100.0; inv=depreciation*k; tfp=100.0; labour=100.0; y=100.0
+    result=[]
+    for step in range(1, int(horizon)+1):
+        year=2026+step
+        pop*=math.exp(labour_growth_pct/100)
+        labour*=math.exp(labour_growth_pct/100)
+        inv*=1+investment_growth_pct/100
+        k=(1-depreciation)*k+inv
+        tfp*=math.exp(tfp_growth_pct/100)
+        y=100*(tfp/100)*(k/100)**alpha*(labour/100)**(1-alpha)
+        result.append({"year":year,"population_million":pop,
+            "working_age_labour_index":labour,"capital_index":k,"tfp_index":tfp,
+            "real_gdp_index_2026_100":y,"scenario":"conditional"})
+    return result
+
+def run(horizon=20):
+    benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
+    history=interpolate_benchmarks(benchmarks,1721,2010)
+    factors=read_csv(DATA/"factor_panel_1937_1970.csv")
+    diagnostics=growth_accounting(factors)
+    popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
+    forecast_rows=forecast(popbase,horizon=horizon)
+    return {"status":"ok","historical_period":[1721,2010],
+        "historical_method":"Published GDP-per-capita benchmarks; log-linear interpolation between benchmark years.",
+        "historical_unit":"million 1990 international dollars",
+        "benchmark_count":len(benchmarks),"annual_history_rows":len(history),
+        "history":history,"factor_period":[1937,1970],
+        "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
+        "forecast_base_year":2026,"forecast":forecast_rows,
+        "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
+            "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
+            "labour_growth_pct":-.2,"initial_capital_index":100,
+            "initial_tfp_index":100,"initial_labour_index":100,
+            "population_base_source":popbase["source"]},
+        "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",
+            "Historical GDP benchmarks use 1990 international dollars and are not directly comparable to yen-denominated SNA.",
+            "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
+            "The 2026 onward path is a conditional normalized scenario, not an official forecast."]}
+
+def write_outputs(result):
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/"long_run_model.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    with (OUT/"long_run_annual.csv").open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(result["history"][0].keys()))
+        w.writeheader(); w.writerows(result["history"])
+    with (OUT/"growth_accounting_1937_1970.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["factor_diagnostics"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+
+if __name__=="__main__":
+    result=run()
+    write_outputs(result)
+    print(json.dumps({k:v for k,v in result.items() if k not in ("history","forecast","factor_diagnostics")},ensure_ascii=False,indent=2))

@@ -2,7 +2,7 @@ async function loadColonialData(){
  const root=document.querySelector("#colonial-data");if(!root)return;
  const en=document.documentElement.lang==="en",base=en?"../data/":"./data/";
  const parse=text=>{const lines=text.trim().split(/\r?\n/),rows=[];for(const line of lines.slice(1)){const out=[];let value="",quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}out.push(value);rows.push(out);}return rows;};
- const fetchRows=async path=>{const r=await fetch(base+path+"?v=fcd3bb4");if(!r.ok)throw Error("Missing "+path);return parse(await r.text());};
+ const fetchRows=async path=>{const r=await fetch(base+path+"?v=560b00e");if(!r.ok)throw Error("Missing "+path);return parse(await r.text());};
  const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(en?"en-US":"ja-JP",{maximumFractionDigits:2});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{

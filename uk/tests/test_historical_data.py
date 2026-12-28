@@ -2,6 +2,7 @@ import csv, tempfile, unittest, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.ingest_historical_data import territory_for, territory_for_series, price_basis_for, parse_ons_csv
+from scripts.build_reconstructed_series import year_value
 
 class HistoricalDataTests(unittest.TestCase):
     def test_territorial_breaks(self):
@@ -20,6 +21,13 @@ class HistoricalDataTests(unittest.TestCase):
         self.assertIn("composite",territory_for_series(1800,"Composite estimate of English and geographically consistent UK real GDP").lower())
         self.assertEqual(price_basis_for("Nominal GDP","£mn"),"current prices")
         self.assertEqual(price_basis_for("Real GDP","£mn, Chained Volume measure, 2013 prices"),"2013 prices / 2013 reference")
+
+
+    def test_historical_year_parser_includes_domesday_and_preindustrial_years(self):
+        self.assertEqual(year_value("1086"),1086)
+        self.assertEqual(year_value("1270"),1270)
+        self.assertEqual(year_value("1761-1770"),1761)
+        self.assertEqual(year_value("2025"),2025)
 
     def test_union_and_partition_breaks(self):
         self.assertEqual(territory_for(1706),"England")

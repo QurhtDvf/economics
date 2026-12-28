@@ -23,6 +23,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import UTC, datetime
@@ -115,12 +116,25 @@ class NBSHTMLTableParser(HTMLParser):
             self.tables.append(self.table)
             self.table = None
 
+def urlopen_with_retries(req, timeout=120, attempts=5):
+    last_error = None
+    for attempt in range(attempts):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            last_error = exc
+            if attempt + 1 >= attempts:
+                raise
+            time.sleep(min(2 ** attempt, 16))
+    raise last_error
+
+
 def parse_nbs_html_series(url, value_index, target_year, minimum_value):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; economics-china-historical-data/1.0)",
         "Accept": "text/html,application/xhtml+xml",
     })
-    with urllib.request.urlopen(req, timeout=120) as response:
+    with urlopen_with_retries(req, timeout=120) as response:
         html = response.read().decode("utf-8", "replace")
     parser = NBSHTMLTableParser()
     parser.feed(html)
@@ -249,7 +263,7 @@ def download_sources() -> dict:
             url = resolve_dataverse(spec["url"])
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             tmp = target.with_suffix(target.suffix + ".part")
-            with urllib.request.urlopen(req, timeout=600) as response, tmp.open("wb") as out:
+            with urlopen_with_retries(req, timeout=600) as response, tmp.open("wb") as out:
                 shutil.copyfileobj(response, out)
             if tmp.stat().st_size < 100_000:
                 tmp.unlink(missing_ok=True)

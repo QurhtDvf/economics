@@ -112,6 +112,26 @@ def run(horizon=20):
             "source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)
+    jip=read_csv(DATA/"factor_panel_jip_1994_2022.csv")
+    jip_diagnostics=[]
+    for r in jip:
+        if fnum(r.get("value_added_growth_pct")) is None: continue
+        labour_hours=fnum(r["labour_hours_contribution_pp"])
+        labour_quality=fnum(r["labour_quality_contribution_pp"])
+        capital_stock=fnum(r["capital_stock_contribution_pp"])
+        capital_quality=fnum(r["capital_quality_contribution_pp"])
+        tfp=fnum(r["tfp_growth_pct"])
+        growth=fnum(r["value_added_growth_pct"])
+        residual=growth-labour_hours-labour_quality-capital_stock-capital_quality-tfp
+        jip_diagnostics.append({"year":int(r["year"]),"value_added_growth_pct":growth,
+            "labour_hours_contribution_pp":labour_hours,"labour_quality_contribution_pp":labour_quality,
+            "labour_total_contribution_pp":labour_hours+labour_quality,
+            "capital_stock_contribution_pp":capital_stock,"capital_quality_contribution_pp":capital_quality,
+            "capital_total_contribution_pp":capital_stock+capital_quality,
+            "tfp_growth_pct":tfp,"accounting_residual_pp":residual,
+            "labour_input_index_2015_1":fnum(r["labour_input_index_2015_1"]),
+            "capital_input_index_2015_1":fnum(r["capital_input_index_2015_1"]),
+            "labour_share":fnum(r["labour_share"]),"capital_share":fnum(r["capital_share"])})
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
     forecast_base_year=max(2026,history[-1]["year"])
     if int(wdi[-1]["year"])>=forecast_base_year:
@@ -122,7 +142,7 @@ def run(horizon=20):
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"factor_period":[1937,1970],
-        "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
+        "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),\n        "jip_factor_period":[1994,2022],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(popbase["groups"].values()),"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
@@ -144,6 +164,10 @@ def write_outputs(result):
         w.writeheader(); w.writerows(result["history"])
     with (OUT/"growth_accounting_1937_1970.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["factor_diagnostics"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    with (OUT/"jip_growth_accounting_1994_2022.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["jip_factor_diagnostics"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 

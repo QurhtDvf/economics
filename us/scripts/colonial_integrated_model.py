@@ -153,6 +153,17 @@ def main():
      old["nonenslaved_population_persons_model"]=new_pop-old["enslaved_population_persons_model"]
      old["enslaved_share_model"]=round(old["enslaved_population_persons_model"]/new_pop,6) if new_pop else 0
  write("colonial_colony_legal_status_reconstruction.csv",colony_legal_out)
+ legal_reconciliation=[]
+ for region,spec in REGIONS.items():
+  anchor=next(x for x in labor_anchor if x["region"]==region)
+  model_ens=sum(r["enslaved_population_persons_model"] for r in colony_legal_out if r["year"]==1774 and r["region"]==region and r["scenario"]=="base")
+  lw_residual=int(anchor["enslaved_population_persons"])
+  legal_reconciliation.append({"year":1774,"region":region,"colony_estimate_enslaved_population":model_ens,
+   "lindert_williamson_implied_enslaved_population":lw_residual,"difference_persons":model_ens-lw_residual,
+   "colony_estimate_share_pct":round(model_ens/int(anchor["population_total_persons"])*100,3),
+   "lw_implied_share_pct":round(lw_residual/int(anchor["population_total_persons"])*100,3),
+   "method_note":"The Lindert-Williamson value is the residual total population minus free population in their regional social table, not a direct colony-level slave census. It is shown as a comparison, not imposed as a hard legal-status constraint. Colony estimate extrapolates 1750/1770 published estimates; Maryland 1755 direct census is an intermediate anchor."})
+ write("colonial_legal_status_reconciliation.csv",legal_reconciliation)
  pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out
  for region,spec in REGIONS.items():
   anchor=next(x for x in labor_anchor if x["region"]==region)

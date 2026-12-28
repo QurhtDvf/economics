@@ -220,3 +220,20 @@ class ColonialLaborModelTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_gdp_is_sum_of_sectoral_value_added_not_population_conversion(self):
+        sectoral = read_rows("colonial_sectoral_gdp_model.csv")
+        national = read_rows("colonial_gdp_reconstruction.csv")
+        self.assertEqual(len(sectoral), 3 * 3 * 125)
+        for row in sectoral:
+            total = (int(row["agriculture_value_added_2003_usd"])
+                     + int(row["craft_manufacturing_value_added_2003_usd"])
+                     + int(row["trade_services_value_added_2003_usd"]))
+            self.assertEqual(total, int(row["total_value_added_gdp_2003_usd"]))
+            self.assertEqual(row["data_class"], "sectoral_model_estimate")
+        for row in national:
+            components = [r for r in sectoral
+                          if r["year"] == row["year"] and r["scenario"] == "base"]
+            self.assertEqual(sum(int(r["total_value_added_gdp_2003_usd"])
+                                 for r in components), int(row["real_gdp_2003_usd"]))
+            self.assertIn("population is contextual", row["method_note"])

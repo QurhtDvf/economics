@@ -47,7 +47,7 @@ def build_colonial_gdp():
             "benchmark_source_id": "HSUS_CAMBRIDGE_EG217_222",
             "population_source_id": "HSUS_1975_Z1_19",
             "is_direct_gdp_observation": "false",
-            "method_note": "Per-capita GDP backcast from the c.1774 published benchmark at 0.6% annual compound growth; aggregate GDP multiplies by the decennial colonial population. Not an independently observed annual GDP series."
+            "method_note": "Per-capita GDP backcast from the c.1774 published benchmark at 0.6% annual compound growth; aggregate GDP multiplies by the decennial colonial population. Not an independently observed annual GDP series. Population is the four-region thirteen-colony aggregation and excludes Vermont Kentucky and Tennessee, which are present in the broader HSUS table total."
         })
     output.append({
         "year": anchor_year,
@@ -59,7 +59,7 @@ def build_colonial_gdp():
         "benchmark_source_id": "HSUS_CAMBRIDGE_EG217_222",
         "population_source_id": "LINDERT_WILLIAMSON_2014_TABLE1",
         "is_direct_gdp_observation": "false",
-        "method_note": "Published c.1774 real GDP-per-capita estimate in 2003 dollars multiplied by the 1774 population benchmark; not a modern national-accounts observation."
+        "method_note": "Published c.1774 real GDP-per-capita estimate in 2003 dollars multiplied by the 1774 population benchmark; not a modern national-accounts observation. The 1774 population anchor is the Lindert-Williamson thirteen-colony total."
     })
     write_rows(DATA / "colonial_gdp_reconstruction.csv", output)
     return len(output)

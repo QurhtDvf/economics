@@ -58,7 +58,7 @@ World Bank sources:
 
 ## Automatic source refresh
 
-The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes both RIETI JIP 2015 and JIP 2026 workbooks. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
+The model workflow refreshes the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and reimports the full LTES Appendix Table 1 from the source PDF. The scheduled monthly run also refreshes the RIETI JIP 2015 and JIP 2026 workbooks. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
 
 
 ## Cohort-component population base and schedules

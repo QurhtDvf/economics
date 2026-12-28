@@ -143,7 +143,7 @@ def main():
              "tobacco_exports_virginia_lb":evidence.get((year,colony),{}).get("tobacco_exports_virginia_lb",""),
              "tobacco_export_source_id":evidence.get((year,colony),{}).get("tobacco_export_source_id",""),
              "commodity_export_use":"validation_only_not_added_to_GDP",
-             "method_note":"Gross output less intermediate consumption; sectoral productivity and colony structure are provisional calibration assumptions. Export quantities are attached as validation evidence only and are not added to GDP."})
+             "method_note":"Value added is labor input times assumed sector productivity; gross output is back-calculated as value added divided by one minus the assumed intermediate-input ratio. Neither is yet a direct colony-wide commodity-output observation. Export quantities are attached as validation evidence only and are not added to GDP."})
           out.append(row)
     write("colonial_13_colony_sectoral_accounts.csv",out)
     national=[]

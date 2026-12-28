@@ -264,5 +264,26 @@
       "to": 9999,
       "territory": "United Kingdom (post-partition)"
     }
+  ],
+  "transcribed_series": [
+    {
+      "id": "ons_bluebook_current_price_sector_gva",
+      "file": "raw/ons_bluebook_current_price_sector_gva_1990_2025.csv",
+      "coverage": "1990-2025",
+      "frequency": "annual",
+      "unit": "£ million, current prices",
+      "source": "ONS Blue Book 2026 and Quarterly National Accounts, 22 December 2026",
+      "series": [
+        "KKD5",
+        "KKD7",
+        "KKE3",
+        "KKH7",
+        "KKH9",
+        "KKI3",
+        "KKJ7",
+        "ABML"
+      ],
+      "method": "Transcribed from official ONS time-series tables; each observation carries its exact source URL and release date. ABML aggregate GVA validates the mapped sector total."
+    }
   ]
 }

@@ -22,7 +22,8 @@ PATTERNS={
  "industry":r"\b(industry|industrial production|production industries)\b"
 }
 def main():
-    source=DATA/"observations_long.csv"
+    source=DATA/"historical_observations_long.csv"
+    if not source.exists(): source=DATA/"observations_long.csv"
     if not source.exists():
         raise SystemExit("observations_long.csv missing; run ingestion first")
     rows=list(csv.DictReader(source.open(encoding="utf-8-sig",newline="")))

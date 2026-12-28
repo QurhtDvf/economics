@@ -4,56 +4,55 @@
 
 ## Overview
 
-A long-run historical and structural macroeconomic project covering the formation of British America from 1607 through the contemporary United States. 1607 is the historical scope boundary, not a claim that annual GDP observations exist from that year. Quantitative colonial income estimates are concentrated from around 1650; post-independence national-income reconstructions begin around 1790; modern national accounts have different coverage and definitions.
+A long-run historical, macroeconomic, and structural-model project covering colonial formation from 1607 to the present. 1607 is the historical scope boundary, not the start of observed annual GDP. Quantitative colonial income estimates are concentrated from 1650 onward and use concepts distinct from post-independence national-income reconstructions and modern national accounts.
+
+## Colonial data actually extracted
+
+- `colonial_population_by_region.csv`: colony-level population estimates from *Historical Statistics of the United States*, Series Z 1–19, aggregated into New England, Middle Colonies, Upper South, and Lower South. Decennial benchmarks cover 1650–1780. Unavailable source values remain blank rather than being converted to zero.
+- `colonial_income_per_capita.csv`: regional income benchmarks extracted from Table 7 of Lindert and Williamson (2014), NBER WP 19861. Values are nominal current pounds sterling per person, not real GDP. The table includes period averages and some backward extrapolations.
+- `colonial_labor_income_1774.csv`: free and total labor force, income, and population by region for 1774 from Table 1 of the same paper. Earlier regional labor-force observations are not fabricated where direct evidence is missing.
+- `colonial_regional_panel.csv`: derives approximate nominal personal income only where population and per-capita income share the exact same year and region. This is not GDP and no annual interpolation is applied.
+
+Regional aggregation follows the original thirteen-colony geography and excludes Vermont, Kentucky, and Tennessee. Maine is treated according to the source footnote: included with Massachusetts in the specified years and separate where separately reported. Plymouth is added only before its 1691 merger into Massachusetts. Indigenous populations are outside the underlying colonial estimates.
 
 ## Implemented foundation
 
-- Colonial history: download and preserve the original GPIH research workbooks for the Chesapeake backcast to 1675, New England backcast to 1650, and the 1774/1800 social tables. Register the *Historical Statistics of the United States* colonial chapter as a benchmark source. Missing annual observations are never presented as observed data.
-- Modern data: download real GDP, CPI, unemployment, policy rate, and population series from public FRED graph CSV endpoints.
-- Estimation: calculate a transparent log-linear trend, cyclical component, and conditional scenario baseline.
-- Structural theory: specify DSGE/HANK/OLG, endogenous growth, and financial-friction extensions. A complete HANK-DSGE solver is not claimed to be implemented at this stage.
-- Time series: keep a FLAIR-inspired independent forecasting experiment separate from the structural model. The official FLAIR implementation is neither copied nor bundled.
+- Modern data: retrieve real GDP, CPI, unemployment, policy rate, and population from public FRED graph CSV endpoints.
+- Estimation: transparent log-trend, cyclical component, and conditional scenario baseline.
+- Structural theory: DSGE/HANK/OLG, endogenous growth, and financial-friction specifications. A complete HANK-DSGE solver is not claimed.
+- Time series: keep FLAIR-inspired Level/Shape forecasting experiments separate from the structural model.
 - Validation: preserve provenance, frequency, units, and test the data/model pipeline.
 
 ## Run locally
 
 ```bash
+cd us
 python -m pip install -r requirements.txt
 python scripts/build_data.py
 python -m unittest discover -s tests -v
 ```
 
-The public FRED graph CSV endpoints and GPIH research workbooks normally require no API key. Network access is required. Original colonial workbooks are preserved under `data/raw/colonial/`; they are not automatically converted into annual GDP without validating their worksheet definitions. A failed download must not be silently represented as a current observation.
+The script rebuilds the colonial panel using exact-year joins before updating public FRED series. If FRED downloads fail, the existing FRED panel is not replaced. Network access is required; the public endpoints normally need no API key.
 
-## Data layers
+## Data classes
 
 | Class | Coverage | Treatment |
 |---|---|---|
-| Historical benchmark | Colonial research estimates | Preserve source year and definition |
-| Official / published series | FRED distributed series | Preserve frequency, units, and seasonal adjustment |
-| Derived estimate | Trend and output gap | Record formula and input series |
+| Historical estimate | Colonial population | Decennial estimates aggregated by region |
+| Published benchmark | Regional income and labor | Preserve source periods and definitions |
+| Derived estimate | Matched-year income × population | Approximate nominal personal income, not GDP |
+| Official / published series | FRED series | Preserve frequency, units, seasonal adjustment |
 | Scenario | Future paths | Assumptions, never historical observations |
 
-The *Historical Statistics of the United States* reports a 1774 population of 2,376,399 and real GDP per capita of approximately $1,430 in 2003 dollars. These values are not interchangeable with the separate personal-income estimates by Lindert and Williamson. Some colonial estimates exclude Native Americans.
-
-## Structural roadmap
-
-1. Baseline DSGE: household Euler equation, firm labor/capital demand, price setting, monetary policy, government budget constraint, and market clearing.
-2. HANK: idiosyncratic income risk, borrowing constraints, asset distribution, and distributional transition.
-3. OLG: cohort consumption/saving, demographic structure, public debt, and pensions.
-4. Growth and finance: R&D, human capital, creative destruction, credit spreads, and financial intermediation.
-5. Open economy and historical regimes: trade, migration, slavery, land expansion, wars, and institutional changes.
-
-A component is marked implemented only after its equations, data mapping, identification, numerical solution, and equilibrium checks are in place.
+The 1774 Lindert–Williamson social table estimates a total labor force of 800,021, a free labor force of 538,812, and a total population of 2,376,399 across the thirteen colonies. Regional total labor forces are 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. Indigenous populations are excluded. Enslaved labor is included in total labor force but kept distinct from the free labor force.
 
 ## Sources
 
 - Lindert and Williamson, [NBER Working Paper 19861](https://www.nber.org/papers/w19861).
-- [Historical Statistics of the United States: Colonial Statistics](https://hsus.cambridge.org/HSUSWeb/toc/showEssayPathIdEg.ESS.01.html).
-- Lindert and Williamson, [NBER Working Paper 17211](https://www.nber.org/papers/w17211).
+- [Historical Statistics of the United States: Colonial and Pre-Federal Statistics, Series Z 1–19](https://fraser.stlouisfed.org/files/docs/publications/histstatus/pages/1995-1999/61075_1995-1999.pdf).
 - [Global Price and Income History Group: American incomes ca. 1650–1870](https://gpih.ucdavis.edu/tables.htm).
 - [FRED](https://fred.stlouisfed.org/).
 
-## Limitations
+## Limitations and next steps
 
-Colonial observations are sparse and differ in statistical coverage, geography, price basis, and concept. Archival reconstruction, published estimates, official observations, and model-derived interpolation must remain distinct. Connections between 1774 and 1790 and between early national estimates and modern national accounts require explicit bridge diagnostics.
+Colonial population estimates are decennial, not annual observations. Income values are research benchmarks whose period coverage and estimation methods differ by region. The 1774 labor-force table is detailed, but equivalent regional labor-force observations are not available at the same quality for 1650–1770. The next stage is to add age, sex, free/enslaved status, and occupational evidence and reconstruct labor supply with explicit assumptions. A GDP bridge must wait for concept, price-basis, and geographic-coverage diagnostics.

@@ -156,7 +156,7 @@ def main():
         "gross_investment_share_2025":{"value":gross_investment_share,"method":"ONS gross fixed capital formation CVM divided by real GDP CVM, 2025."},
         "net_investment_share_2025":{"value":net_investment_share,"method":"Gross investment share less estimated depreciation times observed capital-output ratio."}
       },
-      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation,"capital_output_ratio":capital_output_ratio,"net_investment_share":net_investment_share},"households":{"participation":employment_population_ratio}},
+      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation,"capital_output_ratio":capital_output_ratio,"net_investment_share":net_investment_share},"households":{"participation":employment_population_ratio,"hours_per_worker":hours_per_worker}},
       "scenario_growth_inputs":{
         "population_growth":(math.exp(mean_or_none(pop_growth.values()))-1) if pop_growth else None,
         "labour_growth":(math.exp(labour_growth_log)-1) if labour_growth_log is not None else None,

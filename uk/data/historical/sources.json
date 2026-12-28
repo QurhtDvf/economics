@@ -215,6 +215,22 @@
       "unit": "chained volume index, 2023=100",
       "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2nc/bb",
       "description": "Total services GVA volume index"
+    },
+    {
+      "id": "net_capital_stock_cvm",
+      "cdid": "MLR3",
+      "frequency": "annual",
+      "unit": "£bn, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/mlr3/capstk",
+      "description": "Net capital stock, total economy"
+    },
+    {
+      "id": "capital_consumption_cvm",
+      "cdid": "CIHA",
+      "frequency": "annual",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/ciha/ukea",
+      "description": "Consumption of fixed capital, total economy"
     }
   ],
   "territorial_breaks": [

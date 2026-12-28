@@ -27,7 +27,7 @@ def simulate(cal,sc,years=40):
         gshare=clamp(fi["government_share"]+sc["government_shock"],.05,.4)
         g=yprod*gshare
         nx=y*(ex["net_exports_share"]+sc["trade_shock"]*(1+ex["trade_elasticity"]))
-        inv=max(0,pr["depreciation"]*k+pr.get("net_investment_share",.18)*yprod+sc["investment_shock"]*yprod)
+        inv=max(0,pr.get("gross_investment_share",.18)*yprod+sc["investment_shock"]*yprod)
         c=max(0,yprod-inv-g-nx)
         gap=yprod/max(1,y)-1
         inflation=clamp(mo["inflation_target"]+.12*gap,-.02,.15)
@@ -37,6 +37,6 @@ def simulate(cal,sc,years=40):
         debt=max(0,debt+deficit); kn=max(1,(1-pr["depreciation"])*k+inv)
         sectors={name:yprod*share for name,share in cal["sectors"].items()}
         residual=yprod-c-inv-g-nx
-        out.append({"year":cal["base_year"]+t,"gdp_index":round(yprod,6),"consumption":round(c,6),"investment":round(inv,6),"government":round(g,6),"net_exports":round(nx,6),"capital":round(k,6),"labour":round(labour,6),"population_index":round(pop,6),"tfp":round(tfp_index,6),"energy_efficiency":round(eff,6),"wage_index":round(b*yprod/labour,6),"inflation":round(inflation,6),"policy_rate":round(rate,6),"debt_to_gdp":round(debt/yprod,6),"fiscal_balance":round(-deficit,6),"sectoral_output":{z:round(v,6) for z,v in sectors.items()},"resource_residual":round(residual,10)})
+        out.append({"year":cal["base_year"]+t,"gdp_index":round(yprod,6),"consumption":round(c,6),"investment":round(inv,6),"investment_share":round(inv/max(yprod,1e-12),8),"government":round(g,6),"net_exports":round(nx,6),"capital":round(k,6),"labour":round(labour,6),"population_index":round(pop,6),"tfp":round(tfp_index,6),"energy_efficiency":round(eff,6),"wage_index":round(b*yprod/labour,6),"inflation":round(inflation,6),"policy_rate":round(rate,6),"debt_to_gdp":round(debt/yprod,6),"fiscal_balance":round(-deficit,6),"sectoral_output":{z:round(v,6) for z,v in sectors.items()},"resource_residual":round(residual,10)})
         y,k=yprod,kn
     return out

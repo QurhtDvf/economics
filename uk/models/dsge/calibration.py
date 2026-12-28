@@ -18,6 +18,7 @@ def load_calibration(source="baseline"):
     for section,values in history.get("calibration_parameters",{}).items():
         for key,value in values.items():
             if value is not None:calibration[section][key]=value
+    calibration["_historical_anchors"]=history.get("anchors",{})
     calibration["_historical_scenario_growth_inputs"]=history.get("scenario_growth_inputs",{})
     return calibration
 

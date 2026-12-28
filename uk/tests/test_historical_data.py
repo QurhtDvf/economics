@@ -2,7 +2,7 @@ import csv, tempfile, unittest, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.ingest_historical_data import territory_for, territory_for_series, price_basis_for, parse_ons_csv
-from scripts.build_reconstructed_series import year_value, build_ons_current_price_sector_gva
+from scripts.build_reconstructed_series import year_value, build_ons_current_price_sector_gva, build_horrell_io, build_io_coefficients
 
 class HistoricalDataTests(unittest.TestCase):
     def test_territorial_breaks(self):
@@ -29,6 +29,18 @@ class HistoricalDataTests(unittest.TestCase):
         self.assertEqual(year_value("1761-1770"),1761)
         self.assertEqual(year_value("2025"),2025)
 
+
+
+    def test_1841_input_output_technical_coefficients(self):
+        io,accounts=build_horrell_io()
+        coeff,coeff4=build_io_coefficients(io,accounts)
+        self.assertEqual(len(io),340)
+        self.assertEqual(len(coeff),289)
+        self.assertEqual(len(coeff4),16)
+        for destination in {r["destination_industry"] for r in coeff}:
+            rows=[r for r in coeff if r["destination_industry"]==destination]
+            total=sum(r["technical_coefficient"] or 0 for r in rows)+rows[0]["value_added_share"]
+            self.assertAlmostEqual(total,1.0,places=6)
 
     def test_ons_current_price_sector_gva_panel(self):
         rows=[]

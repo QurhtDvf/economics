@@ -77,6 +77,10 @@ def main():
   for r in colony_rows:
    if r["colony_or_historical_unit"] in spec["colonies"] and int(r["year"])<=1770 and r["population_estimate_persons"].strip():
     by_year[int(r["year"])]=by_year.get(int(r["year"]),0)+int(r["population_estimate_persons"])
+  for obs in colony_population_observations:
+   if obs["colony"] in spec["colonies"] and int(obs["year"]) in by_year:
+    original=next((r for r in colony_rows if r["colony_or_historical_unit"]==obs["colony"] and int(r["year"])==int(obs["year"]) and r["population_estimate_persons"].strip()),None)
+    if original: by_year[int(obs["year"])]+=int(obs["population_persons"])-int(original["population_estimate_persons"])
   anchor=next(x for x in labor_anchor if x["region"]==region)
   by_year[1774]=int(anchor["population_total_persons"])
   pop_points[region]=list(by_year.items())

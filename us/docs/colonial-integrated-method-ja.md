@@ -116,3 +116,8 @@ VirginiaではNorfolk Countyの1766年Joseph Hutchings作成のEast Division一�
 HSUS Series Z 481–485の米輸出量（1698～1774年の掲載年）、South Carolina・Georgiaの藍輸出量（1747～1767年）、Virginiaのタバコ輸出量（掲載年のみ）を `colonial_commodity_export_observations.csv` に収録した。これらは農業生産の外部検証系列であり、輸出数量をそのまま生産量や付加価値に読み替えない。米はCarolinas・Georgiaの港湾集計であり、North Carolina産がSouth Carolina経由で含まれる可能性がある。年末日・単位換算・再輸出の問題があるため、植民地別生産への配分には追加調整が必要である。
 
 交易サービスの検証用として、HSUS Series Z 286–290から1768～1772年の地域別輸出入・海運収入・その他無形収入を `colonial_regional_trade_benchmarks.csv` に収録した。単位は当時の名目千ポンドであり、地域内・地域間の沿岸取引を含むため純輸出ではない。海運収入等は交易サービス部門の外部検証に使い、為替・価格基準を統一するまでは2003年ドルGDPへ直接加算しない。植民地別ではなく地域別の観測であるため、植民地へ恣意的に按分しない。
+
+### South Carolinaの商人日記・農園関連帳簿
+James PoyasのCharles Town商人日記（1760～1765年）の公開展示から、奴隷化された人々に関係する7件の取引を `south_carolina_merchant_daybook_transactions.csv` に整理した。Dinaによるコーヒー2ポンドの購入、無名の奴隷化された人物によるwhipsaw files 12本の購入、Elias Horryによる少女2人向け毛布2枚・白布10ヤード・衣服製作、Princeの£350での売却、Primusの£50での貸出契約を区別する。金額が記されていない購入は空欄とし、£の通貨基準・貸出期間・労働日数も推定しない。これらは商人日記の選択された記載であり、農園全体の生産勘定ではないため、GDPには加算せず取引・価格の検証用とする。
+
+Henry Laurensの1766～1773年勘定帳、John Cordesの1764年遺産目録・勘定帳、Philip Porcherの1776年以降の農園日記は所蔵情報を台帳へ登録した。Laurens帳簿は一部欠損、Cordes・PorcherはWPAタイプスクリプトの目録情報が中心であり、行単位の数量・金額の完全転写は未実施である。Porcher資料は1776年以降であり、1650～1774年の基準系列へ直接遡及しない。`south_carolina_plantation_ledger_entries.csv` が空であることは、農園会計の数量データが未転写であることを意味し、ゼロ生産を意味しない。

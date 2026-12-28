@@ -1,42 +1,6 @@
 {
-  "successful_series": 0,
+  "successful_series": 6,
   "failed_series": [
-    {
-      "series_id": "gdp_cvm_sa",
-      "cdid": "ABMI",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/abmi/pn2",
-      "error": "Could not locate ONS period/value header"
-    },
-    {
-      "series_id": "gfcf_cvm_sa",
-      "cdid": "NPQT",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/npqt/cxnv",
-      "error": "Could not locate ONS period/value header"
-    },
-    {
-      "series_id": "population_uk",
-      "cdid": "UKPOP",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop/pop",
-      "error": "Could not locate ONS period/value header"
-    },
-    {
-      "series_id": "gva_agriculture_index",
-      "cdid": "L2KL",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2kl/bb",
-      "error": "Could not locate ONS period/value header"
-    },
-    {
-      "series_id": "gva_manufacturing_index",
-      "cdid": "L2KX",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2kx/bb",
-      "error": "Could not locate ONS period/value header"
-    },
-    {
-      "series_id": "gva_construction_index",
-      "cdid": "L2N8",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2n8/bb",
-      "error": "Download failed after 2 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2n8/bb: HTTP Error 429: Too Many Requests"
-    },
     {
       "series_id": "gva_services_index",
       "cdid": "L2NC",

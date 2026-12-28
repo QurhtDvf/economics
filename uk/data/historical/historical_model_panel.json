@@ -1,17 +1,33 @@
 {
   "generated_from": "observations_long.csv",
-  "rows": 15529,
+  "rows": 16405,
   "groups": {
-    "capital_formation": 2,
+    "agriculture": 1,
+    "capital_formation": 4,
+    "construction": 1,
     "employment": 2,
-    "gdp": 18,
+    "gdp": 20,
     "hours_worked": 1,
     "industry": 2,
-    "population": 2,
+    "manufacturing": 1,
+    "population": 3,
     "services": 4,
     "wages": 3
   },
   "series_candidates": {
+    "agriculture": [
+      {
+        "source_id": "ons_l2kl",
+        "variable_id": "gva_agriculture_index",
+        "variable": "Agriculture, forestry and fishing GVA volume index",
+        "unit": "chained volume index, 2023=100",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2019,
+        "observations": 30,
+        "status": "observed"
+      }
+    ],
     "capital_formation": [
       {
         "source_id": "boe_millennium_v3_1",
@@ -25,6 +41,17 @@
         "status": "reconstructed"
       },
       {
+        "source_id": "ons_npqt",
+        "variable_id": "gfcf_cvm_sa",
+        "variable": "Total gross fixed capital formation",
+        "unit": "£m, chained volume measure, seasonally adjusted",
+        "frequency": "annual",
+        "first_year": 1948,
+        "last_year": 2025,
+        "observations": 78,
+        "status": "observed"
+      },
+      {
         "source_id": "boe_millennium_v3_1",
         "variable_id": "gross-fixed-capital-formation",
         "variable": "Gross fixed capital formation",
@@ -34,6 +61,30 @@
         "last_year": 2016,
         "observations": 248,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_npqt",
+        "variable_id": "gfcf_cvm_sa",
+        "variable": "Total gross fixed capital formation",
+        "unit": "£m, chained volume measure, seasonally adjusted",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2026,
+        "observations": 287,
+        "status": "observed"
+      }
+    ],
+    "construction": [
+      {
+        "source_id": "ons_l2n8",
+        "variable_id": "gva_construction_index",
+        "variable": "Construction GVA volume index",
+        "unit": "chained volume index, 2023=100",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2019,
+        "observations": 30,
+        "status": "observed"
       }
     ],
     "employment": [
@@ -227,6 +278,17 @@
         "status": "reconstructed"
       },
       {
+        "source_id": "ons_abmi",
+        "variable_id": "gdp_cvm_sa",
+        "variable": "Real GDP at market prices",
+        "unit": "£m, chained volume measure, seasonally adjusted",
+        "frequency": "annual",
+        "first_year": 1948,
+        "last_year": 2025,
+        "observations": 78,
+        "status": "observed"
+      },
+      {
         "source_id": "boe_millennium_v3_1",
         "variable_id": "gdp-at-market-prices-2",
         "variable": "GDP at market prices",
@@ -258,6 +320,17 @@
         "last_year": 2016,
         "observations": 248,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_abmi",
+        "variable_id": "gdp_cvm_sa",
+        "variable": "Real GDP at market prices",
+        "unit": "£m, chained volume measure, seasonally adjusted",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2026,
+        "observations": 287,
+        "status": "observed"
       }
     ],
     "hours_worked": [
@@ -297,6 +370,19 @@
         "status": "reconstructed"
       }
     ],
+    "manufacturing": [
+      {
+        "source_id": "ons_l2kx",
+        "variable_id": "gva_manufacturing_index",
+        "variable": "Manufacturing GVA volume index",
+        "unit": "chained volume index, 2023=100",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2019,
+        "observations": 30,
+        "status": "observed"
+      }
+    ],
     "population": [
       {
         "source_id": "boe_millennium_v3_1",
@@ -319,6 +405,17 @@
         "last_year": 2016,
         "observations": 317,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_ukpop",
+        "variable_id": "population_uk",
+        "variable": "UK mid-year population estimate",
+        "unit": "persons",
+        "frequency": "annual",
+        "first_year": 1971,
+        "last_year": 2026,
+        "observations": 56,
+        "status": "observed"
       }
     ],
     "services": [

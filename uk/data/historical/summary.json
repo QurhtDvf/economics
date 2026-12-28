@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-28T08:54:37.673649+00:00",
-  "row_count": 84092,
-  "series_count": 120,
+  "generated_at_utc": "2026-12-28T08:56:49.495898+00:00",
+  "row_count": 84968,
+  "series_count": 147,
   "series": {
-    "10-year-medium-term-government-bond-yields": {
+    "10-year-medium-term-government-bond-yields__annual": {
       "variable": "10 year/medium-term government bond yields",
       "unit": "%, calendar year average",
       "frequency": "annual",
@@ -17,13 +17,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "3-month-libor": {
+    "3-month-libor__monthly": {
       "variable": "3 month LIBOR",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1970,
       "last_year": 2017,
-      "observations": 753,
+      "observations": 565,
       "statuses": [
         "reconstructed"
       ],
@@ -31,7 +31,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "aggregate-credit-1921-2015": {
+    "3-month-libor__quarterly": {
+      "variable": "3 month LIBOR",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1970,
+      "last_year": 2016,
+      "observations": 188,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "aggregate-credit-1921-2015__monthly": {
       "variable": "Aggregate Credit 1921-2015",
       "unit": "£mn",
       "frequency": "monthly",
@@ -45,7 +59,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "average-weekly-hours-worked": {
+    "average-weekly-hours-worked__annual": {
       "variable": "Average weekly hours worked",
       "unit": "hours",
       "frequency": "annual",
@@ -59,7 +73,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "bank-of-england-balance-sheet": {
+    "bank-of-england-balance-sheet__annual": {
       "variable": "Bank of England Balance sheet",
       "unit": "% of nominal GDP",
       "frequency": "annual",
@@ -73,7 +87,35 @@
         "boe_millennium_v3_1"
       ]
     },
-    "bank-rate": {
+    "bank-rate-1694-2015__monthly": {
+      "variable": "Bank Rate 1694-2015",
+      "unit": "% pa",
+      "frequency": "monthly",
+      "first_year": 1694,
+      "last_year": 2017,
+      "observations": 3867,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "bank-rate-1694-2015__quarterly": {
+      "variable": "Bank Rate 1694-2015",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1695,
+      "last_year": 2016,
+      "observations": 1288,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "bank-rate__annual": {
       "variable": "Bank Rate",
       "unit": "% end period",
       "frequency": "annual",
@@ -87,21 +129,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "bank-rate-1694-2015": {
-      "variable": "Bank Rate 1694-2015",
-      "unit": "% pa",
-      "frequency": "monthly",
-      "first_year": 1694,
-      "last_year": 2017,
-      "observations": 5155,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "break-adjusted-m4-series-1870-2014": {
+    "break-adjusted-m4-series-1870-2014__quarterly": {
       "variable": "Break-adjusted M4 series , 1870-2014",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -115,7 +143,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "break-adjusted-stock-of-broad-money": {
+    "break-adjusted-stock-of-broad-money__quarterly": {
       "variable": "Break-adjusted stock of \"broad money\"",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -129,7 +157,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "broad-money": {
+    "broad-money__annual": {
       "variable": "Broad Money",
       "unit": "Year end, £mn",
       "frequency": "annual",
@@ -143,7 +171,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "capital-services-whole-economy": {
+    "capital-services-whole-economy__annual": {
       "variable": "Capital Services, whole economy",
       "unit": "£mn, 2013 prices",
       "frequency": "annual",
@@ -157,21 +185,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "central-government-gross-debt": {
-      "variable": "Central Government Gross Debt",
-      "unit": "Financial year end, nominal par value £mn",
-      "frequency": "annual",
-      "first_year": 1727,
-      "last_year": 2016,
-      "observations": 290,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "central-government-gross-debt-2": {
+    "central-government-gross-debt-2__annual": {
       "variable": "Central Government Gross Debt",
       "unit": "Financial year end, market value £mn",
       "frequency": "annual",
@@ -185,7 +199,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "coin-in-circulation-outside-the-bank-of-england": {
+    "central-government-gross-debt__annual": {
+      "variable": "Central Government Gross Debt",
+      "unit": "Financial year end, nominal par value £mn",
+      "frequency": "annual",
+      "first_year": 1727,
+      "last_year": 2016,
+      "observations": 290,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "coin-in-circulation-outside-the-bank-of-england__annual": {
       "variable": "Coin in circulation outside the Bank of England",
       "unit": "Year end, £mn",
       "frequency": "annual",
@@ -199,7 +227,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "composite-estimate-of-english-and-geographically-consistent": {
+    "composite-estimate-of-english-and-geographically-consistent__annual": {
       "variable": "Composite estimate of English and (geographically-consistent) UK real GDP at factor cost",
       "unit": "2013=100",
       "frequency": "annual",
@@ -213,7 +241,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "consols-long-term-government-bond-yields": {
+    "consols-long-term-government-bond-yields__annual": {
       "variable": "Consols / long-term government bond yields",
       "unit": "%, calendar year average",
       "frequency": "annual",
@@ -227,7 +255,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "consumer-expenditure-deflator-households-excluding-npish": {
+    "consumer-expenditure-deflator-households-excluding-npish__quarterly": {
       "variable": "Consumer expenditure deflator (Households excluding NPISH)",
       "unit": "2013=100",
       "frequency": "quarterly",
@@ -241,7 +269,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "consumer-price-index": {
+    "consumer-price-index__annual": {
       "variable": "Consumer price index",
       "unit": "2015=100",
       "frequency": "annual",
@@ -255,7 +283,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "consumer-price-inflation": {
+    "consumer-price-inflation__annual": {
       "variable": "Consumer price inflation",
       "unit": "%",
       "frequency": "annual",
@@ -269,7 +297,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "corporate-bond-yields": {
+    "corporate-bond-yields__annual": {
       "variable": "Corporate bond yields",
       "unit": "%, calendar year average",
       "frequency": "annual",
@@ -283,7 +311,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "corporate-borrowing-rate-from-banks": {
+    "corporate-borrowing-rate-from-banks__annual": {
       "variable": "Corporate borrowing rate from banks",
       "unit": "%, calendar year average",
       "frequency": "annual",
@@ -297,7 +325,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "corporate-effective-borrowing-rate-from-banks": {
+    "corporate-effective-borrowing-rate-from-banks__quarterly": {
       "variable": "Corporate effective borrowing rate from banks",
       "unit": "% pa",
       "frequency": "quarterly",
@@ -311,7 +339,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "credit": {
+    "credit__annual": {
       "variable": "Credit",
       "unit": "Year end, £mn",
       "frequency": "annual",
@@ -325,21 +353,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "current-account": {
-      "variable": "Current account",
-      "unit": "£mn",
-      "frequency": "annual",
-      "first_year": 1772,
-      "last_year": 2016,
-      "observations": 245,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "current-account-deficit-including-estimated-non-monetary": {
+    "current-account-deficit-including-estimated-non-monetary__annual": {
       "variable": "Current account deficit including estimated non-monetary bullion flows prior to 1946",
       "unit": "£mn",
       "frequency": "annual",
@@ -353,7 +367,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "earnings-per-head": {
+    "current-account__annual": {
+      "variable": "Current account",
+      "unit": "£mn",
+      "frequency": "annual",
+      "first_year": 1772,
+      "last_year": 2016,
+      "observations": 245,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "earnings-per-head__annual": {
       "variable": "Earnings per head",
       "unit": "Average weekly earnings, £",
       "frequency": "annual",
@@ -367,21 +395,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "employment": {
-      "variable": "Employment",
-      "unit": "000s",
-      "frequency": "annual",
-      "first_year": 1760,
-      "last_year": 2016,
-      "observations": 257,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "employment-in-heads": {
+    "employment-in-heads__quarterly": {
       "variable": "Employment in heads",
       "unit": "000s",
       "frequency": "quarterly",
@@ -395,7 +409,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "export-prices": {
+    "employment__annual": {
+      "variable": "Employment",
+      "unit": "000s",
+      "frequency": "annual",
+      "first_year": 1760,
+      "last_year": 2016,
+      "observations": 257,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "export-prices__annual": {
       "variable": "Export prices",
       "unit": "2013=100",
       "frequency": "annual",
@@ -409,13 +437,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "export-volumes": {
+    "export-volumes__annual": {
       "variable": "Export volumes",
       "unit": "£mn, Chained Volume measure, 2013 prices.",
       "frequency": "annual",
       "first_year": 1280,
       "last_year": 2016,
-      "observations": 985,
+      "observations": 737,
       "statuses": [
         "reconstructed"
       ],
@@ -423,13 +451,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-factor-cost": {
-      "variable": "GDP at factor cost",
-      "unit": "Quarter on quarter growth %",
+    "export-volumes__quarterly": {
+      "variable": "Export volumes",
+      "unit": "Chained volume measure, £mn, 2013 reference year prices",
       "frequency": "quarterly",
-      "first_year": 1920,
+      "first_year": 1955,
       "last_year": 2016,
-      "observations": 322,
+      "observations": 248,
       "statuses": [
         "reconstructed"
       ],
@@ -437,7 +465,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-factor-cost-1920-1938": {
+    "gdp-at-factor-cost-1920-1938__monthly": {
       "variable": "GDP at factor cost 1920-1938",
       "unit": "£mn, 1938 prices",
       "frequency": "monthly",
@@ -451,8 +479,8 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-market-prices": {
-      "variable": "GDP at market prices",
+    "gdp-at-factor-cost__quarterly": {
+      "variable": "GDP at factor cost",
       "unit": "Quarter on quarter growth %",
       "frequency": "quarterly",
       "first_year": 1920,
@@ -465,7 +493,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-market-prices-1920-1938": {
+    "gdp-at-market-prices-1920-1938__monthly": {
       "variable": "GDP at market prices 1920-1938",
       "unit": "£mn, 1938 prices",
       "frequency": "monthly",
@@ -479,7 +507,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-market-prices-2": {
+    "gdp-at-market-prices-2__quarterly": {
       "variable": "GDP at market prices",
       "unit": "Chained volume measure, £mn, 2013 reference year prices",
       "frequency": "quarterly",
@@ -493,7 +521,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-at-market-prices-3": {
+    "gdp-at-market-prices-3__quarterly": {
       "variable": "GDP at market prices",
       "unit": "Current price measure",
       "frequency": "quarterly",
@@ -507,7 +535,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-deflator-at-market-prices": {
+    "gdp-at-market-prices__quarterly": {
+      "variable": "GDP at market prices",
+      "unit": "Quarter on quarter growth %",
+      "frequency": "quarterly",
+      "first_year": 1920,
+      "last_year": 2016,
+      "observations": 322,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "gdp-deflator-at-market-prices__annual": {
       "variable": "GDP deflator at market prices",
       "unit": "2013=100",
       "frequency": "annual",
@@ -521,7 +563,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gdp-deflator-market-prices": {
+    "gdp-deflator-market-prices__quarterly": {
       "variable": "GDP deflator (market prices)",
       "unit": "2013=1",
       "frequency": "quarterly",
@@ -535,7 +577,63 @@
         "boe_millennium_v3_1"
       ]
     },
-    "government-consumption": {
+    "gdp_cvm_sa__annual": {
+      "variable": "Real GDP at market prices",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1948,
+      "last_year": 2025,
+      "observations": 78,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_abmi"
+      ]
+    },
+    "gdp_cvm_sa__quarterly": {
+      "variable": "Real GDP at market prices",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1955,
+      "last_year": 2026,
+      "observations": 287,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_abmi"
+      ]
+    },
+    "gfcf_cvm_sa__annual": {
+      "variable": "Total gross fixed capital formation",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "annual",
+      "first_year": 1948,
+      "last_year": 2025,
+      "observations": 78,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_npqt"
+      ]
+    },
+    "gfcf_cvm_sa__quarterly": {
+      "variable": "Total gross fixed capital formation",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "frequency": "quarterly",
+      "first_year": 1955,
+      "last_year": 2026,
+      "observations": 287,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_npqt"
+      ]
+    },
+    "government-consumption__quarterly": {
       "variable": "Government Consumption",
       "unit": "Chained volume measure, £mn, 2013 reference year prices",
       "frequency": "quarterly",
@@ -549,7 +647,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "gross-fixed-capital-formation": {
+    "gross-fixed-capital-formation__quarterly": {
       "variable": "Gross fixed capital formation",
       "unit": "Chained volume measure, £mn, 2013 reference year prices",
       "frequency": "quarterly",
@@ -563,7 +661,49 @@
         "boe_millennium_v3_1"
       ]
     },
-    "house-price-index": {
+    "gva_agriculture_index__annual": {
+      "variable": "Agriculture, forestry and fishing GVA volume index",
+      "unit": "chained volume index, 2023=100",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2019,
+      "observations": 30,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_l2kl"
+      ]
+    },
+    "gva_construction_index__annual": {
+      "variable": "Construction GVA volume index",
+      "unit": "chained volume index, 2023=100",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2019,
+      "observations": 30,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_l2n8"
+      ]
+    },
+    "gva_manufacturing_index__annual": {
+      "variable": "Manufacturing GVA volume index",
+      "unit": "chained volume index, 2023=100",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2019,
+      "observations": 30,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_l2kx"
+      ]
+    },
+    "house-price-index__annual": {
       "variable": "House price index",
       "unit": "Calendar year average, Jan 2015 =100",
       "frequency": "annual",
@@ -577,7 +717,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "household-consumption": {
+    "household-consumption__quarterly": {
       "variable": "Household Consumption",
       "unit": "Chained volume measure, £mn, 2013 reference year prices",
       "frequency": "quarterly",
@@ -591,13 +731,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "household-credit-card-rate": {
+    "household-credit-card-rate__monthly": {
       "variable": "Household credit card rate",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1967,
       "last_year": 2017,
-      "observations": 787,
+      "observations": 590,
       "statuses": [
         "reconstructed"
       ],
@@ -605,7 +745,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "household-divisia": {
+    "household-credit-card-rate__quarterly": {
+      "variable": "Household credit card rate",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1967,
+      "last_year": 2016,
+      "observations": 197,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "household-divisia__quarterly": {
       "variable": "Household Divisia",
       "unit": "1977Q1=100",
       "frequency": "quarterly",
@@ -619,13 +773,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "household-personal-loan-rate": {
+    "household-personal-loan-rate__monthly": {
       "variable": "Household personal loan rate",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1970,
       "last_year": 2017,
-      "observations": 753,
+      "observations": 565,
       "statuses": [
         "reconstructed"
       ],
@@ -633,13 +787,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "household-variable-mortgage-rate": {
+    "household-personal-loan-rate__quarterly": {
+      "variable": "Household personal loan rate",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1970,
+      "last_year": 2016,
+      "observations": 188,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "household-variable-mortgage-rate__monthly": {
       "variable": "Household variable mortgage rate",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1939,
       "last_year": 2017,
-      "observations": 1239,
+      "observations": 929,
       "statuses": [
         "reconstructed"
       ],
@@ -647,7 +815,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "households-and-pnfcs-divisia": {
+    "household-variable-mortgage-rate__quarterly": {
+      "variable": "Household variable mortgage rate",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1939,
+      "last_year": 2016,
+      "observations": 310,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "households-and-pnfcs-divisia__quarterly": {
       "variable": "Households' and PNFCs' Divisia",
       "unit": "1977Q1=100",
       "frequency": "quarterly",
@@ -661,7 +843,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "hp-filter-of-log-of-real-composite-estimate-of-english-and": {
+    "hp-filter-of-log-of-real-composite-estimate-of-english-and__annual": {
       "variable": "HP-filter of log of real composite estimate of English and UK real GDP at factor cost",
       "unit": "approx. % difference from trend",
       "frequency": "annual",
@@ -675,7 +857,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "import-prices": {
+    "import-prices__annual": {
       "variable": "Import prices",
       "unit": "2013=100",
       "frequency": "annual",
@@ -689,13 +871,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "import-volumes": {
+    "import-volumes__annual": {
       "variable": "Import volumes",
       "unit": "£mn, Chained Volume measure, 2013 prices.",
       "frequency": "annual",
       "first_year": 1560,
       "last_year": 2016,
-      "observations": 705,
+      "observations": 457,
       "statuses": [
         "reconstructed"
       ],
@@ -703,13 +885,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "index-of-industrial-production": {
+    "import-volumes__quarterly": {
+      "variable": "Import volumes",
+      "unit": "Chained volume measure, £mn, 2013 reference year prices",
+      "frequency": "quarterly",
+      "first_year": 1955,
+      "last_year": 2016,
+      "observations": 248,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "index-of-industrial-production__monthly": {
       "variable": "Index of Industrial Production",
       "unit": "2012=100",
       "frequency": "monthly",
       "first_year": 1920,
       "last_year": 2017,
-      "observations": 1430,
+      "observations": 1081,
       "statuses": [
         "reconstructed"
       ],
@@ -717,7 +913,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "index-of-real-uk-gdp-at-market-prices-cost-based-on": {
+    "index-of-industrial-production__quarterly": {
+      "variable": "Index of Industrial Production",
+      "unit": "Quarter on quarter growth %",
+      "frequency": "quarterly",
+      "first_year": 1920,
+      "last_year": 2016,
+      "observations": 349,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "index-of-real-uk-gdp-at-market-prices-cost-based-on__annual": {
       "variable": "Index of real UK GDP at market prices cost - based on changing political boundaries,",
       "unit": "GB before 1801, GB+Ireland 1801-1920, GB + Northern Ireland after 1920.  Indexed to 100 in 1920",
       "frequency": "annual",
@@ -731,7 +941,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "labour-productivity": {
+    "labour-productivity__annual": {
       "variable": "Labour productivity",
       "unit": "Real GDP per head, 2013 prices",
       "frequency": "annual",
@@ -745,7 +955,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "labour-share-whole-economy-excluding-rents": {
+    "labour-share-whole-economy-excluding-rents__annual": {
       "variable": "Labour share, whole economy excluding rents",
       "unit": "share of GDP excluding rents",
       "frequency": "annual",
@@ -759,13 +969,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "long-term-consols-yield-1753-2015-corrected-for-goschen-s": {
+    "long-term-consols-yield-1753-2015-corrected-for-goschen-s__monthly": {
       "variable": "Long-term consols yield 1753-2015, corrected for Goschen's conversion issues",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1753,
       "last_year": 2017,
-      "observations": 4216,
+      "observations": 3162,
       "statuses": [
         "reconstructed"
       ],
@@ -773,7 +983,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "m0": {
+    "long-term-consols-yield-1753-2015-corrected-for-goschen-s__quarterly": {
+      "variable": "Long-term consols yield 1753-2015, corrected for Goschen's conversion issues",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1753,
+      "last_year": 2016,
+      "observations": 1054,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "m0__quarterly": {
       "variable": "M0",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -787,13 +1011,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "m1": {
+    "m1__annual": {
       "variable": "M1",
       "unit": "Year end, £mn",
       "frequency": "annual",
       "first_year": 1922,
       "last_year": 2016,
-      "observations": 475,
+      "observations": 95,
       "statuses": [
         "reconstructed"
       ],
@@ -801,7 +1025,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "m2": {
+    "m1__quarterly": {
+      "variable": "M1",
+      "unit": "£mn",
+      "frequency": "quarterly",
+      "first_year": 1922,
+      "last_year": 2016,
+      "observations": 380,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "m2__quarterly": {
       "variable": "M2",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -815,13 +1053,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "medium-term-10-year-bond-yield": {
+    "medium-term-10-year-bond-yield__monthly": {
       "variable": "Medium-term/10 year bond yield",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1935,
       "last_year": 2017,
-      "observations": 1313,
+      "observations": 985,
       "statuses": [
         "reconstructed"
       ],
@@ -829,13 +1067,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "monetary-base": {
-      "variable": "Monetary base",
-      "unit": "Year end, £mn",
-      "frequency": "annual",
-      "first_year": 1833,
+    "medium-term-10-year-bond-yield__quarterly": {
+      "variable": "Medium-term/10 year bond yield",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1935,
       "last_year": 2016,
-      "observations": 184,
+      "observations": 328,
       "statuses": [
         "reconstructed"
       ],
@@ -843,7 +1081,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "monetary-base-m0-1870-2015": {
+    "monetary-base-m0-1870-2015__monthly": {
       "variable": "Monetary base M0 1870-2015",
       "unit": "£mn",
       "frequency": "monthly",
@@ -857,7 +1095,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "monthly-corporate-bond-yields-1854-2015": {
+    "monetary-base__annual": {
+      "variable": "Monetary base",
+      "unit": "Year end, £mn",
+      "frequency": "annual",
+      "first_year": 1833,
+      "last_year": 2016,
+      "observations": 184,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "monthly-corporate-bond-yields-1854-2015__monthly": {
       "variable": "Monthly corporate bond yields 1854-2015",
       "unit": "% pa",
       "frequency": "monthly",
@@ -871,7 +1123,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "monthly-corporate-bonds-spreads-1854-2016": {
+    "monthly-corporate-bonds-spreads-1854-2016__monthly": {
       "variable": "Monthly corporate bonds spreads 1854-2016",
       "unit": "pps",
       "frequency": "monthly",
@@ -885,7 +1137,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "monthly-unemployment-rate": {
+    "monthly-unemployment-rate__monthly": {
       "variable": "Monthly unemployment rate",
       "unit": "%",
       "frequency": "monthly",
@@ -899,7 +1151,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "mortgage-rates": {
+    "mortgage-rates__annual": {
       "variable": "Mortgage rates",
       "unit": "%, calendar year average",
       "frequency": "annual",
@@ -913,7 +1165,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "nib-m1": {
+    "nib-m1__quarterly": {
       "variable": "NIB M1",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -927,7 +1179,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "nominal-eri": {
+    "nominal-eri__annual": {
       "variable": "Nominal ERI",
       "unit": "Calendar year average, 1913=100",
       "frequency": "annual",
@@ -941,7 +1193,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "nominal-gdp-of-england-at-market-prices": {
+    "nominal-gdp-of-england-at-market-prices__annual": {
       "variable": "Nominal GDP of England at market prices",
       "unit": "£mn",
       "frequency": "annual",
@@ -955,7 +1207,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "nominal-uk-gdp-at-market-prices": {
+    "nominal-uk-gdp-at-market-prices-2__annual": {
       "variable": "Nominal UK GDP at market prices",
       "unit": "£mn",
       "frequency": "annual",
@@ -969,7 +1221,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "nominal-uk-gdp-at-market-prices-2": {
+    "nominal-uk-gdp-at-market-prices__annual": {
       "variable": "Nominal UK GDP at market prices",
       "unit": "£mn",
       "frequency": "annual",
@@ -983,21 +1235,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "non-dwellings-capital-services": {
-      "variable": "Non-dwellings Capital Services",
-      "unit": "Whole economy",
-      "frequency": "quarterly",
-      "first_year": 1965,
-      "last_year": 2015,
-      "observations": 201,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "non-dwellings-capital-services-2": {
+    "non-dwellings-capital-services-2__quarterly": {
       "variable": "Non-Dwellings Capital Services",
       "unit": "Market sector",
       "frequency": "quarterly",
@@ -1011,13 +1249,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "notes-and-coin": {
-      "variable": "Notes and coin",
-      "unit": "£mn",
+    "non-dwellings-capital-services__quarterly": {
+      "variable": "Non-dwellings Capital Services",
+      "unit": "Whole economy",
       "frequency": "quarterly",
-      "first_year": 1870,
-      "last_year": 2016,
-      "observations": 588,
+      "first_year": 1965,
+      "last_year": 2015,
+      "observations": 201,
       "statuses": [
         "reconstructed"
       ],
@@ -1025,21 +1263,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "notes-and-coin-in-circulation": {
-      "variable": "Notes and coin in circulation",
-      "unit": "Year end, £mn",
-      "frequency": "annual",
-      "first_year": 1833,
-      "last_year": 2016,
-      "observations": 184,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "notes-and-coin-in-circulation-1870-2015": {
+    "notes-and-coin-in-circulation-1870-2015__monthly": {
       "variable": "Notes and coin in circulation 1870-2015",
       "unit": "£mn",
       "frequency": "monthly",
@@ -1053,7 +1277,35 @@
         "boe_millennium_v3_1"
       ]
     },
-    "o-w-held-by-non-mfi-private-sector": {
+    "notes-and-coin-in-circulation__annual": {
+      "variable": "Notes and coin in circulation",
+      "unit": "Year end, £mn",
+      "frequency": "annual",
+      "first_year": 1833,
+      "last_year": 2016,
+      "observations": 184,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "notes-and-coin__quarterly": {
+      "variable": "Notes and coin",
+      "unit": "£mn",
+      "frequency": "quarterly",
+      "first_year": 1870,
+      "last_year": 2016,
+      "observations": 588,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "o-w-held-by-non-mfi-private-sector__quarterly": {
       "variable": "o/w held by non-MFI private sector",
       "unit": "£mn",
       "frequency": "quarterly",
@@ -1067,7 +1319,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "pnfcs-divisia": {
+    "pnfcs-divisia__quarterly": {
       "variable": "PNFCs' Divisia",
       "unit": "1977Q1=100",
       "frequency": "quarterly",
@@ -1081,7 +1333,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "population-england": {
+    "population-england__annual": {
       "variable": "Population (England)",
       "unit": "000s",
       "frequency": "annual",
@@ -1095,7 +1347,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "population-gb-ni": {
+    "population-gb-ni__annual": {
       "variable": "Population (GB+NI)",
       "unit": "000s",
       "frequency": "annual",
@@ -1109,7 +1361,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "public-sector-net-lending-borrowing": {
+    "population_uk__annual": {
+      "variable": "UK mid-year population estimate",
+      "unit": "persons",
+      "frequency": "annual",
+      "first_year": 1971,
+      "last_year": 2026,
+      "observations": 56,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ukpop"
+      ]
+    },
+    "public-sector-net-lending-borrowing__annual": {
       "variable": "Public Sector Net Lending(+)/Borrowing(-)",
       "unit": "Calendar year total, £mn",
       "frequency": "annual",
@@ -1123,7 +1389,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "public-sector-total-managed-expenditure": {
+    "public-sector-total-managed-expenditure__annual": {
       "variable": "Public sector Total Managed Expenditure",
       "unit": "Calendar year total, £mn",
       "frequency": "annual",
@@ -1137,7 +1403,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "public-sector-total-receipts": {
+    "public-sector-total-receipts__annual": {
       "variable": "Public Sector Total Receipts",
       "unit": "Calendar year total, £mn",
       "frequency": "annual",
@@ -1151,21 +1417,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-consumption": {
-      "variable": "Real consumption",
-      "unit": "£mn, Chained Volume measure, 2013 prices",
-      "frequency": "annual",
-      "first_year": 1830,
-      "last_year": 2016,
-      "observations": 187,
-      "statuses": [
-        "reconstructed"
-      ],
-      "sources": [
-        "boe_millennium_v3_1"
-      ]
-    },
-    "real-consumption-wages": {
+    "real-consumption-wages__annual": {
       "variable": "Real consumption wages",
       "unit": "1900=100",
       "frequency": "annual",
@@ -1179,7 +1431,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-eri": {
+    "real-consumption__annual": {
+      "variable": "Real consumption",
+      "unit": "£mn, Chained Volume measure, 2013 prices",
+      "frequency": "annual",
+      "first_year": 1830,
+      "last_year": 2016,
+      "observations": 187,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "real-eri__annual": {
       "variable": "Real ERI",
       "unit": "Calendar year average, 1913=100",
       "frequency": "annual",
@@ -1193,7 +1459,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-gdp-of-england-at-factor-cost": {
+    "real-gdp-of-england-at-factor-cost__annual": {
       "variable": "Real GDP of England at factor cost",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1207,7 +1473,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-gdp-of-england-at-market-prices": {
+    "real-gdp-of-england-at-market-prices__annual": {
       "variable": "Real GDP of England at market prices",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1221,7 +1487,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-government-consumption-of-goods-and-services": {
+    "real-government-consumption-of-goods-and-services__annual": {
       "variable": "Real government consumption of goods and services",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1235,7 +1501,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-investment": {
+    "real-investment__annual": {
       "variable": "Real investment",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1249,7 +1515,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-uk-gdp-at-factor-cost-geographically-consistent": {
+    "real-uk-gdp-at-factor-cost-geographically-consistent__annual": {
       "variable": "Real UK GDP at factor cost, geographically-consistent estimate based on post-1922 borders",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1263,7 +1529,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-uk-gdp-at-market-prices-geographically-consistent": {
+    "real-uk-gdp-at-market-prices-geographically-consistent__annual": {
       "variable": "Real UK GDP at market prices, geographically-consistent estimate based on post-1922 borders",
       "unit": "£mn, Chained Volume measure, 2013 prices",
       "frequency": "annual",
@@ -1277,7 +1543,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-uk-gross-disposable-national-income-at-market-prices": {
+    "real-uk-gross-disposable-national-income-at-market-prices__annual": {
       "variable": "Real UK gross disposable national income at market prices, constant border estimate",
       "unit": "£mn, Chained Volume measure, 2013 prices.  Nominal GDI divided by private and public consumption deflator",
       "frequency": "annual",
@@ -1291,7 +1557,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "real-usd-gbp-exchange-rate": {
+    "real-usd-gbp-exchange-rate__annual": {
       "variable": "Real $/£ exchange rate",
       "unit": "Calendar year average, 1913=100",
       "frequency": "annual",
@@ -1305,7 +1571,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "retail-price-index-excluding-mortgage-interest-payments": {
+    "retail-price-index-excluding-mortgage-interest-payments__monthly": {
       "variable": "Retail Price index excluding mortgage interest payments (RPIX), 1949-2015.",
       "unit": "January 1987=100",
       "frequency": "monthly",
@@ -1319,7 +1585,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "secured-credit": {
+    "secured-credit__annual": {
       "variable": "Secured credit",
       "unit": "Year end, £mn",
       "frequency": "annual",
@@ -1333,7 +1599,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "share-prices": {
+    "share-prices__annual": {
       "variable": "Share prices",
       "unit": "April 1962=100, Year end",
       "frequency": "annual",
@@ -1347,13 +1613,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-average-weekly-earnings-series-1919-2015": {
+    "spliced-average-weekly-earnings-series-1919-2015__monthly": {
       "variable": "Spliced Average Weekly Earnings series, 1919-2015",
       "unit": "£",
       "frequency": "monthly",
       "first_year": 1919,
       "last_year": 2017,
-      "observations": 1569,
+      "observations": 1177,
       "statuses": [
         "reconstructed"
       ],
@@ -1361,13 +1627,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-bank-deposit-rate-series": {
+    "spliced-average-weekly-earnings-series-1919-2015__quarterly": {
+      "variable": "Spliced Average Weekly Earnings series, 1919-2015",
+      "unit": "£",
+      "frequency": "quarterly",
+      "first_year": 1919,
+      "last_year": 2016,
+      "observations": 392,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "spliced-bank-deposit-rate-series__monthly": {
       "variable": "Spliced bank deposit rate series",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1870,
       "last_year": 2017,
-      "observations": 2353,
+      "observations": 1765,
       "statuses": [
         "reconstructed"
       ],
@@ -1375,7 +1655,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-interpolated-monthly-corporate-bond-yields-1854-2015": {
+    "spliced-bank-deposit-rate-series__quarterly": {
+      "variable": "Spliced bank deposit rate series",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1870,
+      "last_year": 2016,
+      "observations": 588,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "spliced-interpolated-monthly-corporate-bond-yields-1854-2015__quarterly": {
       "variable": "Spliced interpolated monthly corporate bond yields 1854-2015",
       "unit": "% pa",
       "frequency": "quarterly",
@@ -1389,7 +1683,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-interpolated-monthly-corporate-bonds-spreads-1854": {
+    "spliced-interpolated-monthly-corporate-bonds-spreads-1854__quarterly": {
       "variable": "Spliced interpolated monthly corporate bonds spreads 1854-2016",
       "unit": "pps",
       "frequency": "quarterly",
@@ -1403,7 +1697,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-measure-of-corporate-borrowing-spreads": {
+    "spliced-measure-of-corporate-borrowing-spreads__quarterly": {
       "variable": "Spliced measure of corporate borrowing spreads",
       "unit": "pps",
       "frequency": "quarterly",
@@ -1417,7 +1711,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-consumer-price-index-1914-2015": {
+    "spliced-monthly-consumer-price-index-1914-2015__monthly": {
       "variable": "Spliced monthly Consumer Price index, 1914-2015.",
       "unit": "2015=100",
       "frequency": "monthly",
@@ -1431,7 +1725,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-consumer-price-index-cpi-1914-2015": {
+    "spliced-monthly-consumer-price-index-cpi-1914-2015__quarterly": {
       "variable": "Spliced monthly Consumer Price Index (CPI), 1914-2015.",
       "unit": "2015=100",
       "frequency": "quarterly",
@@ -1445,7 +1739,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-retail-price-index-1949-2015": {
+    "spliced-monthly-retail-price-index-1949-2015__monthly": {
       "variable": "Spliced monthly Retail Price index, 1949-2015.",
       "unit": "January 1974=100",
       "frequency": "monthly",
@@ -1459,7 +1753,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-rpi-excluding-mortgage-interest-payments": {
+    "spliced-monthly-rpi-excluding-mortgage-interest-payments__quarterly": {
       "variable": "Spliced monthly RPI excluding mortgage interest payments (RPIX), 1914-2015.",
       "unit": "January 1987=100",
       "frequency": "quarterly",
@@ -1473,7 +1767,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-rpi-index-1914-2015": {
+    "spliced-monthly-rpi-index-1914-2015__quarterly": {
       "variable": "Spliced monthly RPI index, 1914-2015.",
       "unit": "January 1974=100",
       "frequency": "quarterly",
@@ -1487,13 +1781,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-monthly-share-price-index-weighted-by-market": {
+    "spliced-monthly-share-price-index-weighted-by-market__monthly": {
       "variable": "Spliced monthly share price index weighted by market capitalisation",
       "unit": "April 1962=100",
       "frequency": "monthly",
       "first_year": 1709,
       "last_year": 2017,
-      "observations": 4926,
+      "observations": 3695,
       "statuses": [
         "reconstructed"
       ],
@@ -1501,13 +1795,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-series-for-discount-rate-on-prime-short-term-paper": {
+    "spliced-monthly-share-price-index-weighted-by-market__quarterly": {
+      "variable": "Spliced monthly share price index weighted by market capitalisation",
+      "unit": "April 1962=100",
+      "frequency": "quarterly",
+      "first_year": 1709,
+      "last_year": 2016,
+      "observations": 1231,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "spliced-series-for-discount-rate-on-prime-short-term-paper__monthly": {
       "variable": "Spliced series for discount rate on prime short-term paper 1718-2005",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1718,
       "last_year": 2017,
-      "observations": 4779,
+      "observations": 3583,
       "statuses": [
         "reconstructed"
       ],
@@ -1515,13 +1823,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-series-for-treasury-bill-allotment-rate-discount": {
+    "spliced-series-for-discount-rate-on-prime-short-term-paper__quarterly": {
+      "variable": "Spliced series for discount rate on prime short-term paper 1718-2005",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1718,
+      "last_year": 2016,
+      "observations": 1196,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "spliced-series-for-treasury-bill-allotment-rate-discount__monthly": {
       "variable": "Spliced series for Treasury bill allotment rate/discount rate at the weekly tender 1923-2015",
       "unit": "% pa",
       "frequency": "monthly",
       "first_year": 1923,
       "last_year": 2017,
-      "observations": 1505,
+      "observations": 1129,
       "statuses": [
         "reconstructed"
       ],
@@ -1529,13 +1851,27 @@
         "boe_millennium_v3_1"
       ]
     },
-    "spliced-wholesale-producer-price-index-1790-2015": {
+    "spliced-series-for-treasury-bill-allotment-rate-discount__quarterly": {
+      "variable": "Spliced series for Treasury bill allotment rate/discount rate at the weekly tender 1923-2015",
+      "unit": "% pa",
+      "frequency": "quarterly",
+      "first_year": 1923,
+      "last_year": 2016,
+      "observations": 376,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "spliced-wholesale-producer-price-index-1790-2015__monthly": {
       "variable": "Spliced wholesale/producer price index 1790-2015",
       "unit": "2010=100",
       "frequency": "monthly",
       "first_year": 1790,
       "last_year": 2017,
-      "observations": 3634,
+      "observations": 2726,
       "statuses": [
         "reconstructed"
       ],
@@ -1543,13 +1879,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "stockbuilding": {
-      "variable": "Stockbuilding",
-      "unit": "Chained volume measure, £mn, 2013 reference year prices",
+    "spliced-wholesale-producer-price-index-1790-2015__quarterly": {
+      "variable": "Spliced wholesale/producer price index 1790-2015",
+      "unit": "2010=100",
       "frequency": "quarterly",
-      "first_year": 1955,
+      "first_year": 1790,
       "last_year": 2016,
-      "observations": 248,
+      "observations": 908,
       "statuses": [
         "reconstructed"
       ],
@@ -1557,7 +1893,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "stockbuilding-contribution": {
+    "stockbuilding-contribution__annual": {
       "variable": "Stockbuilding contribution",
       "unit": "pp contribution to GDP(E)",
       "frequency": "annual",
@@ -1571,7 +1907,21 @@
         "boe_millennium_v3_1"
       ]
     },
-    "terms-of-trade": {
+    "stockbuilding__quarterly": {
+      "variable": "Stockbuilding",
+      "unit": "Chained volume measure, £mn, 2013 reference year prices",
+      "frequency": "quarterly",
+      "first_year": 1955,
+      "last_year": 2016,
+      "observations": 248,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "terms-of-trade__annual": {
       "variable": "Terms of Trade",
       "unit": "2013=100",
       "frequency": "annual",
@@ -1585,7 +1935,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "tfp-growth": {
+    "tfp-growth__annual": {
       "variable": "TFP growth",
       "unit": "%",
       "frequency": "annual",
@@ -1599,7 +1949,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "trade-deficit": {
+    "trade-deficit__annual": {
       "variable": "Trade deficit",
       "unit": "£mn",
       "frequency": "annual",
@@ -1613,7 +1963,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "uk-public-sector-debt": {
+    "uk-public-sector-debt__annual": {
       "variable": "UK Public sector debt",
       "unit": "Calendar Year end nominal par value outstanding, £mn",
       "frequency": "annual",
@@ -1627,7 +1977,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "unemployment-rate": {
+    "unemployment-rate__annual": {
       "variable": "Unemployment rate",
       "unit": "%",
       "frequency": "annual",
@@ -1641,13 +1991,13 @@
         "boe_millennium_v3_1"
       ]
     },
-    "usd-gbp-exchange-rate": {
+    "usd-gbp-exchange-rate__annual": {
       "variable": "$/£ exchange rate",
       "unit": "Calendar year average",
       "frequency": "annual",
       "first_year": 1791,
-      "last_year": 2017,
-      "observations": 3843,
+      "last_year": 2016,
+      "observations": 226,
       "statuses": [
         "reconstructed"
       ],
@@ -1655,7 +2005,35 @@
         "boe_millennium_v3_1"
       ]
     },
-    "usd-oil-prices": {
+    "usd-gbp-exchange-rate__monthly": {
+      "variable": "$/£ exchange rate",
+      "unit": "$'s per £",
+      "frequency": "monthly",
+      "first_year": 1791,
+      "last_year": 2017,
+      "observations": 2713,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "usd-gbp-exchange-rate__quarterly": {
+      "variable": "$/£ exchange rate",
+      "unit": "$'s per £",
+      "frequency": "quarterly",
+      "first_year": 1791,
+      "last_year": 2016,
+      "observations": 904,
+      "statuses": [
+        "reconstructed"
+      ],
+      "sources": [
+        "boe_millennium_v3_1"
+      ]
+    },
+    "usd-oil-prices__annual": {
       "variable": "$ Oil prices",
       "unit": "$ per barrel",
       "frequency": "annual",
@@ -1669,7 +2047,7 @@
         "boe_millennium_v3_1"
       ]
     },
-    "wholesale-producer-price-index": {
+    "wholesale-producer-price-index__annual": {
       "variable": "Wholesale/producer price index",
       "unit": "2010=100",
       "frequency": "annual",

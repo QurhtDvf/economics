@@ -25,6 +25,19 @@ def interpolate(points, year, logarithmic=False):
    if logarithmic and v0>0 and v>0:return math.exp(math.log(v0)+(math.log(v)-math.log(v0))*weight)
    return v0+(v-v0)*weight
  return points[-1][1]
+def trend_value(points, year):
+ points=sorted((int(y),float(v)) for y,v in points if v is not None and float(v)>0)
+ if not points:return None
+ if len(points)==1:return points[0][1]
+ if year<points[0][0]:
+  (y0,v0),(y1,v1)=points[0],points[1]
+  rate=math.log(v1/v0)/(y1-y0) if v0>0 and v1>0 else 0
+  return max(0,v0*math.exp(rate*(year-y0)))
+ if year>points[-1][0]:
+  (y0,v0),(y1,v1)=points[-2],points[-1]
+  rate=math.log(v1/v0)/(y1-y0) if v0>0 and v1>0 else 0
+  return max(0,v1*math.exp(rate*(year-y1)))
+ return interpolate(points,year,True)
 def region_of(colony):
  for region, spec in REGIONS.items():
   if colony in spec["colonies"]: return region
@@ -49,7 +62,7 @@ def main():
   for year in range(1650,1771):
    pop=interpolate(points,year,True)
    if pop is None: continue
-   share=interpolate(race_points,year) if 1680<=year<=1750 else None
+   share=interpolate(race_points,year) if 1680<=year<=1770 else None
    colony_out.append({"year":year,"colony_or_historical_unit":colony,"region":region_of(colony),"population_persons":round(pop),
     "black_population_persons_if_supported":round(pop*share) if share is not None else "",
     "black_share_pct_if_supported":round(share*100,4) if share is not None else "",
@@ -72,70 +85,83 @@ def main():
    rows=[r for r in race_rows if int(r["year"])==year and r["colony"] in spec["colonies"]]
    if rows:
     race_points[region].append((year,sum(int(x["black_population_persons"]) for x in rows)/sum(int(x["total_population_persons"]) for x in rows)))
- # Colony-level legal-status anchors. Published colony estimates are kept distinct from direct census transcriptions.
- evidence_by_colony={}
+ # Legal-status evidence and race-only population weights are kept separate.
+ legal_status_anchors={}
  for r in evidence_rows:
   if r["geography"]=="colony" and r["count_type"]=="enslaved_population" and r["enslaved_persons_estimate"]!="":
-   evidence_by_colony.setdefault(r["colony"],[]).append((int(r["year"]),int(r["enslaved_persons_estimate"]),r["estimate_type"],r["source_id"]))
- colony_pop_points={}
- for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
-  colony_point_map={int(r["year"]):int(r["population_estimate_persons"]) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770}
-  for obs in colony_population_observations:
-   if obs["colony"]==colony: colony_point_map[int(obs["year"])]=int(obs["population_persons"])
-  colony_pop_points[colony]=sorted(colony_point_map.items())
- colony_legal_out=[]
- colony_status_index={}
- # 1774 colony populations are allocated within each region using the last available colony population weights.
- pop1774_by_colony={}
+   legal_status_anchors.setdefault(r["colony"],[]).append((int(r["year"]),int(r["enslaved_persons_estimate"]),r["estimate_type"],r["source_id"]))
+ black_points_by_colony={}
+ for colony in colony_pop_points:
+  black_points_by_colony[colony]=sorted((int(r["year"]),int(r["black_population_persons"])) for r in race_rows if r["colony"]==colony and r["black_population_persons"].strip() and int(r["black_population_persons"])>0)
+ colony_legal_out=[]; colony_status_index={}
+ # Allocate each 1774 regional enslaved-population benchmark across colonies by their estimated Black population.
+ black1774_by_colony={}; enslaved1774_by_colony={}; regional_black1774={}; regional_status_ratio={}
  for region,spec in REGIONS.items():
   anchor=next(x for x in labor_anchor if x["region"]==region)
-  members=[c for c in colony_pop_points if c in spec["colonies"] and interpolate(colony_pop_points[c],1770,True) is not None]
-  weights={c:interpolate(colony_pop_points[c],1770,True) for c in members}
-  total=sum(weights.values())
-  for c,w in weights.items(): pop1774_by_colony[c]=int(int(anchor["population_total_persons"])*w/total) if total else 0
+  members=[c for c in colony_pop_points if c in spec["colonies"] and black_points_by_colony.get(c)]
+  black_weights={}
+  for c in members:
+   bp=trend_value(black_points_by_colony[c],1774)
+   cp=pop1774_by_colony.get(c)
+   if bp is not None and cp is not None: black_weights[c]=min(bp,cp)
+  total_black=sum(black_weights.values())
+  enslaved_anchor=int(anchor["enslaved_population_persons"])
+  ratio=min(1.0,enslaved_anchor/total_black) if total_black>0 else 0.0
+  regional_black1774[region]=round(total_black)
+  regional_status_ratio[region]=ratio
+  allocated=0
+  ordered=list(black_weights)
+  for i,c in enumerate(ordered):
+   count=enslaved_anchor-allocated if i==len(ordered)-1 else round(enslaved_anchor*black_weights[c]/total_black)
+   allocated+=count
+   black1774_by_colony[c]=black_weights[c]
+   enslaved1774_by_colony[c]=count
+ # Build annual colony status estimates. Maryland has two colony-level legal-status anchors; elsewhere Black population is only a weighting proxy.
  for colony,points in colony_pop_points.items():
   region=region_of(colony)
   if not region: continue
-  status_anchors=sorted(evidence_by_colony.get(colony,[]),key=lambda x:x[0])
-  published=[(y,n) for y,n,kind,sid in status_anchors if kind=="published_secondary_colony_estimate"]
-  direct=[(y,n) for y,n,kind,sid in status_anchors if kind=="direct_colonial_census_transcription"]
-  all_anchors=sorted({y:n for y,n in published+direct}.items())
-  # Direct Maryland 1755 census supersedes the interpolated secondary estimate at that year.
-  if direct: all_anchors=sorted({**dict(all_anchors),**{y:n for y,n in direct}}.items())
+  legal_anchors=sorted(legal_status_anchors.get(colony,[]),key=lambda x:x[0])
+  black_points=black_points_by_colony.get(colony,[])
   for year in range(1650,1775):
    if year<=1770: cpop=interpolate(points,year,True)
    else:
     p1770=interpolate(points,1770,True); p1774=pop1774_by_colony.get(colony)
     cpop=(p1770+(p1774-p1770)*(year-1770)/4) if p1770 is not None and p1774 is not None else None
    if cpop is None or cpop<=0: continue
-   if all_anchors:
-    exact=next((n for y,n in all_anchors if y==year),None)
-    if exact is not None: ens_base=float(exact); status_class="direct_colonial_census" if any(y==year for y,n in direct) else "published_secondary_colony_estimate"
-    elif year<all_anchors[0][0]:
-     first_y,first_n=all_anchors[0]
-     later=next(((y,n) for y,n in all_anchors if y>first_y and n>0 and first_n>0),None)
-     rate=math.log(later[1]/first_n)/(later[0]-first_y) if later else 0
-     ens_base=first_n*math.exp(rate*(year-first_y)); status_class="colony_specific_backcast_from_published_anchors"
-    elif year>all_anchors[-1][0]:
-     last_y,last_n=all_anchors[-1]
-     prev=(all_anchors[-2] if len(all_anchors)>1 else (last_y,last_n))
-     rate=math.log(last_n/prev[1])/(last_y-prev[0]) if last_n>0 and prev[1]>0 and last_y>prev[0] else 0
-     ens_base=last_n*math.exp(rate*(year-last_y))
-     status_class="colony_specific_extrapolation_from_published_anchors"
+   blackpop=trend_value(black_points,year)
+   if colony=="Maryland" and legal_anchors:
+    md_points=[(y,n) for y,n,kind,sid in legal_anchors]
+    md_points.append((1774,enslaved1774_by_colony.get(colony,0)))
+    md_points=sorted({y:n for y,n in md_points}.items())
+    if year in (1704,1755):
+     ens_base=float(next(n for y,n in md_points if y==year))
+     status_class="published_colonial_census_anchor" if year==1704 else "direct_colonial_census"
+    elif year<md_points[0][0]:
+     ens_base=trend_value(md_points[:2],year); status_class="Maryland_colony_status_backcast_from_census_anchors"
     else:
-     ens_base=interpolate([(y,n) for y,n in all_anchors],year,True)
-     status_class="interpolated_colony_legal_status_anchors"
+     ens_base=interpolate(md_points,year,True)
+     status_class="Maryland_status_interpolated_to_1774_regional_anchor" if year>1755 else "Maryland_status_interpolated_between_census_anchors"
+    source_ids="NPS_MARYLAND_CENSUS_1700_1712;HSUS_Z24_132;LINDERT_WILLIAMSON_2014_TABLE1"
+   elif blackpop is not None and colony in enslaved1774_by_colony:
+    ratio=regional_status_ratio[region]
+    ens_base=enslaved1774_by_colony[colony] if year==1774 else blackpop*ratio
+    status_class="1774_regional_status_anchor_allocated_by_black_population" if year==1774 else "black_population_weighted_allocation_to_1774_regional_status_anchor"
+    source_ids=";".join(sorted({r["black_source_id"] for r in race_rows if r["colony"]==colony and r["black_source_id"]}))+";LINDERT_WILLIAMSON_2014_TABLE1"
    else:
-    ens_base=0.0; status_class="no_colony_legal_status_anchor"
+    ens_base=0.0; status_class="no_colony_black_population_anchor"
+    source_ids=""
    ens_base=max(0,min(cpop*.95,ens_base or 0))
    for scenario,mult in (("low",.85),("base",1.0),("high",1.15)):
+    if year==1774: mult=1.0
     ens=round(min(cpop*.95,ens_base*mult)); totalpop=round(cpop)
     row={"year":year,"colony":colony,"region":region,"scenario":scenario,"population_persons":totalpop,
      "enslaved_population_persons_model":ens,"nonenslaved_population_persons_model":totalpop-ens,
      "enslaved_share_model":round(ens/totalpop,6),"status_data_class":status_class,
-     "status_anchor_source_ids":";".join(sorted({sid for y,n,kind,sid in status_anchors if y in (1704,1750,1755,1770)})),
+     "status_anchor_source_ids":source_ids,
      "direct_colony_status_observation":"true" if status_class=="direct_colonial_census" else "false",
-     "method_note":("No colony-specific legal-status anchor is available for this historical unit. A zero contribution is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_legal_status_anchor" else "Maryland 1704/1755 and published 1750/1770 colony estimates are anchors; other years are colony-specific backcasts/interpolations/extrapolations. Low/base/high are ±15% around the base estimate.")}
+     "black_population_persons_weight":round(blackpop) if blackpop is not None else "",
+     "regional_enslaved_to_black_ratio_1774":round(regional_status_ratio.get(region,0),6),
+     "method_note":("No colony Black-population series is available for this historical unit. Zero is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_black_population_anchor" else "Maryland uses the 1704 published census reconstruction and 1755 direct legal-status cross-tab, then interpolates to its 1774 regional allocation." if colony=="Maryland" else "Black population is a race-only weighting proxy, not legal status. Colony estimate allocates the Lindert-Williamson 1774 regional enslaved-population benchmark by colony Black-population weights; it is not a direct colony legal-status count. Low/base/high are ±15% before 1774 and converge at the 1774 regional benchmark.")}
     colony_legal_out.append(row); colony_status_index[(year,colony,scenario)]=row
  # Reconcile colony population allocations to regional totals. Preserve Maryland's direct 1755 census denominator.
  for region,spec in REGIONS.items():

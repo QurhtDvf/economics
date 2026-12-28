@@ -1,7 +1,7 @@
 {
   "country": "CHN",
   "country_name": "China",
-  "built_at": "2026-12-28T12:20:27Z",
+  "built_at": "2026-12-28T12:25:19Z",
   "mpd_rows": 776,
   "mpd_sources_rows": 181,
   "mpd_gdppc_values": 136,
@@ -42,19 +42,21 @@
         "extraction": "Tesseract OCR psm=6; selected table value offset 2 after year; raw image and OCR text retained for audit."
       }
     },
-    "GDP": "NBS current-price GDP observations from the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
-    "real_GDP": "NBS annual GDP volume indices (preceding year=100), Statistical Yearbook 2025 table 3-4, 1978-2024; OCR outliers are cross-checked against NBS Statistical Yearbook 2012 table C0204e and only replaced when they differ by more than 2%; 2025 final-verified growth rate; chained to 2020=100 and scaled by the latest NBS 2020 current-price GDP anchor to obtain 2020-price CNY. Pre-1978 historical estimates remain a separate MPD series.",
+    "GDP": "NBS current-price GDP observations from the 2016 GDP revision table (1952-1977), the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
+    "real_GDP": "Official NBS real-GDP growth rates for 1953-1977 from the 2016 GDP revision announcement; 1978-2024 volume indices from Statistical Yearbook 2025 table 3-4, with OCR anomalies cross-checked against the 2016 table; 2025 final-verified growth rate. Chained to 2020=100 and scaled by the latest NBS 2020 current-price GDP anchor to obtain 2020-price CNY. The 1952 volume level is back-chained from the 1953 growth rate.",
     "population_employment": "Population: NBS 2012 Yearbook historical observations before 2005 and annual SDDS observations 2005-2025. Employment: NBS 2009 Yearbook historical anchors before 2005 and annual SDDS observations 2005-2025. Latest 2023-2025 values are overlaid from NBS annual communiqués.",
     "gdp_long_run": {
       "yearbook_2012_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm",
+      "nbs_2016_historical_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899178.html",
       "yearbook_2025_ocr_source_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
-      "rows": 47,
-      "year_min": 1978,
+      "rows": 73,
+      "year_min": 1952,
       "year_max": 2024,
+      "nbs_2016_pre_1978_count": 26,
       "yearbook_2012_html_count": 34,
       "yearbook_2025_ocr_count": 13,
       "units": "100 million yuan, current prices",
-      "method": "NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for other identifiable years; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
+      "method": "NBS 2016 GDP revision table for 1952-1977; NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for 2012-2024; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
     },
     "population_employment_long_run": {
       "yearbook_employment_source_url": "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm",
@@ -77,8 +79,21 @@
       ],
       "census_revision_note": "NBS SDDS employment and population observations for 2011-2019 are revised after the Seventh National Population Census."
     },
-    "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-    "coverage_warning": "NBS real-GDP volume series begins in 1978 in the published annual index table; pre-1978 historical GDP remains a separate MPD reconstruction. Population and employment before 2005 are sparse historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated."
+    "fixed_asset_investment_long_run": {
+      "yearbook_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/F0502e.htm",
+      "annual_communique_count": 14,
+      "rows": 30,
+      "year_min": 1996,
+      "year_max": 2025,
+      "units": "100 million yuan, current prices",
+      "series_breaks": [
+        1997,
+        2011
+      ],
+      "method": "NBS Yearbook 2012 table 5-2 for 1995-2011; annual NBS communiqués for 2012-2025. 1996 and 2010 use the adjusted non-parenthesized values. The 1997 and 2011 coverage changes are explicitly flagged; post-2011 values exclude rural households. This is not national-accounts GFCF."
+    },
+    "fixed_asset_investment_note": "NBS total fixed-asset investment and excluding-rural-households values are retained separately from national-accounts gross fixed capital formation; the concepts are not interchangeable.",
+    "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated."
   },
   "source_files": {
     "mpd2023_web.xlsx": {
@@ -88,7 +103,7 @@
       "bytes": 4903804,
       "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
       "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
-      "retrieved_at": "2026-12-28T12:18:58Z"
+      "retrieved_at": "2026-12-28T12:23:27Z"
     },
     "pwt110.xlsx": {
       "source": "Penn World Table 11.0",
@@ -97,7 +112,7 @@
       "bytes": 5839841,
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
       "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb",
-      "retrieved_at": "2026-12-28T12:18:58Z"
+      "retrieved_at": "2026-12-28T12:23:27Z"
     },
     "nbs_statistical_yearbook_2025": {
       "gdp": {
@@ -127,14 +142,29 @@
     },
     "nbs_gdp_long_run": {
       "yearbook_2012_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm",
+      "nbs_2016_historical_source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899178.html",
       "yearbook_2025_ocr_source_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
-      "rows": 47,
-      "year_min": 1978,
+      "rows": 73,
+      "year_min": 1952,
       "year_max": 2024,
+      "nbs_2016_pre_1978_count": 26,
       "yearbook_2012_html_count": 34,
       "yearbook_2025_ocr_count": 13,
       "units": "100 million yuan, current prices",
-      "method": "NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for other identifiable years; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
+      "method": "NBS 2016 GDP revision table for 1952-1977; NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for 2012-2024; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
+    },
+    "nbs_real_gdp_growth_history": {
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1899178.html",
+      "rows": 63,
+      "year_min": 1953,
+      "year_max": 2015,
+      "preferred_use": "1953-1977 official pre-1978 growth rates; 1978-2015 values retained for comparison and OCR anomaly checks only",
+      "cross_checks": {
+        "1953": 15.6,
+        "1977": 7.6,
+        "2015": 6.9
+      },
+      "units": "annual real GDP growth percent at constant prices"
     },
     "nbs_population_employment_long_run": {
       "yearbook_employment_source_url": "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm",
@@ -156,6 +186,19 @@
         2005
       ],
       "census_revision_note": "NBS SDDS employment and population observations for 2011-2019 are revised after the Seventh National Population Census."
+    },
+    "nbs_fixed_asset_investment_long_run": {
+      "yearbook_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/F0502e.htm",
+      "annual_communique_count": 14,
+      "rows": 30,
+      "year_min": 1996,
+      "year_max": 2025,
+      "units": "100 million yuan, current prices",
+      "series_breaks": [
+        1997,
+        2011
+      ],
+      "method": "NBS Yearbook 2012 table 5-2 for 1995-2011; annual NBS communiqués for 2012-2025. 1996 and 2010 use the adjusted non-parenthesized values. The 1997 and 2011 coverage changes are explicitly flagged; post-2011 values exclude rural households. This is not national-accounts GFCF."
     }
   }
 }

@@ -44,7 +44,7 @@ for r in wdi:
 jip_path=ROOT/"data/historical/factor_panel_jip.csv"
 with jip_path.open(encoding="utf-8-sig",newline="") as f: jip=list(csv.DictReader(f))
 jip_years=[int(r["year"]) for r in jip]
-if jip_years!=list(range(1994,2024)): raise SystemExit("JIP factor panel must cover 1994-2022 exactly once")
+if jip_years!=list(range(1994,2024)): raise SystemExit("JIP factor panel must cover 1994-2023 exactly once")
 for r in jip:
  year=int(r["year"])
  labour=float(r["labour_share"])

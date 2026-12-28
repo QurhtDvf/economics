@@ -189,19 +189,48 @@ def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
     history=interpolate_benchmarks(benchmarks,1721,2010)
     wdi=read_csv(DATA/"gdp_wdi_link.csv")
-    wdi_base=next(r for r in wdi if int(r["year"])==2010)
-    gdp_base=history[-1]["real_gdp_million_1990_intl_usd"]
-    for r in wdi:
-        year=int(r["year"])
-        if year<=2010: continue
+    wdi_by_year={int(r["year"]):r for r in wdi}
+    benchmark_by_year={int(r["year"]):r for r in benchmarks}
+    # For 1971-2010, preserve the published historical benchmark levels while
+    # distributing each inter-benchmark change using observed WDI annual growth.
+    # GDP and population are separately constrained to both endpoint benchmarks.
+    postwar_benchmarks=sorted(y for y in benchmark_by_year if 1970<=y<=2010)
+    history_by_year={int(r["year"]):r for r in history}
+    for left_year,right_year in zip(postwar_benchmarks[:-1],postwar_benchmarks[1:]):
+        if any(y not in wdi_by_year for y in range(left_year,right_year+1)):
+            raise RuntimeError(f"WDI observations missing inside {left_year}-{right_year} benchmark interval")
+        left=benchmark_by_year[left_year]; right=benchmark_by_year[right_year]
+        g0=float(left["gdp_per_capita_1990_intl_usd"])*float(left["population_million"])
+        g1=float(right["gdp_per_capita_1990_intl_usd"])*float(right["population_million"])
+        p0=float(left["population_million"]); p1=float(right["population_million"])
+        w0=float(wdi_by_year[left_year]["gdp_constant_2015_usd"])
+        wp0=float(wdi_by_year[left_year]["population_million"])
+        wdi_gdp_ratio=float(wdi_by_year[right_year]["gdp_constant_2015_usd"])/w0
+        wdi_pop_ratio=float(wdi_by_year[right_year]["population_million"])/wp0
+        periods=right_year-left_year
+        gdp_scale=((g1/g0)/wdi_gdp_ratio)**(1/periods)
+        pop_scale=((p1/p0)/wdi_pop_ratio)**(1/periods)
+        cumulative_gdp=1.0; cumulative_pop=1.0
+        for year in range(left_year+1,right_year):
+            cumulative_gdp*=float(wdi_by_year[year]["gdp_constant_2015_usd"])/float(wdi_by_year[year-1]["gdp_constant_2015_usd"])
+            cumulative_pop*=float(wdi_by_year[year]["population_million"])/float(wdi_by_year[year-1]["population_million"])
+            linked_gdp=g0*cumulative_gdp*(gdp_scale**(year-left_year))
+            population=p0*cumulative_pop*(pop_scale**(year-left_year))
+            history_by_year[year]={"year":year,"gdp_per_capita_1990_intl_usd":linked_gdp/population,
+                "population_million":population,"real_gdp_million_1990_intl_usd":linked_gdp,
+                "data_class":"wdi_growth_benchmark_constrained",
+                "source_id":"world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"}
+    history=[history_by_year[y] for y in sorted(history_by_year)]
+    # Beyond the 2010 benchmark, chain WDI growth directly from the 2010 anchor.
+    wdi_base=wdi_by_year[2010]
+    gdp_base=history_by_year[2010]["real_gdp_million_1990_intl_usd"]
+    for year in sorted(y for y in wdi_by_year if y>2010):
+        r=wdi_by_year[year]
         linked_gdp=gdp_base*float(r["gdp_constant_2015_usd"])/float(wdi_base["gdp_constant_2015_usd"])
         population=float(r["population_million"])
-        history.append({"year":year,
-            "gdp_per_capita_1990_intl_usd":linked_gdp/population,
-            "population_million":population,
-            "real_gdp_million_1990_intl_usd":linked_gdp,
-            "data_class":"wdi_growth_linked",
-            "source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
+        history.append({"year":year,"gdp_per_capita_1990_intl_usd":linked_gdp/population,
+            "population_million":population,"real_gdp_million_1990_intl_usd":linked_gdp,
+            "data_class":"wdi_growth_linked","source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
     appendix1=read_csv(DATA/"factor_panel_1885_1940.csv")
     appendix1_diagnostics=growth_accounting_appendix1(appendix1)
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
@@ -242,7 +271,7 @@ def run(horizon=20):
     forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
-        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",
+        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation through 1970; 1971-2010 annual WDI growth rates distributed within each historical benchmark interval while preserving both endpoint GDP and population benchmarks; post-2010 levels linked directly by WDI real GDP growth.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],

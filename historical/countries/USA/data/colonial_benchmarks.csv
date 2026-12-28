@@ -1,0 +1,3 @@
+year,series,value,unit,price_basis,data_class,geography,source,notes
+1774,population,2376399,persons,not_applicable,historical_benchmark,thirteen_colonies,Historical Statistics of the United States Colonial Statistics,Excludes Native Americans in cited benchmark
+1774,real_gdp_per_capita,1430,2003_USD_per_person,2003_dollars,historical_benchmark,thirteen_colonies,Historical Statistics of the United States Colonial Statistics,Approximate published estimate; not a modern BEA observation

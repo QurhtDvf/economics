@@ -1,0 +1,25 @@
+﻿_source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9
+1,"GDP for 1946,1947",,,,,,,,
+2,"For the main aggregates in GDP only, data exists for 1946 and 1947. It seems, though that subsequent revisions did not always cover these two years as well as the period from 1948 on.  The observations for these two years are given separately here. There is no residual error recorded for these years.",,,,,,,,
+4,        ,,1946,1947,,,,1946,1947
+5,Consumers' expenditure,    AIIK,7280,8036,,Income from employment,    DJAO,5758,6227
+6,General government final consumption,    AAXI,2348,1810,,Income from self-employment,    CFAN,1179,1272
+7,Central government final consumption,    ACHC,1861,1262,,Gross trading profits of companies,    CIAC,1476,1694
+8,Local authorities final consumption,    CSBA,487,548,,Gross trading surplus PC,    ADRD,20,36
+9,Gross domestic fixed capital formation,    DFDC,929,1203,,Gross trading surplus GG enterrprises,    DJAQ,90,123
+10,VPI stocks and WIP,    DHBF,-102,292,,Gross trading surplus CG enterprises ,    ACGG,42,75
+11,Total domestic expenditure,    CTGQ,10455,11341,,Gross trading surplus LA enterprises,    ADAD,48,48
+12,,,,,,Rent,    DIDS,408,450
+13,Exports of goods and services ,    DJAD,1430,1652,,Imputed charge for consumption of non-trading capital,    DIDT,52,54
+14,Exports of goods,    CGJP,960,1180,,Total domestic income,    DJAU,8983,9856
+15,Exports of services,    CGJZ,470,472,,,,,
+16,Total final expenditure,    DJAK,11885,12993,,Other income (CFAN+DIDS+DIDT),    DJAP,1639,1776
+18,Imports of goods and services,    DJAG,1825,2228,,Stock appreciation,    DJAT,109,434
+19,Imports of goods,    CGGL,1063,1541,,,,,
+20,Imports of services,    CGGZ,762,687,,,,,
+22,GDP(E) mp,    DJAF,10060,10765,,GDP(I) fc,    DJAL,8874,9422
+23,Taxes on expenditure,    AAXC,1572,1814,,Taxes on expenditure,    AAXC,1572,1814
+24,Subsidies,    AAXJ,386,471,,Subsidies,    AAXJ,386,471
+25,GDP(E) fc,    DJAE,8874,9422,,GDP(I) mp,,10060,10765
+27,Statistical discrepancy (expenditure),   GIXM,0,0,,Statistical discrepancy (income) ,   GIXQ,0,0
+28,GDP mp,   CAOB,10060,10765,,GDP mp,   CAOB,10060,10765

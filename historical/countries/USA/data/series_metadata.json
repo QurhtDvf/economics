@@ -1,0 +1,142 @@
+{
+  "generated_at_utc": "2026-12-28T10:47:15.610732+00:00",
+  "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
+  "series": {
+    "GDPC1": {
+      "label": "Real Gross Domestic Product",
+      "frequency": "quarterly",
+      "unit": "Billions of Chained 2017 Dollars",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "role": "output"
+    },
+    "CPIAUCSL": {
+      "label": "Consumer Price Index for All Urban Consumers",
+      "frequency": "monthly",
+      "unit": "Index 1982-1984=100",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "role": "prices"
+    },
+    "UNRATE": {
+      "label": "Unemployment Rate",
+      "frequency": "monthly",
+      "unit": "Percent",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "role": "labor"
+    },
+    "FEDFUNDS": {
+      "label": "Federal Funds Effective Rate",
+      "frequency": "monthly",
+      "unit": "Percent",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "monetary_policy"
+    },
+    "POPTHM": {
+      "label": "Civilian Noninstitutional Population",
+      "frequency": "monthly",
+      "unit": "Thousands of Persons",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "population"
+    },
+    "GDP": {
+      "label": "Gross Domestic Product",
+      "frequency": "quarterly",
+      "unit": "Billions of Dollars",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "role": "output"
+    },
+    "GDPHIST": {
+      "label": "Historical Nominal GDP, 1790-present",
+      "frequency": "annual",
+      "unit": "Billions of Current Dollars",
+      "seasonal_adjustment": "Annual historical estimates; post-2020 annual mean of quarterly SAAR",
+      "role": "long_run_output",
+      "sources": "MeasuringWorth / Johnston and Williamson / BEA; FRED GDP for complete years after 2020",
+      "caveat": "1790-1928 is a historical reconstruction with benchmark interpolation; 1929-2020 is the linked BEA series; post-2020 uses four-quarter annual means. Not level-comparable to the colonial model in 2003 dollars."
+    },
+    "GDPCA": {
+      "label": "Real Gross Domestic Product",
+      "frequency": "annual",
+      "unit": "Billions of Chained 2017 Dollars",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "real_output",
+      "source": "BEA via FRED",
+      "coverage": "1929-present"
+    },
+    "B230RC0A052NBEA": {
+      "label": "BEA Population",
+      "frequency": "annual",
+      "unit": "Thousands of Persons",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "population",
+      "source": "BEA via FRED",
+      "definition": "Resident population plus armed forces overseas; annual average."
+    },
+    "GDPPC_REAL": {
+      "label": "Real GDP per Capita",
+      "frequency": "annual",
+      "unit": "Thousands of Chained 2017 Dollars per Person",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "real_output_per_capita",
+      "source": "Derived from BEA GDPCA and B230RC0A052NBEA",
+      "coverage": "1929-present"
+    }
+  },
+  "observation_count": 4753,
+  "colonial_population_region_rows": 56,
+  "colonial_benchmark_rows": 28,
+  "colonial_labor_model_rows": 1125,
+  "colonial_method": "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed from annual 13-colony gross output less intermediate consumption in agriculture, manufacturing, trade, and other services. 1774 regional income-per-person ratios use Lindert-Williamson Table 1; the national 1,430 2003-USD/person level is an explicit normalization. Colony-sector shares, productivity growth and input ratios remain assumptions pending archival production and price series.",
+  "colonial_gdp_reconstruction_rows": 125,
+  "colonial_gdp_labor_model_rows": 1125,
+  "colonial_integrated_model": {
+    "population": 375,
+    "status": 1125,
+    "labor": 1125,
+    "gdp": 1125,
+    "colony_population": 1621,
+    "colony_legal_status": 4863,
+    "national_gdp": 125,
+    "sectoral_gdp": 1125,
+    "colony_sector_accounts": 4875,
+    "national_sector_accounts": 375
+  },
+  "virginia_tithable_validation_rows": 13,
+  "archival_microdata": {
+    "validated_source_rows": {
+      "virginia_county_tithable_register.csv": 6,
+      "south_carolina_plantation_ledger_entries.csv": 0,
+      "new_york_naval_office_entries.csv": 0,
+      "colonial_new_york_slave_trade_flows.csv": 42
+    },
+    "gdp_value_added_bridge_rows": 0,
+    "new_york_slave_trade_flow_observations": 42
+  },
+  "historical_nominal_gdp_rows": 236,
+  "historical_real_gdp_per_capita_rows": 97,
+  "colonial_13_colony_accounts": {
+    "colony_sector_year_scenario_rows": 4875,
+    "national_year_scenario_rows": 375,
+    "period": "1650-1774",
+    "scenarios": [
+      "low",
+      "base",
+      "high"
+    ],
+    "regional_anchor_source": "Lindert-Williamson 2014 Table 1",
+    "national_scale_normalization_2003_usd_per_person": 1430,
+    "national_scale_is_direct_observation": false
+  },
+  "revolutionary_era_income_scenario_rows": 51,
+  "revolutionary_era_source_benchmark_rows": 2,
+  "revolutionary_era_income_scenario": {
+    "period": "1774-1790",
+    "index_base": 1774,
+    "endpoint_index_range_1790": [
+      61,
+      72
+    ],
+    "source": "Lindert-Williamson NBER WP 17211, revised 2013",
+    "annual_values_are_observations": false,
+    "measure": "real_per_capita_income_index_not_GDP_level"
+  }
+}

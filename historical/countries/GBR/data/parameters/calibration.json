@@ -1,0 +1,48 @@
+{
+  "description": "Transparent model calibration; not observed historical data.",
+  "base_year": 2025,
+  "normalization": {
+    "real_gdp_index": 100,
+    "price_index": 100,
+    "population_index": 100
+  },
+  "production": {
+    "capital_share": 0.33,
+    "energy_share": 0.06,
+    "depreciation": 0.05,
+    "tfp": 1,
+    "energy_efficiency": 1,
+    "capital_output_ratio": null,
+    "gross_investment_share": 0.18,
+    "investment_adjustment_speed": 0.25
+  },
+  "households": {
+    "discount_factor": 0.96,
+    "risk_aversion": 1.5,
+    "labour_elasticity": 0.6,
+    "participation": 0.63,
+    "hours_per_worker": 37.5
+  },
+  "fiscal": {
+    "government_share": 0.2,
+    "tax_rate": 0.25,
+    "debt_to_gdp": 0.95
+  },
+  "monetary": {
+    "policy_rate": 0.04,
+    "inflation_target": 0.02,
+    "taylor_inflation": 1.5,
+    "taylor_output": 0.15,
+    "smoothing": 0.65
+  },
+  "external": {
+    "net_exports_share": -0.02,
+    "trade_elasticity": 0.25
+  },
+  "sectors": {
+    "agriculture": 0.01,
+    "industry": 0.19,
+    "construction": 0.06,
+    "services": 0.74
+  }
+}

@@ -1,0 +1,52 @@
+﻿year,industry,variable,value,unit,source_id,status
+1841,Agriculture,value_added,127.9,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,value_added,13.2,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",value_added,45.6,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,value_added,9.1,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",value_added,2.3,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",value_added,72.8,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,value_added,3.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",value_added,4.3,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,value_added,12.9,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,value_added,13.4,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,value_added,2.8,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,value_added,19.5,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,value_added,75.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,value_added,34.4,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,value_added,43.4,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",value_added,5.4,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,value_added,41.8,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,employment,1536.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,employment,225.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",employment,310.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,employment,205.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",employment,24.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",employment,1491.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,employment,205.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",employment,58.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,employment,162.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,employment,377.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,employment,2.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,employment,200.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,employment,95.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,employment,1244.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,employment,162.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",employment,94.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,employment,0.0,thousand persons,horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,capital_stock,169.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,capital_stock,7.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",capital_stock,41.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,capital_stock,16.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",capital_stock,2.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",capital_stock,53.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,capital_stock,5.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",capital_stock,2.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,capital_stock,13.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,capital_stock,0.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,capital_stock,10.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,capital_stock,131.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,capital_stock,68.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,capital_stock,0.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,capital_stock,42.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",capital_stock,57.0,£ million,horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,capital_stock,291.0,£ million,horrell_humphries_weale_io_1841,reconstructed

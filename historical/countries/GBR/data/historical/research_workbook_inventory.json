@@ -1,0 +1,98 @@
+[
+  {
+    "id": "broadberry_1270_1870",
+    "title": "British Economic Growth Dataset 1270–1870",
+    "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094858/TABLES-British-Economic-Growth-1270-1870-corrected.xlsx",
+    "format": "xlsx",
+    "territory": "England to 1700; Great Britain 1700–1870",
+    "status": "reconstructed",
+    "publisher": "Broadberry, Campbell, Klein, Overton and van Leeuwen; hosted by ESCoE",
+    "local_file": "data/historical/raw/broadberry_1270_1870.xlsx",
+    "bytes": 932336,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "feinstein_1855_1965",
+    "title": "National Income, Expenditure and Output of the United Kingdom 1855–1965",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/02122909/TABLES-Feinstein-1972-National-Income-Expenditure-and-Output-of-the-United-Kingdom-1855-1965.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; check source-specific coverage",
+    "status": "reconstructed",
+    "publisher": "Charles Feinstein; hosted by ESCoE",
+    "local_file": "data/historical/raw/feinstein_1855_1965.xlsx",
+    "bytes": 740505,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "feinstein_capital_1750_1920",
+    "title": "Studies in Capital Formation in the United Kingdom 1750–1920",
+    "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094855/TABLES-Studies-in-Capital-Formation-in-the-United-Kingdom-1750-1920.xlsx",
+    "format": "xlsx",
+    "territory": "Great Britain / UK; workbook notes govern",
+    "status": "reconstructed",
+    "publisher": "Feinstein and Pollard; hosted by ESCoE",
+    "local_file": "data/historical/raw/feinstein_capital_1750_1920.xlsx",
+    "bytes": 183790,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "solomou_thomas_gdp_income_1842_1920",
+    "title": "Updated estimates of GDP from the income side, 1842–1920",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/14105331/Updated-estimates-of-GDPI-1842-1920-Version-1.0-for-ESCoE-website.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; source-specific coverage and 1920 definitions to be checked",
+    "status": "reconstructed",
+    "publisher": "Solomos Solomou and Ryland Thomas; ESCoE",
+    "local_file": "data/historical/raw/solomou_thomas_gdp_income_1842_1920.xlsx",
+    "bytes": 769467,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "sefton_weale_balanced_accounts_1920_1990",
+    "title": "Balanced National Accounts Estimates 1920–1990",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/20180355/SeftonWealeTables.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; 1920 dual-definition bridge must be retained",
+    "status": "reconstructed",
+    "publisher": "James Sefton and Martin Weale; ESCoE",
+    "local_file": "data/historical/raw/sefton_weale_balanced_accounts_1920_1990.xlsx",
+    "bytes": 200214,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "ons_population_1838_2025",
+    "title": "UK Population Estimates 1838 to 2025",
+    "url": "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fpopulationandmigration%2Fpopulationestimates%2Fdatasets%2Fpopulationestimatesforukenglandandwalesscotlandandnorthernireland%2Fukpopulationestimates1838to2025%2Fukpopulationestimates18382025.xlsx",
+    "format": "xlsx",
+    "territory": "UK; workbook tables may provide constituent-country detail",
+    "status": "observed",
+    "publisher": "Office for National Statistics",
+    "local_file": "data/historical/raw/ons_population_1838_2025.xlsx",
+    "bytes": 992614,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "horrell_humphries_weale_io_1841",
+    "title": "1841 Input-output table - Horrell, Humphries and Weale",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/19131605/1841-Input-output-table-Horrell-Humphries-and-Weale.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom historical economy; source-specific scope",
+    "status": "reconstructed",
+    "publisher": "Sara Horrell, Jane Humphries and Martin Weale; ESCoE",
+    "local_file": "data/historical/raw/horrell_humphries_weale_io_1841.xlsx",
+    "bytes": 13123,
+    "download_status": "downloaded"
+  },
+  {
+    "id": "ons_pre_esa95_bluebook_1948_1997",
+    "title": "Fifty Years of UK National Accounts - Blue Book data 1948 to 1997",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/16202313/Anne-Harrison-BB97.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; pre-ESA95 national accounts",
+    "status": "observed_reconstructed",
+    "publisher": "Anne Harrison / ONS; hosted by ESCoE",
+    "local_file": "data/historical/raw/ons_pre_esa95_bluebook_1948_1997.xlsx",
+    "bytes": 1639364,
+    "download_status": "downloaded"
+  }
+]

@@ -1,0 +1,1260 @@
+﻿_source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10
+1,Abbreviations,,,,,,,,,
+3,BK,Banks,,,,,,,,
+4,BoE,Bank of England,,,,,,,,
+5,BS,Building Societies,,,,,,,,
+6,CG,Central government,,,,,,,,
+7,COS,Private companies (ICC+FI),,,,,,,,
+8,CP,At current prices (£ million unless otherwise stated),,,,,,,,
+9,fc,"Valued at factor cost (market prices less the factor cost adjustment, FCA))",,,,,,,,
+10,FCA,Factor cost adjustment (taxes on production less subsidies on production),,,,,,,,
+11,FI,Financial institutions,,,,,,,,
+12,GDP,Gross Domestic Product,,,,,,,,
+13,GFCF,Gross (domestic) fixed capital formation,,,,,,,,
+14,GG,General government (CG+LA),,,,,,,,
+15,GNP,"Gross National Product (now called Gross National Income, GNI)",,,,,,,,
+16,HH,Households,,,,,,,,
+17,ICC,Industrial and commercial companies (now referred to as privare non-financial corporations),,,,,,,,
+18,KP90,At constant 1990 prices (£ million unless otherwise stated,,,,,,,,
+19,LA,Local authorities,,,,,,,,
+20,LAPF,Life assurance and pension funds,,,,,,,,
+21,mp,Valued at market prices,,,,,,,,
+22,NNP,Net National Product,,,,,,,,
+23,NPISH,Non-profit institutions serving households,,,,,,,,
+24,NSA,Not seasonally adjusted,,,,,,,,
+25,OFI,Other financial institutions (i.e. excluding BK and BS),,,,,,,,
+26,PC,Public corporations,,,,,,,,
+27,PERS,Personal sector (includes life assurance and pension funds as well as NPISH),,,,,,,,
+28,PMG,Paymaster General,,,,,,,,
+29,PRIV,Private sector (PERS+ICC+FI),,,,,,,,
+30,SA,Seasonally adjusted,,,,,,,,
+31,VPI,Value of physical increase,,,,,,,,
+32,WIP,Work in progress,,,,,,,,
+35,*,Series additional to those shown in the Blue Book 1997 are indicated by an asterisk,,,,,,,,
+36,(CDID),Brackets around a CDID indicate that the values on the ONS datbase has been reversed throughout so that the series are strictly additiive as shown,,,,,,,,
+37,Date,Dates highlighted in blue indicate series shorter than most of the table concerned,,,,,,,,
+38,List of tables  in Blue Book 1997 and links to spreadsheets (where available) ,,,,,,,,,
+40,Unless otherwise stated the data are consistent with the accounts as they stood at 1998Q1 and are in £million,,,,,Version,CDID,,Start year,Start quarter
+42,Chapter 1,"National product, income and expenditure",,,,,,,,
+43,Table 1.1,National and domestic product estimates,,,,,,,,
+44,,This table contains annual data only and is strictly consistent with Blue Book 1997,,,,,,,,
+45,,Summary,CP,Index 1990=100,GDP mp,BB97,    DJCL,,1948,
+46,,Summary,CP,Index 1990=100,GDP fc,BB97,    CAON,,1948,
+47,,Summary,KP90,Index 1990=100,GDP mp,BB97,    FNAO,,1948,
+48,,Summary,KP90,Index 1990=100,GDP fc,BB97,    DJDD,,1948,
+49,,Summary,KP90,Index 1990=100,GNDI,BB97,    DJCR,,1948,
+50,,Summary,Prices,Index 1990=100,Home costs,BB97,    DJCM,,1948,
+51,,,,,,,,,1948,
+52,,Summary,CP,£ million,GDP mp,BB97,    CAOB,,1948,
+53,,Summary,CP,£ million,Net property income from abroad,BB97,    AIMD,,1948,
+54,,Summary,CP,£ million,GNP mp,BB97,    GIBF,,1948,
+55,,Summary,CP,£ million,Net transfers from abroad,BB97,    AIME,,1948,
+56,,Summary,CP,£ million,Gross National Disposable Income,BB97,    GIBG,,1948,
+58,,Summary,CP,£ million,GDP mp,BB97,    CAOB,,1948,
+59,,Summary,CP,£ million,less FCA,BB97,    DIAA,,1948,
+60,,Summary,CP,£ million,GDP fc,BB97,    CAOM,,1948,
+61,,Summary,CP,£ million,Net property income from abroad,BB97,    AIMD,,1948,
+62,,Summary,CP,£ million,GNP fc,BB97,    GIBD,,1948,
+63,,Summary,CP,£ million,less Capital Consumption,BB97,    EXCH,,1948,
+64,,Summary,CP,£ million,NNP fc,BB97,    GIBE,,1948,
+66,,Summary,KP90,£ million,GDP mp,BB97,    CAOO,,1948,
+67,,Summary,KP90,£ million,Net property income from abroad,BB97,    DIEQ,,1948,
+68,,Summary,KP90,£ million,GNP mp,BB97,    GIXX,,1948,
+69,,Summary,KP90,£ million,Net transfers from abroad,BB97,    DIFY,,1948,
+70,,Summary,KP90,£ million,Terms of trade effect,BB97,    DIFZ,,1948,
+71,,Summary,KP90,£ million,Real National Disposable Income,BB97,    GIGS,,1948,
+73,,Summary,KP90,£ million,GDP mp,BB97,    CAOO,,1948,
+74,,Summary,KP90,£ million,less FCA,BB97,    DIAS,,1948,
+75,,Summary,KP90,£ million,GDP fc,BB97,    CAOP,,1948,
+76,,Summary,KP90,£ million,Net property income from abroad,BB97,    DIEQ,,1948,
+77,,Summary,KP90,£ million,GNP fc,BB97,    GIXY,,1948,
+78,,Summary,KP90,£ million,less Capital Consump-tion,BB97,    EXDI,,1948,
+79,,Summary,KP90,£ million,NNP fc,BB97,    GIXZ,,1948,
+81,"Tables 1.2,1.4 NSA",,"Expenditure and income categories of national and domestic products, not seasonally adjusted",,,,,,,
+82,,"This table contains the income and expenditure components of GDP leading to the residual error, now shown apportitioned into one part included in the expenditure estimate of GDP (GIXM) and one part included in the income estimate (GIXQ) so the two estimates of GDP become equal.  Only seasonally adjusted versions of these discrepancy items were published in Blue Book 1997.  In later versions of the accounts, unadjusted versions are also shown,  The same methodology has been applied to derive the unadjusted series shown here and the corresponding unadjusted aggregates. ",,,,,,,,
+83,,The components valued at factor costs are not shown.,,,,,,,,
+85,,GDP,CP,NSA,Consumers' expenditure,BB97,    AIIK,,1948,1955Q1
+86,,GDP,CP,NSA,General government final consumption,BB97,    AAXI,,1948,1955Q1
+87,,GDP,CP,NSA,Central government final consumption,BB97,    ACHC,,1948,1955Q1
+88,,GDP,CP,NSA,Local authorities final consumption,BB97,    CSBA,,1948,1955Q1
+89,,GDP,CP,NSA,Gross domestic fixed capital formation,BB97,    DFDC,,1948,1955Q1
+90,,GDP,CP,NSA,VPI stocks and WIP,BB97,    DHBF,,1948,1955Q1
+91,,GDP,CP,NSA,Total domestic expenditure,BB97,    CTGQ,,1948,1955Q1
+93,,GDP,CP,NSA,Exports of goods and services ,BB97,    DJAD,,1948,1955Q1
+94,,GDP,CP,NSA,Exports of goods,BB97,    CGJP,,1948,1955Q1
+95,,GDP,CP,NSA,Exports of services,BB97,    CGJZ,,1948,1955Q1
+96,,GDP,CP,NSA,Total final expenditure,BB97,    DJAK,,1948,1955Q1
+98,,GDP,CP,NSA,Imports of goods and services,BB97,    DJAG,,1948,1955Q1
+99,,GDP,CP,NSA,Imports of goods,BB97,    CGGL,,1948,1955Q1
+100,,GDP,CP,NSA,Imports of services,BB97,    CGGZ,,1948,1955Q1
+102,*,GDP,CP,NSA,GDP(E) mp,BB97,    DJAF,,1948,1955Q1
+103,,GDP,CP,NSA,Taxes on expenditure,BB97,    AAXC,,1948,1955Q1
+104,,GDP,CP,NSA,Subsidies,BB97,    AAXJ,,1948,1955Q1
+105,*,GDP,CP,NSA,GDP(E) fc,BB97,    DJAE,,1948,1955Q1
+107,*,GDP,CP,NSA,Statistical discrepancy (expenditure),BB97,gixm nsa,,1948,1955Q1
+108,*,GDP,CP,NSA,GDP mp,BB97,caob nsa,,1948,1955Q1
+110,,GDP,CP,NSA,Income from employment,BB97,    DJAO,,1948,1955Q1
+111,,GDP,CP,NSA,Income from self-employment,BB97,    CFAN,,1948,1955Q1
+112,,GDP,CP,NSA,Gross trading profits of companies,BB97,    CIAC,,1948,1955Q1
+113,,GDP,CP,NSA,Gross trading profits ICC,BB97,    AIAD,,1948,1955Q1
+114,,GDP,CP,NSA,Gross trading profits FI,BB97,    AIFB,,1948,1955Q1
+115,,GDP,CP,NSA,Gross trading surplus PC,BB97,    ADRD,,1948,1955Q1
+116,,GDP,CP,NSA,Gross trading surplus GG enterrprises,BB97,    DJAQ,,1948,1955Q1
+117,,GDP,CP,NSA,Gross trading surplus CG enterprises ,BB97,    ACGG,,1948,1955Q1
+118,,GDP,CP,NSA,Gross trading surplus LA enterprises,BB97,    ADAD,,1948,1955Q1
+119,,GDP,CP,NSA,Rent,BB97,    DIDS,,1948,1955Q1
+120,,GDP,CP,NSA,Imputed charge for consumption of non-trading capital,BB97,    DIDT,,1948,1955Q1
+121,,GDP,CP,NSA,Total domestic income,BB97,    DJAU,,1948,1955Q1
+122,,,,,,,,,1948,1955Q1
+123,*,GDP,CP,NSA,"Other income( Self-employment, rent and capital consumption)",BB97,    DJAP,,1948,1955Q1
+125,,GDP,CP,NSA,Stock appreciation,BB97,    DJAT,,1948,1955Q1
+126,*,GDP,CP,NSA,GDP(I) fc,BB97,    DJAL,,1948,1955Q1
+127,*,GDP,CP,NSA,Statistical discrepancy (income) ,BB97,gixq nsa,,1948,1955Q1
+128,*,GDP,CP,NSA,GDP fc,BB97,caom nsa,,1948,1955Q1
+129,,,,,,,,,1948,1955Q1
+130,,GDP,CP,NSA,Taxes on expenditure,BB97,    AAXC,,1948,1955Q1
+131,,GDP,CP,NSA,Subsidies,BB97,    AAXJ,,1948,1955Q1
+132,*,GDP,CP,NSA,GDP(I) mp,BB97,,,1948,1955Q1
+133,,GDP,CP,NSA,Statistical discrepancy (income) ,BB97,gixq nsa,,1948,1955Q1
+134,*,GDP,CP,NSA,GDP mp,BB97,caob nsa,,1948,1955Q1
+135,,,,,,,,,1948,1955Q1
+136,,GDP,CP,NSA,Net property income from abroad,BB97,    CGOA,,1948,1955Q1
+137,*,GDP,CP,NSA,GNP mp,BB97,gibf nsa,,1948,1955Q1
+138,,,,,,,,,1948,1955Q1
+139,*,GDP,CP,NSA,Statistical discrepancy (expenditure),BB97,gixm nsa,,1948,1955Q1
+140,*,GDP,CP,NSA,Statistical discrepancy (income) ,BB97,gixq nsa,,1948,1955Q1
+141,,GDP,CP,NSA,Residual error,BB97,    DJAS,,1948,1955Q1
+143,"Tables 1.2,1.4 SA","Expenditure and income categories of national and domestic products, seasonally adjusted",,,,,,,,
+144,,This is the seasonally adjusted analogue of the preceding table but contains less disaggregation.,,,,,,,,
+146,,GDP,CP,SA,Consumers' expenditure,BB97,    AIIX,,1948,1955Q1
+147,,GDP,CP,SA,General government final consumption,BB97,    AAXV,,1948,1955Q1
+148,,GDP,CP,SA,Central government final consumption,BB97,    ACHP,,1948,1963Q1
+149,,GDP,CP,SA,Local authorities final consumption,BB97,    CSBK,,1948,1963Q1
+150,,GDP,CP,SA,Gross domestic fixed capital formation,BB97,    DECR,,1948,1955Q1
+151,,GDP,CP,SA,VPI stocks and WIP,BB97,    DGAQ,,1948,1955Q1
+152,,GDP,CP,SA,Total domestic expenditure,BB97,    DIGS,,1948,1955Q1
+154,,GDP,CP,SA,Exports of goods and services ,BB97,    DJAZ,,1948,1955Q1
+155,,GDP,CP,SA,Total final expenditure,BB97,    DIAB,,1948,1955Q1
+157,,GDP,CP,SA,Imports of goods and services,BB97,    DJBC,,1948,1955Q1
+158,*,GDP,CP,SA,GDP(E) mp,BB97,    DJBB,,1948,1955Q1
+159,,GDP,CP,SA,Statistical discrepancy (expenditure),BB97,    GIXM,,1948,1955Q1
+160,,GDP,CP,SA,GDP mp,BB97,    CAOB,,1948,1955Q1
+162,,GDP,CP,SA,Income from employment,BB97,    DIAC,,1948,1955Q1
+163,,GDP,CP,SA,Gross trading profits of companies,BB97,    CIAD,,1948,1955Q1
+164,,GDP,CP,SA,Gross trading surplus PC,BB97,    ADRO,,1948,1955Q1
+165,,GDP,CP,SA,Gross trading surplus GG enterrprises,BB97,    DJAQ,,1948,1955Q1
+166,,GDP,CP,SA,"Other income( Self-employment, rent and capital consumption)",BB97,    DJBH,,1948,1955Q1
+167,,GDP,CP,SA,Total domestic income,BB97,    DIAD,,1948,1955Q1
+169,,GDP,CP,SA,Stock appreciation,BB97,    DJCE,,1948,1955Q1
+170,,GDP,CP,SA,Statistical discrepancy (expenditure),BB97,    GIXQ,,1948,1955Q1
+171,*,GDP,CP,SA,GDP fc,BB97,    CAOM,,1948,1955Q1
+172,,GDP,CP,SA,FCA,BB97,    DIAA,,1948,1955Q1
+173,,GDP,CP,SA,GDP mp,BB97,    CAOB,,1948,1955Q1
+175,,GDP,CP,SA,Net property income from abroad,BB97,    AIMD,,1948,1955Q1
+176,,GDP,CP,SA,GNP mp,BB97,    GIBF,,1948,1955Q1
+178,,GDP,CP,SA,Net transfers from abroad,BB97,    AIME,,1948,1955Q1
+179,,GDP,CP,SA,Gross national disposable income,BB97,    GIBG,,1948,1955Q1
+181,,GDP,CP,SA,Statistical discrepancy (expenditure),BB97,    GIXM,,1948,1955Q1
+182,,GDP,CP,SA,Statistical discrepancy (income) ,BB97,    GIXQ,,1948,1955Q1
+183,,GDP,CP,SA,Residual error,BB97,    DJAS,,1948,1955Q1
+185,Table 1.3,Gross domestic product by category of expenditure at 1990 prices,,,,,,,,
+186,,The series for net property income from abroad and so GNP do not exist in quarterly terms.  The annual figures appear in table 1.1,,,,,,,,
+187,,Components valued at factor cost are not shown.,,,,,,,,
+189,,GDP,KP90,NSA,Consumers' expenditure,BB97,    CCBH,,1948,1955Q1
+190,,GDP,KP90,NSA,General government final consumption,BB97,    DJCZ,,1948,1955Q1
+191,,GDP,KP90,NSA,Central government final consumption,BB97,    DJDK,,1963,1963Q1
+192,,GDP,KP90,NSA,Local authorities final consumption,BB97,    DJDL,,1963,1963Q1
+193,,GDP,KP90,NSA,Gross domestic fixed capital formation,BB97,    DFDM,,1948,1955Q1
+194,,GDP,KP90,NSA,VPI stocks and WIP,BB97,    DHBK,,1948,1955Q1
+195,,GDP,KP90,NSA,Total domestic expenditure,BB97,    DIEL,,1948,1955Q1
+196,,GDP,KP90,NSA,Exports of goods and services ,BB97,    DJCV,,1948,1955Q1
+197,,GDP,KP90,NSA,Exports of goods,BB97,    CGTG,,1955,1955Q1
+198,,GDP,KP90,NSA,Exports of services,BB97,    CGTH,,1955,1955Q1
+199,,GDP,KP90,NSA,Total final expenditure,BB97,    DJDA,,1948,1955Q1
+200,,GDP,KP90,NSA,Imports of goods and services,BB97,    DJCY,,1948,1955Q1
+201,,GDP,KP90,NSA,Imports of goods,BB97,    CGTC,,1955,1955Q1
+202,,GDP,KP90,NSA,Imports of services,BB97,    CGTD,,1955,1955Q1
+203,*,GDP,KP90,NSA,GDP(E) mp,BB97,    DJCX,,1948,1955Q1
+204,,GDP,KP90,SA,Statistical discrepancy (expenditure),BB97,    GIXS,,1948,
+205,,GDP,KP90,SA,GDP mp,BB97,    CAOO,,1948,
+206,,GDP,KP90,NSA,FCA,BB97,    DJCU,,1948,1955Q1
+207,*,GDP,KP90,NSA,GDP(E) fc,BB97,    DJCW,,1948,1955Q1
+208,,GDP,KP90,SA,Statistical discrepancy (expenditure),BB97,    GIXS,,1948,
+209,,GDP,KP90,SA,GDP fc,BB97,    CAOP,,1948,
+211,,GDP,KP90,SA,Consumers' expenditure,BB97,    CAAB,,1948,1955Q1
+212,,GDP,KP90,SA,General government final consumption,BB97,    DIAT,,1948,1955Q1
+213,,GDP,KP90,SA,Central government final consumption,BB97,    DIAV,,1963,1963Q1
+214,,GDP,KP90,SA,Local authorities final consumption,BB97,    DIAW,,1963,1963Q1
+215,,GDP,KP90,SA,Gross domestic fixed capital formation,BB97,    DECU,,1948,1955Q1
+216,,GDP,KP90,SA,VPI stocks and WIP,BB97,    DGBA,,1948,1955Q1
+217,,GDP,KP90,SA,Total domestic expenditure,BB97,    DIAY,,1948,1955Q1
+218,,GDP,KP90,SA,Exports of goods and services ,BB97,    DJDG,,1948,1955Q1
+219,,GDP,KP90,SA,Total final expenditure,BB97,    DIAU,,1948,1955Q1
+220,,GDP,KP90,SA,Imports of goods and services,BB97,    DJDJ,,1948,1955Q1
+221,*,GDP,KP90,SA,GDP(E) mp,BB97,    DJDI,,1948,1955Q1
+222,,GDP,KP90,SA,Statistical discrepancy (expenditure) ,BB97,    GIXS,,1948,1955Q1
+223,,GDP,KP90,SA,GDP mp,BB97,    CAOO,,1948,1955Q1
+224,,GDP,KP90,SA,FCA,BB97,    DIAS,,1948,1955Q1
+225,*,GDP,KP90,SA,GDP(E) fc,BB97,    DJDH,,1948,1955Q1
+226,,GDP,KP90,SA,Statistical discrepancy (expenditure) ,BB97,    GIXS,,1948,1955Q1
+227,,GDP,KP90,SA,GDP fc,BB97,    CAOP,,1948,1955Q1
+229,Table 1.5 ,The composition of final output,,,,,,,,
+230,,"This table shows the components of the income estimate of GDP plus imports, FCA and the residual error.  It is not shown separately but can be extracted if desired from tables 1.2 and  1.4",,,,,,,,
+232,Table 1.6,GDP at constant 1990 factor cost by industry of output,,,,,,,,
+234,,GDP KP  fc,Index 1990=100,Weight 19,"Agriculture, forestry and fishing",BB97,    CKAP,,1948,1955Q1
+236,,GDP KP  fc,Index 1990=100,Weight 24,Mining and quarrying,BB97,    DVZJ,,1948,1955Q1
+237,,GDP KP  fc,Index 1990=100,Weight 232,Manufacturing,BB97,    DVZK,,1948,1955Q1
+238,,GDP KP  fc,Index 1990=100,Weight 22,"Electricity, gas and water supply",BB97,    DVZS,,1948,1955Q1
+239,,GDP KP  fc,Index 1990=100,Weight 278,Total production,BB97,    DVZJ,,1948,1955Q1
+241,,GDP KP  fc,Index 1990=100,Weight 72,Construction,BB97,    DVJO,,1948,1955Q1
+243,,GDP KP  fc,Index 1990=100,Weight 143,"Distribution, hotels and catering, repairs",BB97,    CKAQ,,1948,1955Q1
+244,,GDP KP  fc,Index 1990=100,Weight 84,"Transport, storage and commun-ication",BB97,    CKAR,,1948,1955Q1
+245,,GDP KP  fc,Index 1990=100,Weight 404,Other services,BB97,    CKAS,,1948,1955Q1
+246,,GDP KP  fc,Index 1990=100,Weight 631,Total services,BB97,    CKCE,,1948,1955Q1
+248,,GDP KP  fc,Index 1990=100,Weight 1000,GDP,BB97,    DJDD,,1948,1955Q1
+250,Table 1.7 ,"Value, volume, price indices and GDP per head",,,,,,,,
+251,,The values of the indices can be derived from earlier tables.,,,,,,,,
+252,,The per capita figures do not exist as long run series.,,,,,,,,
+254,Chapter 2,Industrial and sector analyses,,,,,,,,
+255,,"As noted in the guide, tables with an industrial dimension are not part of this exercise",,,,,,,,
+256,,Table 2.6 is the only table in this chapter referring to sectors rather than industries. It shows the components of GDP(I) broken down by sector.  These components appear in other tabes as noted below.  Income from employment and total factor inocmes by sector (value added) appear only in this table and are available only in annual terms from 1963 to 1996. Note the values for 1996 differ from the values in table 1.4.,,,,,,,,
+257,,"Income from self-employment, Gross trading profits/surpluses appear in table 1.4 and in the relevant sector account.",,,,,,,,
+258,,Sector breakdowns of consumption of fixed capital and stock appreciation appear in tables 14.3 and 15.4 and in the sector accounts. Rent is in table 3.A,,,,,,,,
+259,Table 2.6,GDP showing sector where arising,,,,,,,,
+261,,PERS,CP,Generation of income,Income from employment,BB97,    GICO,,1963,
+262,,ICC,CP,Generation of income,Income from employment,BB97,    GGAH,,1963,
+263,,FI,CP,Generation of income,Income from employment,BB97,    GIDA,,1963,
+264,,PC,CP,Generation of income,Income from employment,BB97,    GISB,,1963,
+265,,CG,CP,Generation of income,Income from employment - civilians,BB97,    GIDJ,,1963,
+266,,CG,CP,Generation of income,Income from employment - HM Forces,BB97,    GIDK,,1963,
+267,,LA,CP,Generation of income,Income from employment,BB97,    GIDP,,1963,
+269,,GDP,CP,NSA,Income from employment,BB97,    DJAO,,1948,
+271,,PERS,CP,Generation of income,Factor incomes (Value added),BB97,    GICW,,1963,
+272,,ICC,CP,Generation of income,Factor incomes (Value added),BB97,    CAJN,,1963,
+273,,FI,CP,Generation of income,Factor incomes (Value added),BB97,    GIDD,,1963,
+274,,PC,CP,Generation of income,Factor incomes (Value added),BB97,    GIDI,,1963,
+275,,CG,CP,Generation of income,Factor incomes (Value added),BB97,    GIDO,,1963,
+276,,LA,CP,Generation of income,Factor incomes (Value added),BB97,    GIDT,,1963,
+277,,GDP,CP,NSA,Statistical discrepancy (income) ,BB97,gixq nsa,,1948,
+278,,GDP,CP,NSA,GDP fc,BB97,caom nsa,,1948,
+280,Chapter 3 Summary sector accounts,,,,,,,,,
+282,,"The contents of this chapter changed over time.  It usually contained abbreviated sector account covering a period of 20 years where the more detailed tables contained only 10 years of data.  Since the sector tables in this file contain data back to (at least ) 1963, these abbreviated tables are not included.  The remainder of the chapter contained information on the various resdistributive elements necessary to compile the sector accounts.  The elements consisted of rent, dividends and interest, current and and capital transfers.  Each of these is discusssed below before the relevant tables.",,,,,,,,
+284,Table 3.A ,Rent by sector,,,,,,,,
+285,,"The concept of rent used until BB97 differs from that adopted in the SNA/ESA.  The international standards make a distinction between rent paid on natural assets that is a purely redistricbutive transaction with payments equal to receipts but neither part of GDP and rentals which are the result of productive activities linked to the hiring out of fixed assets, most often dwellings and other buildings which are part of GDP.  Further, up to  BB97, rent was often included with dividends and interest as a single receipt in the sector accounts. For these tables rent is shown separately. ",,,,,,,,
+287,,GDP,CP,NSA,Rent,BB97,    DIDS,,1948,1955Q1
+288,,PERS,Current account,Receipts,Rent,BB97 ,    DIAO,,1948,1955Q1
+289,,COS,Current account,Receipts,Rent,BB97,    CAQH,,1948,1955Q1
+290,,ICC,Current account,Receipts,Rent,BB97,    CICD,,1948,1955Q1
+291,,FC,Current account,Receipts,Rent,BB97,    CIIG,,1948,1955Q1
+292,,PC,Current account,Receipts,Rent,BB97,    GISI,,1948,1955Q1
+293,,CG,Current account,Receipts,Rent,BB97,    GTBG,,1948,1955Q1
+294,,LA,Current account,Receipts,Rent,BB97,    ADAE,,1948,1955Q1
+296,,PERS,Current account,Receipts,Imputed rent of owner-occupied dwellings,BB97,    CDDF,,1948,1955Q1
+297,,PERS,Current account,Receipts,Actual rent received by PERS,BB97,,,1948,1955Q1
+299,Table 3.B dim,Summary of dividend and interest flows by sector,,,,,,,,
+300,,"Chapter 3 also included tables showing the flows of interest and dividends between sectors, though the format of these tables changed considerably over time.  Until 1992 the flows were shown on a consolidated basis, that is payments of dividends and interest from one FI to another or one ICC to another were excuded from both receipts and payments.  For the sector showing all pivate companies, flows betweeen ICC and FI were eliminated from both sides of the accounts as were flows between CG and LA in the GG account. After BB92 new methods of determining the flows were adopted and the results were shown on an unconsolidated basis.  The flows were therefore much higher, spectacularly so for FI, but the net flows changed much less. The figures appearing in BB97 go back only to 1987. In the sector accounts, figures on the BB92 basis as well as on the BB97 basis are shown and the net figures based on BB92 until 1986 and BB97 thereafter, are used to determine subsequent balancing items. Table 3.B shows a summary of the flows, sector by sector, as used in the sector accounts.",,,,,,,,
+302,,PERS,Current account,Receipts,Dividends and interest received,BB92/BB97,    XAPT,,1970,1970Q1
+303,,PERS,Current account,Expenditure,Interest paid ,BB92/BB97,    XAPR,,1970,1970Q1
+304,*,PERS,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1955Q1
+306,,COS,Current account,Receipts,Total dividends and interest,BB92/BB97,    GJCN,,1948,1963Q1
+307,,COS,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    GJBZ,,1948,1963Q1
+308,*,COS,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1963Q1
+310,,ICC,Current account,Receipts,Total dividends and interest received,BB92/BB97,    XAGB,,1963,1963Q1
+311,,ICC,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    XAFZ,,1963,1963Q1
+312,*,ICC,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1963,1963Q1
+314,,FI,Current account,Receipts,Total dividends and interest received,BB92/BB97,    CBTT,,1963,1963Q1
+315,,FI,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    CBTF,,1963,1963Q1
+316,*,FI,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1963,1963Q1
+318,,PC,Current account,Receipts,Total dividends and interest received,BB92/BB97,    XARB,,1948,1961Q1
+319,,PC,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    XAQZ,,1948,1961Q1
+320,*,PC,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1961Q1
+322,,CG ,Current account ,Receipts,Total dividends and interest ,BB92/BB97,    XADV,,1948,1955Q1
+323,,CG ,Current account ,Expenditure,Total dividends and interest ,BB92/BB97,    XADT,,1948,1955Q1
+324,*,CG ,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1955Q1
+326,,LA,Current account,Receipts,Dividends and interest,BB92/BB97,    XAHJ,,1948,1955Q1
+327,,LA,Current account,Expenditure,Dividends and interest,BB92/BB97,    XAHH,,1948,1955Q1
+328,*,LA,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1955Q1
+330,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Total income paid to ROW by UK,BB97,    CGGK,,1948,1955Q1
+331,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Total income to UK from ROW,BB97,    CGJS,,1948,1955Q1
+332,*,ROW,Property and entrepreneurial income,ROW net receipts,Dividends and interest net receipts by ROW,BB97,,,1948,1955Q1
+334,Table 3.C curr tr,Current transfers showing paying and receiving sectors,,,,,,,,
+335,,"The third set of distributive transactions is that for transfers, that is a transactions with no commensurate quid pro quo.  Taxes are the obvious example. Capital transfers involve the acquisition or disposal of an asset. Other transfers are current.",,,,,,,,
+337,*,PERS,Current transfers,Receipts,From CG,BB97,,,1948,1955Q1
+338,*,PERS,Current transfers,Receipts,From LA,BB97 ,,,1948,1955Q1
+339,*,PERS,Current transfers,Receipts,From COS,BB97,,,1948,1955Q1
+340,*,PERS,Current transfers,Receipts,From ROW,BB97,,,1948,1955Q1
+341,*,PERS,Current transfers,Receipts,Total,BB97,,,1948,1955Q1
+343,*,CG,Current transfers,Receipts,From PERS ,BB97,,,1948,1955Q1
+344,*,CG,Current transfers,Receipts,From COS,BB97,,,1948,1955Q1
+345,*,CG,Current transfers,Receipts,From ICC ,BB97,,,1963,1963Q1
+346,*,CG,Current transfers,Receipts,From FI,BB97,,,1963,1963Q1
+347,*,CG,Current transfers,Receipts,From PC,BB97,,,1948,1955Q1
+348,*,CG,Current transfers,Receipts,From ROW,BB97,,,1948,1955Q1
+349,*,CG,Current transfers,Receipts,Total,BB97,,,1948,1955Q1
+351,*,LA,Current transfers,Receipts,From PERS,BB97,,,1948,1955Q1
+352,*,LA,Current transfers,Receipts,From CG,BB97,,,1948,1955Q1
+353,*,LA,Current transfers,Receipts,Total,BB97,,,1948,1955Q1
+355,*,ROW,Current transfers,Receipts,From PERS,BB97,,,1948,1955Q1
+356,*,ROW,Current transfers,Receipts,From CG,BB97,,,1948,1955Q1
+357,*,ROW,Current transfers,Receipts,Total,BB97,,,1948,1955Q1
+358,,,,,,BB97,,,,
+359,*,UK,Current transfers,Receipts,Total,BB97,,,1948,1955Q1
+360,,,,,,BB97,,,,
+361,*,PERS ,Current transfers,Payments,To CG,BB97,,,1948,1955Q1
+362,*,PERS ,Current transfers,Payments,To LA,BB97,,,1948,1955Q1
+363,*,PERS ,Current transfers,Payments,To ROW ,BB97,,,1948,1955Q1
+364,*,PERS,Current transfers,Payments,Total,BB97,,,1948,1955Q1
+365,,,,,,,,,1948,1955Q1
+366,*,COS,Current transfers,Payments,To CG,BB97,,,1948,1955Q1
+367,*,COS,Current transfers,Payments,To PERS,BB97,,,1948,1955Q1
+368,*,COS,Current transfers,Payments,Total,BB97,,,1948,1955Q1
+370,*,ICC ,Current transfers,Payments,To CG,BB97,,,1963,1963Q1
+371,*,ICC ,Current transfers,Payments,To PERS,BB97,,,1963,1963Q1
+372,*,ICC ,Current transfers,Payments,Total,BB97,,,1963,1963Q1
+374,*,FI,Current transfers,Payments,To CG,BB97,,,1963,1963Q1
+375,*,FI,Current transfers,Payments,To PERS,BB97,,,1963,1963Q1
+376,*,FI,Current transfers,Payments,Total,BB97,,,1963,1963Q1
+378,*,PC,Current transfers,Payments,To CG,BB97,,,1948,1955Q1
+380,*,CG,Current transfers,Payments,To PERS,BB97,,,1948,1955Q1
+381,*,CG,Current transfers,Payments,To LA,BB97,,,1948,1955Q1
+382,*,CG,Current transfers,Payments,To ROW,BB97,,,1948,1955Q1
+383,*,CG,Current transfers,Payments,Total,BB97,,,1948,1955Q1
+385,*,LA,Current transfers,Payments,To PERS,BB97,,,1948,1955Q1
+387,*,ROW,Current transfers,Payments,To CG,BB97,,,1948,1955Q1
+388,*,ROW,Current transfers,Payments,To PERS,BB97,,,1948,1955Q1
+389,*,ROW,Current transfers,Payments,Total,BB97,,,1948,1955Q1
+391,*,UK,Current transfers,Payments,Total,BB97,,,1948,1955Q1
+393,Table 3.D cap tr,Capital transfers by sector,,,,,,,,
+395,,PERS,Capital account,Receipts,Total capital transfers,BB97,    AIJO,,1948,1963Q1
+396,,ICC,Capital account,Receipts,Total capital transfers,BB97,    AIBR,,1948,1963Q1
+397,,FI,Capital account,Receipts,Total capital transfers,BB97,    FMCO,,1948,1963Q1
+398,,PC,Capital account,Receipts,Total capital transfers,BB97,    ADSC,,1948,1963Q1
+399,,CG,Capital account,Receipts,Taxes on capital ,BB97,    ACIC,,1948,1955Q1
+400,,CG,Capital account,Receipts,Other capital transfers,BB97,    ACIE,,1948,1955Q1
+401,,LA,Capital account,Receipts,Total capital transfers,BB97,    ADCA,,1948,1955Q1
+403,,PERS,Capital account,Expenditure,Taxes on capital ,BB97 ,    GIKW,,1948,1955Q1
+404,,PERS,Capital account,Expenditure,Other capital transfers,BB97,    CFBX,,1948,1963Q1
+405,,ICC,Capital account,Expenditure,Taxes on capital ,BB97,    FMCL,,1948,1955Q1
+406,,ICC,Capital account,Expenditure,Other capital transfers,BB97,    CISB,,1948,1963Q1
+407,,FI,Capital account,Expenditure,Taxes on capital ,BB97,    FMCS,,1948,1955Q1
+408,,PC,Capital account,Expenditure,Taxes on capital ,BB97,    ADSB,,1948,1955Q1
+409,,PC,Capital account,Expenditure,Other capital transfers,BB97,    ADSG,,1948,1963Q1
+410,,CG,Capital account,Expenditure,Total capital transfers,BB97,    ACIG,,1948,1955Q1
+411,,LA,Capital account,Expenditure,Other capital transfers,BB97,    ADCD,,1948,1955Q1
+412,,ROW,Capital account,Expenditure,Net capital transfers to CG,BB97,    AAAZ,,1948,1955Q1
+414,,PERS,Capital account,Net receipts ,Net capital transfers,BB97,    AAAV,,1948,1963Q1
+415,,ICC,Capital account,Net receipts ,Net capital transfers,BB97,    AAAR,,1948,1963Q1
+416,,FI,Capital account,Net receipts ,Net capital transfers,BB97,    AAAN,,1948,1963Q1
+417,,PC,Capital account,Net receipts ,Net capital transfers,BB97,    AAAJ,,1948,1963Q1
+418,,CG,Capital account,Net receipts ,Net capital transfers,BB97,    AAAB,,1948,1955Q1
+419,,LA,Capital account,Net receipts ,Net capital transfers,BB97,    AAAF,,1948,1955Q1
+420,,ROW,Capital account,Expenditure,Net capital transfers to CG,BB97,    AAAZ,,1948,1955Q1
+422,Chapter 4  Personal sector and its subsectors,,,,,,,,,
+423,,"It is easy to assume that ""personal"" means ""households"", but in the pre-ESA accounts,  as well as  non-profit instituions serving housholds,  the personal sector also included partnerships and the assets (and the income arising from holding them) of  life assurance and pension funds.",,,,,,,,
+425,T 4.1 PERS curr,Current account of the personal sector,,,,,,,,
+426,,"This corresponds to table 4.1 in the 1997 Blue Book but is formated slightly differently.  In common with later tables, intermediate balancing items are introduced.",,,,,,,,
+428,,PERS,Current account,Receipts,Wages and salaries,BB97,    CFAJ,,1955,1955Q1
+429,,PERS,Current account,Receipts,Forces pay,BB97,    CFAK,,1955,1955Q1
+430,,PERS,Current account,Receipts,Total wages and salaries,BB97,    AIJA,,1948,1955Q1
+432,,PERS,Current account,Receipts,Employers' social security contributions,BB97,    CEAN,,1955,1955Q1
+433,,PERS,Current account,Receipts,Employers' other contributions,BB97,    CFAL,,1955,1955Q1
+434,,PERS,Current account,Receipts,Total employers' contributions,BB97,    AIID,,1948,1955Q1
+436,,PERS,Current account,Receipts,Income from employment,BB97,    DJAO,,1948,1955Q1
+438,,PERS,Current account,Receipts,Income from self-employment less stock appreciation,BB97,    CEAP,,1948,1955Q1
+439,,PERS,Current account,Receipts,Stock appreciation,BB97,    DDAD,,1948,1955Q1
+440,,PERS,Current account,Receipts,Income from self-employment  incl stock appreciation,BB97,    CFAN,,1948,1955Q1
+442,,PERS,Current account,Receipts,Capital consumption of non-profit making bodies,BB97,    CFBM,,1948,1955Q1
+443,,PERS,Current account,Receipts,Rent,BB97 ,    DIAO,,1948,1955Q1
+444,,PERS,Current account,Receipts,Imputed rent of owner-occupied dwellings,BB97,    CDDF,,1948,1955Q1
+445,*,PERS,Current account,Receipts,Actual rent received by PERS,BB97,,,1948,1955Q1
+446,,PERS,Current account,Receipts,Dividends and interest received,BB92,    GIXA,,1970,1970Q1
+447,*,PERS,Current account,Receipts,Methodology change,BB92/BB97,,,1987,1987Q1
+448,,PERS,Current account,Receipts,Dividends and interest received,BB92/BB97,    XAPT,,1970,1970Q1
+450,,PERS,Current account,Expenditure,Interest paid ,BB92,,,1970,1970Q1
+451,*,PERS,Current account,Expenditure,Methodology change,BB92/BB97,,,1987,1987Q1
+452,,PERS,Current account,Expenditure,Interest paid ,BB92/BB97,    XAPR,,1970,1970Q1
+453,*,PERS,Current account,Net receipts,Dividends and interest net receipts,BB92/BB97,,,1948,1955Q1
+454,*,PERS,Current account,Net receipts,Balance of primary incomes,BB97,,,1948,1955Q1
+456,,PERS,Current account,Receipts,Social benefits from CG,BB97,    AIIE,,1948,1955Q1
+457,,PERS,Current account,Receipts,Transfers from ROW,BB97,    CGJV,,1948,1955Q1
+458,,PERS,Current account,Receipts,Transfers from companies,BB97,    EAWU,,1948,1955Q1
+459,*,PERS,Current account,Receipts,Total transfers received,BB97,,,1948,1955Q1
+461,,PERS,Current account,Expenditure,Taxes on incomes (excl tax credits),BB98,    DKFN,,1948,1955Q1
+462,,PERS,Current account,Expenditure,Social security contributions,BB97,    AIIH,,1948,1955Q1
+463,,PERS,Current account,Expenditure,Transfers to ROW ,BB97,    CGGV,,1948,1955Q1
+464,,PERS,Current account,Expenditure,Community charge/ council tax,BB97,    ADBH,,1948,1955Q1
+465,,PERS,Current account,Expenditure,Miscellaneous transfers paid,BB97,    CIJR,,1948,1955Q1
+466,*,PERS,Current account,Expenditure,Total transfers paid,BB97,,,1948,1955Q1
+468,,PERS,Current account,Net receipts,Personal disposable income,BB97,    AIIJ,,1948,1955Q1
+470,,PERS,Current account,Expenditure,Consumers' expenditure,BB97,    AIIK,,1948,1955Q1
+471,,PERS,Current account,Net receipts,Saving,BB97,    AAAU,,1948,1955Q1
+473,,PERS,Current account,Percentage,Saving ratio,BB97,    AIIM,,1948,1955Q1
+474,,PERS,Current account,KP90,Real personal disposable income ,BB97,    CECO,,1948,1955Q1
+475,,PERS,Current account,Index ,Real personal disposable income  (1990=100),BB97,    CECQ,,1948,1955Q1
+477,T 4.2 PERS cap,Capital account of the personal sector,,,,,,,,
+479,,PERS,Current account,Net receipts,Saving,BB97,    AAAU,,1948,1955Q1
+480,,PERS,Capital account,Receipts,Total capital transfers,BB97,    AIJO,,1948,1963Q1
+481,,PERS,Capital account,Expenditure,Taxes on capital ,BB97 ,    GIKW,,1948,1960Q1
+482,,PERS,Capital account,Expenditure,Other capital transfers,BB97,    CFBX,,1948,1963Q1
+484,,PERS,Capital account,Expenditure,Total gross fixed capital formation,BB97,    AAAW,,1948,1963Q1
+485,,PERS,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAX,,1948,1963Q1
+486,,PERS,Capital account,Net receipts,Financial surplus/ deficit  Net borrowing /lending,BB97,    AABH,,1948,1963Q1
+488,Table 4.3,"This is an alternative form of table 11.2, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+490,Table 4.4,This table is mainly a reformulation of items in Table 4.1.  ,,,,,,,,
+492,T 4.5 cons exp1,Consumers' expenditure at current market prices : classified by commodity,,,,,,,,
+494,,PERS,Consumers' expenditure,CP NSA,"Cars, motorcycles and other vehicles",BB97,    CCDT,,1963,1963Q1
+495,,PERS,Consumers' expenditure,CP NSA,Furniture and floor coverings,BB97,    CCDU,,1963,1963Q1
+496,,PERS,Consumers' expenditure,CP NSA,Other durable goods,BB97,    CCDV,,1963,1963Q1
+497,,PERS,Consumers' expenditure,CP NSA,Total durable goods,BB97,    AIIL,,1948,1955Q1
+498,,PERS,Consumers' expenditure,CP NSA,Food (household expenditure),BB97,    CCDW,,1948,1955Q1
+499,,PERS,Consumers' expenditure,CP NSA,Drink and tobacco,BB97,    CDFH,,1948,1955Q1
+500,,PERS,Consumers' expenditure,CP NSA,Beer,BB97,    CCDX,,1948,1955Q1
+501,,PERS,Consumers' expenditure,CP NSA,Other alcoholic drink,BB97,    CCDY,,1948,1955Q1
+502,,PERS,Consumers' expenditure,CP NSA,Tobacco,BB97,    CCDZ,,1948,1955Q1
+503,,PERS,Consumers' expenditure,CP NSA,Clothing and footwear,BB97,    CDDE,,1948,1955Q1
+504,,PERS,Consumers' expenditure,CP NSA,Clothing,BB97,    CCEA,,1963,1963Q1
+505,,PERS,Consumers' expenditure,CP NSA,Footwear,BB97,    CCEB,,1963,1963Q1
+506,,PERS,Consumers' expenditure,CP NSA,Energy products,BB97,    CCEC,,1948,1955Q1
+507,,PERS,Consumers' expenditure,CP NSA,Other goods,BB97,    CCED,,1948,1955Q1
+508,,PERS,Consumers' expenditure,CP NSA,"Rent, rates and water charges",BB97,    CCEE,,1948,1955Q1
+509,,PERS,Consumers' expenditure,CP NSA,Catering,BB97,    CDEY,,1963,1963Q1
+510,,PERS,Consumers' expenditure,CP NSA,Transport and communications,BB97,    CEGG,,1963,1963Q1
+511,,PERS,Consumers' expenditure,CP NSA,Monetary services,BB97,    CEGK,,1963,1963Q1
+512,,PERS,Consumers' expenditure,CP NSA,Other services,BB97,    CEGO,,1963,1963Q1
+513,,PERS,Consumers' expenditure,CP NSA,Services other than rent etc.,BB97,    CCEF,,1948,1955Q1
+514,,PERS,Consumers' expenditure,CP NSA,Total consumers' expenditure,BB97,    AIIK,,1948,1955Q1
+516,T 4.6 cons exp2,Consumers' expenditure at constant 1990 market  prices : classified by commodity,,,,,,,,
+518,,PERS,Consumers' expenditure,KP90 NSA,"Cars, motorcycles and other vehicles",BB97,    CCBJ,,1963,1963Q1
+519,,PERS,Consumers' expenditure,KP90 NSA,Furniture and floor coverings,BB97,    CCBK,,1963,1963Q1
+520,,PERS,Consumers' expenditure,KP90 NSA,Other durable goods,BB97,    CCBL,,1963,1963Q1
+521,,PERS,Consumers' expenditure,KP90 NSA,Total durable goods,BB97,    CCBI,,1948,1955Q1
+522,,PERS,Consumers' expenditure,KP90 NSA,Food (household expenditure),BB97,    CCBM,,1948,1955Q1
+523,,PERS,Consumers' expenditure,KP90 NSA,Drink and tobacco,BB97,    FCCA,,1948,1955Q1
+524,,PERS,Consumers' expenditure,KP90 NSA,Beer,BB97,    CCBN,,1948,1955Q1
+525,,PERS,Consumers' expenditure,KP90 NSA,Other alcoholic drink,BB97,    CCBO,,1948,1955Q1
+526,,PERS,Consumers' expenditure,KP90 NSA,Tobacco,BB97,    CCBP,,1948,1955Q1
+527,,PERS,Consumers' expenditure,KP90 NSA,Clothing and footwear,BB97,    FCCB,,1948,1955Q1
+528,,PERS,Consumers' expenditure,KP90 NSA,Clothing,BB97,    CCBQ,,1963,1963Q1
+529,,PERS,Consumers' expenditure,KP90 NSA,Footwear,BB97,    CCBR,,1963,1963Q1
+530,,PERS,Consumers' expenditure,KP90 NSA,Energy products,BB97,    CCBS,,1948,1955Q1
+531,,PERS,Consumers' expenditure,KP90 NSA,Other goods,BB97,    CCCK,,1948,1955Q1
+532,,PERS,Consumers' expenditure,KP90 NSA,"Rent, rates and water charges",BB97,    CCCL,,1948,1955Q1
+533,,PERS,Consumers' expenditure,KP90 NSA,Catering,BB97,    CCHS,,1963,1963Q1
+534,,PERS,Consumers' expenditure,KP90 NSA,Transport and communications,BB97,    CEGI,,1963,1963Q1
+535,,PERS,Consumers' expenditure,KP90 NSA,Monetary services,BB97,    CEGM,,1963,1963Q1
+536,,PERS,Consumers' expenditure,KP90 NSA,Other services,BB97,    CEGQ,,1963,1963Q1
+537,,PERS,Consumers' expenditure,KP90 NSA,Services other than rent etc.,BB97,    CCBV,,1948,1955Q1
+538,,PERS,Consumers' expenditure,KP90 NSA,Total consumers' expenditure,BB97,    CCBH,,1948,1955Q1
+540,T 4.7 cons exp3,Consumers' expenditure at current market prices : classified by function,,,,,,,,
+541,,PERS,Consumers' expenditure,CP NSA,Cereals,BB97,    CDCI,,1963,1963Q1
+542,,PERS,Consumers' expenditure,CP NSA,Bread,BB97,    CCXU,,1973,1973Q1
+543,,PERS,Consumers' expenditure,CP NSA,Cakes and biscuits,BB97,    CCXV,,1973,1973Q1
+544,,PERS,Consumers' expenditure,CP NSA,Other cereals,BB97,    CCXW,,1973,1973Q1
+545,,PERS,Consumers' expenditure,CP NSA,Meat and bacon,BB97,    CDCJ,,1963,1963Q1
+546,,PERS,Consumers' expenditure,CP NSA,Fish,BB97,    CDCK,,1963,1963Q1
+547,,PERS,Consumers' expenditure,CP NSA,"Milk, cheese and eggs",BB97,    CDCL,,1963,1963Q1
+548,,PERS,Consumers' expenditure,CP NSA,Oils and fats,BB97,    CDCM,,1963,1963Q1
+549,,PERS,Consumers' expenditure,CP NSA,Fruit,BB97,    CDCN,,1963,1963Q1
+550,,PERS,Consumers' expenditure,CP NSA,Potatoes,BB97,    CDCO,,1963,1963Q1
+551,,PERS,Consumers' expenditure,CP NSA,Vegetables,BB97,    CDCP,,1963,1963Q1
+552,,PERS,Consumers' expenditure,CP NSA,Sugar,BB97,    CDCQ,,1963,1963Q1
+553,,PERS,Consumers' expenditure,CP NSA,Confectionery,BB97,    CCIH,,1963,1963Q1
+554,,PERS,Consumers' expenditure,CP NSA,"Coffee, tea and cocoa",BB97,    CDCU,,1963,1963Q1
+555,,PERS,Consumers' expenditure,CP NSA,Soft drinks,BB97,    CDCV,,1963,1963Q1
+556,,PERS,Consumers' expenditure,CP NSA,Other manufactured food,BB97,    CDCW,,1963,1963Q1
+557,,PERS,Consumers' expenditure,CP NSA,Total food ,BB97,    CCDW,,1948,1955Q1
+559,,PERS,Consumers' expenditure,CP NSA,Beer,BB97,    CCDX,,1948,1955Q1
+560,,PERS,Consumers' expenditure,CP NSA,Other alcohol,BB97,    CCDY,,1948,1955Q1
+561,,PERS,Consumers' expenditure,CP NSA,Spirits,BB97,    CDCX,,1955,1955Q1
+562,,PERS,Consumers' expenditure,CP NSA,"Wine, cider and perry",BB97,    CDCY,,1955,1955Q1
+563,,PERS,Consumers' expenditure,CP NSA,Total alcohol,BB97,    CDCZ,,1948,1955Q1
+565,,PERS,Consumers' expenditure,CP NSA,Cigarettes,BB97,    CDDA,,1978,1978Q1
+566,,PERS,Consumers' expenditure,CP NSA,Other tobacco,BB97,    CDDB,,1978,1978Q1
+567,,PERS,Consumers' expenditure,CP NSA,Tobacco,BB97,    CCDZ,,1948,1955Q1
+569,,PERS,Consumers' expenditure,CP NSA,Men's and boys' wear,BB97,    CDDC,,1963,1963Q1
+570,,PERS,Consumers' expenditure,CP NSA,"Women's, girls' and infants' wear",BB97,    CDDD,,1963,1963Q1
+571,,PERS,Consumers' expenditure,CP NSA,Footwear,BB97,    CCEB,,1963,1963Q1
+572,,PERS,Consumers' expenditure,CP NSA,Clothing and footwear,BB97,    CDDE,,1948,1955Q1
+574,,PERS,Consumers' expenditure,CP NSA,Imputed rent of owner occupied dwellings,BB97,    CDDF,,1963,1963Q1
+575,,PERS,Consumers' expenditure,CP NSA,Other rents,BB97,    CDDG,,1963,1963Q1
+576,,PERS,Consumers' expenditure,CP NSA,"Rates, sewerage and water charges",BB97,    CDDH,,1963,1963Q1
+577,,PERS,Consumers' expenditure,CP NSA,"Rent, rates and water charges",BB97,    CCEE,,1948,1955Q1
+579,,PERS,Consumers' expenditure,CP NSA,Do-it-yourself goods,BB97,    CDDI,,1963,1963Q1
+580,,PERS,Consumers' expenditure,CP NSA,Contractors' charges and insurance,BB97,    CDDJ,,1963,1963Q1
+581,,PERS,Consumers' expenditure,CP NSA,Total housing,BB97,    CDDK,,1963,1963Q1
+583,,PERS,Consumers' expenditure,CP NSA,Electricity,BB97,    CDDL,,1963,1963Q1
+584,,PERS,Consumers' expenditure,CP NSA,Gas,BB97,    CDDM,,1963,1963Q1
+585,,PERS,Consumers' expenditure,CP NSA,Coal and coke,BB97,    CDDN,,1963,1963Q1
+586,,PERS,Consumers' expenditure,CP NSA,Other fuels,BB97,    CDDO,,1963,1963Q1
+587,,PERS,Consumers' expenditure,CP NSA,Total fuel and power,BB97,    CDDP,,1963,1963Q1
+589,,PERS,Consumers' expenditure,CP NSA,"Furniture, pictures etc.",BB97,    CDDQ,,1963,1963Q1
+590,,PERS,Consumers' expenditure,CP NSA,Carpets and other floor coverings,BB97,    CDDR,,1963,1963Q1
+591,,PERS,Consumers' expenditure,CP NSA,Major appliances,BB97,    CDDS,,1963,1963Q1
+592,,PERS,Consumers' expenditure,CP NSA,Textiles and soft furnishings,BB97,    CDDT,,1963,1963Q1
+593,,PERS,Consumers' expenditure,CP NSA,Hardware,BB97,    CDDU,,1963,1963Q1
+594,,PERS,Consumers' expenditure,CP NSA,"Cleaning materials, matches",BB97,    CDDV,,1963,1963Q1
+595,,PERS,Consumers' expenditure,CP NSA,Household and domestic services,BB97,    CDDW,,1963,1963Q1
+596,,PERS,Consumers' expenditure,CP NSA,Household goods and services,BB97,    CDDX,,1963,1963Q1
+597,,PERS,Consumers' expenditure,CP NSA,"Cars, motorcycles and other vehicles",BB97,    CCDT,,1963,1963Q1
+598,,PERS,Consumers' expenditure,CP NSA,Petrol and oil,BB97,    CDDY,,1963,1963Q1
+599,,PERS,Consumers' expenditure,CP NSA,Vehicle excise tax,BB97,    CDDZ,,1963,1963Q1
+600,,PERS,Consumers' expenditure,CP NSA,Other running costs of vehicles,BB97,    CDEA,,1963,1963Q1
+601,,PERS,Consumers' expenditure,CP NSA,Rail travel,BB97,    CDEB,,1963,1963Q1
+602,,PERS,Consumers' expenditure,CP NSA,Buses and coaches,BB97,    CDEC,,1963,1963Q1
+603,,PERS,Consumers' expenditure,CP NSA,Air travel,BB97,    CDED,,1963,1963Q1
+604,,PERS,Consumers' expenditure,CP NSA,Other travel,BB97,    CDEE,,1963,1963Q1
+605,,PERS,Consumers' expenditure,CP NSA,Postal services,BB97,    CDEF,,1963,1963Q1
+606,,PERS,Consumers' expenditure,CP NSA,Telecommunications,BB97,    CDEG,,1963,1963Q1
+607,,PERS,Consumers' expenditure,CP NSA,Transport and communications,BB97,    CDEH,,1963,1963Q1
+608,,PERS,Consumers' expenditure,CP NSA,"Radio, TV and other durable goods",BB97,    CDEI,,1963,1963Q1
+609,,PERS,Consumers' expenditure,CP NSA,"TV and video hire charges, licence fees and repairs",BB97,    CDEJ,,1963,1963Q1
+610,,PERS,Consumers' expenditure,CP NSA,"Sports goods, toys, games and camping equipment",BB97,    CDEK,,1963,1963Q1
+611,,PERS,Consumers' expenditure,CP NSA,Other recreational goods,BB97,    CDEL,,1963,1963Q1
+612,,PERS,Consumers' expenditure,CP NSA,Betting and gambling,BB97,    CDEM,,1963,1963Q1
+613,,PERS,Consumers' expenditure,CP NSA,Other recreational and entertainment services,BB97,    CDEN,,1963,1963Q1
+614,,PERS,Consumers' expenditure,CP NSA,Books,BB97,    CDEO,,1963,1963Q1
+615,,PERS,Consumers' expenditure,CP NSA,Newspapers and magazines,BB97,    CDEP,,1963,1963Q1
+616,,PERS,Consumers' expenditure,CP NSA,Education,BB97,    CDEQ,,1963,1963Q1
+617,,PERS,Consumers' expenditure,CP NSA,"Recreation, entertainment and education",BB97,    CDER,,1963,1963Q1
+618,,PERS,Consumers' expenditure,CP NSA,Pharmaceutical products and medical equipment,BB97,    CDES,,1963,1963Q1
+619,,PERS,Consumers' expenditure,CP NSA,NHS payments and other medical expenses,BB97,    CDET,,1963,1963Q1
+620,,PERS,Consumers' expenditure,CP NSA,Toilet articles; perfumery,BB97,    CDEU,,1963,1963Q1
+621,,PERS,Consumers' expenditure,CP NSA,Hairdressing and beauty care,BB97,    CDEV,,1963,1963Q1
+622,,PERS,Consumers' expenditure,CP NSA,"Jewellery, silverware, watches and clocks",BB97,    CDEW,,1963,1963Q1
+623,,PERS,Consumers' expenditure,CP NSA,Other goods,BB97,    CDEX,,1963,1963Q1
+624,,PERS,Consumers' expenditure,CP NSA,Catering (meals and accommodation),BB97,    CDEY,,1963,1963Q1
+625,,PERS,Consumers' expenditure,CP NSA,Administrative costs of life assurance and pension schemes,BB97,    CDEZ,,1963,1963Q1
+626,,PERS,Consumers' expenditure,CP NSA,Other services,BB97,    CDFA,,1963,1963Q1
+627,,PERS,Consumers' expenditure,CP NSA,Other goods and services ,BB97,    CDFB,,1963,1963Q1
+628,,PERS,Consumers' expenditure,CP NSA,Total HH and tourist expenditure in UK,BB97,    CDFC,,1963,1963Q1
+629,,PERS,Consumers' expenditure,CP NSA,"Expenditure by foreign tourists, etc. in UK",BB97,    CDFD,,1963,1963Q1
+630,,PERS,Consumers' expenditure,CP NSA,HH expenditure abroad,BB97,    CDFE,,1963,1963Q1
+631,,PERS,Consumers' expenditure,CP NSA,Total HH expenditure on goods and services,BB97,    CDFF,,1963,1963Q1
+632,,PERS,Consumers' expenditure,CP NSA,Final expenditure by NPISH,BB97,    CDFG,,1963,1963Q1
+633,,PERS,Consumers' expenditure,CP NSA,Total consumers' expenditure,BB97,    AIIK,,1948,1955Q1
+635,T 4.8 cons exp4,Consumers' expenditure at constant 1990 market  prices : classified by function,,,,,,,,
+636,,PERS,Consumers' expenditure,KP90 NSA,Cereals,BB97,    CCXX,,1963,1963Q1
+637,,PERS,Consumers' expenditure,KP90 NSA,Bread,BB97,    CCXY,,1973,1973Q1
+638,,PERS,Consumers' expenditure,KP90 NSA,Cakes and biscuits,BB97,    CCXZ,,1973,1973Q1
+639,,PERS,Consumers' expenditure,KP90 NSA,Other cereals,BB97,    CCFF,,1973,1973Q1
+640,,PERS,Consumers' expenditure,KP90 NSA,Meat and bacon,BB97,    CCFG,,1963,1963Q1
+641,,PERS,Consumers' expenditure,KP90 NSA,Fish,BB97,    CCFH,,1963,1963Q1
+642,,PERS,Consumers' expenditure,KP90 NSA,"Milk, cheese and eggs",BB97,    CCFI,,1963,1963Q1
+643,,PERS,Consumers' expenditure,KP90 NSA,Oils and fats,BB97,    CCFJ,,1963,1963Q1
+644,,PERS,Consumers' expenditure,KP90 NSA,Fruit,BB97,    CCFK,,1963,1963Q1
+645,,PERS,Consumers' expenditure,KP90 NSA,Potatoes,BB97,    CCFL,,1963,1963Q1
+646,,PERS,Consumers' expenditure,KP90 NSA,Vegetables,BB97,    CCFM,,1963,1963Q1
+647,,PERS,Consumers' expenditure,KP90 NSA,Sugar,BB97,    CCFN,,1963,1963Q1
+648,,PERS,Consumers' expenditure,KP90 NSA,Confectionery,BB97,    CCIJ,,1963,1963Q1
+649,,PERS,Consumers' expenditure,KP90 NSA,"Coffee, tea and cocoa",BB97,    CCFP,,1963,1963Q1
+650,,PERS,Consumers' expenditure,KP90 NSA,Soft drinks,BB97,    CCFQ,,1963,1963Q1
+651,,PERS,Consumers' expenditure,KP90 NSA,Other manufactured food,BB97,    CCFR,,1963,1963Q1
+652,,PERS,Consumers' expenditure,KP90 NSA,Total food ,BB97,    CCBM,,1948,1955Q1
+654,,PERS,Consumers' expenditure,KP90 NSA,Beer,BB97,    CCBN,,1948,1955Q1
+655,,PERS,Consumers' expenditure,KP90 NSA,Spirits,BB97,    CCFS,,1963,1963Q1
+656,,PERS,Consumers' expenditure,KP90 NSA,"Wine, cider and perry",BB97,    CCFT,,1963,1963Q1
+657,,PERS,Consumers' expenditure,KP90 NSA,Total alcohol,BB97,    CCFU,,1955,1955Q1
+659,,PERS,Consumers' expenditure,KP90 NSA,Cigarettes,BB97,    CCFV,,1978,1978Q1
+660,,PERS,Consumers' expenditure,KP90 NSA,Other tobacco,BB97,    CCFW,,1978,1978Q1
+661,,PERS,Consumers' expenditure,KP90 NSA,Tobacco,BB97,    CCBP,,1948,1955Q1
+663,,PERS,Consumers' expenditure,KP90 NSA,Men's and boys' wear,BB97,    CCFX,,1963,1963Q1
+664,,PERS,Consumers' expenditure,KP90 NSA,"Women's, girls' and infants' wear",BB97,    CCFY,,1963,1963Q1
+665,,PERS,Consumers' expenditure,KP90 NSA,Footwear,BB97,    CCBR,,1963,1963Q1
+666,,PERS,Consumers' expenditure,KP90 NSA,Clothing and footwear,BB97,    FCCB,,1948,1955Q1
+668,,PERS,Consumers' expenditure,KP90 NSA,Imputed rent of owner occupied dwellings,BB97,    CCFZ,,1963,1963Q1
+669,,PERS,Consumers' expenditure,KP90 NSA,Other rents,BB97,    CCGA,,1963,1963Q1
+670,,PERS,Consumers' expenditure,KP90 NSA,"Rates, sewerage and water charges",BB97,    CCGB,,1963,1963Q1
+671,,PERS,Consumers' expenditure,KP90 NSA,Do-it-yourself goods,BB97,    CCGC,,1963,1963Q1
+672,,PERS,Consumers' expenditure,KP90 NSA,Contractors' charges and insurance,BB97,    CCGD,,1963,1963Q1
+673,,PERS,Consumers' expenditure,KP90 NSA,Total housing,BB97,    CCGE,,1963,1963Q1
+674,,PERS,Consumers' expenditure,KP90 NSA,Electricity,BB97,    CCGF,,1963,1963Q1
+675,,PERS,Consumers' expenditure,KP90 NSA,Gas,BB97,    CCGG,,1963,1963Q1
+676,,PERS,Consumers' expenditure,KP90 NSA,Coal and coke,BB97,    CCGH,,1963,1963Q1
+677,,PERS,Consumers' expenditure,KP90 NSA,Other fuels,BB97,    CCGI,,1963,1963Q1
+678,,PERS,Consumers' expenditure,KP90 NSA,Total fuel and power,BB97,    CCGJ,,1963,1963Q1
+679,,PERS,Consumers' expenditure,KP90 NSA,"Furniture, pictures etc.",BB97,    CCGK,,1963,1963Q1
+680,,PERS,Consumers' expenditure,KP90 NSA,Carpets and other floor coverings,BB97,    CCGL,,1963,1963Q1
+681,,PERS,Consumers' expenditure,KP90 NSA,Major appliances,BB97,    CCGM,,1963,1963Q1
+682,,PERS,Consumers' expenditure,KP90 NSA,Textiles and soft furnishings,BB97,    CCGN,,1963,1963Q1
+683,,PERS,Consumers' expenditure,KP90 NSA,Hardware,BB97,    CCGO,,1963,1963Q1
+684,,PERS,Consumers' expenditure,KP90 NSA,"Cleaning materials, matches",BB97,    CCGP,,1963,1963Q1
+685,,PERS,Consumers' expenditure,KP90 NSA,Household and domestic services,BB97,    CCGQ,,1963,1963Q1
+686,,PERS,Consumers' expenditure,KP90 NSA,Household goods and services,BB97,    CCGR,,1963,1963Q1
+687,,PERS,Consumers' expenditure,KP90 NSA,"Cars, motorcycles and other vehicles",BB97,    CCBJ,,1963,1963Q1
+688,,PERS,Consumers' expenditure,KP90 NSA,Petrol and oil,BB97,    CCGS,,1963,1963Q1
+689,,PERS,Consumers' expenditure,KP90 NSA,Vehicle excise tax,BB97,    CCGT,,1963,1963Q1
+690,,PERS,Consumers' expenditure,KP90 NSA,Other running costs of vehicles,BB97,    CCGU,,1963,1963Q1
+691,,PERS,Consumers' expenditure,KP90 NSA,Rail travel,BB97,    CCGV,,1963,1963Q1
+692,,PERS,Consumers' expenditure,KP90 NSA,Buses and coaches,BB97,    CCGW,,1963,1963Q1
+693,,PERS,Consumers' expenditure,KP90 NSA,Air travel,BB97,    CCGX,,1963,1963Q1
+694,,PERS,Consumers' expenditure,KP90 NSA,Other travel,BB97,    CCGY,,1963,1963Q1
+695,,PERS,Consumers' expenditure,KP90 NSA,Postal services,BB97,    CCGZ,,1963,1963Q1
+696,,PERS,Consumers' expenditure,KP90 NSA,Telecommunications,BB97,    CCHA,,1963,1963Q1
+697,,PERS,Consumers' expenditure,KP90 NSA,Transport and communications,BB97,    CCHB,,1963,1963Q1
+698,,PERS,Consumers' expenditure,KP90 NSA,"Radio, TV and other durable goods",BB97,    CCHC,,1963,1963Q1
+699,,PERS,Consumers' expenditure,KP90 NSA,"TV and video hire charges, licence fees and repairs",BB97,    CCHD,,1963,1963Q1
+700,,PERS,Consumers' expenditure,KP90 NSA,"Sports goods, toys, games and camping equipment",BB97,    CCHE,,1963,1963Q1
+701,,PERS,Consumers' expenditure,KP90 NSA,Other recreational goods,BB97,    CCHF,,1963,1963Q1
+702,,PERS,Consumers' expenditure,KP90 NSA,Betting and gambling,BB97,    CCHG,,1963,1963Q1
+703,,PERS,Consumers' expenditure,KP90 NSA,Other recreational and entertainment services,BB97,    CCHH,,1963,1963Q1
+704,,PERS,Consumers' expenditure,KP90 NSA,Books,BB97,    CCHI,,1963,1963Q1
+705,,PERS,Consumers' expenditure,KP90 NSA,Newspapers and magazines,BB97,    CCHJ,,1963,1963Q1
+706,,PERS,Consumers' expenditure,KP90 NSA,Education,BB97,    CCHK,,1963,1963Q1
+707,,PERS,Consumers' expenditure,KP90 NSA,"Recreation, entertainment and education",BB97,    CCHL,,1963,1963Q1
+708,,PERS,Consumers' expenditure,KP90 NSA,Pharmaceutical products and medical equipment,BB97,    CCHM,,1963,1963Q1
+709,,PERS,Consumers' expenditure,KP90 NSA,NHS payments and other medical expenses,BB97,    CCHN,,1963,1963Q1
+710,,PERS,Consumers' expenditure,KP90 NSA,Toilet articles; perfumery,BB97,    CCHO,,1963,1963Q1
+711,,PERS,Consumers' expenditure,KP90 NSA,Hairdressing and beauty care,BB97,    CCHP,,1963,1963Q1
+712,,PERS,Consumers' expenditure,KP90 NSA,"Jewellery, silverware, watches and clocks",BB97,    CCHQ,,1963,1963Q1
+713,,PERS,Consumers' expenditure,KP90 NSA,Other goods,BB97,    CCHR,,1963,1963Q1
+714,,PERS,Consumers' expenditure,KP90 NSA,Catering (meals and accommodation),BB97,    CCHS,,1963,1963Q1
+715,,PERS,Consumers' expenditure,KP90 NSA,Administrative costs of life assurance and pension schemes,BB97,    CCHT,,1963,1963Q1
+716,,PERS,Consumers' expenditure,KP90 NSA,Other services,BB97,    CCHU,,1963,1963Q1
+717,,PERS,Consumers' expenditure,KP90 NSA,Other goods and services ,BB97,    CCHV,,1963,1963Q1
+718,,PERS,Consumers' expenditure,KP90 NSA,Total HH and tourist expenditure in UK,BB97,    CCHW,,1963,1963Q1
+719,,PERS,Consumers' expenditure,KP90 NSA,"Expenditure by foreign tourists, etc. in UK",BB97,    CCHX,,1963,1963Q1
+720,,PERS,Consumers' expenditure,KP90 NSA,HH expenditure abroad,BB97,    CCHY,,1963,1963Q1
+721,,PERS,Consumers' expenditure,KP90 NSA,Total HH expenditure on goods and services,BB97,    CCHZ,,1963,1963Q1
+722,,PERS,Consumers' expenditure,KP90 NSA,Final expenditure by NPISH,BB97,    CCIA,,1963,1963Q1
+723,,PERS,Consumers' expenditure,KP90 NSA,Total consumers' expenditure,BB97,    CCBH,,1948,1955Q1
+725,T 4.9 HH,Household income and expenditure,,,,,,,,
+726,,This table is on a different basis from table 4.1.  Imputed income from owner occupied dwellings is not included nor is the value of employers' contributions to social insurance schemes.  Interest is shown on a gross basis for receipts and payments where it is net in table 4.1. The administrative costs of LAPF are also excluded in this table. There is no corresponding quarterly data.,,,,,,,,
+727,,HH,Income,Money income,Wages and salaries,BB97,    GITN,,1970,
+728,,HH,Income,Money income,Income from self-employment,BB97,    GITO,,1970,
+729,,HH,Income,Money income,"Rent, dividends and interest (gross)",BB97,    GITP,,1970,
+730,,HH,Income,Money income,Total,BB97,    GITQ,,1970,
+731,,HH,Income,Income in kind,Total,BB97,    GITR,,1970,
+732,,HH,Income,Current transfers received,Pensions from LAPF,BB97,    GITS,,1970,
+733,,HH,Income,Current transfers received,State pensions,BB97,    GITT,,1970,
+734,,HH,Income,Current transfers received,Family benefits,BB97,    CSDB,,1970,
+735,,HH,Income,Current transfers received,Income support,BB97,    CSDE,,1970,
+736,,HH,Income,Current transfers received,Unemployment benefit,BB97,    CSDI,,1970,
+737,,HH,Income,Current transfers received,Jobseekers' allowance,BB97,    CJTJ,,1970,
+738,,HH,Income,Current transfers received,Other social security benefits,BB97,    GITX,,1970,
+739,,HH,Income,Current transfers received,Other current transfers,BB97,    GITY,,1970,
+740,,HH,Income,Current transfers received,Total,BB97,    GITZ,,1970,
+741,,HH,Income,Income before deductions,Total,BB97,    GIUA,,1970,
+742,,HH,Expenditure,Current transfers paid,UK taxes on income,BB97,    GIUB,,1970,
+743,,HH,Expenditure,Current transfers paid,Social security contributions,BB97,    GTDR,,1970,
+744,,HH,Expenditure,Current transfers paid,Contributions to employers' pension schemes,BB97,    GGBB,,1970,
+745,,HH,Income,Disposable income,Total,BB97,    GIUE,,1970,
+746,,HH,Expenditure,Expenditure on goods and services ,Total,BB97,    GIUF,,1970,
+747,,HH,Expenditure,Interest paid,Total,BB97,    GIUG,,1970,
+748,,HH,Expenditure,Current transfers paid,LAPF premiums,BB97,    GIUH,,1970,
+749,,HH,Expenditure,Current transfers paid,Community charge/ council tax,BB97,    ADBH,,1970,
+750,,HH,Expenditure,Current transfers paid,Other current transfers,BB97,    GIUI,,1970,
+751,,HH,Expenditure,Disposable income,Total use,BB97,    GIUJ,,1970,
+752,,,,,,,,,1970,
+753,,HH,Net income,Disposable income,Balance (saving),BB97,    GIUK,,1970,
+755,T 4.10 LAPF,Life assurance and pension schemes income and expenditure,,,,,,,,
+756,,LAPF,Income,Employers' contributions,Funded schemes,BB97,    GISQ,,1970,
+757,,LAPF,Income,Employers' contributions,Notionally funded schemes,BB97,    GITA,,1970,
+758,,LAPF,Income,Employers' contributions,Unfunded schemes,BB97,    GITG,,1970,
+759,,LAPF,Income,Employers' contributions,All schemes,BB97,    EAFH,,1970,
+761,,LAPF,Income,Employees contributions,Funded schemes,BB97,    GISR,,1970,
+762,,LAPF,Income,Employees contributions,Notionally funded schemes,BB97,    GITB,,1970,
+763,,LAPF,Income,Employees contributions,Unfunded schemes,BB97,    GITH,,1970,
+764,,LAPF,Income,Employees contributions,All schemes,BB97,    GGBB,,1970,
+766,,LAPF,Income,Individual premiums,Regular,BB97,    GISS,,1970,
+767,,LAPF,Income,Individual premiums,Single,BB97,    GIST,,1970,
+768,,LAPF,Income,Individual premiums,Total,BB97,    GGBD,,1970,
+769,,LAPF,Income,Individual premiums,Of which premium relief,BB97,    GITM,,1970,
+771,,LAPF,Income,"Rent, dividend and interest receipts",Funded schemes,BB97,    GISU,,1970,
+772,,LAPF,Income,Current grants from government,Funded schemes,BB97,    GISV,,1970,
+773,,LAPF,Expenditure,Pensions and other benefits,Funded schemes,BB97,    GISW,,1970,
+774,,LAPF,Expenditure,Pensions and other benefits,Notionally funded schemes,BB97,    GITD,,1970,
+775,,LAPF,Expenditure,Pensions and other benefits,Unfunded schemes,BB97,    GITI,,1970,
+776,,LAPF,Expenditure,Pensions and other benefits,All schemes,BB97,    GGBF,,1970,
+778,,LAPF,Expenditure,Transfers to other schemes,Funded schemes,BB97,    GISX,,1970,
+779,,LAPF,Expenditure,Transfers to other schemes,Notionally funded schemes,BB97,    GITE,,1970,
+780,,LAPF,Expenditure,Transfers to other schemes,Unfunded schemes,BB97,    GITJ,,1970,
+781,,LAPF,Expenditure,Transfers to other schemes,Transfers to state scheme,BB97,    GTDS,,1970,
+783,,LAPF,Expenditure,Administrative costs,All schemes,BB97,    CAOY,,1970,
+784,,LAPF,Net income,Surplus,All schemes,BB97,    AAPX,,1970,
+786,Chapter 5 Companies and financial institutions,,,,,,,,,
+788,T 5.1 COS,All private companies: current and capital account,,,,,,,,
+789,,COS,Current account,Receipts,Gross trading profits,BB97,    CIAC,,1948,1955Q1
+790,,COS,Current account,Receipts,Rent,BB97,    CAQH,,1948,1955Q1
+791,,COS,Current account,Receipts,Dividends and interest from UK,BB97,    CIHM,,1948,1963Q1
+792,,COS,Current account,Receipts,Income from abroad,BB97,    CIAL,,1948,1963Q1
+793,*,COS,Current account,Receipts,Total dividends and interest,BB92,,,1948,1963Q1
+794,*,COS,Current account,Receipts,Methodology change,BB92/BB97,,,1986,1986Q1
+795,,COS,Current account,Receipts,Total dividends and interest received,BB92/BB97,    GJCN,,1948,1963Q1
+797,,COS,Current account,Expenditure,Dividends and interest paid in UK,BB92,   CHIP,,1948,1963Q1
+798,,COS,Current account,Expenditure,Profits due abroad,BB97,    GJBX,,1948,1963Q1
+799,*,COS,Current account,Expenditure,Total dividends and interest paid,BB92,,,1948,1963Q1
+800,*,COS,Current account,Expenditure,Methodology change,BB92/BB97,,,1986,1986Q1
+801,,COS,Current account,Expenditure,Total dividends and interest paid,BB92/BB98,    GJBZ,,1948,1963Q1
+803,*,COS,Current account,Net receipts,Balance of primary income,BB97,,,1948,1963Q1
+805,,COS,Current account,Expenditure,Taxes on income,BB97,    CIDC,,1948,1955Q1
+806,*,COS,Current account,Expenditure,Transfers other than taxes on income,BB97,,,1955,1955Q1
+808,,COS,Current account,Net receipts,Undistributed income /saving,BB97,    CIDA,,1948,1963Q1
+810,,COS,Capital account,Receipts,Capital transfers received,BB97,    FMCA,,1948,1963Q1
+811,,COS,Capital account,Expenditure,Taxes on capital,BB97,    FMCE,,1948,1963Q1
+812,,COS,Capital account,Expenditure,Other capital transfers paid,BB97,    CISB,,1948,1963Q1
+814,,COS,Capital account,Expenditure,Gross fixed capital formation,BB97,    FMCC,,1948,1963Q1
+815,,COS,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    FMCD,,1948,1963Q1
+817,,COS,Capital account, 23Sep98,Financial surplus/ deficit  net borrowing/ lending,BB97,    GIHV,,1948,1963Q1
+819,T 5.2 ICC ,Tables 5.2 Industrial and commercial companies Current and capital accounts,,,,,,,,
+820,,ICC,Current account,Receipts,Gross trading profits - UK continental shelf companies,BB97,    CIDR,,1970,1970Q1
+821,,ICC,Current account,Receipts,Gross trading profits - other companies,BB97,    CIDS,,1970,1970Q1
+822,,ICC,Current account,Receipts,Gross trading profits excluding stock appreciation,BB97,    AIAB,,1963,1963Q1
+823,,ICC,Current account,Receipts,Stock appreciation ,BB97,    AIAC,,1963,1963Q1
+824,,ICC,Current account,Receipts,Gross trading profits including stock appreciation,BB97,    AIAD,,1963,1963Q1
+825,,,,,,,,,1963,1963Q1
+826,*,ICC,Current account,Receipts,Rent dividends and interest received from UK,BB92,    AIAE,,1963,1963Q1
+827,*,ICC,Current account,Receipts,Rent,BB97,    CICD,,1963,1963Q1
+828,,ICC,Current account,Receipts,Dividends and interest received from UK,BB92,,,1963,1963Q1
+829,,ICC,Current account,Receipts,Dividends and interest from abroad,BB97,    AIAF,,1963,1963Q1
+830,,ICC,Current account,Receipts,Total dividends and interest received,BB92,,,1963,1963Q1
+831,*,ICC,Current account,Receipts,Methodology change,BB92/BB97,,,1986,1986Q1
+832,,ICC,Current account,Receipts,Total dividends and interest received,BB92/BB97,    XAGB,,1963,1963Q1
+834,,ICC,Current account,Expenditure,Dividends paid on shares,BB92,    CIKC,,1963,1963Q1
+835,,ICC,Current account,Expenditure,Interest paid in UK,BB92,,,1963,1963Q1
+836,,ICC,Current account,Expenditure,Profits due abroad,BB97,    AIAJ,,1963,1963Q1
+837,*,ICC,Current account,Expenditure,Total dividends and interest paid,BB92,,,1963,1963Q1
+838,*,ICC,Current account,Expenditure,Methodology change,BB92/BB97,,,1986,1986Q1
+839,,ICC,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    XAFZ,,1963,1963Q1
+841,*,ICC,Current account,Net receipts,Balance of primary income,BB97,,,,
+843,,ICC,Current account,Expenditure,Royalties and licence fees on oil and gas production ,BB97,    CIHT,,1963,1963Q1
+844,,ICC,Current account,Expenditure,ITC franchise payments,BB97,    CUKL,,1963,1963Q1
+845,,ICC,Current account,Expenditure,Other current transfers,BB97,,,1963,1963Q1
+846,,ICC,Current account,Expenditure,Total current transfers paid,BB97,    DTDH,,1963,1963Q1
+847,,,,,,,,,1963,1963Q1
+848,,ICC,Current account,Expenditure,Advance corporation tax,BB97,    CIIB,,1963,1963Q1
+849,,ICC,Current account,Expenditure,Other taxes on income,BB97,    CIIC,,1963,1963Q1
+850,,ICC,Current account,Expenditure,Total taxes on income,BB97,    AIAL,,1963,1963Q1
+852,,ICC,Current account,Net receipts,Undistributed income/ saving,BB97,    AAAQ,,1963,1963Q1
+854,,ICC,Capital account,Receipts,Total capital transfers,BB97,    AIBR,,1963,1963Q1
+855,,ICC,Capital account,Expenditure,Taxes on capital ,BB97,    FMCL,,1963,1963Q1
+856,,ICC,Capital account,Expenditure,Other capital transfers,BB97,    CISB,,1963,1963Q1
+857,,ICC,Capital account,GFCF,Gross fixed capital formation,BB97,    AAAS,,1963,1963Q1
+858,,ICC,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAT,,1963,1963Q1
+859,,ICC,Capital account,Net receipts,Financial surplus/ deficit  net borrowing/ lending,BB97,    AABG,,1963,1963Q1
+861,Table 5.3,"This is an alternative form of table 11.3, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+863,T 5.4 FI,Table 5.4  Financial companies and institutions  Current and capital accounts,,,,,,,,
+864,,FI,Current account,Receipts,Gross trading profits,BB97,    AIFB,,1963,1963Q1
+866,,BK,Current account,Receipts,"Rent, dividends and interest from UK",BB92,    AIFC,,1963,1963Q1
+867,,BS,Current account,Receipts,"Rent, dividends and interest from UK",BB92,    AIFD,,1963,1963Q1
+868,,OFI,Current account,Receipts,"Rent, dividends and interest from UK",BB92,    AIFE,,1963,1963Q1
+869,,FI,Current account,Receipts,"Rent, dividends and interest from UK",BB92,,,1963,1963Q1
+870,,FI,Current account,Receipts,Rent,BB97,    CIIG,,1963,1963Q1
+871,,FI,Current account,Receipts,Dividends and interest from IC,BB92,    CIBP,,1963,1963Q1
+872,,FI,Current account,Receipts,Other dividends and interest from UK,BB92,    CIIH,,1963,1963Q1
+873,,FI,Current account,Receipts,Total Dividends and interest from UK,BB92,,,1963,1963Q1
+875,,FI,Current account,Receipts,Dividends and interest from ROW,BB92,    AIFF,,1963,1963Q1
+876,,FI,Current account,Receipts,Total dividends and interest received,BB92,,,1963,1963Q1
+877,,FI,Current account,Receipts,Methodology change,BB92/BB97,,,1986,1986Q1
+878,,FI,Current account,Receipts,Total dividends and interest received,BB92/BB97,    CBTT,,1963,1963Q1
+880,,FI,Current account,Expenditure,Dividends paid in UK,BB92,    AIFG,,1963,1963Q1
+881,,BK,Current account,Expenditure,Interest paid in UK,BB92,    AIFH,,1963,1963Q1
+882,,BS,Current account,Expenditure,Interest paid in UK,BB92,    AIFI,,1963,1963Q1
+883,,OFI,Current account,Expenditure,Interest paid in UK,BB92,    AIFJ,,1963,1963Q1
+884,,FI,Current account,Expenditure,Dividends and interest paid in UK,,,,,
+886,,FI,Current account,Expenditure,Dividends and interest to ROW,BB97,    AIFK,,1963,1963Q1
+887,,FI,Current account,Expenditure,Total dividends and interest paid,BB92,,,1963,1963Q1
+888,,,,,Methodology change,BB92/BB97,,,1986,1986Q1
+889,,FI,Current account,Expenditure,Total dividends and interest paid,BB92/BB97,    CBTF,,1963,1963Q1
+891,,FI,Current account,Net receipts,Balance of primary income,BB97,,,1963,1963Q1
+893,,FI,Current account,Expenditure,Taxes on income,BB97,    AIFL,,1963,1963Q1
+894,,FI,Current account,Expenditure,Current transfers paid ,BB97,    DTDJ,,1963,1963Q1
+895,,FI,Current account,Net receipts,Undistributed income/ saving,BB97,    AAAM,,1963,1963Q1
+897,,FI,Capital account,Receipts,Capital transfers received,BB97,    FMCO,,1963,1963Q1
+898,,FI,Capital account,Expenditure,Taxes on capital ,BB97,    FMCS,,1963,1963Q1
+899,,FI,Capital account,Expenditure,Gross fixed capital formation,BB97,    AAAO,,1963,1963Q1
+900,,FI,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAP,,1963,1963Q1
+901,,FI,Capital account,Expenditure,Financial surplus/deficit Net borrowing/ lending,BB97,    AABF,,1963,1963Q1
+903,Table 5.5,"This is an alternative form of table 11.4, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+905,Chapter 6 Public corporations,,,,,,,,,
+906,T 6.1 PC op ,Table 6.1 Public corporations operating (production) account,,,,,,,,
+907,,This table is annual only and the values corresponding to GISH from the following table have been slightly updated there.,,,,,,,,
+909,,PC,Operating account,Revenue,Revenue from sales,BB97,    GIRY,,1948,
+910,,PC,Operating account,Revenue,Sales to own account capital ,BB97,    GIRZ,,1948,
+911,,PC,Operating account,Revenue,Subsidies in gross trading surplus,BB97,    ADRZ,,1948,
+912,,PC,Operating account,Revenue,Subsidies in rent,BB97,    ADVA,,1948,
+913,,PC,Operating account,Revenue,Total subsidies,BB97,    ADRE,,1948,
+914,,PC,Operating account,Revenue,Total revenue,BB97,    GISA,,1948,
+916,,PC,Operating account,Expenditure,"Wages, salaries etc.",BB97,    GISB,,1948,
+917,,PC,Operating account,Expenditure,Purchases of goods and services,BB97,    GISC,,1948,
+918,,PC,Operating account,Expenditure,less VPI in stocks and WIP,BB97,    (DHHL),,1948,
+919,,PC,Operating account,Expenditure,Rates,BB97,    GISE,,1948,
+920,,PC,Operating account,Expenditure,ECSC levies,BB97,    GTBB,,1948,
+921,,PC,Operating account,Expenditure,Other taxes on expenditure ,BB97,    GISG,,1948,
+922,,PC,Operating account,Expenditure,Gross trading surplus plus rent but excluding stock appreciation and rent,BB97,    GISH,,1948,
+923,,PC,Operating account,Expenditure,Total expenditure,BB97,    GISA,,1948,
+925,T 6.2 PC curr,Table 6.2  Public corporations current account,,,,,,,,
+926,,PC,Current account,Receipts,Gross trading surplus less stock appreciation,BB97 ,    ADRB,,1948,1959Q1
+927,,PC,Current account,Receipts,Stock appreciation ,BB97,    ADRC,,1948,1959Q1
+928,,PC,Current account,Receipts,Gross trading surplus plus stock appreciation,BB97,    ADRD,,1948,1955Q1
+929,,PC,Current account,Receipts,Subsidies included in gross trading surplus,BB97,    ADRZ,,1948,1960Q1
+930,,PC,Current account,Receipts,Rent and non-trading income,BB97,    ADRF,,1948,1960Q1
+931,,PC,Current account,Receipts,Rent,BB97,    GISI,,1948,1955Q1
+932,,PC,Current account,Receipts,Income from abroad ,BB97,    HGEN,,1948,1960Q1
+933,,PC,Current account,Receipts,Other dividends and interest ,BB92,    GISJ,,1948,1959Q1
+934,*,PC,Current account,Receipts,Total dividends and interest ,BB92,,,1948,1959Q1
+935,*,PC,Current account,Receipts,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+936,,PC,Current account,Receipts,Total dividends and interest received,BB97/BB93,    XARB,,1948,1960Q1
+938,,PC,Current account,Expenditure,Interest paid to CG,BB92,    ACGJ,,1948,1955Q1
+939,,PC,Current account,Expenditure,Interest paid to LA,BB92,    GIUL,,1948,1960Q1
+940,,PC,Current account,Expenditure,Other interest paid,BB92,    ADRJ,,1948,1959Q1
+941,*,PC,Current account,Expenditure,Total interest paid,BB92,,,1948,1959Q1
+942,*,PC,Current account,Expenditure,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+943,,PC,Current account,Expenditure,Total dividends and interest paid,BB97/BB92,    XAQZ,,1948,1960Q1
+945,*,PC,Current account,Net receipts ,Balance of primary incomes,BB97,,,1948,1960Q1
+947,,PC,Current account,Expenditure,Taxes on incomes,BB97,    ADRK,,1948,1955Q1
+948,,PC,Current account,Expenditure,Royalties,BB97,    GISK,,1948,1955Q1
+950,,PC,Current account,Net receipts ,Undistributed income/ saving,BB97,    AAAI,,1948,1960Q1
+952,T 6.3 PC cap,Table 6.3 Public corporations capital account,,,,,,,,
+953,,PC,Current account,Net receipts ,Disposable income (undistributed income),BB97,    AAAI,,1948,1960Q1
+955,,PC,Capital account,Receipts,Capital transfers from CG,BB97,    ACIJ,,1948,1955Q1
+956,,PC,Capital account,Receipts,Capital transfers from LA,BB97,    ADCF,,1948,1963Q1
+957,,PC,Capital account,Receipts,Capital transfers from PRIV,BB97,    ADSE,,1948,1963Q2
+958,*,PC,Capital account,Receipts,Total capital transfers,BB97,,,1948,1963Q3
+960,,PC,Capital account,Expenditure,Taxes on capital ,BB97,    ADSB,,1948,1955Q1
+961,,PC,Capital account,Expenditure,Other capital transfers,BB97,    ADSG,,1948,1963Q1
+963,,PC,Capital account,Expenditure,Total gross fixed capital formation,BB97,    AAAK,,1948,1955Q1
+964,,PC,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAL,,1948,1963Q1
+966,,PC,Capital account,Net receipts,Financial surplus(+) /deficit(-),BB97,    AABD,,1948,1963Q1
+968,Table 6.4,"This is an alternative form of table 11.9, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+970,Chapter 7  Central Government,,,,,,,,,
+971,"Table 7.1,3 CG","Tables 7.1, 7.3 Central government current and capital accounts",,,,,,,,
+972,,CG,Current account ,Receipts,Total taxes on income,BB97,    ACGB,,1948,1955Q1
+973,,CG,Current account ,Receipts,Total taxes on expenditure,BB97,    ACGC,,1948,1955Q1
+974,,CG,Current account ,Receipts,Gross trading surplus CG enterprises ,BB97,    ACGG,,1948,1955Q1
+975,,CG,Current account ,Receipts,Capital consumption,BB97,    ACGL,,1948,1955Q1
+976,,CG ,Current account ,Receipts,"Rent, Dividends and interest",BB97,    CTCC,,1948,1955Q1
+977,,CG ,Current account ,Receipts,Rent,BB97,    GTBG,,1948,1955Q1
+978,,CG ,Current account ,Receipts,Royalties,BB97,    CTAI,,1948,1955Q1
+979,,CG ,Current account ,Receipts,Oil and gas licences,BB97,    CTAG,,1948,1955Q1
+980,,CG ,Current account ,Receipts,ITC franchise,BB97,    CUKL,,1948,1955Q1
+981,,CG,Current account,Receipts,"Rent, royalties, etc.",BB97,    ACGH,,1948,1955Q1
+982,,CG,Current account,Receipts,Interest from LA,BB97,    ACGI,,1948,1961Q1
+983,,CG,Current account,Receipts,Interest from PC,BB97,    ACGJ,,1948,1961Q1
+984,,CG,Current account,Receipts,Other interest and dividends received,BB97,    ACGK,,1948,1961Q1
+985,,CG,Current account,Receipts,Total dividends and interest received,BB92,    ACGY,,1948,1955Q1
+986,*,CG,Current account,Receipts,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+987,,CG ,Current account ,Receipts,Total dividends and interest ,BB97/BB92,    XADV,,1948,1955Q1
+989,,CG ,Current account ,Expenditure,Subsidies,BB97,    ACHG,,1948,1955Q1
+990,,CG ,Current account ,Expenditure,Interest to LA,BB97,    CTAD,,1948,1955Q1
+991,,CG ,Current account ,Expenditure,Interest to PC,BB97,    CTAE,,1948,1955Q1
+992,,CG ,Current account ,Expenditure,Interest to PRIV and ROW,BB97,    CTDA,,1948,1955Q1
+993,,CG ,Current account ,Expenditure,Total dividends and interest ,BB92,    ACHL,,1948,1955Q1
+994,*,CG ,Current account ,Expenditure,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+995,,CG ,Current account ,Expenditure,Total dividends and interest ,BB97/BB92,    XADT,,1948,1955Q1
+996,*,CG ,Current account ,Net receipts,Balance of primary income,,,,,
+998,,CG,Current account ,Receipts,Total social security contributions,BB97,    AIIH,,1948,1955Q1
+999,,CG ,Current account ,Receipts,Current transfers from PERS,BB97,    ACGX,,1948,1955Q1
+1000,,CG ,Current account ,Receipts,Current transfers from ROW,BB97,    HDKD,,1948,1955Q1
+1001,,CG,Current account ,Expenditure,Total social security benefits,BB97,    AUAA,,1948,1955Q1
+1002,,CG,Current account ,Expenditure,Other current grants to PERS,BB97,    AUAB,,1948,1955Q1
+1003,,CG ,Current account ,Expenditure,Current grants to PERS,BB97,    GTAC,,1948,1955Q1
+1004,,CG ,Current account ,Expenditure,Current grants to LA,BB97,    ACHJ,,1948,1955Q1
+1005,,CG ,Current account ,Expenditure,Current grants to ROW,BB97,    CGGJ,,1948,1955Q1
+1006,*,CG ,Current account ,Net receipts,Disposable income,BB97,,,1948,1955Q1
+1008,,CG ,Current account ,Expenditure,Central government final consumption,BB97,    ACHC,,1948,1955Q1
+1009,,CG ,Current account ,Expenditure,CG final consumption -defence,BB97,    ACHD,,1950,1955Q1
+1010,,CG ,Current account ,Expenditure,CG final consumption -NHS,BB97,    ACHE,,1950,1955Q1
+1011,,CG ,Current account ,Expenditure,CG final consumption - other,BB97,    ACHF,,1950,1955Q1
+1013,,CG ,Current account ,Net receipts,Current surplus/saving,BB97,    AAAA,,1948,1955Q1
+1015,,CG,Capital account,Receipts,Taxes on capital ,BB97,    ACIC,,1948,1955Q1
+1016,,CG,Capital account,Receipts,Other capital transfers,BB97,    ACIE,,1948,1955Q1
+1017,,CG,Capital account,Expenditure,"Capital transfers to universities, colleges etc.",BB97,    GTDH,,1963,
+1018,,CG,Capital account,Expenditure,Capital transfers to housing associations,BB97,    GTDI,,1963,
+1019,,CG,Capital account,Expenditure,Capital transfers to other PERS,BB97,    GTDJ,,1963,
+1020,*,CG,Capital account,Expenditure,Total capital transfers to PERS,BB97,,,1948,1955Q1
+1021,,CG,Capital account,Expenditure,Capital transfers to COS,BB97,    GTDK,,1948,1955Q1
+1022,,CG,Capital account,Expenditure,Total capital transfers to PRIV,BB97,    ACIH,,1948,1955Q1
+1023,,CG,Capital account,Expenditure,Capital transfers to LA,BB97,    ACII,,1948,1955Q1
+1024,,CG,Capital account,Expenditure,Capital transfers to PC,BB97,    ACIJ,,1948,1955Q1
+1025,,CG,Capital account,Expenditure,Capital transfers to ROW ,BB97,    AAAZ,,1948,1955Q1
+1026,,CG,Capital account,Expenditure,Total capital transfers,BB97,    ACIG,,1948,1955Q1
+1027,,CG Trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJW,,1948,1965Q1
+1028,,CG Non-trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJX,,1948,1965Q1
+1029,,CG,Capital account,Expenditure,Total gross fixed capital formation,BB97,    AAAC,,1948,1963Q1
+1030,,CG trading,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHN,,1948,1963Q1
+1031,,CG non-trading,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHO,,1948,1963Q1
+1032,,CG,Capital account,Expenditure,VPI stocks and WIP,BB97,    AAAD,,1948,1963Q1
+1033,,CG,Capital account,Net receipts,Net borrowing/ lending (financial deficit/ surplus),BB97,    AABA,,1948,1963Q1
+1035,,CG,Financial account,Changes in assets,Transactions in financial assets,BB97,    ACJU,,1963,1963Q1
+1036,,CG,Financial account,Changes in liabilities,Transactions in financial liabilities,BB97,    ACJR,,1963,1963Q1
+1037,,CG,Financial account,Changes in net worth,Net financial transactions,BB97,    AADA,,1963,1963Q1
+1038,,CG,Financial account,Changes in net worth,Balancing item,BB97,    AADB,,1963,1963Q1
+1040,,Table 7.2 contains details of taxes and social security contributions paid and social benefits received as well as details of rent dividends and interest. The degree of detail varies very considerably over time so in order to include all items this table has been sub-divided as follows:,,,,,,,,
+1041,,Table 7.2A,Taxes on income,,,,,,,
+1042,,Table 7.2B,Taxes on expenditure,,,,,,,
+1043,,Table 7.2C,Social Security contributions,,,,,,,
+1044,,Table 7.2D,Social benefits,,,,,,,
+1046,Table 7.2A,Taxes on income,,,,,,,,
+1047,,CG,Current account ,Receipts,Income tax,BB97,    GTAE,,1948,1973Q1
+1048,,CG,Current account ,Receipts,Surtax,BB97,    GTAF,,1948,1973Q1
+1049,,CG,Current account ,Receipts,Profits tax,BB97,    GTAG,,1948,1955Q1
+1050,,CG,Current account ,Receipts,Excess profits tax etc.,BB97,,,1948,1955Q1
+1051,,CG,Current account ,Receipts,Petroleum revenue duty,BB97,    GTAH,,1948,1955Q1
+1052,,CG,Current account ,Receipts,Supplementary petroleum duty,BB97,    GTAI,,1948,1955Q1
+1053,,CG,Current account ,Receipts,Corporation tax,BB97,    GTAJ,,1948,1973Q1
+1054,,CG,Current account ,Receipts,Overspill relief,BB97,    GTAK,,1948,1973Q1
+1055,,CG,Current account ,Receipts,Independent Broadcasting Authority levy,BB97,    GTAL,,1948,1970Q1
+1056,,CG,Current account ,Receipts,Total taxes on income,BB97,    ACGB,,1948,1955Q1
+1058,,PERS,Current account,Expenditure,Taxes on incomes (excl tax credits),BB97,    DKFN,,1948,1955Q1
+1059,,PERS,Current account,Expenditure,Tax credits,BB98,    DBAI,,1948,1955Q1
+1060,,PERS,Current account,Expenditure,Taxes on incomes (incl tax credits),BB99,    AIIG,,1948,1955Q1
+1062,,COS,Current account,Expenditure,Taxes on income,BB97,    CIDC,,1948,1955Q1
+1063,,COS,Current account ,Expenditure,Advance corporation tax,BB97,    CICR,,1973,1973Q1
+1064,,COS,Current account ,Expenditure,Other taxes on income,BB97,    CIHQ,,1973,1973Q1
+1066,,ICC,Current account ,Expenditure,Taxes on income,BB97,    AIAL,,1963,1963Q1
+1067,,FI,Current account,Expenditure,Taxes on income,BB97,    AIFL,,1963,1963Q1
+1068,,PC,Current account ,Expenditure,Taxes on income,BB97,    ADRK,,1948,1955Q1
+1070,,CG,Current account ,Receipts,Taxes on incomes (excl tax credits),BB97,    ACGB,,1948,1955Q1
+1071,*,CG,Current account ,Receipts,Taxes on incomes (incl tax credits),BB97,,,1948,1955Q1
+1073,Table 7.2B,Taxes on expenditure,,,,,,,,
+1074,,CG,Current account ,Receipts,Beer,BB97,    GTAM,,1948,1955Q1
+1075,,CG,Current account ,Receipts,"Wines, cider, perry & spirits",BB97,    GTAN,,1948,1955Q1
+1076,,CG,Current account ,Receipts,Tobacco,BB97,    GTAO,,1948,1955Q1
+1077,,CG,Current account ,Receipts,Hydrocarbon oils,BB97,    GTAP,,1948,1955Q1
+1078,,CG,Current account ,Receipts,Protective duties and agricultural levies,BB97,    CJRU,,1948,1955Q1
+1079,,CG,Current account ,Receipts,Temporary charge on imports,BB97,    EBDC,,1948,1955Q1
+1080,,CG,Current account ,Receipts,Purchase tax,BB97,    EBDB,,1948,1955Q1
+1081,,CG,Current account ,Receipts,VAT,BB97,    GTAS,,1948,1955Q1
+1082,,CG,Current account ,Receipts,Car tax,BB97,    GTAT,,1948,1955Q1
+1083,,CG,Current account ,Receipts,"Betting, gaming & lottery",BB97,    CJQY,,1948,1955Q1
+1084,,CG,Current account ,Receipts,Air passenger duty,BB97,    CWAA,,1948,1955Q1
+1085,,CG,Current account ,Receipts,Insurance premium tax,BB97,    CWAD,,1948,1955Q1
+1086,,CG,Current account ,Receipts,Landfill tax,BB97,    DOLC,,1948,1955Q1
+1087,,CG,Current account ,Receipts,Other customs & excise taxes on products,BB97,    ACDN,,1948,1955Q1
+1088,,CG,Current account ,Receipts,Total customs and excise revenue,BB97,    GTAW,,1948,1955Q1
+1090,,CG,Current account ,Receipts,Motor vehicle duties,BB97,    GTAX,,1948,1955Q1
+1091,,CG,Current account ,Receipts,National insurance surcharge,BB97,    GTAY,,1948,1955Q1
+1092,,CG,Current account ,Receipts,Fossil fuel levy,BB97,    CIQY,,1948,1955Q1
+1093,,CG,Current account ,Receipts,Gas levy,BB97,    GTAZ,,1948,1955Q1
+1094,,CG,Current account ,Receipts,Sugar levy,BB97,    GTBA,,1948,1955Q1
+1095,,CG,Current account ,Receipts,European coal and steel community levy,BB97,    GTBB,,1948,1955Q1
+1096,,CG,Current account ,Receipts,Stamp duties,BB97,    GTBC,,1948,1955Q1
+1097,,CG,Current account ,Receipts,Non-domestic rates,BB97,    CUKY,,1948,1955Q1
+1098,,CG,Current account ,Receipts,Northern Ireland rates,BB97,    GTBD,,1948,1955Q1
+1099,,CG,Current account ,Receipts,LRT levy,BB97,    GTBE,,1948,1955Q1
+1100,,CG,Current account ,Receipts,Miscellaneous,BB97,    GTBF,,1948,1955Q1
+1101,,CG,Current account ,Receipts,Selective Employment Tax,BB97,    CSAH,,1948,1955Q1
+1102,,CG,Current account ,Receipts,Payments under the tithe act 1936,BB97,    EBDD,,1948,1955Q1
+1103,,CG,Current account ,Receipts,Camelot payments to National Lottery Distribution Fund,BB97,    CLCJ,,1948,1955Q1
+1104,,CG,Current account ,Receipts,Total taxes on expenditure,BB97,    ACGC,,1948,1955Q1
+1106,Table 7.2C,Social security contributions,,,,,,,,
+1107,,CG,Current account ,Receipts,National insurance contributions,BB97,    ACGD,,1948,1955Q1
+1108,,CG,Current account ,Receipts,National health contributions,BB97,    ACGE,,1948,1955Q1
+1109,,CG,Current account ,Receipts,Redundancy fund etc.,BB97,    ACGF,,1948,1955Q1
+1110,,CG,Current account ,Receipts,Total social security contributions,BB97,    AIIH,,1948,1955Q1
+1112,,CG,Current account ,Social security contributions,Paid by employers,BB97,    CEAN,,1948,1955Q1
+1113,,CG,Current account ,Social security contributions,Paid by employees,BB97,    GCSE,,1948,1955Q1
+1114,,CG,Current account ,Social security contributions,Paid by self-employed,BB97,    GTDP,,1966,
+1115,,CG,Current account ,Social security contributions,Paid by non-employed,BB97,    GTDQ,,1966,
+1116,,CG,Current account ,Social security contributions,Paid by self- and non-employed,BB97,    NMDE,,1948,1955Q1
+1117,,CG,Current account ,Receipts,Total social security contributions,BB97,    AIIH,,1948,1955Q1
+1119,Table 7.2D,Social security benefits,,,,,,,,
+1120,,CG,Current account ,Social security benefits,Retirement pensions,BB97,    CSDG,,1948,1955Q1
+1121,,CG,Current account ,Social security benefits,Widows and guardians allowances,BB97,    CSDH,,1948,1955Q1
+1122,,CG,Current account ,Social security benefits,Unemployment benefit,BB97,    CSDI,,1948,1955Q1
+1123,,CG,Current account ,Social security benefits,Job seekers allowances,BB97,    CJTJ,,1948,1955Q1
+1124,,CG,Current account ,Social security benefits,Sickness benefit,BB97,    CSDJ,,1948,1955Q1
+1125,,CG,Current account ,Social security benefits,Invalidity benefit,BB97,    CSDK,,1948,1955Q1
+1126,,CG,Current account ,Social security benefits,Incapacity benefit,BB97,    CUNL,,1948,1955Q1
+1127,,CG,Current account ,Social security benefits,Maternity benefit,BB97,    CSDL,,1948,1955Q1
+1128,,CG,Current account ,Social security benefits,Death grant,BB97,    CSDM,,1948,1955Q1
+1129,,CG,Current account ,Social security benefits,Injury benefit,BB97,    CSDN,,1948,1955Q1
+1130,,CG,Current account ,Social security benefits,Disablement benefit,BB97,    CSDO,,1948,1955Q1
+1131,,CG,Current account ,Social security benefits,Industrial death benefit,BB97,    CSDP,,1948,1955Q1
+1132,,CG,Current account ,Social security benefits,Statutory sick pay,BB97,    CSDQ,,1948,1955Q1
+1133,,CG,Current account ,Social security benefits,Statutory maternity pay,BB97,    GTKZ,,1948,1955Q1
+1134,,CG,Current account ,Social security benefits,Payments in lieu of benefits foregone,BB97,    GTKV,,1948,1955Q1
+1135,,CG,Current account ,Social security benefits,Total national insurance benefits,BB97,    ACHH,,1948,1955Q1
+1137,,CG,Current account ,Social security benefits,Redundancy fund benefit,BB97,    GTKN,,1948,1955Q1
+1138,,CG,Current account ,Social security benefits,Maternity fund benefit,BB97,    GTKO,,1948,1955Q1
+1139,,CG,Current account ,Social security benefits,Social fund benefit,BB97,    GTLQ,,1948,1955Q1
+1140,,CG,Current account ,Social security benefits,Total social security fund benefits,BB97,    GTKP,,1948,1955Q1
+1142,,CG,Current account ,Social security benefits,War pensions and allowances,BB97,    CSDD,,1948,1955Q1
+1143,,CG,Current account ,Social security benefits,Family benefits,BB97,    CSDB,,1948,1955Q1
+1144,,CG,Current account ,Social security benefits,Supplementary benefits/ income support,BB97,    CSDE,,1948,1955Q1
+1145,,CG,Current account ,Social security benefits,Other social security benefits ,BB97,    CSDC,,1948,1955Q1
+1146,,CG,Current account ,Social security benefits,Total social security benefits,BB97,    AUAA,,1948,1955Q1
+1147,,,,,,,,,1948,1955Q1
+1148,,CG,Current account ,Expenditure,Other current grants to PERS,BB97,    AUAB,,1948,1955Q1
+1149,,CG,Current account ,Expenditure,Total current grants to PERS,BB97,    GTAC,,1948,1955Q1
+1151,Table 7.3 ,Central government capital account,,,,,,,,
+1152,,The details in this table have been incorporated in table 7.1.  Note: Capital transfers to and from the ROW are shown explicitly rather than net.,,,,,,,,
+1154,Table 7.4,"This is an alternative form of table 11.10, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+1156,Table 7.5,Central government analysis of total expenditure,,,,,,,,
+1157,,"This classification was introduced only fom 1983 onwards. A simple disaggregation of government consumption into  defence, NHS and other appears in table 7.1 back to 1950.",,,,,,,,
+1159,Table 7.6,Social security funds,,,,,,,,
+1160,,Most of the entries in this table are included in preceding tables in this chapter.  Other entries are not availalble on a consistent basis,,,,,,,,
+1162,Chapter 8 Local Authorities,,,,,,,,,
+1163,Table 8.1-3 LA,"Tables 8.1, 8.2 and 8.3 Local authorities current and capital account ",,,,,,,,
+1164,,This table merges entries in the three tables.,,,,,,,,
+1165,,LA,Current account,Receipts,Gross trading surplus,BB97,    ADAD,,1948,1955Q1
+1166,,LA,Current account,Receipts,Capital consumption,BB97,    ADAG,,1948,1955Q1
+1167,,LA,Current account,Receipts,Rates,BB97,    ADAB,,1948,1955Q1
+1168,,LA,Current account,Receipts,Community charge,BB97,    ADBH,,1948,1955Q1
+1169,,LA,Current account,Receipts,"Rent, dividends and interest",BB97,    CTMZ,,1948,1955Q1
+1170,,LA,Current account,Receipts,Rent,BB97,    ADAE,,1948,1955Q1
+1171,,LA,Current account,Receipts,Dividends and interest,BB92,    ADAF,,1948,1955Q1
+1172,*,LA,Current account,Receipts,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+1173,,LA,Current account,Receipts,Dividends and interest,BB97BB92,    XAHJ,,1948,1955Q1
+1175,,LA,Current account,Expenditure,Subsidies,BB97,    ADAK,,1948,1955Q1
+1176,,LA,Current account,Expenditure,Interest to CG,BB97,    ACGI,,1948,1961Q1
+1177,,LA,Current account,Expenditure,Other interest,BB97,    ABAI,,1948,1961Q1
+1178,,LA,Current account,Expenditure,Total debt interest,BB92,   ADAM,,1948,1955Q1
+1179,*,LA,Current account,Expenditure,Methodology change DIM,BB97/BB92,,,1986,1986Q1
+1180,,LA,Current account,Expenditure,Dividends and interest,BB97BB92,    XAHH,,,
+1182,*,LA,Current account,Net receipts,Balance of primary incomes,BB97,,,1948,1955Q1
+1184,,LA,Current account,Receipts,Non-domestic rates,BB97,    CIOZ,,1948,1955Q1
+1185,,LA,Current account,Receipts,Other grants from CG,BB97,    CUKZ,,1948,1955Q1
+1186,,LA,Current account,Receipts,Total grants from CG,BB97,    ACHJ,,1948,1955Q1
+1188,,LA,Current account,Expenditure,Education grants,BB97,    CTNB,,1948,1955Q1
+1189,,LA,Current account,Expenditure,Rent rebates and allowances,BB97,    CSBD,,1948,1955Q1
+1190,,LA,Current account,Expenditure,Total grants to PERS,BB97,    ADAL,,1948,1955Q1
+1191,*,LA,Current account,Net receipts,Disposable income,BB97,,,1948,1955Q1
+1193,,LA,Current account,Expenditure,Final consumption,BB97,    CSBA,,1948,1955Q1
+1194,,LA,Current account,Expenditure,Final consumption - education,BB97,    ADAI,,1950,1955Q1
+1195,,LA,Current account,Expenditure,Final consumption - other,BB97,    ADAJ,,1950,1955Q1
+1197,,LA,Current account,Net receipts,Current surplus/ saving,BB97,    AAAE,,1948,1955Q1
+1199,,LA,Capital account,Receipts,Capital transfers received,BB97,    ADCA,,1948,1955Q1
+1200,,LA,Capital account,Receipts,Capital transfers from CG,BB97,    ACII,,1948,1955Q1
+1201,,LA,Capital account,Receipts,Capital transfers from non-CG,BB97,    CBGA,,1948,1955Q1
+1202,,LA,Capital account,Expenditure,Capital transfers paid,BB97,    ADCD,,1948,1955Q1
+1203,,LA,Capital account,Expenditure,Capital transfers to PERS,BB97,    ADCE,,1948,1955Q1
+1204,,LA,Capital account,Expenditure,Capital transfers to PC,BB97,    ADCF,,1948,1955Q1
+1206,,LA,Capital account,Expenditure,Total gross fixed capital formation,BB97,    AAAG,,1948,1963Q1
+1207,,LA,Capital account,Net receipts,Net borrowing/ lending (financial deficit/ surplus),BB97,    AABB,,1948,1963Q1
+1209,,LA,Financial account,NAFA,Total financial transactions,BB97,    AAES,,1963,1963Q1
+1210,,LA,Financial account,NAFA,Balancing item,BB97,    AAET,,1963,1963Q1
+1212,Table 8.4,"This is an alternative form of table 11.11, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+1214,Chapter 9 General government,,,,,,,,,
+1215,,Tables 9.1 to 9.3 and some parts of later tables in this chapter can be derived from those in chapters 7 and 8.,,,,,,,,
+1217,Chapter 10 International transactions,,,,,,,,,
+1218,Table 10.1,Table 10.1,UK transactions with the rest of the world,,,,,,,
+1219,,ROW,Goods and services account,ROW payments UK receipts,Exports of goods (f.o.b.),BB97,    CGJP,,1948,1955Q1
+1220,,ROW,Goods and services account,ROW payments UK receipts,General government services,BB97 ,    CGJR,,1948,1955Q1
+1221,,ROW,Goods and services account,ROW payments UK receipts,Sea transport,BB97,    CGJW,,1948,1955Q1
+1222,,ROW,Goods and services account,ROW payments UK receipts,Civil aviation,BB97,    CGJO,,1952,1955Q1
+1223,,ROW,Goods and services account,ROW payments UK receipts,Travel,BB97,    CGKA,,1948,1955Q1
+1224,,ROW,Goods and services account,ROW payments UK receipts,Financial and other services,BB97,    HHDE,,1948,1955Q1
+1225,,ROW,Goods and services account,ROW payments UK receipts,Total exports of goods and services,BB97,    DJAD,,1948,1955Q1
+1227,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Earnings on direct investment,BB97,    HHBY,,1964,1964Q1
+1228,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Earnings on portfolio investment,BB97 ,CGNV,,1958,1958Q1
+1229,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Interest on UK bank lending,BB97,    HERG,,1964,1964Q1
+1230,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Interest on other external assets of PRIV and PC,BB97,    HHIW,,1964,1964Q1
+1231,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Interest on official reserves,BB97,    HHCB,,1963,1963Q1
+1232,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Interest on other external assets of  CG,BB97,    HERI,,1963,1963Q1
+1233,,ROW,Property and entrepreneurial income,ROW payments UK receipts,Total income to UK from ROW,BB97,    CGJS,,1948,1955Q1
+1235,,ROW,Current transfers,ROW payments UK receipts,To CG from ROW ,BB97,    HDKD,,1948,1955Q1
+1236,,ROW,Current transfers,ROW payments UK receipts,To PRIV from ROW,BB97,    CGJV,,1948,1955Q1
+1237,,ROW,Current transfers,ROW payments UK receipts,Total current transfers from ROW,BB97,    HCBG,,1948,1955Q1
+1238,,ROW,Total current account,ROW payments UK receipts,Total current receipts by UK from ROW,BB97,    CGPZ,,1948,1955Q1
+1239,,,,,,,,,1948,1955Q1
+1240,,ROW,Goods and services account,ROW receipts UK payments ,Imports of goods (f.o.b.),BB97,    CGGL,,1948,1955Q1
+1241,,ROW,Goods and services account,ROW receipts UK payments ,General government services,BB97,    CGGI,,1948,1955Q1
+1242,,ROW,Goods and services account,ROW receipts UK payments ,Sea transport,BB97,    CGGW,,1948,1955Q1
+1243,,ROW,Goods and services account,ROW receipts UK payments ,Civil aviation,BB97,    CGGG,,1952,1955Q1
+1244,,ROW,Goods and services account,ROW receipts UK payments ,Travel,BB97,    CGHA,,1948,1955Q1
+1245,,ROW,Goods and services account,ROW receipts UK payments ,Financial and other services,BB97,    HBVH,,1948,1955Q1
+1246,,ROW,Goods and services account,ROW receipts UK payments ,Total imports of goods and services,BB97,    DJAG,,1948,1955Q1
+1248,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Earnings on direct investment,BB97,    HHCH,,1964,1964Q1
+1249,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Earnings on portfolio investment,BB97,    HERN,,1964,1964Q1
+1250,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Interest on UK bank borrowing,BB97,    HERP,,1964,1964Q1
+1251,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Interest on other external liabilities of PRIV and PC,BB97,    HHOQ,,1964,1964Q1
+1252,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Interest on other external liabilities of  CG,BB97,    HERR,,1964,1964Q1
+1253,,ROW,Property and entrepreneurial income,ROW receipts UK payments ,Total income paid to ROW by UK,BB97,    CGGK,,1948,1955Q1
+1255,,ROW,Current transfers,ROW receipts UK payments ,To EU from CG,BB97,    HDLN,,1964,1964Q1
+1256,,ROW,Current transfers,ROW receipts UK payments ,Bilateral aid,BB97,    CGEG,,1964,1964Q1
+1257,,ROW,Current transfers,ROW receipts UK payments ,Other CG to ROW,BB97,    HHAB,,1964,1964Q1
+1258,,ROW,Current transfers,ROW receipts UK payments ,Total CG to ROW,BB97,    CGGJ,,1948,1955Q1
+1259,,ROW,Current transfers,ROW receipts UK payments ,To PRIV from ROW,BB97,    CGGV,,1948,1955Q1
+1260,,ROW,Current transfers,ROW receipts UK payments ,Total current transfers from ROW,BB97,    HCBH,,1948,1955Q1
+1261,,ROW,Total current account,ROW receipts UK payments ,Total current receipts by UK from ROW,BB97,    CGQB,,1948,1955Q1
+1263,,ROW,Current account,ROW receipts UK payments ,UK surplus on current account,BB97,    AIMG,,1948,1955Q1
+1265,,ROW,Capital account,Net flows to UK,Capital transfers,BB97,    AAAZ,,1948,1955Q1
+1266,,ROW,Capital account,Net flows to UK,Financial surplus(+)/ deficit(-),BB97,    (AABI),,1948,1955Q1
+1268,,ROW,Capital account,Net flows to UK,Transactions in UK financial assets,BB97,   (HEPZ),,1963,1963Q1
+1269,,ROW,Capital account,Net flows to UK,Transactions in UK financial liabilities,BB97,    HEQW,,1963,1963Q1
+1270,,ROW,Capital account,Net flows to UK,Other transactions,BB97,    HHON,,1963,1963Q1
+1271,,ROW,Capital account,Net flows to UK,Total net financial transactions,BB97,    (AARZ),,1948,1955Q1
+1273,,ROW,Capital account,Net flows to UK,Balancing item,BB97,   (AASA),,1948,1955Q1
+1275,Table 10.2,"This is an alternative form of table 11.15, showing transactions in financial assets and liabilities.  Both these tables appear in the file covering balance sheets and financial transactions.",,,,,,,,
+1277,Chapter 11 Sector financial accounts,,,,,,,,,
+1278,Chapter 12  Balance sheets,,,,,,,,,
+1279,,Tables from these two chapters appear in a separate file,,,,,,,,
+1281,Chapter 13 Gross domestic fixed capital formation,,,,,,,,,
+1282,T 13.1 gfcf1,Table 13.1 Gross fixed capital formation  by broad sector and type of assset at current market prices,,,,,,,,
+1283,,PRIV,CP NSA,GFCF,"Vehicles, ships and aircraft",BB97,    DFMT,,1965,1965Q1
+1284,,PRIV,CP NSA,GFCF,Plant and machinery,BB97,    DFMU,,1965,1965Q1
+1285,,PRIV,CP NSA,GFCF,Dwellings,BB97,    DFDF,,1948,1955Q1
+1286,,PRIV,CP NSA,GFCF,Other new buildings and works,BB97,    DFHU,,1965,1965Q1
+1287,,PRIV,CP NSA,GFCF,Costs of ownership transfer,BB97,    DFHV,,1965,1965Q1
+1288,,PRIV,CP NSA,GFCF,Total gross fixed capital formation,BB97,    DFDG,,1948,1955Q1
+1290,,PC,CP NSA,GFCF,"Vehicles, ships and aircraft",BB97,    DEEP,,1965,1965Q1
+1291,,PC,CP NSA,GFCF,Plant and machinery,BB97,    DEEQ,,1965,1965Q1
+1292,,PC,CP NSA,GFCF,Dwellings,BB97,    DEER,,1965,1965Q1
+1293,,PC,CP NSA,GFCF,Other new buildings and works,BB97,    DEES,,1965,1965Q1
+1294,,PC,CP NSA,GFCF,Costs of ownership transfer,BB97,    DEET,,1965,1965Q1
+1295,,PC,CP NSA,GFCF,Total gross fixed capital formation,BB97,    AAAK,,1948,1955Q1
+1297,,GG,CP NSA,GFCF,"Vehicles, ships and aircraft",BB97,    DFFX,,1965,1965Q1
+1298,,GG,CP NSA,GFCF,Plant and machinery,BB97,    DFFY,,1965,1965Q1
+1299,,GG,CP NSA,GFCF,Dwellings,BB97,    DFHW,,1965,1965Q1
+1300,,GG,CP NSA,GFCF,Other new buildings and works,BB97,    DFHX,,1965,1965Q1
+1301,,GG,CP NSA,GFCF,Costs of ownership transfer,BB97,    DFHY,,1965,1965Q1
+1302,,GG,CP NSA,GFCF,Total gross fixed capital formation,BB97,    AAYE,,1948,1955Q1
+1304,,GDP,CP,NSA,Total gross fixed capital formation,BB97,    DFDC,,1948,1955Q1
+1306,T 13.2 gfcf2,Table 13.2 Gross fixed capital formation by type of asset at current market prices,,,,,,,,
+1307,,UK,CP NSA,GFCF,Buses and coaches,BB97,    DFKA,,1965,1965Q1
+1308,,UK,CP NSA,GFCF,Other road vehicles,BB97 ,    DFKB,,1965,1965Q1
+1309,,UK,CP NSA,GFCF,Railway rolling stock,BB97,    DFKC,,1965,1965Q1
+1310,,UK,CP NSA,GFCF,Ships,BB97,    GGBU,,1965,1965Q1
+1311,,UK,CP NSA,GFCF,Aircraft,BB97,    GGBV,,1965,1965Q1
+1312,,UK,CP NSA,GFCF,"Vehicles, ships and aircraft",BB97,    DFEJ,,1948,1955Q1
+1314,,UK,CP NSA,GFCF,Plant and machinery,BB97,    DFCX,,1948,1955Q1
+1315,,UK,CP NSA,GFCF,Dwellings,BB97,    DFDK,,1948,1955Q1
+1316,,UK,CP NSA,GFCF,Other new buildings and works,BB97,    DFJL,,1948,1955Q1
+1317,,UK,CP NSA,GFCF,Costs of ownership transfer,BB97,    DFBH,,1948,1955Q1
+1319,,GDP,CP,NSA,Total gross fixed capital formation,BB97,    DFDC,,1948,1955Q1
+1321,T 13.3 gfcf3,Table 13.3 Gross fixed capital formation  by broad sector and type of assset at constant 1990 market prices,,,,,,,,
+1322,,PRIV,KP 90,GFCF,"Vehicles, ships and aircraft",BB97,    DFMV,,1965,1965Q1
+1323,,PRIV,KP 90,GFCF,Plant and machinery,BB97,    DFHZ,,1965,1965Q1
+1324,,PRIV,KP 90,GFCF,Dwellings,BB97,    DFDP,,1962,1962Q1
+1325,,PRIV,KP 90,GFCF,Other new buildings and works,BB97,    DFIB,,1965,1965Q1
+1326,,PRIV,KP 90,GFCF,Costs of ownership transfer,BB97,    DFIC,,1965,1965Q1
+1327,,PRIV,KP 90,GFCF,Total gross fixed capital formation,BB97,    DFDQ,,1962,1962Q1
+1329,,PC,KP 90,GFCF,"Vehicles, ships and aircraft",BB97,    DEEU,,1965,1965Q1
+1330,,PC,KP 90,GFCF,Plant and machinery,BB97,    DEEV,,1965,1965Q1
+1331,,PC,KP 90,GFCF,Dwellings,BB97,    DEEW,,1965,1965Q1
+1332,,PC,KP 90,GFCF,Other new buildings and works,BB97,    DEEX,,1965,1965Q1
+1333,,PC,KP 90,GFCF,Costs of ownership transfer,BB97,    DFMW,,1965,1965Q1
+1334,,PC,KP 90,GFCF,Total gross fixed capital formation,BB97,    DFCZ,,1962,1962Q1
+1336,,GG,KP 90,GFCF,"Vehicles, ships and aircraft",BB97,    DFFU,,1965,1965Q1
+1337,,GG,KP 90,GFCF,Plant and machinery,BB97,    DFFV,,1965,1965Q1
+1338,,GG,KP 90,GFCF,Dwellings,BB97,    DFID,,1965,1965Q1
+1339,,GG,KP 90,GFCF,Other new buildings and works,BB97,    DFIE,,1965,1965Q1
+1340,,GG,KP 90,GFCF,Costs of ownership transfer,BB97,    DFIF,,1965,1965Q1
+1341,,GG,KP 90,GFCF,Total gross fixed capital formation,BB97,    DFDS,,1962,1962Q1
+1343,,GDP,KP 90,NSA,Total gross fixed capital formation,BB97,    DFDM,,1948,1955Q1
+1345,T 13.4 gfcf4,Table 13.4 Gross fixed capital formation by type of asset at constant 1990 market prices,,,,,,,,
+1346,,UK,KP 90,GFCF,Buses and coaches,BB97,    DFKF,,1965,1965Q1
+1347,,UK,KP 90,GFCF,Other road vehicles,BB97 ,    DFKG,,1965,1965Q1
+1348,,UK,KP 90,GFCF,"Railway rolling stock, ships and aircraft",BB97,    DFKH,,1965,1965Q1
+1349,,UK,KP 90,GFCF,Plant and machinery,BB97,    DFCY,,1965,1965Q1
+1350,,UK,KP 90,GFCF,Dwellings,BB97,    DFDV,,1948,1962Q1
+1351,,UK,KP 90,GFCF,Other new buildings and works,BB97,    DFKE,,1965,1965Q1
+1352,,UK,KP 90,GFCF,Costs of ownership transfer,BB97,    DFDW,,1948,1959Q1
+1353,,,,,,,,,1948,1955Q1
+1354,,GDP,KP 90,NSA,Total gross fixed capital formation,BB97,    DFDM,,,
+1356,T 13.5 gfcf5,Table 13.5 Analysis by type of asset and secor at current market prices,,,,,,,,
+1357,,PERS,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DFIG,,1948,1965Q1
+1358,,PERS,Capital account,GFCF,Plant and machinery,BB97 ,    DFIN,,1948,1965Q1
+1359,,PERS,Capital account,GFCF,Dwellings,BB97,    DFIV,,1948,1965Q1
+1360,,PERS,Capital account,GFCF,Other assets ,BB97,,,1948,1965Q1
+1361,,PERS,Capital account,GFCF,Other new buildings and works,BB97,    DFJD,,1965,1965Q1
+1362,,PERS,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJM,,1965,1965Q1
+1363,,PERS,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAW,,1948,1963Q1
+1365,,COS,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,,,1948,1963Q1
+1366,,COS,Capital account,GFCF,Plant and machinery,BB97 ,,,1948,1963Q1
+1367,,COS,Capital account,GFCF,Dwellings,BB97,,,1948,1963Q1
+1368,,COS,Capital account,GFCF,Other assets ,BB97,,,1948,1963Q1
+1369,,COS,Capital account,GFCF,Other new buildings and works,BB97,,,1948,1963Q1
+1370,,COS,Capital account,GFCF,Costs of ownership transfer,BB97,,,1948,1963Q1
+1371,,COS,Capital account,GFCF,Total gross fixed capital formation,BB97,,,1948,1963Q1
+1373,,ICC,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    GGAV,,1965,1965Q1
+1374,,ICC,Capital account,GFCF,Plant and machinery,BB97 ,    GGAW,,1965,1965Q1
+1375,,ICC,Capital account,GFCF,Dwellings,BB97,    GGAX,,1965,1965Q1
+1376,,ICC,Capital account,GFCF,Other new buildings and works,BB97,    GGAY,,1965,1965Q1
+1377,,ICC,Capital account,GFCF,Costs of ownership transfer-  property companies,BB97,    DFJN,,1965,1965Q1
+1378,,ICC,Capital account,GFCF,Costs of ownership transfer - other ICC,BB97,    DFJO,,1965,1965Q1
+1379,,ICC,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAS,,1960,1963Q1
+1381,,FI,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    GGBR,,1965,1965Q1
+1382,,FI,Capital account,GFCF,Plant and machinery,BB97 ,    GGBS,,1965,1965Q1
+1383,,FI,Capital account,GFCF,Dwellings,BB97,    DFIX,,1965,1965Q1
+1384,,FI,Capital account,GFCF,Other new buildings and works,BB97,    GGBT,,1965,1965Q1
+1385,,FI,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJP,,1965,1965Q1
+1386,,FI,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAO,,1960,1963Q1
+1388,,PC,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DEEP,,1948,1965Q1
+1389,,PC,Capital account,GFCF,Plant and machinery,BB97 ,    DEEQ,,1948,1965Q1
+1390,,PC,Capital account,GFCF,Dwellings,BB97,    DEER,,1948,1965Q1
+1391,,PC,Capital account,GFCF,Other assets ,BB97,,,1948,1965Q1
+1392,,PC,Capital account,GFCF,Other new buildings and works,BB97,    DEES,,1965,1965Q1
+1393,,PC,Capital account,GFCF,Costs of ownership transfer,BB97,    DEET,,1965,1965Q1
+1394,,PC,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAK,,1948,1955Q1
+1396,,CG Trading,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DFQF,,1948,1965Q1
+1397,,CG Trading,Capital account,GFCF,Plant and machinery,BB97 ,    DFIQ,,1948,1965Q1
+1398,,CG Trading,Capital account,GFCF,Dwellings,BB97,,,1948,1965Q1
+1399,,CG Trading,Capital account,GFCF,Other new buildings and works,BB97,    DFJH,,1948,1965Q1
+1400,,CG Trading,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJR,,1948,1965Q1
+1401,,CG Trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJW,,1948,1965Q1
+1403,,CG Non-trading,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DFIL,,1948,1965Q1
+1404,,CG Non-trading,Capital account,GFCF,Plant and machinery,BB97 ,    DFIR,,1948,1965Q1
+1405,,CG Non-trading,Capital account,GFCF,Dwellings,BB97,    DFIZ,,1948,1965Q1
+1406,,CG Non-trading,Capital account,GFCF,Other assets ,BB97,,,1948,1965Q1
+1407,,CG Non-trading,Capital account,GFCF,Other new buildings and works,BB97,    DFJI,,1965,1965Q1
+1408,,CG Non-trading,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJS,,1965,1965Q1
+1409,,CG Non-trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJX,,1948,1965Q1
+1411,,CG,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAC,,1948,1963Q1
+1413,,LA trading,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DFIK,,1948,1965Q1
+1414,,LA trading,Capital account,GFCF,Plant and machinery,BB97 ,    DFIS,,1948,1965Q1
+1415,,LA trading,Capital account,GFCF,Dwellings,BB97,    DFJA,,1948,1965Q1
+1416,,LA trading,Capital account,GFCF,Other assets ,BB97,,,1948,1965Q1
+1417,,LA trading,Capital account,GFCF,Other new buildings and works,BB97,    DFJJ,,1965,1965Q1
+1418,,LA trading,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJT,,1965,1965Q1
+1419,,LA trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJY,,1948,1965Q1
+1421,,LA non-trading,Capital account,GFCF,"Vehicles, ships and aircraft",BB97 ,    DFIM,,1948,1965Q1
+1422,,LA non-trading,Capital account,GFCF,Plant and machinery,BB97 ,    DFIT,,1948,1965Q1
+1423,,LA non-trading,Capital account,GFCF,Dwellings,BB97,    DFJB,,1948,1965Q1
+1424,,LA non-trading,Capital account,GFCF,Other assets ,BB97,,,1948,1965Q1
+1425,,LA non-trading,Capital account,GFCF,Other new buildings and works,BB97,    DFJK,,1965,1965Q1
+1426,,LA non-trading,Capital account,GFCF,Costs of ownership transfer,BB97,    DFJU,,1965,1965Q1
+1427,,LA non-trading,Capital account,GFCF,Total gross fixed capital formation,BB97,    DFJZ,,1948,1965Q1
+1429,,LA,Capital account,GFCF,Total gross fixed capital formation,BB97,    AAAG,,1948,1963Q1
+1431,,GDP,CP,NSA,Total gross fixed capital formation,BB97,    DFDC,,1948,1955Q1
+1433,Tables 13.6 to 13.8 have an industry dimension that is not part of this exercise.,,,,,,,,,
+1435,Chapter 14  Capital consumption ,,,,,,,,,
+1436,T 14.3 cfc,Capital consumption by sector at current replacement cost,,,,,,,,
+1437,,This table is annual only.,,,,,,,,
+1438,,PERS,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXEY,,1948,
+1439,,ICC,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXEZ,,1948,
+1440,,PC,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXFA,,1948,
+1441,,CG,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXFB,,1948,
+1442,,LA,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXFC,,1948,
+1443,,UK,Capital account,Consumption of fixed capital ,Dwellings,BB97,    EXCT,,1948,
+1445,,PERS,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFD,,1948,
+1446,,ICC,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFE,,1948,
+1447,,FI,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFF,,1948,
+1448,,PC,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFG,,1948,
+1449,,CG,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFH,,1948,
+1450,,LA,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXFI,,1948,
+1451,,UK,Capital account,Consumption of fixed capital ,Other fixed assets,BB97,    EXHR,,1948,
+1453,,PERS,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXFJ,,1948,
+1454,,ICC,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXAB,,1948,
+1455,,FI,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXAA,,1948,
+1456,,PC,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXFK,,1948,
+1457,,CG,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXFL,,1948,
+1458,,LA,Capital account,Consumption of fixed capital ,All fixed assets,BB97,    EXFM,,1948,
+1460,,Summary,CP,£ million,Capital Consumption,BB97,    EXCH,,1948,
+1462,Other tables in this chapter are classified by industry,,,,,,,,,
+1464,Chapter 15  Change in the book value of stocks (changes in inventories) at market prices,,,,,,,,,
+1465,,PERS,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHJ,,1948,1963Q1
+1466,,COS,Capital account,Expenditure,VPI stocks and WIP,BB97,,,1948,1963Q1
+1467,,ICC,Capital account,Expenditure,VPI stocks and WIP,BB97,    FMBN,,1963,1963Q1
+1468,,FI,Capital account,Expenditure,VPI stocks and WIP,BB97,    AAAP,,1963,1963Q1
+1469,,PC,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHL,,1948,1963Q1
+1470,,CG trading,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHN,,1948,1963Q1
+1471,,CG non-trading,Capital account,Expenditure,VPI stocks and WIP,BB97,    DHHO,,1948,1963Q1
+1472,,CG,Capital account,Expenditure,VPI stocks and WIP,BB97,    AAAD,,1948,1963Q1
+1474,,GDP,CP,NSA,VPI stocks and WIP,BB97,    DHBF,,1948,1955Q1
+1476,,PERS,Current account,Income,Stock appreciation,BB97,    DDAD,,1948,1959Q1
+1477,,ICC,Current account,Income,Stock appreciation,BB97,    AIAC,,1948,1959Q1
+1478,,PC,Current account,Income,Stock appreciation,BB97,    ADRC,,1948,1959Q1
+1479,,CG trading,Current account,Income,Stock appreciation,BB97,,,1948,1959Q1
+1480,,GDP,CP,NSA,Stock appreciation,BB97,    DJAT,,1948,1955Q1
+1482,,PERS,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAX,,1948,1963Q1
+1483,,COS,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    FMCD,,1948,1963Q1
+1484,,ICC,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAT,,1948,1963Q1
+1485,,FI,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAP,,1948,1963Q1
+1486,,PC,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAL,,1948,1963Q1
+1487,,CG trading,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    DHHN,,1948,1963Q1
+1488,,CG non-trading,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    DHHO,,1948,1963Q1
+1489,,CG,Capital account,Expenditure,Increase in book value of stocks and WIP,BB97,    AAAD,,1948,1963Q1
+1491,,Summary,CP,£ million,Increase in book value of stocks and WIP,BB97,    DHHY,,1948,1955Q1
+1493,Other tables in this chapter are classified by industry,,,,,,,,,

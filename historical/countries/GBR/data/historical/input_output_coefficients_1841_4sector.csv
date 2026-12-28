@@ -1,0 +1,17 @@
+﻿year,source_sector,destination_sector,intermediate_input_million_gbp,destination_gross_output_million_gbp,technical_coefficient,value_added_share,source_id
+1841,Agriculture,Agriculture,14.0,141.9,0.09866102889358704,0.9013389711064129,horrell_humphries_weale_io_1841
+1841,Agriculture,Industry,80.4,355.2,0.22635135135135137,0.46734234234234234,horrell_humphries_weale_io_1841
+1841,Agriculture,Construction,0.2,21.0,0.009523809523809525,0.6380952380952382,horrell_humphries_weale_io_1841
+1841,Agriculture,Services,6.0,236.29999999999998,0.02539145154464664,0.9289039356749895,horrell_humphries_weale_io_1841
+1841,Industry,Agriculture,0.0,141.9,0.0,0.9013389711064129,horrell_humphries_weale_io_1841
+1841,Industry,Industry,99.5,355.2,0.2801238738738739,0.46734234234234234,horrell_humphries_weale_io_1841
+1841,Industry,Construction,6.0,21.0,0.2857142857142857,0.6380952380952382,horrell_humphries_weale_io_1841
+1841,Industry,Services,5.6,236.29999999999998,0.02369868810833686,0.9289039356749895,horrell_humphries_weale_io_1841
+1841,Construction,Agriculture,0.0,141.9,0.0,0.9013389711064129,horrell_humphries_weale_io_1841
+1841,Construction,Industry,0.0,355.2,0.0,0.46734234234234234,horrell_humphries_weale_io_1841
+1841,Construction,Construction,0.0,21.0,0.0,0.6380952380952382,horrell_humphries_weale_io_1841
+1841,Construction,Services,1.1,236.29999999999998,0.004655099449851884,0.9289039356749895,horrell_humphries_weale_io_1841
+1841,Services,Agriculture,0.0,141.9,0.0,0.9013389711064129,horrell_humphries_weale_io_1841
+1841,Services,Industry,9.3,355.2,0.026182432432432436,0.46734234234234234,horrell_humphries_weale_io_1841
+1841,Services,Construction,1.4,21.0,0.06666666666666667,0.6380952380952382,horrell_humphries_weale_io_1841
+1841,Services,Services,4.1,236.29999999999998,0.017350825222175202,0.9289039356749895,horrell_humphries_weale_io_1841

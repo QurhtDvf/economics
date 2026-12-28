@@ -1,0 +1,8303 @@
+{
+  "generated_from": "historical_observations_long.csv",
+  "base_year": 2025,
+  "real_gdp_index": [
+    {
+      "year": 1270,
+      "value": 0.198259,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1271,
+      "value": 0.196199,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1272,
+      "value": 0.203564,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1273,
+      "value": 0.192009,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1274,
+      "value": 0.191295,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1275,
+      "value": 0.218659,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1276,
+      "value": 0.192428,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1277,
+      "value": 0.205479,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1278,
+      "value": 0.213038,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1279,
+      "value": 0.176825,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1280,
+      "value": 0.179638,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1281,
+      "value": 0.191031,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1282,
+      "value": 0.185432,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1283,
+      "value": 0.176416,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1284,
+      "value": 0.182573,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1285,
+      "value": 0.185,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1286,
+      "value": 0.18251,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1287,
+      "value": 0.19992,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1288,
+      "value": 0.19396,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1289,
+      "value": 0.179096,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1290,
+      "value": 0.181767,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1291,
+      "value": 0.182117,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1292,
+      "value": 0.191794,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1293,
+      "value": 0.196312,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1294,
+      "value": 0.194828,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1295,
+      "value": 0.208641,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1296,
+      "value": 0.216973,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1297,
+      "value": 0.207598,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1298,
+      "value": 0.218354,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1299,
+      "value": 0.210278,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1300,
+      "value": 0.208825,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1301,
+      "value": 0.210287,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1302,
+      "value": 0.215715,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1303,
+      "value": 0.224653,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1304,
+      "value": 0.203213,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1305,
+      "value": 0.208839,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1306,
+      "value": 0.202803,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1307,
+      "value": 0.212583,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1308,
+      "value": 0.215075,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1309,
+      "value": 0.220373,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1310,
+      "value": 0.217433,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1311,
+      "value": 0.225075,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1312,
+      "value": 0.219106,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1313,
+      "value": 0.222988,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1314,
+      "value": 0.223037,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1315,
+      "value": 0.200395,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1316,
+      "value": 0.189151,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1317,
+      "value": 0.197858,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1318,
+      "value": 0.218298,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1319,
+      "value": 0.219215,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1320,
+      "value": 0.212005,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1321,
+      "value": 0.179273,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1322,
+      "value": 0.188638,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1323,
+      "value": 0.195673,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1324,
+      "value": 0.178264,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1325,
+      "value": 0.192912,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1326,
+      "value": 0.196584,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1327,
+      "value": 0.194392,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1328,
+      "value": 0.18166,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1329,
+      "value": 0.192264,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1330,
+      "value": 0.188397,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1331,
+      "value": 0.180659,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1332,
+      "value": 0.191311,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1333,
+      "value": 0.198242,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1334,
+      "value": 0.192874,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1335,
+      "value": 0.185929,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1336,
+      "value": 0.195919,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1337,
+      "value": 0.218462,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1338,
+      "value": 0.22406,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1339,
+      "value": 0.183999,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1340,
+      "value": 0.207404,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1341,
+      "value": 0.210841,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1342,
+      "value": 0.222051,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1343,
+      "value": 0.217189,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1344,
+      "value": 0.233339,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1345,
+      "value": 0.218639,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1346,
+      "value": 0.209021,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1347,
+      "value": 0.218527,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1348,
+      "value": 0.225459,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1349,
+      "value": 0.172553,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1350,
+      "value": 0.160101,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1351,
+      "value": 0.150685,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1352,
+      "value": 0.155969,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1353,
+      "value": 0.156194,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1354,
+      "value": 0.14937,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1355,
+      "value": 0.153708,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1356,
+      "value": 0.151382,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1357,
+      "value": 0.154015,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1358,
+      "value": 0.154575,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1359,
+      "value": 0.156019,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1360,
+      "value": 0.154736,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1361,
+      "value": 0.149078,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1362,
+      "value": 0.144945,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1363,
+      "value": 0.140508,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1364,
+      "value": 0.15586,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1365,
+      "value": 0.14869,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1366,
+      "value": 0.152945,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1367,
+      "value": 0.143311,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1368,
+      "value": 0.142107,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1369,
+      "value": 0.132491,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1370,
+      "value": 0.148237,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1371,
+      "value": 0.143218,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1372,
+      "value": 0.129339,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1373,
+      "value": 0.13983,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1374,
+      "value": 0.128408,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1375,
+      "value": 0.123654,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1376,
+      "value": 0.142696,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1377,
+      "value": 0.146677,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1378,
+      "value": 0.143981,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1379,
+      "value": 0.131155,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1380,
+      "value": 0.136042,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1381,
+      "value": 0.138505,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1382,
+      "value": 0.142192,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1383,
+      "value": 0.134875,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1384,
+      "value": 0.151427,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1385,
+      "value": 0.136985,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1386,
+      "value": 0.152042,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1387,
+      "value": 0.152073,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1388,
+      "value": 0.139606,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1389,
+      "value": 0.143464,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1390,
+      "value": 0.133551,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1391,
+      "value": 0.148642,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1392,
+      "value": 0.16636,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1393,
+      "value": 0.136773,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1394,
+      "value": 0.149438,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1395,
+      "value": 0.1423,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1396,
+      "value": 0.142429,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1397,
+      "value": 0.138575,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1398,
+      "value": 0.147581,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1399,
+      "value": 0.140956,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1400,
+      "value": 0.136325,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1401,
+      "value": 0.134468,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1402,
+      "value": 0.137949,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1403,
+      "value": 0.140094,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1404,
+      "value": 0.142384,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1405,
+      "value": 0.142516,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1406,
+      "value": 0.132079,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1407,
+      "value": 0.13216,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1408,
+      "value": 0.122188,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1409,
+      "value": 0.126362,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1410,
+      "value": 0.134181,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1411,
+      "value": 0.131327,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1412,
+      "value": 0.128208,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1413,
+      "value": 0.116159,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1414,
+      "value": 0.131921,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1415,
+      "value": 0.13489,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1416,
+      "value": 0.13,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1417,
+      "value": 0.14203,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1418,
+      "value": 0.134691,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1419,
+      "value": 0.141772,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1420,
+      "value": 0.138228,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1421,
+      "value": 0.129007,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1422,
+      "value": 0.13316,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1423,
+      "value": 0.140448,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1424,
+      "value": 0.141478,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1425,
+      "value": 0.136524,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1426,
+      "value": 0.132326,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1427,
+      "value": 0.128797,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1428,
+      "value": 0.120851,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1429,
+      "value": 0.124943,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1430,
+      "value": 0.128495,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1431,
+      "value": 0.129026,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1432,
+      "value": 0.12731,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1433,
+      "value": 0.130977,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1434,
+      "value": 0.138685,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1435,
+      "value": 0.123115,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1436,
+      "value": 0.114604,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1437,
+      "value": 0.109885,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1438,
+      "value": 0.11526,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1439,
+      "value": 0.120276,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1440,
+      "value": 0.121303,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1441,
+      "value": 0.107148,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1442,
+      "value": 0.110832,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1443,
+      "value": 0.133973,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1444,
+      "value": 0.133677,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1445,
+      "value": 0.115213,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1446,
+      "value": 0.12243,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1447,
+      "value": 0.125274,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1448,
+      "value": 0.129345,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1449,
+      "value": 0.118567,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1450,
+      "value": 0.12212,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1451,
+      "value": 0.122678,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1452,
+      "value": 0.121411,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1453,
+      "value": 0.122743,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1454,
+      "value": 0.123117,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1455,
+      "value": 0.122454,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1456,
+      "value": 0.124081,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1457,
+      "value": 0.113768,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1458,
+      "value": 0.120725,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1459,
+      "value": 0.119125,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1460,
+      "value": 0.119406,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1461,
+      "value": 0.120148,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1462,
+      "value": 0.131665,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1463,
+      "value": 0.133568,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1464,
+      "value": 0.122102,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1465,
+      "value": 0.118795,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1466,
+      "value": 0.118146,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1467,
+      "value": 0.122043,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1468,
+      "value": 0.127639,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1469,
+      "value": 0.12619,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1470,
+      "value": 0.122868,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1471,
+      "value": 0.117696,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1472,
+      "value": 0.121867,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1473,
+      "value": 0.121122,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1474,
+      "value": 0.127807,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1475,
+      "value": 0.124274,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1476,
+      "value": 0.115485,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1477,
+      "value": 0.121042,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1478,
+      "value": 0.124689,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1479,
+      "value": 0.132054,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1480,
+      "value": 0.1361,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1481,
+      "value": 0.13029,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1482,
+      "value": 0.124824,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1483,
+      "value": 0.131128,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1484,
+      "value": 0.1301,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1485,
+      "value": 0.123187,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1486,
+      "value": 0.136747,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1487,
+      "value": 0.125212,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1488,
+      "value": 0.12804,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1489,
+      "value": 0.131146,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1490,
+      "value": 0.132182,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1491,
+      "value": 0.133495,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1492,
+      "value": 0.135316,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1493,
+      "value": 0.133335,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1494,
+      "value": 0.139857,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1495,
+      "value": 0.137333,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1496,
+      "value": 0.13324,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1497,
+      "value": 0.142353,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1498,
+      "value": 0.143977,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1499,
+      "value": 0.14476,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1500,
+      "value": 0.142569,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1501,
+      "value": 0.137601,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1502,
+      "value": 0.142668,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1503,
+      "value": 0.148889,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1504,
+      "value": 0.149406,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1505,
+      "value": 0.151086,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1506,
+      "value": 0.151841,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1507,
+      "value": 0.149149,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1508,
+      "value": 0.151301,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1509,
+      "value": 0.158425,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1510,
+      "value": 0.152878,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1511,
+      "value": 0.156049,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1512,
+      "value": 0.149162,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1513,
+      "value": 0.155719,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1514,
+      "value": 0.155471,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1515,
+      "value": 0.15976,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1516,
+      "value": 0.158402,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1517,
+      "value": 0.158916,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1518,
+      "value": 0.159825,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1519,
+      "value": 0.158439,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1520,
+      "value": 0.156256,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1521,
+      "value": 0.159991,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1522,
+      "value": 0.162876,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1523,
+      "value": 0.167097,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1524,
+      "value": 0.170575,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1525,
+      "value": 0.170641,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1526,
+      "value": 0.172786,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1527,
+      "value": 0.161409,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1528,
+      "value": 0.16387,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1529,
+      "value": 0.167397,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1530,
+      "value": 0.170517,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1531,
+      "value": 0.165757,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1532,
+      "value": 0.172557,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1533,
+      "value": 0.172721,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1534,
+      "value": 0.18156,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1535,
+      "value": 0.170085,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1536,
+      "value": 0.169151,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1537,
+      "value": 0.183279,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1538,
+      "value": 0.174565,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1539,
+      "value": 0.189419,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1540,
+      "value": 0.184165,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1541,
+      "value": 0.178944,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1542,
+      "value": 0.187022,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1543,
+      "value": 0.181324,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1544,
+      "value": 0.19272,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1545,
+      "value": 0.186463,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1546,
+      "value": 0.188986,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1547,
+      "value": 0.204187,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1548,
+      "value": 0.197489,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1549,
+      "value": 0.190634,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1550,
+      "value": 0.190433,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1551,
+      "value": 0.187424,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1552,
+      "value": 0.179797,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1553,
+      "value": 0.211155,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1554,
+      "value": 0.193316,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1555,
+      "value": 0.192694,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1556,
+      "value": 0.158557,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1557,
+      "value": 0.173378,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1558,
+      "value": 0.220145,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1559,
+      "value": 0.201819,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1560,
+      "value": 0.201442,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1561,
+      "value": 0.205772,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1562,
+      "value": 0.206159,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1563,
+      "value": 0.226049,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1564,
+      "value": 0.218548,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1565,
+      "value": 0.220718,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1566,
+      "value": 0.248725,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1567,
+      "value": 0.234855,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1568,
+      "value": 0.236881,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1569,
+      "value": 0.236576,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1570,
+      "value": 0.218296,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1571,
+      "value": 0.219203,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1572,
+      "value": 0.213359,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1573,
+      "value": 0.245192,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1574,
+      "value": 0.21766,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1575,
+      "value": 0.244027,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1576,
+      "value": 0.253464,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1577,
+      "value": 0.216882,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1578,
+      "value": 0.249309,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1579,
+      "value": 0.24705,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1580,
+      "value": 0.235662,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1581,
+      "value": 0.228975,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1582,
+      "value": 0.206486,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1583,
+      "value": 0.235619,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1584,
+      "value": 0.229346,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1585,
+      "value": 0.202067,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1586,
+      "value": 0.198571,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1587,
+      "value": 0.220897,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1588,
+      "value": 0.247809,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1589,
+      "value": 0.218339,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1590,
+      "value": 0.233585,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1591,
+      "value": 0.235385,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1592,
+      "value": 0.254483,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1593,
+      "value": 0.269399,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1594,
+      "value": 0.220591,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1595,
+      "value": 0.223137,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1596,
+      "value": 0.213216,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1597,
+      "value": 0.203429,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1598,
+      "value": 0.240902,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1599,
+      "value": 0.277065,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1600,
+      "value": 0.265161,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1601,
+      "value": 0.265104,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1602,
+      "value": 0.27956,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1603,
+      "value": 0.296735,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1604,
+      "value": 0.316325,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1605,
+      "value": 0.285157,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1606,
+      "value": 0.300855,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1607,
+      "value": 0.275955,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1608,
+      "value": 0.263417,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1609,
+      "value": 0.306373,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1610,
+      "value": 0.325411,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1611,
+      "value": 0.299745,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1612,
+      "value": 0.287181,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1613,
+      "value": 0.277669,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1614,
+      "value": 0.267792,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1615,
+      "value": 0.291705,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1616,
+      "value": 0.27624,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1617,
+      "value": 0.304952,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1618,
+      "value": 0.305189,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1619,
+      "value": 0.28093,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1620,
+      "value": 0.329212,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1621,
+      "value": 0.331333,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1622,
+      "value": 0.290957,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1623,
+      "value": 0.290354,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1624,
+      "value": 0.327854,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1625,
+      "value": 0.330474,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1626,
+      "value": 0.314026,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1627,
+      "value": 0.316788,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1628,
+      "value": 0.363284,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1629,
+      "value": 0.271176,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1630,
+      "value": 0.267671,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1631,
+      "value": 0.272382,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1632,
+      "value": 0.309916,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1633,
+      "value": 0.292515,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1634,
+      "value": 0.299693,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1635,
+      "value": 0.311452,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1636,
+      "value": 0.296031,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1637,
+      "value": 0.292225,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1638,
+      "value": 0.319667,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1639,
+      "value": 0.325538,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1640,
+      "value": 0.334176,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1641,
+      "value": 0.293181,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1642,
+      "value": 0.323643,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1643,
+      "value": 0.346424,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1644,
+      "value": 0.347085,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1645,
+      "value": 0.302114,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1646,
+      "value": 0.303924,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1647,
+      "value": 0.307034,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1648,
+      "value": 0.310643,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1649,
+      "value": 0.305562,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1650,
+      "value": 0.292803,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1651,
+      "value": 0.308989,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1652,
+      "value": 0.353371,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1653,
+      "value": 0.394166,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1654,
+      "value": 0.38545,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1655,
+      "value": 0.407789,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1656,
+      "value": 0.377015,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1657,
+      "value": 0.355143,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1658,
+      "value": 0.345075,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1659,
+      "value": 0.289208,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1660,
+      "value": 0.315487,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1661,
+      "value": 0.323989,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1662,
+      "value": 0.330102,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1663,
+      "value": 0.385948,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1664,
+      "value": 0.365413,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1665,
+      "value": 0.376832,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1666,
+      "value": 0.425504,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1667,
+      "value": 0.427426,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1668,
+      "value": 0.384937,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1669,
+      "value": 0.394607,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1670,
+      "value": 0.382841,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1671,
+      "value": 0.368359,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1672,
+      "value": 0.364433,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1673,
+      "value": 0.373925,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1674,
+      "value": 0.356995,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1675,
+      "value": 0.366328,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1676,
+      "value": 0.432902,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1677,
+      "value": 0.401629,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1678,
+      "value": 0.417636,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1679,
+      "value": 0.388738,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1680,
+      "value": 0.434971,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1681,
+      "value": 0.390237,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1682,
+      "value": 0.406598,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1683,
+      "value": 0.438445,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1684,
+      "value": 0.3667,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1685,
+      "value": 0.40318,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1686,
+      "value": 0.37421,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1687,
+      "value": 0.411639,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1688,
+      "value": 0.439811,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1689,
+      "value": 0.4293,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1690,
+      "value": 0.458287,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1691,
+      "value": 0.466065,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1692,
+      "value": 0.504117,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1693,
+      "value": 0.428906,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1694,
+      "value": 0.509457,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1695,
+      "value": 0.487369,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1696,
+      "value": 0.466724,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1697,
+      "value": 0.463397,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1698,
+      "value": 0.476895,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1699,
+      "value": 0.459786,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1700,
+      "value": 0.48854,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1701,
+      "value": 0.532372,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1702,
+      "value": 0.518642,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1703,
+      "value": 0.485404,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1704,
+      "value": 0.577874,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1705,
+      "value": 0.548473,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1706,
+      "value": 0.464472,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1707,
+      "value": 0.52183,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1708,
+      "value": 0.555444,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1709,
+      "value": 0.481201,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1710,
+      "value": 0.43749,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1711,
+      "value": 0.477006,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1712,
+      "value": 0.476567,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1713,
+      "value": 0.456109,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1714,
+      "value": 0.501723,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1715,
+      "value": 0.487643,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1716,
+      "value": 0.50609,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1717,
+      "value": 0.534624,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1718,
+      "value": 0.564815,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1719,
+      "value": 0.554864,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1720,
+      "value": 0.590255,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1721,
+      "value": 0.567228,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1722,
+      "value": 0.573277,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1723,
+      "value": 0.559506,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1724,
+      "value": 0.55392,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1725,
+      "value": 0.568371,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1726,
+      "value": 0.550826,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1727,
+      "value": 0.547484,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1728,
+      "value": 0.56419,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1729,
+      "value": 0.532836,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1730,
+      "value": 0.545032,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1731,
+      "value": 0.536374,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1732,
+      "value": 0.572011,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1733,
+      "value": 0.584692,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1734,
+      "value": 0.58258,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1735,
+      "value": 0.568759,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1736,
+      "value": 0.611035,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1737,
+      "value": 0.578309,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1738,
+      "value": 0.589113,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1739,
+      "value": 0.585177,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1740,
+      "value": 0.575346,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1741,
+      "value": 0.592146,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1742,
+      "value": 0.605779,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1743,
+      "value": 0.591531,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1744,
+      "value": 0.583263,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1745,
+      "value": 0.591856,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1746,
+      "value": 0.610449,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1747,
+      "value": 0.638265,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1748,
+      "value": 0.631436,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1749,
+      "value": 0.62769,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1750,
+      "value": 0.636789,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1751,
+      "value": 0.623011,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1752,
+      "value": 0.653696,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1753,
+      "value": 0.659497,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1754,
+      "value": 0.64102,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1755,
+      "value": 0.660448,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1756,
+      "value": 0.649259,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1757,
+      "value": 0.686656,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1758,
+      "value": 0.696207,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1759,
+      "value": 0.707221,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1760,
+      "value": 0.727773,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1761,
+      "value": 0.756743,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1762,
+      "value": 0.735693,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1763,
+      "value": 0.733277,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1764,
+      "value": 0.732966,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1765,
+      "value": 0.727023,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1766,
+      "value": 0.736735,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1767,
+      "value": 0.741809,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1768,
+      "value": 0.748641,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1769,
+      "value": 0.790947,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1770,
+      "value": 0.769336,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1771,
+      "value": 0.783708,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1772,
+      "value": 0.763688,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1773,
+      "value": 0.777305,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1774,
+      "value": 0.760014,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1775,
+      "value": 0.784296,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1776,
+      "value": 0.8097,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1777,
+      "value": 0.833123,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1778,
+      "value": 0.827312,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1779,
+      "value": 0.825048,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1780,
+      "value": 0.862741,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1781,
+      "value": 0.887318,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1782,
+      "value": 0.878478,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1783,
+      "value": 0.873956,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1784,
+      "value": 0.877404,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1785,
+      "value": 0.871289,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1786,
+      "value": 0.886529,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1787,
+      "value": 0.871771,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1788,
+      "value": 0.869774,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1789,
+      "value": 0.88924,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1790,
+      "value": 0.956728,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1791,
+      "value": 0.960826,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1792,
+      "value": 0.999439,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1793,
+      "value": 0.983233,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1794,
+      "value": 0.951411,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1795,
+      "value": 1.054752,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1796,
+      "value": 1.07368,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1797,
+      "value": 1.065888,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1798,
+      "value": 1.076132,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1799,
+      "value": 1.104414,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1800,
+      "value": 1.158243,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1801,
+      "value": 1.168656,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1802,
+      "value": 1.182213,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1803,
+      "value": 1.157466,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1804,
+      "value": 1.156411,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1805,
+      "value": 1.226567,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1806,
+      "value": 1.221817,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1807,
+      "value": 1.301628,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1808,
+      "value": 1.240993,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1809,
+      "value": 1.279987,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1810,
+      "value": 1.362467,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1811,
+      "value": 1.348361,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1812,
+      "value": 1.292846,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1813,
+      "value": 1.363045,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1814,
+      "value": 1.332894,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1815,
+      "value": 1.475236,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1816,
+      "value": 1.397973,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1817,
+      "value": 1.421457,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1818,
+      "value": 1.420057,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1819,
+      "value": 1.396764,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1820,
+      "value": 1.510205,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1821,
+      "value": 1.535971,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1822,
+      "value": 1.565642,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1823,
+      "value": 1.611777,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1824,
+      "value": 1.700158,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1825,
+      "value": 1.738526,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1826,
+      "value": 1.64569,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1827,
+      "value": 1.772458,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1828,
+      "value": 1.777898,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1829,
+      "value": 1.792977,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1830,
+      "value": 1.873349,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1831,
+      "value": 1.93345,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1832,
+      "value": 1.941526,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1833,
+      "value": 1.965715,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1834,
+      "value": 2.036696,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1835,
+      "value": 2.164648,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1836,
+      "value": 2.216265,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1837,
+      "value": 2.200366,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1838,
+      "value": 2.308257,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1839,
+      "value": 2.362216,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1840,
+      "value": 2.371626,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1841,
+      "value": 2.299596,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1842,
+      "value": 2.282621,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1843,
+      "value": 2.363416,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1844,
+      "value": 2.539666,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1845,
+      "value": 2.661546,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1846,
+      "value": 2.794725,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1847,
+      "value": 2.755658,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1848,
+      "value": 2.839195,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1849,
+      "value": 2.875823,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1850,
+      "value": 2.840943,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1851,
+      "value": 2.971477,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1852,
+      "value": 3.066052,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1853,
+      "value": 3.171964,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1854,
+      "value": 3.295017,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1855,
+      "value": 3.275776,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1856,
+      "value": 3.434643,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1857,
+      "value": 3.453256,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1858,
+      "value": 3.438367,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1859,
+      "value": 3.586123,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1860,
+      "value": 3.659776,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1861,
+      "value": 3.729694,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1862,
+      "value": 3.688812,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1863,
+      "value": 3.886834,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1864,
+      "value": 3.932713,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1865,
+      "value": 4.121773,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1866,
+      "value": 4.169066,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1867,
+      "value": 4.192901,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1868,
+      "value": 4.357797,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1869,
+      "value": 4.453892,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1870,
+      "value": 4.827299,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1871,
+      "value": 5.092728,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1872,
+      "value": 5.098734,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1873,
+      "value": 5.124014,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1874,
+      "value": 5.348063,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1875,
+      "value": 5.39064,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1876,
+      "value": 5.408468,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1877,
+      "value": 5.454975,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1878,
+      "value": 5.47355,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1879,
+      "value": 5.364614,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1880,
+      "value": 5.788618,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1881,
+      "value": 5.937786,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1882,
+      "value": 6.040872,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1883,
+      "value": 6.235546,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1884,
+      "value": 6.165483,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1885,
+      "value": 6.092049,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1886,
+      "value": 6.11581,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1887,
+      "value": 6.382516,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1888,
+      "value": 6.610387,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1889,
+      "value": 6.824462,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1890,
+      "value": 6.888901,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1891,
+      "value": 7.098728,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1892,
+      "value": 6.906539,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1893,
+      "value": 6.834029,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1894,
+      "value": 7.190711,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1895,
+      "value": 7.423156,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1896,
+      "value": 7.731282,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1897,
+      "value": 7.819391,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1898,
+      "value": 8.217315,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1899,
+      "value": 8.537687,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1900,
+      "value": 8.508812,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1901,
+      "value": 8.731095,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1902,
+      "value": 8.854066,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1903,
+      "value": 8.749853,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1904,
+      "value": 8.872971,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1905,
+      "value": 9.177019,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1906,
+      "value": 9.39815,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1907,
+      "value": 9.61936,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1908,
+      "value": 9.227351,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1909,
+      "value": 9.477152,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1910,
+      "value": 9.74745,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1911,
+      "value": 10.092066,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1912,
+      "value": 10.261201,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1913,
+      "value": 10.735761,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1914,
+      "value": 10.988024,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1915,
+      "value": 11.689966,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1916,
+      "value": 11.919646,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1917,
+      "value": 12.019767,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1918,
+      "value": 12.282328,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1919,
+      "value": 11.067495,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1920,
+      "value": 10.215875,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1921,
+      "value": 9.179648,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1922,
+      "value": 9.753735,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1923,
+      "value": 10.058001,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1924,
+      "value": 10.551716,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1925,
+      "value": 10.939224,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1926,
+      "value": 10.583291,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1927,
+      "value": 11.447291,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1928,
+      "value": 11.542016,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1929,
+      "value": 11.883597,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1930,
+      "value": 11.777391,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1931,
+      "value": 11.191823,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1932,
+      "value": 11.24062,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1933,
+      "value": 11.610906,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1934,
+      "value": 12.331385,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1935,
+      "value": 12.784913,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1936,
+      "value": 13.413539,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1937,
+      "value": 13.878549,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1938,
+      "value": 13.970403,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1939,
+      "value": 14.619121,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1940,
+      "value": 16.269621,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1941,
+      "value": 17.773728,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1942,
+      "value": 18.135403,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1943,
+      "value": 18.459762,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1944,
+      "value": 17.564186,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1945,
+      "value": 16.631295,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1946,
+      "value": 16.143321,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1947,
+      "value": 15.930909,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1948,
+      "value": 16.513607,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1949,
+      "value": 17.096971,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1950,
+      "value": 17.676388,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1951,
+      "value": 18.32603,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1952,
+      "value": 18.704559,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1953,
+      "value": 19.777816,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1954,
+      "value": 20.611263,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1955,
+      "value": 21.401947,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1956,
+      "value": 21.828428,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1957,
+      "value": 22.251881,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1958,
+      "value": 22.461635,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1959,
+      "value": 23.286756,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1960,
+      "value": 24.798658,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1961,
+      "value": 25.502467,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1962,
+      "value": 25.818125,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1963,
+      "value": 26.278231,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1964,
+      "value": 27.769266,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1965,
+      "value": 28.493132,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1966,
+      "value": 28.900421,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1967,
+      "value": 29.526817,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1968,
+      "value": 31.223442,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1969,
+      "value": 31.878598,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1970,
+      "value": 32.702421,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1971,
+      "value": 33.950779,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1972,
+      "value": 35.359858,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1973,
+      "value": 37.777052,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1974,
+      "value": 36.917549,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1975,
+      "value": 36.379596,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1976,
+      "value": 37.47545,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1977,
+      "value": 38.411232,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1978,
+      "value": 39.798201,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1979,
+      "value": 41.156193,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1980,
+      "value": 40.343452,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1981,
+      "value": 40.049094,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1982,
+      "value": 40.897515,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1983,
+      "value": 42.571597,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1984,
+      "value": 43.392556,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1985,
+      "value": 45.330289,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1986,
+      "value": 46.609083,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1987,
+      "value": 49.064444,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1988,
+      "value": 51.859843,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1989,
+      "value": 53.231404,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1990,
+      "value": 53.685239,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1991,
+      "value": 53.317576,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1992,
+      "value": 53.589823,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1993,
+      "value": 55.001227,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1994,
+      "value": 56.971018,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1995,
+      "value": 58.207429,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1996,
+      "value": 59.577099,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1997,
+      "value": 61.299565,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1998,
+      "value": 63.349473,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 1999,
+      "value": 65.515503,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2000,
+      "value": 68.004327,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2001,
+      "value": 69.675598,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2002,
+      "value": 71.151712,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2003,
+      "value": 73.673512,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2004,
+      "value": 75.38895,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2005,
+      "value": 77.874368,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2006,
+      "value": 79.81048,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2007,
+      "value": 81.831845,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2008,
+      "value": 81.490617,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2009,
+      "value": 77.763274,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2010,
+      "value": 79.313018,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2011,
+      "value": 80.479854,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2012,
+      "value": 81.383146,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2013,
+      "value": 82.601771,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2014,
+      "value": 85.425821,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2015,
+      "value": 87.508599,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2016,
+      "value": 89.127864,
+      "status": "reconstructed",
+      "source": "Bank of England historical composite"
+    },
+    {
+      "year": 2017,
+      "value": 92.082294,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2018,
+      "value": 93.591547,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2019,
+      "value": 94.892924,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2020,
+      "value": 85.359781,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2021,
+      "value": 92.630353,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2022,
+      "value": 97.281269,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2023,
+      "value": 97.712839,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2024,
+      "value": 98.80127,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    },
+    {
+      "year": 2025,
+      "value": 100.0,
+      "status": "observed",
+      "source": "ONS annual GDP CVM"
+    }
+  ],
+  "nominal_english_gdp_million_gbp": [
+    {
+      "year": 1086,
+      "value": 0.43025,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1270,
+      "value": 4.421102,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1271,
+      "value": 4.766962,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1272,
+      "value": 4.938445,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1273,
+      "value": 4.401956,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1274,
+      "value": 4.666754,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1275,
+      "value": 5.443305,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1276,
+      "value": 4.415672,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1277,
+      "value": 5.225521,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1278,
+      "value": 5.004316,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1279,
+      "value": 3.943651,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1280,
+      "value": 4.253533,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1281,
+      "value": 4.260402,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1282,
+      "value": 4.553399,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1283,
+      "value": 4.334763,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1284,
+      "value": 4.36007,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1285,
+      "value": 3.80227,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1286,
+      "value": 4.024501,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1287,
+      "value": 4.301992,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1288,
+      "value": 3.687932,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1289,
+      "value": 3.620137,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1290,
+      "value": 3.787868,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1291,
+      "value": 4.258669,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1292,
+      "value": 4.399033,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1293,
+      "value": 4.432368,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1294,
+      "value": 4.920311,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1295,
+      "value": 5.481441,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1296,
+      "value": 5.63234,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1297,
+      "value": 4.481699,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1298,
+      "value": 5.385763,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1299,
+      "value": 5.46607,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1300,
+      "value": 5.439798,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1301,
+      "value": 5.244672,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1302,
+      "value": 5.335721,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1303,
+      "value": 5.321965,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1304,
+      "value": 4.872086,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1305,
+      "value": 5.365407,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1306,
+      "value": 5.164995,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1307,
+      "value": 5.354678,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1308,
+      "value": 5.603544,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1309,
+      "value": 6.360998,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1310,
+      "value": 6.512593,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1311,
+      "value": 6.634173,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1312,
+      "value": 5.713365,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1313,
+      "value": 5.869738,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1314,
+      "value": 6.207498,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1315,
+      "value": 5.868032,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1316,
+      "value": 7.790795,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1317,
+      "value": 7.833162,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1318,
+      "value": 6.523922,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1319,
+      "value": 5.468978,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1320,
+      "value": 5.847418,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1321,
+      "value": 5.076066,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1322,
+      "value": 6.656438,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1323,
+      "value": 6.080371,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1324,
+      "value": 5.076483,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1325,
+      "value": 6.239567,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1326,
+      "value": 5.681448,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1327,
+      "value": 4.495163,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1328,
+      "value": 4.459358,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1329,
+      "value": 5.000523,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1330,
+      "value": 5.135063,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1331,
+      "value": 5.345528,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1332,
+      "value": 5.708453,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1333,
+      "value": 4.932413,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1334,
+      "value": 4.538726,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1335,
+      "value": 4.379095,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1336,
+      "value": 4.819045,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1337,
+      "value": 4.960971,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1338,
+      "value": 5.016871,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1339,
+      "value": 3.785764,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1340,
+      "value": 5.283767,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1341,
+      "value": 4.999956,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1342,
+      "value": 5.088876,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1343,
+      "value": 4.884517,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1344,
+      "value": 5.805917,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1345,
+      "value": 5.130176,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1346,
+      "value": 4.921604,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1347,
+      "value": 5.697395,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1348,
+      "value": 5.890593,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1349,
+      "value": 3.806169,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1350,
+      "value": 4.257555,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1351,
+      "value": 4.679746,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1352,
+      "value": 5.234228,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1353,
+      "value": 4.610886,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1354,
+      "value": 4.327776,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1355,
+      "value": 4.36442,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1356,
+      "value": 4.524775,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1357,
+      "value": 4.837805,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1358,
+      "value": 4.701317,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1359,
+      "value": 4.695389,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1360,
+      "value": 4.756085,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1361,
+      "value": 4.679382,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1362,
+      "value": 4.423152,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1363,
+      "value": 4.604349,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1364,
+      "value": 5.237105,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1365,
+      "value": 4.78216,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1366,
+      "value": 4.661364,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1367,
+      "value": 4.603182,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1368,
+      "value": 4.481511,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1369,
+      "value": 4.339532,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1370,
+      "value": 6.678318,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1371,
+      "value": 4.761312,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1372,
+      "value": 4.116606,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1373,
+      "value": 4.757492,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1374,
+      "value": 3.868478,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1375,
+      "value": 4.126033,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1376,
+      "value": 4.762416,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1377,
+      "value": 4.374551,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1378,
+      "value": 3.993576,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1379,
+      "value": 3.814311,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1380,
+      "value": 3.915223,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1381,
+      "value": 4.037374,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1382,
+      "value": 3.997354,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1383,
+      "value": 3.771202,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1384,
+      "value": 4.476545,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1385,
+      "value": 3.851259,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1386,
+      "value": 4.188634,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1387,
+      "value": 3.965071,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1388,
+      "value": 3.359402,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1389,
+      "value": 3.487061,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1390,
+      "value": 3.805468,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1391,
+      "value": 4.690235,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1392,
+      "value": 4.447128,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1393,
+      "value": 3.474251,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1394,
+      "value": 3.810866,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1395,
+      "value": 3.781849,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1396,
+      "value": 3.701884,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1397,
+      "value": 3.857236,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1398,
+      "value": 4.348088,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1399,
+      "value": 4.031225,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1400,
+      "value": 4.032546,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1401,
+      "value": 4.219229,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1402,
+      "value": 4.336319,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1403,
+      "value": 4.639271,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1404,
+      "value": 4.160298,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1405,
+      "value": 4.212873,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1406,
+      "value": 3.870954,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1407,
+      "value": 3.678196,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1408,
+      "value": 3.669937,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1409,
+      "value": 4.262451,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1410,
+      "value": 4.571238,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1411,
+      "value": 4.318552,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1412,
+      "value": 3.6585,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1413,
+      "value": 3.42148,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1414,
+      "value": 3.771627,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1415,
+      "value": 4.101766,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1416,
+      "value": 4.045984,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1417,
+      "value": 4.576048,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1418,
+      "value": 3.977954,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1419,
+      "value": 4.391123,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1420,
+      "value": 3.982837,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1421,
+      "value": 4.052557,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1422,
+      "value": 3.744688,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1423,
+      "value": 4.020182,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1424,
+      "value": 4.118258,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1425,
+      "value": 3.903416,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1426,
+      "value": 4.327664,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1427,
+      "value": 4.054345,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1428,
+      "value": 3.952415,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1429,
+      "value": 4.590014,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1430,
+      "value": 4.58293,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1431,
+      "value": 3.517327,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1432,
+      "value": 3.679252,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1433,
+      "value": 4.181915,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1434,
+      "value": 4.149667,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1435,
+      "value": 3.489703,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1436,
+      "value": 3.21798,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1437,
+      "value": 3.065452,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1438,
+      "value": 3.9748,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1439,
+      "value": 4.624352,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1440,
+      "value": 3.799479,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1441,
+      "value": 2.746582,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1442,
+      "value": 2.968003,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1443,
+      "value": 3.546264,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1444,
+      "value": 3.434815,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1445,
+      "value": 2.968783,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1446,
+      "value": 3.424079,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1447,
+      "value": 3.807163,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1448,
+      "value": 3.809521,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1449,
+      "value": 3.458002,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1450,
+      "value": 3.35586,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1451,
+      "value": 3.25749,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1452,
+      "value": 3.233581,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1453,
+      "value": 3.249636,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1454,
+      "value": 3.270378,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1455,
+      "value": 3.123913,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1456,
+      "value": 3.476776,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1457,
+      "value": 2.968698,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1458,
+      "value": 3.324865,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1459,
+      "value": 3.258166,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1460,
+      "value": 3.390758,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1461,
+      "value": 3.473103,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1462,
+      "value": 3.993959,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1463,
+      "value": 3.373213,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1464,
+      "value": 3.110269,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1465,
+      "value": 3.273301,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1466,
+      "value": 3.247008,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1467,
+      "value": 3.647454,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1468,
+      "value": 3.65283,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1469,
+      "value": 3.604523,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1470,
+      "value": 3.854446,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1471,
+      "value": 3.710327,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1472,
+      "value": 3.350307,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1473,
+      "value": 3.223066,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1474,
+      "value": 3.647364,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1475,
+      "value": 3.121594,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1476,
+      "value": 3.295656,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1477,
+      "value": 3.270163,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1478,
+      "value": 3.725671,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1479,
+      "value": 3.854511,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1480,
+      "value": 3.788779,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1481,
+      "value": 3.823902,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1482,
+      "value": 3.836501,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1483,
+      "value": 4.149586,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1484,
+      "value": 3.822234,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1485,
+      "value": 3.485361,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1486,
+      "value": 3.73421,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1487,
+      "value": 3.559967,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1488,
+      "value": 3.522638,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1489,
+      "value": 3.620097,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1490,
+      "value": 3.667055,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1491,
+      "value": 3.89195,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1492,
+      "value": 4.320559,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1493,
+      "value": 4.306869,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1494,
+      "value": 3.926384,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1495,
+      "value": 3.895513,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1496,
+      "value": 3.542916,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1497,
+      "value": 4.257497,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1498,
+      "value": 4.131952,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1499,
+      "value": 4.094718,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1500,
+      "value": 3.865019,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1501,
+      "value": 4.033213,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1502,
+      "value": 4.236356,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1503,
+      "value": 4.302222,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1504,
+      "value": 4.262981,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1505,
+      "value": 4.225626,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1506,
+      "value": 4.213418,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1507,
+      "value": 4.147733,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1508,
+      "value": 4.101551,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1509,
+      "value": 4.236484,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1510,
+      "value": 4.014567,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1511,
+      "value": 4.062314,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1512,
+      "value": 4.142748,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1513,
+      "value": 4.951105,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1514,
+      "value": 4.542778,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1515,
+      "value": 4.58691,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1516,
+      "value": 4.896747,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1517,
+      "value": 4.409726,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1518,
+      "value": 4.66419,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1519,
+      "value": 4.749068,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1520,
+      "value": 5.345231,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1521,
+      "value": 5.541861,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1522,
+      "value": 5.241385,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1523,
+      "value": 5.432854,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1524,
+      "value": 5.27344,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1525,
+      "value": 5.090915,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1526,
+      "value": 4.956553,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1527,
+      "value": 5.188822,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1528,
+      "value": 7.222213,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1529,
+      "value": 5.888775,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1530,
+      "value": 6.12912,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1531,
+      "value": 5.606454,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1532,
+      "value": 6.006502,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1533,
+      "value": 6.226362,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1534,
+      "value": 6.089373,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1535,
+      "value": 5.962367,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1536,
+      "value": 6.240544,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1537,
+      "value": 6.751078,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1538,
+      "value": 5.679423,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1539,
+      "value": 5.889683,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1540,
+      "value": 5.810048,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1541,
+      "value": 6.400801,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1542,
+      "value": 6.52226,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1543,
+      "value": 6.881306,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1544,
+      "value": 8.002689,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1545,
+      "value": 7.696105,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1546,
+      "value": 8.827266,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1547,
+      "value": 7.200366,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1548,
+      "value": 7.071941,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1549,
+      "value": 8.438751,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1550,
+      "value": 10.247223,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1551,
+      "value": 11.573413,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1552,
+      "value": 9.493462,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1553,
+      "value": 10.225693,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1554,
+      "value": 9.235689,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1555,
+      "value": 10.682448,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1556,
+      "value": 10.558354,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1557,
+      "value": 12.945468,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1558,
+      "value": 11.668708,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1559,
+      "value": 10.770011,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1560,
+      "value": 11.915495,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1561,
+      "value": 12.925688,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1562,
+      "value": 12.833446,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1563,
+      "value": 14.376095,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1564,
+      "value": 14.022469,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1565,
+      "value": 12.797826,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1566,
+      "value": 14.909998,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1567,
+      "value": 14.209915,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1568,
+      "value": 14.469593,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1569,
+      "value": 14.439575,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1570,
+      "value": 13.210742,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1571,
+      "value": 12.508755,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1572,
+      "value": 13.3686,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1573,
+      "value": 16.474914,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1574,
+      "value": 16.045922,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1575,
+      "value": 15.887191,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1576,
+      "value": 16.834569,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1577,
+      "value": 14.756014,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1578,
+      "value": 16.555599,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1579,
+      "value": 15.672555,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1580,
+      "value": 15.942925,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1581,
+      "value": 16.699872,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1582,
+      "value": 14.669815,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1583,
+      "value": 16.894223,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1584,
+      "value": 15.993025,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1585,
+      "value": 14.498803,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1586,
+      "value": 15.741936,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1587,
+      "value": 17.013127,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1588,
+      "value": 17.657747,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1589,
+      "value": 16.058356,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1590,
+      "value": 18.712095,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1591,
+      "value": 19.315525,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1592,
+      "value": 19.25952,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1593,
+      "value": 20.850306,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1594,
+      "value": 18.243664,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1595,
+      "value": 20.685005,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1596,
+      "value": 21.069854,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1597,
+      "value": 21.896548,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1598,
+      "value": 23.091693,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1599,
+      "value": 23.518093,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1600,
+      "value": 23.393173,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1601,
+      "value": 23.349639,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1602,
+      "value": 24.932577,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1603,
+      "value": 24.83825,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1604,
+      "value": 27.533612,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1605,
+      "value": 25.35004,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1606,
+      "value": 28.299788,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1607,
+      "value": 25.704612,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1608,
+      "value": 27.640747,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1609,
+      "value": 31.842716,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1610,
+      "value": 31.497023,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1611,
+      "value": 28.754343,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1612,
+      "value": 29.045237,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1613,
+      "value": 29.007284,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1614,
+      "value": 28.33698,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1615,
+      "value": 29.602813,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1616,
+      "value": 28.488432,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1617,
+      "value": 31.848346,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1618,
+      "value": 32.032852,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1619,
+      "value": 28.072321,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1620,
+      "value": 31.179244,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1621,
+      "value": 31.822849,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1622,
+      "value": 31.074336,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1623,
+      "value": 30.320114,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1624,
+      "value": 33.429572,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1625,
+      "value": 35.003102,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1626,
+      "value": 33.459847,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1627,
+      "value": 32.294783,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1628,
+      "value": 36.738885,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1629,
+      "value": 29.023029,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1630,
+      "value": 31.848517,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1631,
+      "value": 34.463193,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1632,
+      "value": 36.651284,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1633,
+      "value": 34.085723,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1634,
+      "value": 36.28068,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1635,
+      "value": 37.09197,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1636,
+      "value": 33.974708,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1637,
+      "value": 36.270704,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1638,
+      "value": 40.257395,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1639,
+      "value": 38.573345,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1640,
+      "value": 36.6209,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1641,
+      "value": 34.427196,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1642,
+      "value": 35.783356,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1643,
+      "value": 39.790153,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1644,
+      "value": 40.474438,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1645,
+      "value": 35.295011,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1646,
+      "value": 36.490653,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1647,
+      "value": 43.435169,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1648,
+      "value": 45.715331,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1649,
+      "value": 46.194254,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1650,
+      "value": 41.622366,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1651,
+      "value": 42.600445,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1652,
+      "value": 45.648888,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1653,
+      "value": 50.055967,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1654,
+      "value": 45.992525,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1655,
+      "value": 48.597364,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1656,
+      "value": 47.097086,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1657,
+      "value": 44.641417,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1658,
+      "value": 45.915164,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1659,
+      "value": 39.093028,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1660,
+      "value": 41.752023,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1661,
+      "value": 45.373376,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1662,
+      "value": 46.23329,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1663,
+      "value": 50.367646,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1664,
+      "value": 47.835598,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1665,
+      "value": 48.744316,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1666,
+      "value": 52.970376,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1667,
+      "value": 53.474924,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1668,
+      "value": 46.801059,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1669,
+      "value": 50.88053,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1670,
+      "value": 47.837031,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1671,
+      "value": 45.871101,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1672,
+      "value": 45.94824,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1673,
+      "value": 49.017806,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1674,
+      "value": 48.791769,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1675,
+      "value": 49.006339,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1676,
+      "value": 52.954474,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1677,
+      "value": 51.371932,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1678,
+      "value": 53.064587,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1679,
+      "value": 50.024006,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1680,
+      "value": 54.456433,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1681,
+      "value": 51.236961,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1682,
+      "value": 53.021789,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1683,
+      "value": 55.968237,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1684,
+      "value": 47.689316,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1685,
+      "value": 54.108566,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1686,
+      "value": 47.071819,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1687,
+      "value": 50.194219,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1688,
+      "value": 52.80198,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1689,
+      "value": 52.967003,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1690,
+      "value": 55.22019,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1691,
+      "value": 56.021472,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1692,
+      "value": 65.689066,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1693,
+      "value": 59.578231,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1694,
+      "value": 70.312246,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1695,
+      "value": 66.102008,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1696,
+      "value": 67.688699,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1697,
+      "value": 68.93352,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1698,
+      "value": 73.437694,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1699,
+      "value": 67.003153,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1700,
+      "value": 68.844516,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1701,
+      "value": 71.36629,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1702,
+      "value": 69.387276,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1703,
+      "value": 64.334293,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1704,
+      "value": 77.959981,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1705,
+      "value": 72.587413,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1706,
+      "value": 59.699916,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1707,
+      "value": 66.072869,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1708,
+      "value": 72.650539,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1709,
+      "value": 68.669595,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1710,
+      "value": 64.372624,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1711,
+      "value": 65.13313,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1712,
+      "value": 63.515998,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1713,
+      "value": 62.412277,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1714,
+      "value": 69.461616,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1715,
+      "value": 64.719633,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1716,
+      "value": 67.420054,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1717,
+      "value": 72.178595,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1718,
+      "value": 75.862615,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1719,
+      "value": 73.099583,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1720,
+      "value": 80.444381,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1721,
+      "value": 74.02445,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1722,
+      "value": 73.245788,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1723,
+      "value": 73.099675,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1724,
+      "value": 72.343069,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1725,
+      "value": 75.651151,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1726,
+      "value": 74.960233,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1727,
+      "value": 73.448187,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1728,
+      "value": 80.00148,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1729,
+      "value": 73.920137,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1730,
+      "value": 70.751813,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1731,
+      "value": 68.958739,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1732,
+      "value": 70.982708,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1733,
+      "value": 73.145416,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1734,
+      "value": 73.114266,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1735,
+      "value": 72.742908,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1736,
+      "value": 77.596143,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1737,
+      "value": 72.371284,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1738,
+      "value": 72.626929,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1739,
+      "value": 72.589696,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1740,
+      "value": 77.078122,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1741,
+      "value": 80.308268,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1742,
+      "value": 80.223678,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1743,
+      "value": 77.387316,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1744,
+      "value": 75.725575,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1745,
+      "value": 74.8717,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1746,
+      "value": 79.325835,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1747,
+      "value": 81.688296,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1748,
+      "value": 82.35801,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1749,
+      "value": 82.713956,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1750,
+      "value": 83.57762,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1751,
+      "value": 82.16124,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1752,
+      "value": 88.473804,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1753,
+      "value": 87.695653,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1754,
+      "value": 84.531036,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1755,
+      "value": 85.51798,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1756,
+      "value": 88.078874,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1757,
+      "value": 99.446656,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1758,
+      "value": 100.003002,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1759,
+      "value": 94.805033,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1760,
+      "value": 98.079505,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1761,
+      "value": 99.815015,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1762,
+      "value": 98.951591,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1763,
+      "value": 103.941807,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1764,
+      "value": 104.904806,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1765,
+      "value": 105.13543,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1766,
+      "value": 107.619691,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1767,
+      "value": 111.715968,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1768,
+      "value": 108.987039,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1769,
+      "value": 110.759247,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1770,
+      "value": 108.489655,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1771,
+      "value": 115.481921,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1772,
+      "value": 116.112771,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1773,
+      "value": 118.223561,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1774,
+      "value": 117.636331,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1775,
+      "value": 122.158147,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1776,
+      "value": 123.688799,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1777,
+      "value": 130.665367,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1778,
+      "value": 129.940587,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1779,
+      "value": 125.659118,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1780,
+      "value": 130.82864,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1781,
+      "value": 150.946077,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1782,
+      "value": 150.06842,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1783,
+      "value": 146.337832,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1784,
+      "value": 141.220547,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1785,
+      "value": 140.662917,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1786,
+      "value": 151.251402,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1787,
+      "value": 147.862286,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1788,
+      "value": 142.678538,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1789,
+      "value": 143.658628,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1790,
+      "value": 158.421491,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1791,
+      "value": 159.833299,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1792,
+      "value": 175.939432,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1793,
+      "value": 171.264135,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1794,
+      "value": 167.333226,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1795,
+      "value": 203.935139,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1796,
+      "value": 213.553721,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1797,
+      "value": 214.032815,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1798,
+      "value": 225.610595,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1799,
+      "value": 249.660651,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1800,
+      "value": 284.911425,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1801,
+      "value": 303.979532,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1802,
+      "value": 262.450286,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1803,
+      "value": 258.633716,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1804,
+      "value": 275.22151,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1805,
+      "value": 300.877472,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1806,
+      "value": 304.795465,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1807,
+      "value": 326.133706,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1808,
+      "value": 318.128192,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1809,
+      "value": 348.139122,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1810,
+      "value": 383.962338,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1811,
+      "value": 366.852429,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1812,
+      "value": 373.055931,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1813,
+      "value": 401.571355,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1814,
+      "value": 382.971284,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1815,
+      "value": 395.200797,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1816,
+      "value": 350.452151,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1817,
+      "value": 363.812454,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1818,
+      "value": 377.982956,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1819,
+      "value": 352.322445,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1820,
+      "value": 357.259389,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1821,
+      "value": 341.813028,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1822,
+      "value": 325.216952,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1823,
+      "value": 340.121708,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1824,
+      "value": 366.043506,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1825,
+      "value": 404.968843,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1826,
+      "value": 354.070023,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1827,
+      "value": 368.458151,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1828,
+      "value": 368.091555,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1829,
+      "value": 355.752628,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1830,
+      "value": 369.254791,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1831,
+      "value": 363.333651,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1832,
+      "value": 361.056689,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1833,
+      "value": 352.972306,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1834,
+      "value": 373.842015,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1835,
+      "value": 394.85925,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1836,
+      "value": 427.412688,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1837,
+      "value": 414.781731,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1838,
+      "value": 436.108111,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1839,
+      "value": 453.988692,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1840,
+      "value": 435.237439,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1841,
+      "value": 424.08861,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1842,
+      "value": 402.096368,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1843,
+      "value": 399.663432,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1844,
+      "value": 433.370091,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1845,
+      "value": 460.473109,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1846,
+      "value": 487.591782,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1847,
+      "value": 516.972961,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1848,
+      "value": 480.660131,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1849,
+      "value": 477.881582,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1850,
+      "value": 442.066696,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1851,
+      "value": 452.103933,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1852,
+      "value": 468.907029,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1853,
+      "value": 529.268981,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1854,
+      "value": 582.837628,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1855,
+      "value": 578.206466,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1856,
+      "value": 603.021221,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1857,
+      "value": 603.040385,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1858,
+      "value": 575.049269,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1859,
+      "value": 612.08401,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1860,
+      "value": 632.842068,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1861,
+      "value": 655.804347,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1862,
+      "value": 662.082433,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1863,
+      "value": 725.618551,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1864,
+      "value": 765.815233,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1865,
+      "value": 774.699028,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1866,
+      "value": 800.607801,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1867,
+      "value": 789.030261,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1868,
+      "value": 798.956073,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1869,
+      "value": 824.749817,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1870,
+      "value": 882.870325,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1871,
+      "value": 947.939145,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1872,
+      "value": 999.703203,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1873,
+      "value": 1047.294943,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1874,
+      "value": 1046.233102,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1875,
+      "value": 1020.341599,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1876,
+      "value": 1006.465282,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1877,
+      "value": 991.388773,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1878,
+      "value": 973.807244,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1879,
+      "value": 934.34465,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1880,
+      "value": 1006.646865,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1881,
+      "value": 1020.116244,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1882,
+      "value": 1050.218391,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1883,
+      "value": 1055.865052,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1884,
+      "value": 1028.340355,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1885,
+      "value": 1008.454236,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1886,
+      "value": 1017.402689,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1887,
+      "value": 1060.11627,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1888,
+      "value": 1096.816299,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1889,
+      "value": 1156.522376,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1890,
+      "value": 1184.719418,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1891,
+      "value": 1181.903891,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1892,
+      "value": 1157.041501,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1893,
+      "value": 1159.172625,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1894,
+      "value": 1225.637666,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1895,
+      "value": 1251.567213,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1896,
+      "value": 1296.557613,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1897,
+      "value": 1330.044184,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1898,
+      "value": 1406.20242,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1899,
+      "value": 1495.884878,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1900,
+      "value": 1554.861278,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1901,
+      "value": 1568.978353,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1902,
+      "value": 1576.715412,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1903,
+      "value": 1555.230104,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1904,
+      "value": 1559.597059,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1905,
+      "value": 1619.27588,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1906,
+      "value": 1685.258845,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1907,
+      "value": 1747.548264,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1908,
+      "value": 1664.285639,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1909,
+      "value": 1700.961919,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1910,
+      "value": 1775.083568,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1911,
+      "value": 1842.199862,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1912,
+      "value": 1919.975061,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1913,
+      "value": 2002.386315,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1914,
+      "value": 2025.081142,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1915,
+      "value": 2424.595659,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1916,
+      "value": 2808.434024,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1917,
+      "value": 3472.625547,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1918,
+      "value": 4119.534741,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1919,
+      "value": 4421.926759,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1920,
+      "value": 4836.975082,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1921,
+      "value": 3970.252702,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1922,
+      "value": 3611.165586,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1923,
+      "value": 3449.542502,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1924,
+      "value": 3542.763908,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1925,
+      "value": 3661.059841,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1926,
+      "value": 3535.125081,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1927,
+      "value": 3741.701506,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1928,
+      "value": 3745.05893,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1929,
+      "value": 3823.442597,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1930,
+      "value": 3763.956878,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1931,
+      "value": 3523.857545,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1932,
+      "value": 3449.760273,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1933,
+      "value": 3513.255969,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1934,
+      "value": 3694.109787,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1935,
+      "value": 3861.887255,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1936,
+      "value": 4082.873559,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1937,
+      "value": 4369.116656,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1938,
+      "value": 4508.495816,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1939,
+      "value": 4852.664683,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1940,
+      "value": 5893.507127,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1941,
+      "value": 7105.250401,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1942,
+      "value": 7789.356673,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1943,
+      "value": 8295.010877,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1944,
+      "value": 8371.330233,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1945,
+      "value": 8151.299816,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1946,
+      "value": 8205.789625,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1947,
+      "value": 8873.31596,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1948,
+      "value": 9750.617614,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1949,
+      "value": 10397.855443,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1950,
+      "value": 10889.556697,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1951,
+      "value": 12234.247774,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1952,
+      "value": 13296.951748,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1953,
+      "value": 14270.63152,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1954,
+      "value": 15065.156444,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1955,
+      "value": 16388.022955,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1956,
+      "value": 17804.843546,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1957,
+      "value": 18891.344593,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1958,
+      "value": 19858.433061,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1959,
+      "value": 20840.437294,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1960,
+      "value": 22391.508402,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1961,
+      "value": 23810.365185,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1962,
+      "value": 24923.218933,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1963,
+      "value": 26504.189854,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1964,
+      "value": 28970.427888,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1965,
+      "value": 31336.741313,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1966,
+      "value": 33482.389978,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1967,
+      "value": 35453.54748,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1968,
+      "value": 38930.572708,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1969,
+      "value": 42235.661509,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1970,
+      "value": 47545.65674,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1971,
+      "value": 53271.438748,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1972,
+      "value": 59772.090751,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1973,
+      "value": 69237.809475,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1974,
+      "value": 78358.703469,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1975,
+      "value": 97294.493291,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1976,
+      "value": 115638.034999,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1977,
+      "value": 134824.35155,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1978,
+      "value": 156959.21014,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1979,
+      "value": 186354.27413,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1980,
+      "value": 219281.968316,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1981,
+      "value": 244222.261259,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1982,
+      "value": 268726.799577,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1983,
+      "value": 295545.520916,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1984,
+      "value": 317843.183612,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1985,
+      "value": 349761.95299,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1986,
+      "value": 376896.482606,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1987,
+      "value": 418198.308724,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1988,
+      "value": 468396.488002,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1989,
+      "value": 517495.131583,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1990,
+      "value": 562874.336816,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1991,
+      "value": 592839.868507,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1992,
+      "value": 611985.420346,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1993,
+      "value": 642571.556007,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1994,
+      "value": 674478.543757,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1995,
+      "value": 707090.058902,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1996,
+      "value": 753699.780839,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1997,
+      "value": 791511.629511,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1998,
+      "value": 831004.274597,
+      "status": "reconstructed"
+    },
+    {
+      "year": 1999,
+      "value": 867865.455053,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2000,
+      "value": 912958.245255,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2001,
+      "value": 949396.22351,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2002,
+      "value": 996418.594117,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2003,
+      "value": 1055843.674675,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2004,
+      "value": 1105921.75194,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2005,
+      "value": 1165804.396766,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2006,
+      "value": 1225088.844191,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2007,
+      "value": 1290968.333038,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2008,
+      "value": 1318764.875724,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2009,
+      "value": 1285670.370644,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2010,
+      "value": 1333864.578013,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2011,
+      "value": 1380638.87536,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2012,
+      "value": 1427603.685448,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2013,
+      "value": 1483697.327763,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2014,
+      "value": 1561674.018652,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2015,
+      "value": 1607907.470858,
+      "status": "reconstructed"
+    },
+    {
+      "year": 2016,
+      "value": 1666863.060554,
+      "status": "reconstructed"
+    }
+  ],
+  "coverage": {
+    "nominal_english_gdp": [
+      1086,
+      2016
+    ],
+    "real_gdp_index": [
+      1270,
+      2025
+    ],
+    "ons_extension": [
+      2017,
+      2025
+    ]
+  },
+  "methodology": {
+    "real_gdp": "Bank of England composite real-GDP index, 1270-2016, linked to ONS annual GDP chained-volume measure at the 2016 overlap and rebased to 2025=100.",
+    "nominal_gdp": "Bank of England historical nominal GDP of England, current £ million, shown separately and not interpreted as a real-volume series.",
+    "pre_1270": "The available nominal GDP source begins in 1086, but a consistent real-GDP deflator is not available for the full 1086-1269 interval. Therefore no synthetic real-GDP values are fabricated for those years."
+  }
+}

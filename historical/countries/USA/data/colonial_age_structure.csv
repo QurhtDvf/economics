@@ -1,0 +1,11 @@
+year,geography,region,age_group,share_pct,data_class,source_id,notes
+1703,colony,New York,under_16,52.7,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1723,colony,New York,under_16,48.2,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1746,colony,New York,under_16,49.1,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1749,colony,New York,under_16,47.9,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1756,colony,New York,under_16,47.6,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1771,colony,New York,under_16,46.1,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Share of white population under age 16; not a regional aggregate
+1774,regional,New England,under_16,46.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Regional age-structure summary in paper text
+1774,regional,Lower South,under_16,52.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,Regional age-structure summary in paper text
+1774,all_colonies,All 13 Colonies,under_16,50.0,published_historical_benchmark,LINDERT_WILLIAMSON_2014_NBER19861,All mainland colonies; average share under age 16
+1755,colony,Maryland,under_16,50.45,published_historical_census,HSUS_Z24_132,"Direct Maryland 1755 total under-16 share (77,444 / 153,505); age-sex/status cross-tab has incomplete adult female cells."

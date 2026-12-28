@@ -1,0 +1,341 @@
+﻿year,source_industry,destination_industry,value,unit,source_id,status
+1841,Agriculture,Agriculture,14.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Mining and Quarrying,1.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,"Food, drink and tobacco",63.7,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,"Soap, candles and dyes",6.5,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,"Textiles, clothing and leather goods",9.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Construction,0.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Transport,4.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,"Public, administration and defence",1.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Consumption,52.9,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Agriculture,Exports,0.6,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Mining and Quarrying,0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,"Food, drink and tobacco",0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Metal Manufacture,5.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,"Soap, candles and dyes",0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,"Textiles, clothing and leather goods",0.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Metal goods,0.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,"Bricks, pottery and glass",0.9,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Construction,2.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Gas and water,0.9,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Transport,0.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Consumption,2.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Mining and Quarrying,Exports,0.6,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco","Food, drink and tobacco",38.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco","Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco","Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco","Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco","Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Consumption,164.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Food, drink and tobacco",Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Metal goods,11.9,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Other manufacturing,0.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Construction,0.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Consumption,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal Manufacture,Exports,5.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes","Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes","Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes","Textiles, clothing and leather goods",2.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes","Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes","Public, administration and defence",0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Consumption,13.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Soap, candles and dyes",Exports,2.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods","Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods","Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods","Textiles, clothing and leather goods",35.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods","Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Other manufacturing,0.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods","Public, administration and defence",1.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Consumption,74.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Textiles, clothing and leather goods",Exports,32.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Mining and Quarrying,0.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,"Public, administration and defence",4.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Consumption,1.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Investment,7.7,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Metal goods,Exports,2.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Mining and Quarrying,0.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass","Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass","Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass","Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass","Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Construction,3.6,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass","Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Consumption,0.9,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Bricks, pottery and glass",Exports,1.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Mining and Quarrying,0.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Other manufacturing,1.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Consumption,9.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Investment,5.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other manufacturing,Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,"Public, administration and defence",1.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Consumption,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Investment,26.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Construction,Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Metal Manufacture,0.5,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,"Soap, candles and dyes",0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,"Textiles, clothing and leather goods",0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Other manufacturing,0.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Consumption,2.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Gas and water,Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Distribution,4.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,"Public, administration and defence",0.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Consumption,7.1,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Transport,Exports,13.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,"Food, drink and tobacco",9.3,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Construction,1.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Consumption,61.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Investment,2.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Distribution,Exports,4.5,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Consumption,34.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Domestic service,Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Consumption,39.4,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Other service,Exports,5.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence","Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence","Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence","Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence","Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence","Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Consumption,13.2,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,"Public, administration and defence",Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Agriculture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Mining and Quarrying,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,"Food, drink and tobacco",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Metal Manufacture,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,"Soap, candles and dyes",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,"Textiles, clothing and leather goods",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Metal goods,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,"Bricks, pottery and glass",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Other manufacturing,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Construction,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Gas and water,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Transport,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Distribution,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Domestic service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Other service,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,"Public, administration and defence",0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Housing services,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Consumption,41.8,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Investment,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed
+1841,Housing services,Exports,0.0,"£ million, current prices",horrell_humphries_weale_io_1841,reconstructed

@@ -1,0 +1,210 @@
+{
+  "reference_date": "2026-07-01",
+  "source": "Statistics Bureau of Japan, Population Estimates, July 1, 2026 final estimates; 2025 Population Census base (released 2026-12-21)",
+  "unit": "million persons",
+  "age_sex": [
+    {
+      "age": "0-4",
+      "male_million": 1.84,
+      "female_million": 1.76
+    },
+    {
+      "age": "5-9",
+      "male_million": 2.267,
+      "female_million": 2.163
+    },
+    {
+      "age": "10-14",
+      "male_million": 2.602,
+      "female_million": 2.479
+    },
+    {
+      "age": "15-19",
+      "male_million": 2.838,
+      "female_million": 2.689
+    },
+    {
+      "age": "20-24",
+      "male_million": 3.185,
+      "female_million": 3.052
+    },
+    {
+      "age": "25-29",
+      "male_million": 3.36,
+      "female_million": 3.204
+    },
+    {
+      "age": "30-34",
+      "male_million": 3.283,
+      "female_million": 3.12
+    },
+    {
+      "age": "35-39",
+      "male_million": 3.376,
+      "female_million": 3.233
+    },
+    {
+      "age": "40-44",
+      "male_million": 3.748,
+      "female_million": 3.643
+    },
+    {
+      "age": "45-49",
+      "male_million": 4.152,
+      "female_million": 4.055
+    },
+    {
+      "age": "50-54",
+      "male_million": 4.892,
+      "female_million": 4.811
+    },
+    {
+      "age": "55-59",
+      "male_million": 4.496,
+      "female_million": 4.477
+    },
+    {
+      "age": "60-64",
+      "male_million": 3.832,
+      "female_million": 3.887
+    },
+    {
+      "age": "65-69",
+      "male_million": 3.497,
+      "female_million": 3.667
+    },
+    {
+      "age": "70-74",
+      "male_million": 3.555,
+      "female_million": 3.937
+    },
+    {
+      "age": "75-79",
+      "male_million": 3.976,
+      "female_million": 4.801
+    },
+    {
+      "age": "80-84",
+      "male_million": 2.355,
+      "female_million": 3.32
+    },
+    {
+      "age": "85-89",
+      "male_million": 1.518,
+      "female_million": 2.572
+    },
+    {
+      "age": "90-94",
+      "male_million": 0.655,
+      "female_million": 1.549
+    },
+    {
+      "age": "95-99",
+      "male_million": 0.137,
+      "female_million": 0.51
+    },
+    {
+      "age": "100+",
+      "male_million": 0.014,
+      "female_million": 0.091
+    }
+  ],
+  "assumptions": {
+    "annual_net_migration_million": 0.3,
+    "fertility_multiplier": 1,
+    "participation_hours_adjustment_pct": 0.2,
+    "age_specific_fertility_rates_per_woman_year": [
+      0,
+      0,
+      0,
+      0.0025,
+      0.021,
+      0.063,
+      0.078,
+      0.045,
+      0.0098,
+      0.0008,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "male_five_year_survival": [
+      0.99909,
+      0.999818,
+      0.999818,
+      0.999545,
+      0.9992719999999999,
+      0.998908,
+      0.9984529999999999,
+      0.9977250000000001,
+      0.996815,
+      0.9949950000000001,
+      0.9909,
+      0.9836199999999999,
+      0.9663299999999999,
+      0.9363,
+      0.8817,
+      0.7907,
+      0.6542,
+      0.47219999999999995,
+      0.2901999999999999,
+      0.16279999999999994,
+      0.10365000000000002
+    ],
+    "female_five_year_survival": [
+      0.9992719999999999,
+      0.999909,
+      0.999909,
+      0.999818,
+      0.999727,
+      0.999545,
+      0.999363,
+      0.99909,
+      0.9988170000000001,
+      0.99818,
+      0.99636,
+      0.99272,
+      0.9836199999999999,
+      0.96815,
+      0.9363,
+      0.8817,
+      0.7816,
+      0.6359999999999999,
+      0.44489999999999996,
+      0.23560000000000003,
+      0.12185000000000001
+    ],
+    "net_migration_age_shares": [
+      0.025,
+      0.025,
+      0.025,
+      0.055,
+      0.105,
+      0.115,
+      0.105,
+      0.095,
+      0.075,
+      0.06,
+      0.045,
+      0.035,
+      0.025,
+      0.025,
+      0.025,
+      0.02,
+      0.015,
+      0.01,
+      0.005,
+      0.003,
+      0.002
+    ]
+  },
+  "method": "Five-year age-group, sex-specific cohort-component scenario. The 2026-07-01 base stocks are official Statistics Bureau final estimates; age-specific fertility rates are calibrated approximately to the latest observed annual births (2025), while five-year survival probabilities and age-specific migration shares are transparent model assumptions, not official IPSS projection schedules. The age-specific mortality schedule is scaled so aggregate implied deaths are approximately consistent with the latest annual vital-statistics level; age allocation remains a model assumption."
+}

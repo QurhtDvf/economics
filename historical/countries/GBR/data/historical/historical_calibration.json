@@ -1,0 +1,118 @@
+{
+  "status": "historical_data_calibration_estimate",
+  "base_year": 2025,
+  "normalization": {
+    "real_gdp_index": 100,
+    "population_index": 100
+  },
+  "anchors": {
+    "year": 2025,
+    "real_gdp_cvm_million_gbp": 2940195.0,
+    "gross_fixed_capital_formation_cvm_million_gbp": 560703.0,
+    "population_persons": 69483900.0,
+    "gross_capital_stock_cvm_billion_gbp": 11112.0,
+    "net_capital_stock_cvm_billion_gbp": 6102.0,
+    "consumption_of_fixed_capital_cvm_million_gbp": 449448.0,
+    "capital_output_ratio": 2.0753725518205424,
+    "gfcf_to_gdp_ratio": 0.1907026574768,
+    "net_investment_share": 0.05439612755884282,
+    "depreciation_rate_cfc_to_net_capital_stock": 0.07365585054080628,
+    "real_gdp_per_capita_gbp": 42314.76644229815
+  },
+  "estimated_parameters": {
+    "capital_share": {
+      "value": 0.3143532445208423,
+      "method": "Median historical capital-income share; mixed self-employment income split 50/50.",
+      "observations": 111
+    },
+    "energy_share": {
+      "value": 0.06,
+      "method": "Explicit prior; not separately identified."
+    },
+    "depreciation": {
+      "value": 0.06567810188989318,
+      "method": "Median annual ONS CIHA consumption of fixed capital / MLR3 net capital stock, 1995-base year.",
+      "observations": 31,
+      "range": [
+        0.05662464828362408,
+        0.07365585054080628
+      ]
+    },
+    "capital_output_ratio": {
+      "value": 2.0753725518205424,
+      "method": "ONS MLR3 net capital stock / ABMI real GDP, common annual CVM."
+    },
+    "gross_investment_share": {
+      "value": 0.1907026574768,
+      "method": "ONS NPQT gross fixed capital formation / ABMI real GDP, annual CVM."
+    },
+    "net_investment_share": {
+      "value": 0.05439612755884282,
+      "method": "Gross investment share less ONS depreciation rate times net capital-output ratio."
+    },
+    "sector_gva_current_prices": {
+      "year": 2025,
+      "values_million_gbp": {
+        "agriculture": 20035.0,
+        "mining": 16141.0,
+        "manufacturing": 228979.0,
+        "electricity": 40220.0,
+        "water": 34759.0,
+        "construction": 152075.0,
+        "services": 2250848.0
+      },
+      "grouped_values_million_gbp": {
+        "agriculture": 20035.0,
+        "industry": 320099.0,
+        "construction": 152075.0,
+        "services": 2250848.0
+      },
+      "shares": {
+        "agriculture": 0.0073038948880756035,
+        "industry": 0.11669425753821375,
+        "construction": 0.055439970806293856,
+        "services": 0.8205618767674168
+      },
+      "mapped_sector_total_million_gbp": 2743057.0,
+      "ons_aggregate_gva_current_prices_million_gbp": 2750904.0,
+      "coverage_ratio": 0.9971474831546284,
+      "method": "ONS Blue Book 2026 current-price GVA series; mining, manufacturing, electricity and water are grouped as industry."
+    },
+    "tfp_growth_since_1990": {
+      "value": 0.007218693199971795,
+      "observations": 45
+    }
+  },
+  "calibration_parameters": {
+    "production": {
+      "capital_share": 0.3143532445208423,
+      "depreciation": 0.06567810188989318,
+      "capital_output_ratio": 2.0753725518205424,
+      "gross_investment_share": 0.1907026574768,
+      "net_investment_share": 0.05439612755884282
+    },
+    "households": {
+      "participation": 0.4916966376383594,
+      "hours_per_worker": 31.8
+    },
+    "sectors": {
+      "agriculture": 0.0073038948880756035,
+      "industry": 0.11669425753821375,
+      "construction": 0.055439970806293856,
+      "services": 0.8205618767674168
+    }
+  },
+  "scenario_growth_inputs": {
+    "population_growth": 0.006641558035154427,
+    "labour_growth": -0.0012632583584619717,
+    "tfp_growth": 0.007244810772821575
+  },
+  "limitations": [
+    "K is net productive capital; K(t+1)=(1-delta)K(t)+GFCF_t.",
+    "ONS CVM chain-linked levels are not additive; aggregate ratios are used as calibration anchors.",
+    "Energy share remains a prior; capital share depends on the 50/50 mixed-income allocation.",
+    "Historical territorial, price and accounting definitions are not automatically spliced.",
+    "The latest common annual observation is selected no later than 2025; incomplete 2026 observations are excluded.",
+    "The DSGE production block remains aggregate; current-price sector weights are stored as observed calibration data for a future multi-sector production-network extension."
+  ]
+}

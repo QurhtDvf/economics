@@ -5,3 +5,8 @@
 Historical statistics are maintained independently of country models. Distinguish historical polities, geographic territories, economic regions, and source-specific observation units. Preserve provenance, territorial scope, units, price basis, estimation class, methods, and uncertainty. External benchmarks are comparisons, not target values.
 
 Subdirectories: database, countries, historical-regions, economic-regions, data, sources, methods, validation, schemas. Existing model datasets will be migrated only after references and automated refresh workflows are verified.
+
+
+## Independent country data archives
+
+The complete existing country-model `data/` directories are copied, without modifying source files, to `countries/JPN/`, `countries/USA/`, and `countries/GBR/`. Each archive has a `manifest.json` with exact source-to-copy paths and original blob SHAs. The country-model folders provide interactive `data.html` dashboards that read from these copied archives. The copies are independent archives; model execution paths have not yet been switched to them.

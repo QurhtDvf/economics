@@ -1,0 +1,37 @@
+{
+  "successful_series": 16,
+  "cached_series": [
+    "ABMI",
+    "NPQT",
+    "UKPOP",
+    "L2KL",
+    "L2KX",
+    "L2N8",
+    "MGRZ",
+    "YBUS",
+    "YBUV",
+    "MLR2",
+    "ABMM",
+    "KL8S",
+    "KL8V",
+    "KL9D",
+    "MLR3",
+    "CIHA"
+  ],
+  "fresh_series": [],
+  "failed_series": [
+    {
+      "series_id": "employment_rate_16_64",
+      "cdid": "LF24",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms",
+      "error": "Optional series skipped in fast recovery mode"
+    },
+    {
+      "series_id": "gva_services_index",
+      "cdid": "L2NC",
+      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/l2nc/bb",
+      "error": "Optional series skipped in fast recovery mode"
+    }
+  ],
+  "mode": "fast_cached"
+}

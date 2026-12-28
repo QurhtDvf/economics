@@ -1,0 +1,4 @@
+region,agriculture_va_share_1774,crafts_va_share_1774,trade_services_va_share_1774,agriculture_productivity_growth_pct,crafts_productivity_growth_pct,trade_services_productivity_growth_pct,source_class,method_note
+New England,0.34,0.28,0.38,0.10,0.18,0.22,calibration_assumption,"Sector shares and annual productivity trends are explicit calibration assumptions pending colony-level output and price series; not observed historical shares."
+Middle Colonies,0.42,0.25,0.33,0.10,0.18,0.22,calibration_assumption,"Sector shares and annual productivity trends are explicit calibration assumptions pending colony-level output and price series; not observed historical shares."
+South Atlantic,0.58,0.17,0.25,0.12,0.16,0.18,calibration_assumption,"Sector shares and annual productivity trends are explicit calibration assumptions pending colony-level output and price series; not observed historical shares."

@@ -1,0 +1,124 @@
+{
+  "country": "JPN",
+  "source_model_directory": "models/national/asia/east-asia/japan/data/",
+  "destination_directory": "historical/countries/JPN/data/",
+  "copied_files": 23,
+  "copy_method": "Exact Git blob copy; source model files retained unchanged.",
+  "files": [
+    {
+      "source": "models/national/asia/east-asia/japan/data/README.md",
+      "destination": "historical/countries/JPN/data/README.md",
+      "blob_sha": "f0ae03f6569cee1b19934f51a1422ef102467a22"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/growth_accounting_1885_1940.csv",
+      "destination": "historical/countries/JPN/data/estimated/growth_accounting_1885_1940.csv",
+      "blob_sha": "50b0dedd1b74e9b96d5cee1bbf019865ea706017"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/growth_accounting_1937_1970.csv",
+      "destination": "historical/countries/JPN/data/estimated/growth_accounting_1937_1970.csv",
+      "blob_sha": "132ceb90b2bba54024609dded5cf8137365fdc16"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/growth_bridge_diagnostics.csv",
+      "destination": "historical/countries/JPN/data/estimated/growth_bridge_diagnostics.csv",
+      "blob_sha": "e8e3b3292c0e00e5930600e9a021dd6840940174"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/jip2015_growth_accounting_periods.csv",
+      "destination": "historical/countries/JPN/data/estimated/jip2015_growth_accounting_periods.csv",
+      "blob_sha": "a15137ec5a55868a75b3b93c1f1f2289cca7e0f1"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/jip_growth_accounting.csv",
+      "destination": "historical/countries/JPN/data/estimated/jip_growth_accounting.csv",
+      "blob_sha": "3e7590c434344e24cac558b1305562077ae3e729"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/long_run_annual.csv",
+      "destination": "historical/countries/JPN/data/estimated/long_run_annual.csv",
+      "blob_sha": "b6188a801d164685e6468aa65023769faee8aaa3"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/long_run_model.json",
+      "destination": "historical/countries/JPN/data/estimated/long_run_model.json",
+      "blob_sha": "cda94880fb892d0622bdbf52cf9121e2bcdfa731"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/estimated/quarterly_sna_bridge.csv",
+      "destination": "historical/countries/JPN/data/estimated/quarterly_sna_bridge.csv",
+      "blob_sha": "985bbb6af610a14bfaff0d7a2b534c51614aab83"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/README.md",
+      "destination": "historical/countries/JPN/data/historical/README.md",
+      "blob_sha": "07acfd492f2d5c47ab8a23686b2eca6cc2b1e9f6"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/annual_factor_panel.csv",
+      "destination": "historical/countries/JPN/data/historical/annual_factor_panel.csv",
+      "blob_sha": "0f6b9f770f2b033854c59a16e71765134ee6cfa7"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/factor_panel_1885_1940.csv",
+      "destination": "historical/countries/JPN/data/historical/factor_panel_1885_1940.csv",
+      "blob_sha": "f62f18c7a8aa549ed0461c6d54ff929ef762d6b9"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/factor_panel_1937_1970.csv",
+      "destination": "historical/countries/JPN/data/historical/factor_panel_1937_1970.csv",
+      "blob_sha": "8562433b2eb1585678847fc089a326ec72a9ca14"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/factor_panel_jip.csv",
+      "destination": "historical/countries/JPN/data/historical/factor_panel_jip.csv",
+      "blob_sha": "fe3a9e97cc40a9cc1d332e657d2cfd45402f72bb"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/factor_panel_jip2015_1970_2012.csv",
+      "destination": "historical/countries/JPN/data/historical/factor_panel_jip2015_1970_2012.csv",
+      "blob_sha": "cddc7d6d0e9568f8077192de05fb2dd69a05063b"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/gdp_per_capita_benchmarks.csv",
+      "destination": "historical/countries/JPN/data/historical/gdp_per_capita_benchmarks.csv",
+      "blob_sha": "a2f8427660074a3866402ef9c823e09f3c6bf386"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/gdp_wdi_link.csv",
+      "destination": "historical/countries/JPN/data/historical/gdp_wdi_link.csv",
+      "blob_sha": "9525fb734652a11078e4f295620a625587a5cef5"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/jip2015_growth_accounting_periods.csv",
+      "destination": "historical/countries/JPN/data/historical/jip2015_growth_accounting_periods.csv",
+      "blob_sha": "2174b99c036635434eac2d2fefad0a9ea4cb26ab"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/ltes_appendix_table1_1874_1940.csv",
+      "destination": "historical/countries/JPN/data/historical/ltes_appendix_table1_1874_1940.csv",
+      "blob_sha": "efc4162360f3dd9151d264d11a4f14984f0ccd6e"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/population_benchmarks.csv",
+      "destination": "historical/countries/JPN/data/historical/population_benchmarks.csv",
+      "blob_sha": "3030a79c388007105e2a9fe6e1a34c6d27a2d33d"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/historical/sna_latest_observations.csv",
+      "destination": "historical/countries/JPN/data/historical/sna_latest_observations.csv",
+      "blob_sha": "d9e53a11a6a971ede0abc847c7c6e08f7dcd115b"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/processed/gdp_growth.csv",
+      "destination": "historical/countries/JPN/data/processed/gdp_growth.csv",
+      "blob_sha": "c9b47ff7da3eebed0aee53423b79aa7dce3f2bd0"
+    },
+    {
+      "source": "models/national/asia/east-asia/japan/data/processed/population_base.json",
+      "destination": "historical/countries/JPN/data/processed/population_base.json",
+      "blob_sha": "d6cd71d48254f11cd1b51e0b9db7ed8072625388"
+    }
+  ]
+}

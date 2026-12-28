@@ -1,0 +1,36 @@
+﻿_source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11,col_12,col_13,col_14,col_15
+1,Front page,,,,,,,,,,,,,,
+3,,"TABLE 58: EMPLOYMENT AND UNEMPLOYMENT, 1920-38",,,,,,,,,,,,,
+4,,,,,,,,,,,,,Thousands,,
+5,,Employees at work,,,,,Unemployment,,,,,Percent unemployment,,,
+6,,Man-years of employment after deduction of time lost,Addition for man-years lost:,,Number at work ,,Insured persons aged 16-64,Other,Total,of which Temporarily stopped (on register) ,,Insured unemployed as % of insured employees,Total unemployed as % of total employees,Checks,
+7,,-1,In trade disputes (2),In short-time and part-time working etc. (3),(1)+ (2)+(3)=(4),,(5),-6,(5) + (6) = (7),-8,,-9,-10,,
+8,1920,17738,94,431,18263,,,,,,,,,0,0
+9,1921,15191,298,390,15879,,1840,372,2212,,,17,12.2,0,0
+10,1922,15315,73,459,15847,,1588,321,1909,,,14.3,10.8,0,0
+11,1923,15632,39,397,16068,,1304,263,1567,,,11.7,8.9,0,0
+12,1924,15862,31,439,16332,,1168,236,1404,,,10.3,7.9,0,0
+13,1925,16037,26,468,16531,,1297,262,1559,,,11.3,8.6,0,0
+14,1926,15602,563,364,16529,,1463,296,1759,448,,12.5,9.6,0,0
+15,1927,16589,4,467,17060,,1142,231,1373,291,,9.7,7.4,0,0
+16,1928,16668,5,450,17123,,1278,258,1536,309,,10.8,8.2,0,0
+17,1929,16952,30,410,17392,,1250,253,1503,269,,10.4,8,0,0
+18,1930,16567,16,433,17016,,1979,400,2379,528,,16.1,12.3,0,0
+19,1931,16104,25,425,16554,,2705,547,3252,588,,21.3,16.4,0,0
+20,1932,16174,24,446,16644,,2828,572,3400,574,,22.1,17,0,0
+21,1933,16584,3,431,17018,,2567,520,3087,457,,19.9,15.4,0,0
+22,1934,17146,3,401,17550,,2170,439,2609,369,,16.7,12.9,0,0
+23,1935,17508,7,375,17890,,2027,410,2437,313,,15.5,12,0,0
+24,1936,18149,7,357,18513,,1749,351,2100,252,,13.1,10.2,0,0
+25,1937,18859,12,325,19196,,1482,294,1776,205,,10.8,8.5,0,0
+26,1938,18879,6,358,19243,,1800,364,2164,380,,12.9,10.1,0,0
+28,,Notes: Column (5) covers persons aged 16-64 insured,,,,,,,,,,,,,
+29,,under Unemployment Insurance Acts (excluding,,,,,,,,,,,,,
+30,,the Agricultural Scheme) and recorded as un-,,,,,,,,,,,,,
+31,,employed.,,,,,,,,,,,,,
+33,,Column (6) covers persons under 16 and over 64,,,,,,,,,,,,,
+34,,"and agricultural workers, private indoor domestic",,,,,,,,,,,,,
+35,,"servants, non-manual workers with earnings greater",,,,,,,,,,,,,
+36,,than £250 p.a. etc. See chapter 11.1.,,,,,,,,,,,,,
+38,,Column (10) = Column (7) as a percentage of,,,,,,,,,,,,,
+39,,columns (4) + (7).,,,,,,,,,,,,,

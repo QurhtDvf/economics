@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "label_ja": "基準経路",
+    "label_en": "Baseline",
+    "tfp_growth": 0.012,
+    "population_growth": 0.002,
+    "labour_growth": 0.001,
+    "investment_shock": 0,
+    "government_shock": 0,
+    "policy_rate_shock": 0,
+    "trade_shock": 0,
+    "energy_efficiency_growth": 0.005
+  },
+  "productivity": {
+    "label_ja": "生産性加速",
+    "label_en": "Productivity acceleration",
+    "tfp_growth": 0.02,
+    "population_growth": 0.002,
+    "labour_growth": 0.001,
+    "investment_shock": 0.005,
+    "government_shock": 0,
+    "policy_rate_shock": 0,
+    "trade_shock": 0,
+    "energy_efficiency_growth": 0.008
+  },
+  "ageing": {
+    "label_ja": "人口高齢化",
+    "label_en": "Ageing",
+    "tfp_growth": 0.012,
+    "population_growth": -0.002,
+    "labour_growth": -0.006,
+    "investment_shock": -0.002,
+    "government_shock": 0.004,
+    "policy_rate_shock": 0,
+    "trade_shock": 0,
+    "energy_efficiency_growth": 0.005
+  },
+  "fiscal_expansion": {
+    "label_ja": "財政拡張",
+    "label_en": "Fiscal expansion",
+    "tfp_growth": 0.012,
+    "population_growth": 0.002,
+    "labour_growth": 0.001,
+    "investment_shock": 0,
+    "government_shock": 0.025,
+    "policy_rate_shock": 0.002,
+    "trade_shock": 0,
+    "energy_efficiency_growth": 0.005
+  },
+  "trade_disruption": {
+    "label_ja": "貿易混乱",
+    "label_en": "Trade disruption",
+    "tfp_growth": 0.012,
+    "population_growth": 0.002,
+    "labour_growth": 0.001,
+    "investment_shock": -0.003,
+    "government_shock": 0,
+    "policy_rate_shock": 0,
+    "trade_shock": -0.025,
+    "energy_efficiency_growth": 0.005
+  },
+  "energy_transition": {
+    "label_ja": "エネルギー転換",
+    "label_en": "Energy transition",
+    "tfp_growth": 0.013,
+    "population_growth": 0.002,
+    "labour_growth": 0.001,
+    "investment_shock": 0.004,
+    "government_shock": 0.003,
+    "policy_rate_shock": 0,
+    "trade_shock": 0,
+    "energy_efficiency_growth": 0.018
+  }
+}

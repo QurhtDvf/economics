@@ -1,0 +1,284 @@
+{
+  "country": "USA",
+  "source_model_directory": "models/national/north-america/united-states/data/",
+  "destination_directory": "historical/countries/USA/data/",
+  "copied_files": 55,
+  "copy_method": "Exact Git blob copy; source model files retained unchanged.",
+  "files": [
+    {
+      "source": "models/national/north-america/united-states/data/colonial_13_colony_national_gdp.csv",
+      "destination": "historical/countries/USA/data/colonial_13_colony_national_gdp.csv",
+      "blob_sha": "aa912f1ee131ee1d0fadb1e752477b02fbeb9260"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_13_colony_sectoral_accounts.csv",
+      "destination": "historical/countries/USA/data/colonial_13_colony_sectoral_accounts.csv",
+      "blob_sha": "0f3dd71fd4b018835210709b3e71e13519c39809"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_age_sex_observations.csv",
+      "destination": "historical/countries/USA/data/colonial_age_sex_observations.csv",
+      "blob_sha": "7f8e38b8e560a241480304fc4711fa9ab7073adf"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_age_structure.csv",
+      "destination": "historical/countries/USA/data/colonial_age_structure.csv",
+      "blob_sha": "37fcf9fb102b95b4b5789d8c43f013cb99855e09"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_annual_population_by_colony.csv",
+      "destination": "historical/countries/USA/data/colonial_annual_population_by_colony.csv",
+      "blob_sha": "d9552e1eab5ed06d39fa481c6b7ef6c15a8ebfca"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_archival_gdp_value_added_bridge.csv",
+      "destination": "historical/countries/USA/data/colonial_archival_gdp_value_added_bridge.csv",
+      "blob_sha": "e4c7b6b746ead023b2b6f6f1edcfb6d2f7d0d6f1"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_archival_page_access_status.csv",
+      "destination": "historical/countries/USA/data/colonial_archival_page_access_status.csv",
+      "blob_sha": "341f30a4069692a63b5775db67ca219b882f552d"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_archival_record_inventory.csv",
+      "destination": "historical/countries/USA/data/colonial_archival_record_inventory.csv",
+      "blob_sha": "7fcf9a084a0387c48a6f3bcd1623497015904fa0"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_benchmarks.csv",
+      "destination": "historical/countries/USA/data/colonial_benchmarks.csv",
+      "blob_sha": "e8fe26d75f155ea7a592275d9cf4fa373a8e58a3"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_chesapeake_slave_trade_flows.csv",
+      "destination": "historical/countries/USA/data/colonial_chesapeake_slave_trade_flows.csv",
+      "blob_sha": "b53c60f2053cc06bce82bb7a92ba8f1067f2f540"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_colony_legal_status_evidence.csv",
+      "destination": "historical/countries/USA/data/colonial_colony_legal_status_evidence.csv",
+      "blob_sha": "f1fbda6d716050c5ace0a2a47da378ca16e324cc"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_colony_legal_status_reconstruction.csv",
+      "destination": "historical/countries/USA/data/colonial_colony_legal_status_reconstruction.csv",
+      "blob_sha": "5aec557ba7d3f61723fcedd8eb3436ab6b645687"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_colony_population_observations.csv",
+      "destination": "historical/countries/USA/data/colonial_colony_population_observations.csv",
+      "blob_sha": "89fc9fc4c3d99bb49f3e5c3224be5d019c14ad60"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_colony_sector_assumptions.csv",
+      "destination": "historical/countries/USA/data/colonial_colony_sector_assumptions.csv",
+      "blob_sha": "5e8fd602861774bd355ae9c444d54acb0a866eb5"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_commodity_export_observations.csv",
+      "destination": "historical/countries/USA/data/colonial_commodity_export_observations.csv",
+      "blob_sha": "65b0c21b2a48aab314e8ab544a963c80452dc151"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_enslaved_estate_distribution.csv",
+      "destination": "historical/countries/USA/data/colonial_enslaved_estate_distribution.csv",
+      "blob_sha": "0324db4c37b97dfbf17a14b5e750c1aab6628958"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_gdp_labor_model.csv",
+      "destination": "historical/countries/USA/data/colonial_gdp_labor_model.csv",
+      "blob_sha": "18f79cf0cf3fdc2d5223463f6cf74d71a98e9c3a"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_gdp_reconstruction.csv",
+      "destination": "historical/countries/USA/data/colonial_gdp_reconstruction.csv",
+      "blob_sha": "9d527d35dc2df1d7ce139877568925fd8fe2b6fc"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_income_per_capita.csv",
+      "destination": "historical/countries/USA/data/colonial_income_per_capita.csv",
+      "blob_sha": "08afc8a9a8eefc050785e16520704ac41f216d9c"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_labor_force_reconstruction.csv",
+      "destination": "historical/countries/USA/data/colonial_labor_force_reconstruction.csv",
+      "blob_sha": "dada07604c74f4f81fc142189aec983b4c574872"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_labor_income_1774.csv",
+      "destination": "historical/countries/USA/data/colonial_labor_income_1774.csv",
+      "blob_sha": "ef1e46c9b718afd52410564da6ffcb83d318d001"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_labor_model_assumptions.csv",
+      "destination": "historical/countries/USA/data/colonial_labor_model_assumptions.csv",
+      "blob_sha": "0ea65c1411a8a3a314527e993fe9ceb12aba3b28"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_legal_status_observations.csv",
+      "destination": "historical/countries/USA/data/colonial_legal_status_observations.csv",
+      "blob_sha": "87f834ede18aebc2990e0f26d7e16feea77d3997"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_legal_status_reconciliation.csv",
+      "destination": "historical/countries/USA/data/colonial_legal_status_reconciliation.csv",
+      "blob_sha": "5672566cda11caa23dc6746a7b772b5dcc632fef"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_new_york_1755_slave_census_town_counts.csv",
+      "destination": "historical/countries/USA/data/colonial_new_york_1755_slave_census_town_counts.csv",
+      "blob_sha": "e13546e83262baeb85abb293b0377d32ef10c2b0"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_new_york_slave_trade_flows.csv",
+      "destination": "historical/countries/USA/data/colonial_new_york_slave_trade_flows.csv",
+      "blob_sha": "64485c307eac56987c69ebd29d500ab26cd4013b"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_occupation_mix_1774.csv",
+      "destination": "historical/countries/USA/data/colonial_occupation_mix_1774.csv",
+      "blob_sha": "ca942c568b9cf8dcf7ff3b0d8ac312d94a2e06e1"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_occupation_mix_recalibration.csv",
+      "destination": "historical/countries/USA/data/colonial_occupation_mix_recalibration.csv",
+      "blob_sha": "118960e846f94bcdae7f26f0a10483e9f4351aab"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_by_colony.csv",
+      "destination": "historical/countries/USA/data/colonial_population_by_colony.csv",
+      "blob_sha": "2c7a29bdc155e1c24d0b1bd0b8ddac0120208350"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_by_race.csv",
+      "destination": "historical/countries/USA/data/colonial_population_by_race.csv",
+      "blob_sha": "9708c65688f0b3373fe447e9cc56e0b5046f4d6e"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_by_region.csv",
+      "destination": "historical/countries/USA/data/colonial_population_by_region.csv",
+      "blob_sha": "60c97fe9076e66ac3fb5cedc975595a1923646b0"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_by_region_annual.csv",
+      "destination": "historical/countries/USA/data/colonial_population_by_region_annual.csv",
+      "blob_sha": "355f7c304bf8e0197f1b82b9510178b936af1853"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_reconciliation.csv",
+      "destination": "historical/countries/USA/data/colonial_population_reconciliation.csv",
+      "blob_sha": "f77033de46617430e83957d3872215893c546679"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_population_status_reconstruction.csv",
+      "destination": "historical/countries/USA/data/colonial_population_status_reconstruction.csv",
+      "blob_sha": "701519b48b2d07e4cd6f591482e40a46bb404a5e"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_race_population_reconciliation.csv",
+      "destination": "historical/countries/USA/data/colonial_race_population_reconciliation.csv",
+      "blob_sha": "b20fdb56155dbd28b7a6a40feee1514872d2d0c8"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_regional_panel.csv",
+      "destination": "historical/countries/USA/data/colonial_regional_panel.csv",
+      "blob_sha": "0f3bcff397f760392f1a6b17506fd1cd0cf61eef"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_regional_trade_benchmarks.csv",
+      "destination": "historical/countries/USA/data/colonial_regional_trade_benchmarks.csv",
+      "blob_sha": "9c1f09a806ef5ec135af77a6b737d503ecf4ba39"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_sectoral_gdp_assumptions.csv",
+      "destination": "historical/countries/USA/data/colonial_sectoral_gdp_assumptions.csv",
+      "blob_sha": "4de01d03c709daf7c23c3fa8c77d4e96eae94915"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_sectoral_gdp_model.csv",
+      "destination": "historical/countries/USA/data/colonial_sectoral_gdp_model.csv",
+      "blob_sha": "5c8caa99b1c74215a1e61c6a85f337773feaf2fd"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_source_coverage.csv",
+      "destination": "historical/countries/USA/data/colonial_source_coverage.csv",
+      "blob_sha": "fc5ae515ea7dee574425812fd53c9a0807cf1638"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_tithable_observations.csv",
+      "destination": "historical/countries/USA/data/colonial_tithable_observations.csv",
+      "blob_sha": "2f21b0939afebc80b1fdc5e9774c3548d5aae801"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/colonial_welfare_ratio.csv",
+      "destination": "historical/countries/USA/data/colonial_welfare_ratio.csv",
+      "blob_sha": "757c58adf1aa7e42dd9768596ac55071f3522ba2"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/fred_observations.csv",
+      "destination": "historical/countries/USA/data/fred_observations.csv",
+      "blob_sha": "820b3e2261e41409e690faf5bc80595aa72a42d7"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/historical_gdp_nominal_1790_present.csv",
+      "destination": "historical/countries/USA/data/historical_gdp_nominal_1790_present.csv",
+      "blob_sha": "ae3b6b3d1b99379f080bab2e857646bbc7b114df"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/historical_real_gdp_per_capita_1929_present.csv",
+      "destination": "historical/countries/USA/data/historical_real_gdp_per_capita_1929_present.csv",
+      "blob_sha": "16b09072089cb2bd813ccaaab4d01f201bf6c799"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/new_york_naval_office_entries.csv",
+      "destination": "historical/countries/USA/data/new_york_naval_office_entries.csv",
+      "blob_sha": "73ab6f7b86ac9937e3045a25f99bb677ad0d2083"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/revolutionary_era_income_scenarios.csv",
+      "destination": "historical/countries/USA/data/revolutionary_era_income_scenarios.csv",
+      "blob_sha": "3f70fcd9cc491fce6048d4d39569d5b3f8c95a5d"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/revolutionary_era_source_benchmarks.csv",
+      "destination": "historical/countries/USA/data/revolutionary_era_source_benchmarks.csv",
+      "blob_sha": "ffffe619cce3d05515497ebcb9af5f600c0b48c3"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/series_metadata.json",
+      "destination": "historical/countries/USA/data/series_metadata.json",
+      "blob_sha": "f2f40668e669532086bd2d6bd9ee29e8214ff798"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/source_registry.csv",
+      "destination": "historical/countries/USA/data/source_registry.csv",
+      "blob_sha": "2d78a202eaab2cf1427283c6d95505ad2c112b50"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/south_carolina_merchant_daybook_transactions.csv",
+      "destination": "historical/countries/USA/data/south_carolina_merchant_daybook_transactions.csv",
+      "blob_sha": "eb9f361158ed2c915b2c963530c71c69d148d040"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/south_carolina_plantation_ledger_entries.csv",
+      "destination": "historical/countries/USA/data/south_carolina_plantation_ledger_entries.csv",
+      "blob_sha": "7499afd2f36acec1189a2ff468d470b08fea1270"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/virginia_county_tithable_register.csv",
+      "destination": "historical/countries/USA/data/virginia_county_tithable_register.csv",
+      "blob_sha": "a6107d153fcfc8efa059ba3924c9d8d30b08b5cc"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/virginia_tithable_observation_summary.csv",
+      "destination": "historical/countries/USA/data/virginia_tithable_observation_summary.csv",
+      "blob_sha": "5fb032eadbdae7113b00045feb20ab86eb6a9362"
+    },
+    {
+      "source": "models/national/north-america/united-states/data/virginia_tithable_observations.csv",
+      "destination": "historical/countries/USA/data/virginia_tithable_observations.csv",
+      "blob_sha": "ba3e817ec01f8ba6f4cf71b7b40878c563f526d5"
+    }
+  ]
+}

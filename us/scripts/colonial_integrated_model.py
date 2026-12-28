@@ -133,9 +133,9 @@ def main():
     row={"year":year,"colony":colony,"region":region,"scenario":scenario,"population_persons":totalpop,
      "enslaved_population_persons_model":ens,"nonenslaved_population_persons_model":totalpop-ens,
      "enslaved_share_model":round(ens/totalpop,6),"status_data_class":status_class,
-     "status_anchor_source_ids":";".join(sorted({sid for y,n,kind,sid in status_anchors if y in (1750,1755,1770)})),
+     "status_anchor_source_ids":";".join(sorted({sid for y,n,kind,sid in status_anchors if y in (1704,1750,1755,1770)})),
      "direct_colony_status_observation":"true" if status_class=="direct_colonial_census" else "false",
-     "method_note":"1750/1770 colony counts are published secondary estimates; Maryland 1755 is a direct census cross-tab. Earlier years are colony-specific backcasts; later years interpolate/extrapolate. Low/base/high are ±15% around the base estimate."}
+     "method_note":("No colony-specific legal-status anchor is available for this historical unit. A zero contribution is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_legal_status_anchor" else "Maryland 1704/1755 and published 1750/1770 colony estimates are anchors; other years are colony-specific backcasts/interpolations/extrapolations. Low/base/high are ±15% around the base estimate.")}
     colony_legal_out.append(row); colony_status_index[(year,colony,scenario)]=row
  # Reconcile colony population allocations to regional totals. Preserve Maryland's direct 1755 census denominator.
  for region,spec in REGIONS.items():

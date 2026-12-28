@@ -13,6 +13,16 @@ class TestDSGE(unittest.TestCase):
   self.assertGreater(p[-1]["gdp_index"],b[-1]["gdp_index"])
  def test_ageing(self):
   r=simulate(load_calibration(),load_scenario("ageing"),20);self.assertLess(r[-1]["population_index"],r[0]["population_index"])
+
+ def test_historical_calibration_is_applied(self):
+  c=load_calibration("historical")
+  self.assertEqual(c["base_year"],2025)
+  self.assertGreater(c["production"]["capital_share"],0)
+  self.assertGreater(c["production"]["depreciation"],0)
+  r=simulate(c,load_scenario("baseline"),10)
+  self.assertEqual(len(r),11)
+  self.assertTrue(all(x["gdp_index"]>0 for x in r))
+
  def test_invalid_horizon(self):
   with self.assertRaises(ValueError):simulate(load_calibration(),load_scenario("baseline"),0)
 if __name__=="__main__":unittest.main()

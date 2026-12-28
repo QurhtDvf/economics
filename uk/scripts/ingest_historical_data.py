@@ -112,33 +112,45 @@ def parse_ons_csv(payload: bytes, series):
         if any(x in header for x in ("year","date","period")) and "value" in header:
             header_index = i
             break
-    if header_index is None:
-        raise ValueError("Could not locate ONS period/value header")
-    header = [x.strip().lower() for x in rows[header_index]]
-    period_col = next((i for i,x in enumerate(header) if x in ("period","date","year")), 0)
-    value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
-    year_col = next((i for i,x in enumerate(header) if x == "year"), None)
-    quarter_col = next((i for i,x in enumerate(header) if x in ("quarter","qtr")), None)
-    month_col = next((i for i,x in enumerate(header) if x == "month"), None)
+    if header_index is not None:
+        header = [x.strip().lower() for x in rows[header_index]]
+        period_col = next((i for i,x in enumerate(header) if x in ("period","date","year")), 0)
+        value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
+        year_col = next((i for i,x in enumerate(header) if x == "year"), None)
+        quarter_col = next((i for i,x in enumerate(header) if x in ("quarter","qtr")), None)
+        month_col = next((i for i,x in enumerate(header) if x == "month"), None)
+        data_rows = rows[header_index+1:]
+    else:
+        # ONS time-series CSV exports often contain metadata key/value rows,
+        # followed directly by year,value or quarter,value rows without a header.
+        data_start = next((i for i,row in enumerate(rows) if len(row)>=2 and re.match(r"^(18|19|20)\d{2}",row[0].strip())),None)
+        if data_start is None:
+            raise ValueError("Could not locate ONS period/value data rows")
+        period_col, value_col, year_col, quarter_col, month_col = 0, 1, None, None, None
+        data_rows = rows[data_start:]
     out = []
-    for row in rows[header_index+1:]:
+    for row in data_rows:
         if len(row) <= max(period_col,value_col):
             continue
         raw_period = row[period_col].strip()
-        if year_col is not None and len(row) > year_col:
-            raw_year = row[year_col].strip()
-        else:
-            raw_year = raw_period
+        raw_year = row[year_col].strip() if year_col is not None and len(row)>year_col else raw_period
         match = re.search(r"(18|19|20)\d{2}", raw_year)
         if not match:
             continue
         year = int(match.group(0))
         period = raw_period
-        if quarter_col is not None and len(row) > quarter_col and row[quarter_col].strip():
+        if quarter_col is not None and len(row)>quarter_col and row[quarter_col].strip():
             q = row[quarter_col].strip().upper().replace("QUARTER","Q").replace(" ","")
             period = f"{year}-{q if q.startswith('Q') else 'Q'+q}"
-        elif month_col is not None and len(row) > month_col and row[month_col].strip():
+        elif month_col is not None and len(row)>month_col and row[month_col].strip():
             period = f"{year}-{int(row[month_col].strip()):02d}"
+        else:
+            qm = re.search(r"Q([1-4])",raw_period.upper())
+            mm = re.search(r"(?:-|/)(\d{1,2})$",raw_period)
+            if qm:
+                period=f"{year}-Q{qm.group(1)}"
+            elif mm and series["frequency"]=="monthly":
+                period=f"{year}-{int(mm.group(1)):02d}"
         raw = row[value_col].strip().replace(",","")
         if not raw or raw in (":","..","-"):
             continue

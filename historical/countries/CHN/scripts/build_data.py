@@ -21,6 +21,8 @@ import json
 import math
 import shutil
 import sys
+import time
+import urllib.parse
 import urllib.error
 import urllib.request
 from datetime import UTC, datetime
@@ -256,8 +258,68 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
+def fetch_nbs_annual_series(indicator_code: str) -> list[dict]:
+    """Fetch an annual national series from the NBS National Data EasyQuery API."""
+    params = {
+        "m": "QueryData",
+        "dbcode": "hgnd",
+        "rowcode": "sj",
+        "colcode": "zb",
+        "wds": "[]",
+        "dfwds": json.dumps([{"wdcode": "zb", "valuecode": indicator_code}], ensure_ascii=False, separators=(",", ":")),
+        "k1": str(int(time.time() * 1000)),
+        "h": "1",
+    }
+    url = "https://data.stats.gov.cn/easyquery.htm?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Referer": "https://data.stats.gov.cn/",
+        "Accept": "application/json, text/javascript, */*; q=0.01",
+    })
+    with urllib.request.urlopen(req, timeout=120) as response:
+        payload = json.loads(response.read().decode("utf-8-sig"))
+    result = payload.get("returndata", {})
+    nodes = result.get("datanodes", []) if isinstance(result, dict) else []
+    rows = []
+    for node in nodes:
+        data = node.get("data", {})
+        if not data.get("hasdata"):
+            continue
+        time_node = next((w for w in node.get("wds", []) if w.get("wdcode") == "sj"), None)
+        if not time_node:
+            continue
+        match = __import__("re").search(r"(?:19|20)\\d{2}", str(time_node.get("valuecode", "")))
+        value = number(data.get("data"))
+        if match and value is not None:
+            rows.append({
+                "year": int(match.group(0)),
+                "value": fmt(value),
+                "indicator_code": indicator_code,
+                "source": "National Bureau of Statistics of China, National Data EasyQuery (hgnd)",
+                "source_url": "https://data.stats.gov.cn/easyquery.htm",
+                "retrieved_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            })
+    unique = {r["year"]: r for r in rows}
+    if len(unique) < 20:
+        raise RuntimeError(
+            f"NBS EasyQuery indicator {indicator_code} returned only {len(unique)} annual observations; "
+            "refusing to present a short or malformed response as a historical series."
+        )
+    return [unique[y] for y in sorted(unique)]
+
 def main():
     source_manifest = download_sources()
+    nbs_historical_gdp = fetch_nbs_annual_series("A020102")
+    nbs_historical_by_year = {r["year"]: r for r in nbs_historical_gdp}
+    # Replace the latest API observations with the NBS revised/final-verified releases.
+    for release in NBS_RELEASES:
+        if release.get("gdp_current_price_100m_cny"):
+            nbs_historical_by_year[release["year"]] = {
+                "year": release["year"], "value": str(release["gdp_current_price_100m_cny"]),
+                "indicator_code": "NBS_OFFICIAL_RELEASE", "source": "NBS revised/final-verified GDP release",
+                "source_url": release.get("source_url", ""), "retrieved_at": release["release_date"],
+            }
+    nbs_historical_gdp = [nbs_historical_by_year[y] for y in sorted(nbs_historical_by_year)]
 
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
@@ -405,10 +467,10 @@ def main():
         "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
-            "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
+            "GDP": "NBS annual current-price GDP series from 1952 onward via the official National Data API; latest 2023-2025 values replaced by the Fifth National Economic Census revision and final-verified NBS releases. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
             "population_employment": "Official year-end population and employment for 2023-2025; separately labelled in the annual panel.",
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-            "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
+            "coverage_warning": "Historical GDP is a complete NBS annual series where the API returns data; population, employment and investment remain a partial official overlay and must not be treated as complete historical series.",
         },
         "source_files": source_manifest,
     }
@@ -421,7 +483,7 @@ def main():
         DATA / "historical" / "mpd2023_china.csv",
         DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
-        DATA / "historical" / "nbs_official_annual.csv",
+        DATA / "historical" / "nbs_official_annual.csv",\n        DATA / "historical" / "nbs_historical_gdp.csv",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

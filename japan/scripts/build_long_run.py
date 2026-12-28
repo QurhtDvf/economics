@@ -153,7 +153,11 @@ def growth_bridge_diagnostics(wdi_rows, jip2026_rows, jip2015_periods, quarterly
     wdi={int(r["year"]):float(r["gdp_constant_2015_usd"]) for r in wdi_rows}
     out=[]
     for row in jip2015_periods:
-        start,end=(int(x) for x in row["period"].split("-"))
+        start_text,end_text=row["period"].split("-")
+        start=int(start_text); end=int(end_text)
+        if len(end_text)==2:
+            end=(start//100)*100+end
+            if end<start: end+=100
         if start not in wdi or end not in wdi:
             continue
         annualized=((wdi[end]/wdi[start])**(1/(end-start))-1)*100

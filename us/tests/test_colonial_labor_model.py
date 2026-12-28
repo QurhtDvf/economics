@@ -105,6 +105,9 @@ class ColonialLaborModelTests(unittest.TestCase):
         ne = next(r for r in self.reconciliation if r["region"] == "New England")
         self.assertGreater(int(ne["difference_persons"]), 0)
         self.assertEqual(ne["regional_benchmark_conflict"], "true")
+        self.assertAlmostEqual(float(ne["enslaved_to_black_population_ratio"]),
+                               int(ne["colony_estimate_enslaved_population"])
+                               / int(ne["regional_black_population_1774"]), places=6)
         self.assertIn("Connecticut's 1774 census count", ne["method_note"])
         for region in ("Middle Colonies", "South Atlantic"):
             r = next(x for x in self.reconciliation if x["region"] == region)

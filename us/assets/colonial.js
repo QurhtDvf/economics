@@ -4,7 +4,8 @@ async function loadColonialData(){
  const en=document.documentElement.lang==="en";
  const dataBase=en?"../data/":"./data/";
  const parse=text=>{
-  const lines=text.trim().split(/\r?\n/); const rows=[];
+  const lines=text.trim().split(/\r?
+/); const rows=[];
   for(const line of lines.slice(1)){
    const out=[];let value="",quoted=false;
    for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}
@@ -34,7 +35,9 @@ async function loadColonialData(){
   const panelRows=panel.filter(r=>r[4]!=="").map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4])]);
   const labRows=lab.map(r=>[r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),fmt(r[9]),fmt(r[11]),fmt(r[12])]);
   const ageRows=age.map(r=>[r[0],r[1],r[2],fmt(r[4])+"%",en?"Published benchmark":"歴史的ベンチマーク"]);
-  const gdpRows=gdp.map(r=>[r[0],fmt(r[1]),"$"+fmt(r[2]),"$"+fmt(r[3]),r[5]]);\n  const ageSexRows=ageSex.map(r=>[r[0],r[1],r[2],r[3],r[4],fmt(r[5])]);\n  const occupationRows=occupation.map(r=>[r[0],r[1],r[2],fmt(r[3])+"%"]);
+  const gdpRows=gdp.map(r=>[r[0],fmt(r[1]),"$"+fmt(r[2]),"$"+fmt(r[3]),r[5]]);
+  const ageSexRows=ageSex.map(r=>[r[0],r[1],r[2],r[3],r[4],fmt(r[5])]);
+  const occupationRows=occupation.map(r=>[r[0],r[1],r[2],fmt(r[3])+"%"]);
   const laborGroups=new Map();
   laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!laborGroups.has(k))laborGroups.set(k,{});laborGroups.get(k)[r[2]]=r;});
   const laborRows=[...laborGroups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[14]),fmt(b[14]),fmt(h[14]),fmt(b[10]),fmt(b[11]),(Number(b[17])*100).toFixed(1)+"%",(Number(b[18])*100).toFixed(1)+"%",(Number(b[19])*100).toFixed(1)+"%"];});
@@ -43,7 +46,11 @@ async function loadColonialData(){
    populationNote:"Aggregated from colony-level estimates in Historical Statistics of the United States Series Z 1–19. Decennial estimates, not annual observations. Blank cells mean unavailable source values, not zero.",
    income:"Regional income-per-capita benchmarks",
    incomeNote:"Lindert–Williamson Table 7. Nominal current pounds sterling per person; period benchmarks, not annual GDP or a real-income series.",
-   age:"Age-structure benchmarks for labor reconstruction",\n   ageSex:"Direct age/sex/race census cells",\n   ageSexNote:"Selected original census cells from HSUS Series Z 24–132. Census years and age categories vary by colony; categories are preserved as printed, not harmonized.",\n   occupation:"1774 occupational mix among free household heads",\n   occupationNote:"Lindert–Williamson published regional shares. Denominator is free household heads, not total population or total labor force.",
+   age:"Age-structure benchmarks for labor reconstruction",
+   ageSex:"Direct age/sex/race census cells",
+   ageSexNote:"Selected original census cells from HSUS Series Z 24–132. Census years and age categories vary by colony; categories are preserved as printed, not harmonized.",
+   occupation:"1774 occupational mix among free household heads",
+   occupationNote:"Lindert–Williamson published regional shares. Denominator is free household heads, not total population or total labor force.",
    ageNote:"Under-16 population shares. New York values are colony-level observations, not regional averages. 1774 entries are regional/all-colonies summaries reported in the paper.",
    derived:"Matched-year approximate nominal personal income",
    derivedNote:"Computed only where regional population and per-capita income share the same benchmark year. This is personal income, not GDP; no annual interpolation.",
@@ -60,7 +67,11 @@ async function loadColonialData(){
    populationNote:"Historical Statistics of the United States Series Z 1–19の植民地別推計を地域集計。年次データではなく10年刻みの歴史的推計値である。空欄は資料上の未掲載でありゼロではない。",
    income:"地域別1人当たり所得ベンチマーク",
    incomeNote:"Lindert–Williamson Table 7。名目ポンド建ての1人当たり所得であり、期間ベンチマークであって年次GDPや実質所得系列ではない。",
-   age:"労働力再構成に用いる年齢構成ベンチマーク",\n   ageSex:"植民地国勢調査の年齢・性別・人種別セル",\n   ageSexNote:"HSUS Series Z 24–132から選択した原表の国勢調査セル。調査年・年齢区分は植民地ごとに異なるため、原表の区分を保持する。",\n   occupation:"1774年の自由世帯主の職業構成",\n   occupationNote:"Lindert–Williamsonの公表地域別構成比。分母は自由世帯主であり、総人口や総労働力ではない。",
+   age:"労働力再構成に用いる年齢構成ベンチマーク",
+   ageSex:"植民地国勢調査の年齢・性別・人種別セル",
+   ageSexNote:"HSUS Series Z 24–132から選択した原表の国勢調査セル。調査年・年齢区分は植民地ごとに異なるため、原表の区分を保持する。",
+   occupation:"1774年の自由世帯主の職業構成",
+   occupationNote:"Lindert–Williamsonの公表地域別構成比。分母は自由世帯主であり、総人口や総労働力ではない。",
    ageNote:"16歳未満人口の比率。New Yorkの値は植民地単位の観測であり地域平均ではない。1774年の値は論文に記載された地域・全植民地の要約値である。",
    derived:"一致年データから算出した名目個人所得の近似値",
    derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではなく、年次補間も行っていない。",
@@ -76,7 +87,9 @@ async function loadColonialData(){
   root.innerHTML='<div class="colonial-section"><h3>'+labels.gdp+'</h3><p class="muted">'+labels.gdpNote+'</p>'+table([labels.year,labels.populationCol,'Real GDP per capita (2003 USD)','Real GDP (2003 USD)','Class'],gdpRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,labels.region,labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
-   '<div class="colonial-section"><h3>'+labels.age+'</h3><p class="muted">'+labels.ageNote+'</p>'+table([labels.year,labels.geography,labels.region,labels.under16,labels.className],ageRows)+'</div>'+\n   '<div class="colonial-section"><h3>'+labels.ageSex+'</h3><p class="muted">'+labels.ageSexNote+'</p>'+table([labels.year,labels.region,'Race/status category','Original age category','Sex',labels.populationCol],ageSexRows)+'</div>'+\n   '<div class="colonial-section"><h3>'+labels.occupation+'</h3><p class="muted">'+labels.occupationNote+'</p>'+table([labels.year,labels.region,'Occupation group','Share'],occupationRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.age+'</h3><p class="muted">'+labels.ageNote+'</p>'+table([labels.year,labels.geography,labels.region,labels.under16,labels.className],ageRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.ageSex+'</h3><p class="muted">'+labels.ageSexNote+'</p>'+table([labels.year,labels.region,'Race/status category','Original age category','Sex',labels.populationCol],ageSexRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.occupation+'</h3><p class="muted">'+labels.occupationNote+'</p>'+table([labels.year,labels.region,'Occupation group','Share'],occupationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,labels.region,labels.populationCol,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.laborModel+'</h3><p class="muted">'+labels.laborModelNote+'</p>'+table([labels.year,labels.region,labels.low+" LF",labels.base+" LF",labels.high+" LF",labels.freePop,labels.slavePop,labels.agriculture,labels.craft,labels.trade],laborRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.labor+'</h3><p class="muted">'+labels.laborNote+'</p>'+table([labels.region,labels.laborForceFree,labels.laborForceTotal,labels.laborForceEnslaved,labels.grossIncome,labels.enslavedPopulation,labels.populationCol],labRows)+'</div>'+

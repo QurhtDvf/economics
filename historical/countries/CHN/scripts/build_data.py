@@ -53,20 +53,28 @@ PWT_COLUMNS = [
 ]
 NBS_RELEASES = [
     {
-        "year": 2024,
-        "gdp_current_price_100m_cny": 1348066,
-        "real_gdp_growth_percent": 5.0,
-        "release_date": "2025-12-26",
-        "classification": "official_final_verification",
-        "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
+        "year": 2023, "gdp_current_price_100m_cny": 1294272,
+        "real_gdp_growth_percent": "", "population_10k": "",
+        "employment_10k": "", "release_date": "2024-12-27",
+        "classification": "official_census_revised_gdp",
+        "source_id": "NBS_2023_GDP_FIFTH_CENSUS_REVISION_2024-12-27",
+        "source_url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html",
     },
     {
-        "year": 2025,
-        "gdp_current_price_100m_cny": 1400573,
-        "real_gdp_growth_percent": 5.0,
-        "release_date": "2026-12-28",
+        "year": 2024, "gdp_current_price_100m_cny": 1348066,
+        "real_gdp_growth_percent": 5.0, "population_10k": 140828,
+        "employment_10k": 73439, "release_date": "2025-12-26",
+        "classification": "official_final_verification",
+        "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
+        "source_url": "https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html",
+    },
+    {
+        "year": 2025, "gdp_current_price_100m_cny": 1400573,
+        "real_gdp_growth_percent": 5.0, "population_10k": 140489,
+        "employment_10k": 72504, "release_date": "2026-12-28",
         "classification": "official_final_verification",
         "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
+        "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
     },
 ]
 
@@ -347,10 +355,8 @@ def main():
             out["gdp_source"] = "PWT11:rgdpna"
             out["population_source"] = "PWT11:pop"
             out["capital_source"] = "PWT11:rnna"
-            # Do not mix MPD values into the modern national-accounts panel.
-            out["mpd_gdp_per_capita_2011_usd"] = ""
-            out["mpd_population_thousand"] = ""
-            out["mpd_real_gdp_million_2011_usd"] = ""
+            # Preserve MPD historical estimates alongside PWT observations.
+            # They are separate source series and are never numerically spliced.
         annual.append(out)
 
     annual_fields = list(annual[0].keys())
@@ -358,9 +364,29 @@ def main():
 
     nbs_fields = [
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
-        "release_date", "classification", "source_id",
+        "population_10k", "employment_10k", "release_date",
+        "classification", "source_id", "source_url",
     ]
-    write_csv(DATA / "historical" / "nbs_latest_gdp.csv", nbs_fields, NBS_RELEASES)
+    write_csv(DATA / "historical" / "nbs_official_annual.csv", nbs_fields, NBS_RELEASES)
+
+    # Attach NBS observations to the annual panel without overwriting PWT or MPD.
+    nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
+    for row in annual:
+        nbs = nbs_by_year.get(row["year"])
+        row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
+        row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
+        row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""
+        row["nbs_employment_10k_persons"] = nbs.get("employment_10k", "") if nbs else ""
+        row["nbs_observation_class"] = nbs.get("classification", "") if nbs else ""
+        row["nbs_source_id"] = nbs.get("source_id", "") if nbs else ""
+        row["nbs_source_url"] = nbs.get("source_url", "") if nbs else ""
+        # Preferred series are source-labelled; nominal NBS GDP is not compared
+        # directly with PWT constant-price GDP or MPD international-dollar GDP.
+        row["official_nominal_gdp_source"] = "NBS" if nbs and nbs.get("gdp_current_price_100m_cny") else ""
+        row["official_population_source"] = "NBS" if nbs and nbs.get("population_10k") else ""
+        row["official_employment_source"] = "NBS" if nbs and nbs.get("employment_10k") else ""
+    annual_fields = list(annual[0].keys())
+    write_csv(DATA / "derived" / "china_long_run_annual.csv", annual_fields, annual)
 
     summary = {
         "country": "CHN",
@@ -389,7 +415,7 @@ def main():
         DATA / "historical" / "mpd2023_china.csv",
         DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
-        DATA / "historical" / "nbs_latest_gdp.csv",
+        DATA / "historical" / "nbs_official_annual.csv",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

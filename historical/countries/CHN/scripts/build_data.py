@@ -165,6 +165,35 @@ def load_country_rows(path: Path, sheet_name: str) -> tuple[list[str], list[dict
     wb.close()
     return headers, rows
 
+def export_mpd_sources(path: Path) -> int:
+    wb = load_workbook(path, read_only=True, data_only=True)
+    if "Sources" not in wb.sheetnames:
+        wb.close()
+        raise RuntimeError("MPD 2023 workbook has no Sources sheet; country-paper attribution cannot be audited")
+    ws = wb["Sources"]
+    raw = list(ws.iter_rows(values_only=True))
+    header_index = 0
+    for i, row in enumerate(raw[:15]):
+        cells = [as_text(v).lower().replace(" ", "").replace("_", "") for v in row]
+        if any(x in cells for x in ("country", "countrycode", "source", "reference", "author")):
+            header_index = i
+            break
+    raw_headers = [as_text(v) for v in raw[header_index]]
+    headers = []
+    seen = {}
+    for i, value in enumerate(raw_headers):
+        name = value or f"column_{i+1}"
+        seen[name] = seen.get(name, 0) + 1
+        headers.append(name if seen[name] == 1 else f"{name}_{seen[name]}")
+    rows = []
+    for row in raw[header_index+1:]:
+        values = [as_text(v) for v in row]
+        if any(values):
+            rows.append({h: values[i] if i < len(values) else "" for i, h in enumerate(headers)})
+    wb.close()
+    write_csv(DATA / "historical" / "mpd2023_sources.csv", headers, rows)
+    return len(rows)
+
 def number(value):
     if value is None or value == "":
         return None
@@ -212,6 +241,7 @@ def fmt(value):
 def main():
     source_manifest = download_sources()
 
+    mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
     if not mpd_all:
         raise RuntimeError("Maddison workbook contains no CHN rows")
@@ -220,7 +250,8 @@ def main():
     for row in mpd_all:
         mpd_rows.append({k: row.get(k, "") for k in mpd_fields})
     mpd_rows.sort(key=lambda r: int(float(r["year"])))
-    write_csv(DATA / "historical" / "mpd2023_china.csv", mpd_fields, mpd_rows)
+    write_csv(DATA / "historical" / "mpd2023_china.csv",
+        DATA / "historical" / "mpd2023_sources.csv", mpd_fields, mpd_rows)
 
     pwt_headers, pwt_all = load_country_rows(RAW / "pwt110.xlsx", "Data")
     if not pwt_all:
@@ -327,6 +358,7 @@ def main():
         "country_name": "China",
         "built_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mpd_rows": len(mpd_rows),
+        "mpd_sources_rows": mpd_source_rows,
         "mpd_gdppc_values": sum(number(r.get("gdppc")) is not None for r in mpd_rows),
         "mpd_population_values": sum(number(r.get("pop")) is not None for r in mpd_rows),
         "pwt_rows": len(pwt_rows),

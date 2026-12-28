@@ -109,6 +109,12 @@ def main():
      later=next(((y,n) for y,n in all_anchors if y>first_y and n>0 and first_n>0),None)
      rate=math.log(later[1]/first_n)/(later[0]-first_y) if later else 0
      ens_base=first_n*math.exp(rate*(year-first_y)); status_class="colony_specific_backcast_from_published_anchors"
+    elif year>all_anchors[-1][0]:
+     last_y,last_n=all_anchors[-1]
+     prev=(all_anchors[-2] if len(all_anchors)>1 else (last_y,last_n))
+     rate=math.log(last_n/prev[1])/(last_y-prev[0]) if last_n>0 and prev[1]>0 and last_y>prev[0] else 0
+     ens_base=last_n*math.exp(rate*(year-last_y))
+     status_class="colony_specific_extrapolation_from_published_anchors"
     else:
      ens_base=interpolate([(y,n) for y,n in all_anchors],year,True)
      status_class="interpolated_colony_legal_status_anchors"

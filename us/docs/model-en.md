@@ -4,7 +4,7 @@
 
 `data/colonial_population_by_colony.csv` transcribes the source colony rows from *Historical Statistics of the United States: Colonial and Pre-Federal Statistics*, Series Z 1–19. `scripts/build_data.py` aggregates these into `data/colonial_population_by_region.csv` for four regions at decennial benchmarks from 1650 to 1780. New England covers New Hampshire, Massachusetts, Rhode Island, and Connecticut, with Maine and Plymouth handled according to the source notes. Middle Colonies cover New York, New Jersey, Pennsylvania, and Delaware. Upper South covers Maryland and Virginia. Lower South covers North Carolina, South Carolina, and Georgia.
 
-Source blanks remain missing. A colony not yet established or a value not reported is not treated as zero population. Vermont, Kentucky, and Tennessee are excluded from the original-thirteen-colony aggregation. Indigenous populations are not represented in the underlying estimates.
+Source blanks remain missing. A colony not yet established or a value not reported is not treated as zero population. Vermont, Kentucky, and Tennessee are excluded from the original-thirteen-colony aggregation. Indigenous populations are not represented in the underlying estimates. `data/colonial_population_reconciliation.csv` records the difference between printed source totals and colony-row sums; small residuals (5, 5, 6, and 50 persons in 1710, 1730, 1740, and 1750) are retained rather than silently allocated.
 
 ## 2. Income
 

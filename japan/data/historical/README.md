@@ -1,16 +1,29 @@
 # Historical series and coverage
 
-The extension begins with the earliest defensible observations, not a fabricated annual backcast.
+## Historical GDP and population benchmarks
 
-- Population: Edo-period benchmarks from 1721, 1786, 1792 and 1846; annual estimates for 1847–1870; official historical estimates from 1872; census benchmarks thereafter.
-- GDP, employment, capital and TFP: Hitotsubashi historical national accounts and growth-accounting research provide a coherent annual framework from 1874 to 1940, with important early-year gaps in individual variables. The canonical panel preserves missing values.
-- 1940–1970: linked historical estimates and LTES.
-- 1970 onward: official SNA and JIP productivity/capital series, retaining benchmark and revision metadata.
-- Modern quarterly GDP: retain the existing Cabinet Office series and its vintage.
+`gdp_per_capita_benchmarks.csv` contains 17 published benchmark observations for 1721–2010 from Saito and Settsu (2024), Table 1. GDP per capita is expressed in 1990 international dollars and is multiplied by the table's corresponding population (million persons) to derive aggregate GDP in million 1990 international dollars. The benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
 
-annual_factor_panel.csv is a normalized import target. Empty cells mean not observed or not yet transcribed; they must never be silently filled with zero. quality_flag records the evidence class. Sources:
+The model expands the benchmark series to annual frequency using log-linear interpolation between adjacent benchmark years. The 290-row annual output is a model interpolation series, not 290 independently observed GDP values. Benchmark and interpolated years are explicitly distinguished in `data_class`.
 
+## Factor and growth-accounting observations
+
+`factor_panel_1937_1970.csv` transcribes the annual observations in Appendix Table 2 of Fukao, Makino and Settsu (2019): real GDP (chain-linked, 1970 prices), population, working-age population where available, gainfully occupied persons, capital stock (1970 prices), arable land, factor income shares and TFP indices. The model calculates annual growth contributions using average adjacent-year factor shares and log changes in capital, labour, land and published TFP. The residual is retained rather than forced to zero.
+
+The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full row-level extraction is not yet part of the machine-readable panel; this repository does not claim that every 1874–1940 factor series has been imported. The 1937–1970 panel above is the fully transcribed factor panel currently used for annual growth-accounting diagnostics.
+
+## Population series
+
+`population_benchmarks.csv` stores separate historical population observations from IPSS, Morita and Statistics Bureau series. They are not silently mixed into the GDP benchmark population series because reference dates, territory and definitions differ.
+
+## Comparability and source links
+
+- Saito and Settsu (2024), *Changing occupational structure and sectoral labour productivity differentials in Japan's economic growth, 1874–2010*, Table 1: https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A757.pdf
+- Fukao, Makino and Settsu (2019), *Structural Change, Capital Deepening, and TFP Growth in Japan: 1885–1970*, Appendix Table 2: https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf
 - IPSS, Population Statistics of Japan 2003, Tables 1.5–1.6: https://www.ipss.go.jp/p-info/e/psj2003/psj2003.pdf
-- Statistics Bureau, 2015 Population Census, Table 1.1: https://www.stat.go.jp/english/data/kokusei/2015/poj/pdf/2015poj.pdf
-- Hitotsubashi University LTES database: https://d-infra.ier.hit-u.ac.jp/Japanese/ltes/a000.html
-- Fukao, Makino & Settsu (2019), Structural Change, Capital Deepening, and TFP Growth in Japan: 1885–1970: https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf
+- Statistics Bureau, 2015 Population Census, historical series: https://www.stat.go.jp/english/data/kokusei/2015/poj/pdf/2015poj.pdf
+- Hitotsubashi University LTES: https://d-infra.ier.hit-u.ac.jp/English/ltes/a000.html
+
+## Units and breaks
+
+The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. Annual SNA after 1970 and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.

@@ -230,7 +230,7 @@ def main():
      "observed_enslaved_adults_16_plus_lower_bound":adult_floor[1] if adult_floor_applied else "",
      "black_population_persons_weight":round(blackpop) if blackpop is not None else "",
      "regional_enslaved_to_black_ratio_1774":round(colony_status_ratio_1774.get(colony,regional_status_ratio.get(region,0)),6),
-     "method_note":("No colony Black-population series is available for this historical unit. Zero is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_black_population_anchor" else "Massachusetts 1754 official returns enumerate enslaved males and females aged 16+ in reporting towns only (4,489); this is an incomplete adult-only lower bound. It is carried forward from 1754 as a conservative floor, not a complete annual population count." if status_class=="direct_adult_enslaved_lower_bound_carried_forward" else "Connecticut's 1774 colonial census provides a colony-specific enslaved-population count (5,098). Earlier years are backcast using Connecticut's own Black-population trajectory, not a regional allocation." if colony in direct_1774 and status_class!="direct_colonial_census" else "Maryland uses the 1704 published census reconstruction and 1755 direct legal-status cross-tab, then interpolates to its 1774 regional allocation." if colony=="Maryland" else "Black population is a race-only weighting proxy, not legal status. Where no colony-specific legal-status count is available, estimates allocate the regional benchmark by colony Black-population weights. These remain proxy estimates, not direct legal-status counts.")}
+     "method_note":("No colony Black-population series is available for this historical unit. Zero is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_black_population_anchor" else "Massachusetts 1754 official returns enumerate enslaved males and females aged 16+ in reporting towns only (4,489); this is an incomplete adult-only lower bound. It is carried forward from 1754 as a conservative floor, not a complete annual population count." if status_class=="direct_adult_enslaved_lower_bound_carried_forward" else "Connecticut's 1774 colonial census count (5,098) is a colony-specific observation. Earlier years are backcast using Connecticut's own Black-population trajectory, not a regional allocation." if colony in direct_1774 else "Maryland uses the 1704 published census reconstruction and 1755 direct legal-status cross-tab, then interpolates to its 1774 regional allocation." if colony=="Maryland" else "Black population is a race-only weighting proxy, not legal status. Where no colony-specific legal-status count is available, estimates allocate the regional benchmark by colony Black-population weights. These remain proxy estimates, not direct legal-status counts.")}
     colony_legal_out.append(row); colony_status_index[(year,colony,scenario)]=row
  # Reconcile colony population allocations to regional totals. Preserve Maryland's direct 1755 census denominator.
  for region,spec in REGIONS.items():
@@ -285,14 +285,16 @@ def main():
   anchor=next(x for x in labor_anchor if x["region"]==region)
   model_ens=sum(r["enslaved_population_persons_model"] for r in colony_legal_out if r["year"]==1774 and r["region"]==region and r["scenario"]=="base")
   lw_residual=int(anchor["enslaved_population_persons"])
-  black_total=regional_black1774.get(region,0); status_ratio=regional_status_ratio.get(region,0)
+  black_total=regional_black1774.get(region,0); status_ratio=model_ens/black_total if black_total else 0
+  conflict=model_ens!=lw_residual
+  reconciliation_note=("The Lindert-Williamson regional figure is retained as a comparison benchmark, not imposed over direct colony evidence. Connecticut's 1774 census count and Massachusetts's 1754 adult-only slave return override lower proxy allocations; the resulting regional residual is a documented source conflict. Other colony estimates remain Black-population-weighted proxies where direct legal-status counts are absent." if conflict else "No direct colony-level legal-status anchor overrides the regional benchmark in this region. The regional figure is allocated across colonies by Black-population weights; these are model allocations, not independent colony censuses.")
   legal_reconciliation.append({"year":1774,"region":region,"colony_estimate_enslaved_population":model_ens,
    "lindert_williamson_implied_enslaved_population":lw_residual,"difference_persons":model_ens-lw_residual,
    "regional_black_population_1774":black_total,"enslaved_to_black_population_ratio":round(status_ratio,6),
    "colony_estimate_share_pct":round(model_ens/int(anchor["population_total_persons"])*100,3),
    "lw_implied_share_pct":round(lw_residual/int(anchor["population_total_persons"])*100,3),
-   "regional_benchmark_conflict":"true" if model_ens!=lw_residual else "false",
-   "method_note":"The Lindert-Williamson regional figure is retained as a comparison benchmark, not imposed over direct colony evidence. Connecticut's 1774 census count and Massachusetts's 1754 adult-only slave return override lower proxy allocations; the resulting regional residual is a documented source conflict. Other colony estimates remain Black-population-weighted proxies where direct legal-status counts are absent."})
+   "regional_benchmark_conflict":"true" if conflict else "false",
+   "method_note":reconciliation_note})
  write("colonial_legal_status_reconciliation.csv",legal_reconciliation)
  pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out=[]
  for region,spec in REGIONS.items():

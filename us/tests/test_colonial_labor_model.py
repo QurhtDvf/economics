@@ -128,6 +128,13 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(ct["status_data_class"], "colony_census_interpreted_as_enslaved")
         self.assertEqual(ct["direct_colony_status_observation"], "false")
         self.assertEqual(ct["colony_census_population_anchor"], "true")
+        self.assertEqual(int(ct["black_population_persons_weight"]), 5101)
+        ct_race = next(r for r in read_rows("colonial_population_by_race.csv")
+                       if r["year"] == "1774" and r["colony"] == "Connecticut")
+        self.assertEqual(int(ct_race["black_population_persons"]), 5101)
+        ct_race_evidence = next(r for r in read_rows("colonial_colony_legal_status_evidence.csv")
+                                if r["source_id"] == "HSUS_Z24_CONNECTICUT_1774_NEGRO_TOTAL")
+        self.assertEqual(ct_race_evidence["count_type"], "black_population_not_legal_status")
         ct_observation = next(r for r in read_rows("colonial_legal_status_observations.csv")
                               if r["year"] == "1774" and r["geography"] == "Connecticut")
         self.assertEqual(ct_observation["race_status_cross_tab_observed"], "0")
@@ -277,6 +284,8 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertIn("312", by_id["NY_1755_KINGS_COUNTY_TOWN_TOTALS"]["model_use"])
         self.assertIn("NY_1774_RACE_POP_ESTIMATE", by_id)
         self.assertIn("blacks and slaves are not interchangeable", by_id["NY_1774_RACE_POP_ESTIMATE"]["limitations"])
+        self.assertIn("HSUS_Z24_CONNECTICUT_1774_RACE_COUNT", by_id)
+        self.assertIn("Negro is a racial category, not legal status", by_id["HSUS_Z24_CONNECTICUT_1774_RACE_COUNT"]["limitations"])
 
     def test_virginia_county_and_estate_records_are_not_misused_as_colony_totals(self):
         local = [r for r in self.evidence if r["geography"] in {"county", "plantation"}]

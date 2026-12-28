@@ -73,7 +73,6 @@ def main():
             "source_id":SOURCE,
             "quality_flag":"published_macro_excluding_housing_unclassified",
         })
-    for row in rows[-3:]: print("JIP FACTOR CHECK", row["year"], {k:row[k] for k in ("real_value_added_million_yen_2015","labour_input_index_2015_1","manhours_index_2015_1","labour_quality_index_2015_1","capital_input_index_2015_1","capital_stock_index_2015_1","capital_quality_index_2015_1","labour_share","value_added_growth_pct","tfp_growth_pct")})
     if len(rows)!=30 or rows[0]["year"]!=1994 or rows[-1]["year"]!=2023:
         raise RuntimeError("JIP panel failed coverage validation")
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)

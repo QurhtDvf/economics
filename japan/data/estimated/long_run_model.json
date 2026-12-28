@@ -3309,6 +3309,499 @@
     }
   ],
   "jip_factor_diagnostic_rows": 28,
+  "jip2015_factor_period": [
+    1970,
+    2012
+  ],
+  "jip2015_factor_indices": [
+    {
+      "year": 1970,
+      "labour_input_index_2000_1": 0.7319550794222526,
+      "manhours_index_2000_1": 0.9829065122748367,
+      "labour_quality_index_2000_1": 0.7446843319088584,
+      "capital_service_input_index_2000_1": 0.209769399633456,
+      "capital_stock_index_2000_1": 0.21978563923994146,
+      "capital_quality_index_2000_1": 0.9544272335484546
+    },
+    {
+      "year": 1971,
+      "labour_input_index_2000_1": 0.7502006934036254,
+      "manhours_index_2000_1": 0.9885388186632942,
+      "labour_quality_index_2000_1": 0.7588985675019319,
+      "capital_service_input_index_2000_1": 0.22349968355836425,
+      "capital_stock_index_2000_1": 0.2399266365199862,
+      "capital_quality_index_2000_1": 0.9315334337200464
+    },
+    {
+      "year": 1972,
+      "labour_input_index_2000_1": 0.7681628499676986,
+      "manhours_index_2000_1": 0.9931558669674075,
+      "labour_quality_index_2000_1": 0.7734564890738423,
+      "capital_service_input_index_2000_1": 0.2357247980198844,
+      "capital_stock_index_2000_1": 0.2605940779889312,
+      "capital_quality_index_2000_1": 0.9045669795684952
+    },
+    {
+      "year": 1973,
+      "labour_input_index_2000_1": 0.7865025938918949,
+      "manhours_index_2000_1": 1.0045347266650941,
+      "labour_quality_index_2000_1": 0.7829521200356777,
+      "capital_service_input_index_2000_1": 0.2511688443134934,
+      "capital_stock_index_2000_1": 0.2812719359788338,
+      "capital_quality_index_2000_1": 0.8929751325507078
+    },
+    {
+      "year": 1974,
+      "labour_input_index_2000_1": 0.7743207824642464,
+      "manhours_index_2000_1": 0.9760259741103037,
+      "labour_quality_index_2000_1": 0.79334034442073,
+      "capital_service_input_index_2000_1": 0.2641081148822884,
+      "capital_stock_index_2000_1": 0.3001315703524271,
+      "capital_quality_index_2000_1": 0.8799744544439678
+    },
+    {
+      "year": 1975,
+      "labour_input_index_2000_1": 0.7697847632273095,
+      "manhours_index_2000_1": 0.9618919379189058,
+      "labour_quality_index_2000_1": 0.8002819577558493,
+      "capital_service_input_index_2000_1": 0.2747185178091538,
+      "capital_stock_index_2000_1": 0.31668151154925955,
+      "capital_quality_index_2000_1": 0.8674914947360971
+    },
+    {
+      "year": 1976,
+      "labour_input_index_2000_1": 0.7935718252021324,
+      "manhours_index_2000_1": 0.9806640802104939,
+      "labour_quality_index_2000_1": 0.8092188153070694,
+      "capital_service_input_index_2000_1": 0.2846265441562357,
+      "capital_stock_index_2000_1": 0.3330229789543225,
+      "capital_quality_index_2000_1": 0.8546753892177366
+    },
+    {
+      "year": 1977,
+      "labour_input_index_2000_1": 0.8113988975401335,
+      "manhours_index_2000_1": 0.9960084679081725,
+      "labour_quality_index_2000_1": 0.8146506015598867,
+      "capital_service_input_index_2000_1": 0.296693904189666,
+      "capital_stock_index_2000_1": 0.3516055500162404,
+      "capital_quality_index_2000_1": 0.8438259981276234
+    },
+    {
+      "year": 1978,
+      "labour_input_index_2000_1": 0.8248224389040649,
+      "manhours_index_2000_1": 1.0082655049810552,
+      "labour_quality_index_2000_1": 0.8180607536698018,
+      "capital_service_input_index_2000_1": 0.31216464301320646,
+      "capital_stock_index_2000_1": 0.37314727782256996,
+      "capital_quality_index_2000_1": 0.8365722104011691
+    },
+    {
+      "year": 1979,
+      "labour_input_index_2000_1": 0.8451736272425445,
+      "manhours_index_2000_1": 1.0193045550678186,
+      "labour_quality_index_2000_1": 0.8291669286088024,
+      "capital_service_input_index_2000_1": 0.33260243598412925,
+      "capital_stock_index_2000_1": 0.3976910921904511,
+      "capital_quality_index_2000_1": 0.83633363310247
+    },
+    {
+      "year": 1980,
+      "labour_input_index_2000_1": 0.8651808198441415,
+      "manhours_index_2000_1": 1.0260577512431064,
+      "labour_quality_index_2000_1": 0.8432086973622527,
+      "capital_service_input_index_2000_1": 0.35826425089809616,
+      "capital_stock_index_2000_1": 0.42224240284213455,
+      "capital_quality_index_2000_1": 0.8484800401063508
+    },
+    {
+      "year": 1981,
+      "labour_input_index_2000_1": 0.8784952091032343,
+      "manhours_index_2000_1": 1.0262279595786516,
+      "labour_quality_index_2000_1": 0.8560429492331578,
+      "capital_service_input_index_2000_1": 0.38238933481554654,
+      "capital_stock_index_2000_1": 0.4459772512697706,
+      "capital_quality_index_2000_1": 0.8574189237832675
+    },
+    {
+      "year": 1982,
+      "labour_input_index_2000_1": 0.8935087780516162,
+      "manhours_index_2000_1": 1.0313785087523375,
+      "labour_quality_index_2000_1": 0.8663247978014375,
+      "capital_service_input_index_2000_1": 0.4056167423237103,
+      "capital_stock_index_2000_1": 0.46937657700396557,
+      "capital_quality_index_2000_1": 0.8641605955558441
+    },
+    {
+      "year": 1983,
+      "labour_input_index_2000_1": 0.9169609152923409,
+      "manhours_index_2000_1": 1.0413308527621858,
+      "labour_quality_index_2000_1": 0.8805663568500383,
+      "capital_service_input_index_2000_1": 0.4282451250139449,
+      "capital_stock_index_2000_1": 0.4916225092721908,
+      "capital_quality_index_2000_1": 0.8710852675316452
+    },
+    {
+      "year": 1984,
+      "labour_input_index_2000_1": 0.9405111444640794,
+      "manhours_index_2000_1": 1.0541239102691176,
+      "labour_quality_index_2000_1": 0.8922206728277017,
+      "capital_service_input_index_2000_1": 0.45574352160668175,
+      "capital_stock_index_2000_1": 0.5168635765684088,
+      "capital_quality_index_2000_1": 0.8817481870796184
+    },
+    {
+      "year": 1985,
+      "labour_input_index_2000_1": 0.9461594998713886,
+      "manhours_index_2000_1": 1.0489159858821668,
+      "labour_quality_index_2000_1": 0.9020355420321328,
+      "capital_service_input_index_2000_1": 0.4893846556246314,
+      "capital_stock_index_2000_1": 0.5450946385293423,
+      "capital_quality_index_2000_1": 0.8977975951937166
+    },
+    {
+      "year": 1986,
+      "labour_input_index_2000_1": 0.9577539219525012,
+      "manhours_index_2000_1": 1.0556303509847773,
+      "labour_quality_index_2000_1": 0.9072815318913781,
+      "capital_service_input_index_2000_1": 0.5222963676969565,
+      "capital_stock_index_2000_1": 0.5731543570335919,
+      "capital_quality_index_2000_1": 0.9112665048908382
+    },
+    {
+      "year": 1987,
+      "labour_input_index_2000_1": 0.9709247071543616,
+      "manhours_index_2000_1": 1.0596481986770188,
+      "labour_quality_index_2000_1": 0.9162708041844183,
+      "capital_service_input_index_2000_1": 0.5582525453019317,
+      "capital_stock_index_2000_1": 0.6032401729272375,
+      "capital_quality_index_2000_1": 0.9254233559960009
+    },
+    {
+      "year": 1988,
+      "labour_input_index_2000_1": 0.9897766456627414,
+      "manhours_index_2000_1": 1.0738072787584465,
+      "labour_quality_index_2000_1": 0.9217451448151271,
+      "capital_service_input_index_2000_1": 0.6033509705339528,
+      "capital_stock_index_2000_1": 0.6390323811055693,
+      "capital_quality_index_2000_1": 0.9441633763380113
+    },
+    {
+      "year": 1989,
+      "labour_input_index_2000_1": 1.0001779670269926,
+      "manhours_index_2000_1": 1.0786940495610424,
+      "labour_quality_index_2000_1": 0.9272119072446906,
+      "capital_service_input_index_2000_1": 0.6556381327234928,
+      "capital_stock_index_2000_1": 0.6790726146428434,
+      "capital_quality_index_2000_1": 0.9654904624129547
+    },
+    {
+      "year": 1990,
+      "labour_input_index_2000_1": 1.0052913141827429,
+      "manhours_index_2000_1": 1.0871688578474334,
+      "labour_quality_index_2000_1": 0.9246873720915757,
+      "capital_service_input_index_2000_1": 0.7076832124617136,
+      "capital_stock_index_2000_1": 0.7239256782447717,
+      "capital_quality_index_2000_1": 0.9775633517760562
+    },
+    {
+      "year": 1991,
+      "labour_input_index_2000_1": 1.0097429422826436,
+      "manhours_index_2000_1": 1.0862933795445502,
+      "labour_quality_index_2000_1": 0.9295306049881278,
+      "capital_service_input_index_2000_1": 0.7588069026329005,
+      "capital_stock_index_2000_1": 0.7698783793130597,
+      "capital_quality_index_2000_1": 0.9856191874227748
+    },
+    {
+      "year": 1992,
+      "labour_input_index_2000_1": 1.0079124049586212,
+      "manhours_index_2000_1": 1.0805417661647423,
+      "labour_quality_index_2000_1": 0.9327843092415478,
+      "capital_service_input_index_2000_1": 0.8000694217154583,
+      "capital_stock_index_2000_1": 0.8103655850327891,
+      "capital_quality_index_2000_1": 0.9872944217924626
+    },
+    {
+      "year": 1993,
+      "labour_input_index_2000_1": 0.994910099726937,
+      "manhours_index_2000_1": 1.0580741560765743,
+      "labour_quality_index_2000_1": 0.9403028077125947,
+      "capital_service_input_index_2000_1": 0.8310809824708838,
+      "capital_stock_index_2000_1": 0.8446875065697357,
+      "capital_quality_index_2000_1": 0.9838916475110331
+    },
+    {
+      "year": 1994,
+      "labour_input_index_2000_1": 0.9943823311404851,
+      "manhours_index_2000_1": 1.049843932202652,
+      "labour_quality_index_2000_1": 0.9471715753542488,
+      "capital_service_input_index_2000_1": 0.8500124417141419,
+      "capital_stock_index_2000_1": 0.8691274598648429,
+      "capital_quality_index_2000_1": 0.9780066572126561
+    },
+    {
+      "year": 1995,
+      "labour_input_index_2000_1": 1.0142618947110316,
+      "manhours_index_2000_1": 1.0591174227071454,
+      "labour_quality_index_2000_1": 0.9576482011961797,
+      "capital_service_input_index_2000_1": 0.8747370679507795,
+      "capital_stock_index_2000_1": 0.8936869917604296,
+      "capital_quality_index_2000_1": 0.9787957931755036
+    },
+    {
+      "year": 1996,
+      "labour_input_index_2000_1": 1.0164574660354653,
+      "manhours_index_2000_1": 1.0622523752867423,
+      "labour_quality_index_2000_1": 0.9568888615203941,
+      "capital_service_input_index_2000_1": 0.9109581431308955,
+      "capital_stock_index_2000_1": 0.9215514670427825,
+      "capital_quality_index_2000_1": 0.9885049025575526
+    },
+    {
+      "year": 1997,
+      "labour_input_index_2000_1": 1.011503627717306,
+      "manhours_index_2000_1": 1.052736968545322,
+      "labour_quality_index_2000_1": 0.9608322476933697,
+      "capital_service_input_index_2000_1": 0.9421117146121797,
+      "capital_stock_index_2000_1": 0.9479519599227223,
+      "capital_quality_index_2000_1": 0.9938390914756705
+    },
+    {
+      "year": 1998,
+      "labour_input_index_2000_1": 1.0018167104123832,
+      "manhours_index_2000_1": 1.0249159016481264,
+      "labour_quality_index_2000_1": 0.9774623545223581,
+      "capital_service_input_index_2000_1": 0.9655223699570747,
+      "capital_stock_index_2000_1": 0.9710165402443675,
+      "capital_quality_index_2000_1": 0.9943418365603637
+    },
+    {
+      "year": 1999,
+      "labour_input_index_2000_1": 0.9850955244414772,
+      "manhours_index_2000_1": 1.0013266655611412,
+      "labour_quality_index_2000_1": 0.9837903636466446,
+      "capital_service_input_index_2000_1": 0.9815451201122363,
+      "capital_stock_index_2000_1": 0.9859038256430599,
+      "capital_quality_index_2000_1": 0.9955789749289382
+    },
+    {
+      "year": 2000,
+      "labour_input_index_2000_1": 1.0,
+      "manhours_index_2000_1": 1.0,
+      "labour_quality_index_2000_1": 1.0,
+      "capital_service_input_index_2000_1": 1.0,
+      "capital_stock_index_2000_1": 1.0,
+      "capital_quality_index_2000_1": 1.0
+    },
+    {
+      "year": 2001,
+      "labour_input_index_2000_1": 0.9790035608104857,
+      "manhours_index_2000_1": 0.9850200834672084,
+      "labour_quality_index_2000_1": 0.9938919797091396,
+      "capital_service_input_index_2000_1": 1.021335739248778,
+      "capital_stock_index_2000_1": 1.0133909949050093,
+      "capital_quality_index_2000_1": 1.0078397621290422
+    },
+    {
+      "year": 2002,
+      "labour_input_index_2000_1": 0.9699674939369424,
+      "manhours_index_2000_1": 0.9609530018697806,
+      "labour_quality_index_2000_1": 1.0093807835030657,
+      "capital_service_input_index_2000_1": 1.0346173064500965,
+      "capital_stock_index_2000_1": 1.0219782143420704,
+      "capital_quality_index_2000_1": 1.012367281347737
+    },
+    {
+      "year": 2003,
+      "labour_input_index_2000_1": 0.9743457675305404,
+      "manhours_index_2000_1": 0.958855438756595,
+      "labour_quality_index_2000_1": 1.0161550199830252,
+      "capital_service_input_index_2000_1": 1.0455726477923055,
+      "capital_stock_index_2000_1": 1.0266434434746758,
+      "capital_quality_index_2000_1": 1.0184379537393857
+    },
+    {
+      "year": 2004,
+      "labour_input_index_2000_1": 0.9860155970259319,
+      "manhours_index_2000_1": 0.9619009825483291,
+      "labour_quality_index_2000_1": 1.0250697472142263,
+      "capital_service_input_index_2000_1": 1.0612683617660224,
+      "capital_stock_index_2000_1": 1.0327119765746993,
+      "capital_quality_index_2000_1": 1.027651838885455
+    },
+    {
+      "year": 2005,
+      "labour_input_index_2000_1": 1.0052159825356826,
+      "manhours_index_2000_1": 0.9580863423101305,
+      "labour_quality_index_2000_1": 1.0491914331143821,
+      "capital_service_input_index_2000_1": 1.0820203044725845,
+      "capital_stock_index_2000_1": 1.0411909310241068,
+      "capital_quality_index_2000_1": 1.0392141078373767
+    },
+    {
+      "year": 2006,
+      "labour_input_index_2000_1": 1.0302373923207073,
+      "manhours_index_2000_1": 0.965088330832275,
+      "labour_quality_index_2000_1": 1.0675058017044394,
+      "capital_service_input_index_2000_1": 1.100014010870439,
+      "capital_stock_index_2000_1": 1.0483420196231008,
+      "capital_quality_index_2000_1": 1.0492892493862982
+    },
+    {
+      "year": 2007,
+      "labour_input_index_2000_1": 1.0251703931263318,
+      "manhours_index_2000_1": 0.9665154030321382,
+      "labour_quality_index_2000_1": 1.0606870722496318,
+      "capital_service_input_index_2000_1": 1.1152812410331219,
+      "capital_stock_index_2000_1": 1.0543021752619521,
+      "capital_quality_index_2000_1": 1.0578383192238214
+    },
+    {
+      "year": 2008,
+      "labour_input_index_2000_1": 1.0148888368814724,
+      "manhours_index_2000_1": 0.9529609038504342,
+      "labour_quality_index_2000_1": 1.0649847572768394,
+      "capital_service_input_index_2000_1": 1.1221092480454349,
+      "capital_stock_index_2000_1": 1.057182236006903,
+      "capital_quality_index_2000_1": 1.061415156088669
+    },
+    {
+      "year": 2009,
+      "labour_input_index_2000_1": 0.9737642558916342,
+      "manhours_index_2000_1": 0.9129454758557188,
+      "labour_quality_index_2000_1": 1.0666181953296923,
+      "capital_service_input_index_2000_1": 1.119031089228871,
+      "capital_stock_index_2000_1": 1.0554188025826763,
+      "capital_quality_index_2000_1": 1.0602720801358967
+    },
+    {
+      "year": 2010,
+      "labour_input_index_2000_1": 0.988902395314919,
+      "manhours_index_2000_1": 0.9194119983145215,
+      "labour_quality_index_2000_1": 1.0755813466952662,
+      "capital_service_input_index_2000_1": 1.1122498763350277,
+      "capital_stock_index_2000_1": 1.0512454321188585,
+      "capital_quality_index_2000_1": 1.0580306390423126
+    },
+    {
+      "year": 2011,
+      "labour_input_index_2000_1": 0.98676175933335,
+      "manhours_index_2000_1": 0.9140100964492334,
+      "labour_quality_index_2000_1": 1.0795961260895737,
+      "capital_service_input_index_2000_1": 1.1102407745229625,
+      "capital_stock_index_2000_1": 1.0469986571714536,
+      "capital_quality_index_2000_1": 1.060403245905169
+    },
+    {
+      "year": 2012,
+      "labour_input_index_2000_1": 1.0001853200845927,
+      "manhours_index_2000_1": 0.9192261108030552,
+      "labour_quality_index_2000_1": 1.0880732263042547,
+      "capital_service_input_index_2000_1": 1.109454702196811,
+      "capital_stock_index_2000_1": 1.0443746510311045,
+      "capital_quality_index_2000_1": 1.0623148513815934
+    }
+  ],
+  "jip2015_factor_index_rows": 43,
+  "jip2015_growth_accounting_periods": [
+    {
+      "period": "1970-75",
+      "value_added_growth_pct": 4.063889103935077,
+      "labour_total_contribution_pp": 0.7266078597789227,
+      "labour_hours_contribution_pp": -0.32819723290387265,
+      "labour_quality_contribution_pp": 1.0548050926827952,
+      "capital_total_contribution_pp": 1.4422994334069632,
+      "capital_quantity_contribution_pp": 1.9542588328869175,
+      "capital_quality_contribution_pp": -0.5119593994799544,
+      "tfp_growth_pct": 1.8949818107491905,
+      "accounting_residual_pp": 6.661338147750939e-16
+    },
+    {
+      "period": "1975-80",
+      "value_added_growth_pct": 5.220537508651814,
+      "labour_total_contribution_pp": 1.8017951680926552,
+      "labour_hours_contribution_pp": 0.9988004094214751,
+      "labour_quality_contribution_pp": 0.8029947586711803,
+      "capital_total_contribution_pp": 1.215479698157063,
+      "capital_quantity_contribution_pp": 1.3085505337257224,
+      "capital_quality_contribution_pp": -0.09307083556865953,
+      "tfp_growth_pct": 2.203262642402097,
+      "accounting_residual_pp": -8.881784197001252e-16
+    },
+    {
+      "period": "1980-85",
+      "value_added_growth_pct": 4.106306363406574,
+      "labour_total_contribution_pp": 1.260303376211332,
+      "labour_hours_contribution_pp": 0.31218123976289597,
+      "labour_quality_contribution_pp": 0.9481221364484361,
+      "capital_total_contribution_pp": 1.8610534109493333,
+      "capital_quantity_contribution_pp": 1.5223344189558585,
+      "capital_quality_contribution_pp": 0.33871899199347455,
+      "tfp_growth_pct": 0.9849495762459088,
+      "accounting_residual_pp": 2.220446049250313e-16
+    },
+    {
+      "period": "1985-90",
+      "value_added_growth_pct": 4.7474254039497215,
+      "labour_total_contribution_pp": 0.8998894827518651,
+      "labour_hours_contribution_pp": 0.5319344033301485,
+      "labour_quality_contribution_pp": 0.36795507942171657,
+      "capital_total_contribution_pp": 1.9055317814776846,
+      "capital_quantity_contribution_pp": 1.4697418069290713,
+      "capital_quality_contribution_pp": 0.4357899745486131,
+      "tfp_growth_pct": 1.9420041397201722,
+      "accounting_residual_pp": -4.440892098500626e-16
+    },
+    {
+      "period": "1990-95",
+      "value_added_growth_pct": 0.9620528093113135,
+      "labour_total_contribution_pp": 0.13143778136140966,
+      "labour_hours_contribution_pp": -0.3553571159987464,
+      "labour_quality_contribution_pp": 0.4867948973601562,
+      "capital_total_contribution_pp": 1.3126223368645038,
+      "capital_quantity_contribution_pp": 1.3047064867292764,
+      "capital_quality_contribution_pp": 0.007915850135227463,
+      "tfp_growth_pct": -0.4820073089145999,
+      "accounting_residual_pp": -5.551115123125783e-17
+    },
+    {
+      "period": "1995-2000",
+      "value_added_growth_pct": 0.8979248410809344,
+      "labour_total_contribution_pp": -0.20254399868914152,
+      "labour_hours_contribution_pp": -0.8195336563776613,
+      "labour_quality_contribution_pp": 0.6169896576885198,
+      "capital_total_contribution_pp": 0.7448484084804103,
+      "capital_quantity_contribution_pp": 0.6269792634982356,
+      "capital_quality_contribution_pp": 0.11786914498217475,
+      "tfp_growth_pct": 0.3556204312896656,
+      "accounting_residual_pp": 0.0
+    },
+    {
+      "period": "2000-2005",
+      "value_added_growth_pct": 1.6271678796699822,
+      "labour_total_contribution_pp": 0.10928748322487952,
+      "labour_hours_contribution_pp": -0.6151284124661779,
+      "labour_quality_contribution_pp": 0.7244158956910574,
+      "capital_total_contribution_pp": 0.4137387996559281,
+      "capital_quantity_contribution_pp": 0.21577480582299988,
+      "capital_quality_contribution_pp": 0.19796399383292815,
+      "tfp_growth_pct": 1.1041415967891746,
+      "accounting_residual_pp": 0.0
+    },
+    {
+      "period": "2005-2012",
+      "value_added_growth_pct": 0.028937324171816832,
+      "labour_total_contribution_pp": -0.020246259470287842,
+      "labour_hours_contribution_pp": -0.3998930159702978,
+      "labour_quality_contribution_pp": 0.37964675650001,
+      "capital_total_contribution_pp": 0.07174530631984846,
+      "capital_quantity_contribution_pp": -0.0006831590345540327,
+      "capital_quality_contribution_pp": 0.07242846535440246,
+      "tfp_growth_pct": -0.022561722677743788,
+      "accounting_residual_pp": 3.469446951953614e-18
+    }
+  ],
+  "jip2015_growth_accounting_period_rows": 8,
   "jip_latest_partial": {
     "year": 2023,
     "real_value_added_million_yen_2015": 517792061.1448693,

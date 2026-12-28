@@ -43,6 +43,7 @@ def download(url: str, dest: Path, attempts: int = 5) -> bytes:
             retry_header=exc.headers.get("Retry-After") if exc.headers else None
             try:retry_delay=float(retry_header) if retry_header else 0
             except ValueError:retry_delay=0
+            retry_delay=min(retry_delay,60)
         except (URLError, TimeoutError) as exc:
             last_error = exc
         if attempt + 1 < attempts:

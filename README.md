@@ -20,6 +20,6 @@ This repository hosts independent economic simulation and econometric projects. 
 | Project | Scope | Documentation |
 |---|---|---|
 | [AI Inference Economy](ai-inference/README.md) | Scenario analysis of AI inference demand, GPU supply constraints, efficiency, prices, investment, and the value chain. Legacy v0 and v1 are preserved. | [v0](ai-inference/v0/README.md) · [v1 English](ai-inference/v1/readme.md) · [v1 Japanese](ai-inference/v1/ja/readme.md) |
-| [Japan Economic Model](japan/README.en.md) | A data-updating macroeconometric model centered on Japan's real GDP and population dynamics. | [English](japan/README.en.md) · [日本語](japan/README.md) |
+| [Japan Economic Model](japan/README.en.md) | A macroeconometric prototype based on Japan's real GDP and population dynamics. | [English](japan/README.en.md) · [日本語](japan/README.md) |
 
 Each project is maintained independently, with data, estimation, forecasting, and presentation kept separate. Outputs are conditional estimates and scenarios, not guaranteed forecasts.

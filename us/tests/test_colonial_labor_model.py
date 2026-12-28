@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 from colonial_integrated_model import main as build_integrated_model
+from colonial_13_colony_accounts import main as build_13_colony_accounts
 
 def read_rows(name):
     with (DATA / name).open(encoding="utf-8-sig", newline="") as f:
@@ -16,6 +17,7 @@ class ColonialLaborModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.counts = build_integrated_model()
+        cls.colony_account_counts = build_13_colony_accounts()
         cls.rows = read_rows("colonial_labor_force_reconstruction.csv")
         cls.status = read_rows("colonial_population_status_reconstruction.csv")
         cls.gdp = read_rows("colonial_gdp_labor_model.csv")
@@ -261,6 +263,22 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(sc_rice["commodity_export_use"], "validation_only_not_added_to_GDP")
         va_tobacco = next(r for r in colonies if r["year"] == "1750" and r["colony"] == "Virginia" and r["scenario"] == "base")
         self.assertEqual(int(va_tobacco["tobacco_exports_virginia_lb"]), 43710300)
+
+    def test_thirteen_colony_1774_regional_income_benchmarks_calibrate_productivity(self):
+        rows = read_rows("colonial_13_colony_sectoral_accounts.csv")
+        base = [r for r in rows if r["year"] == "1774" and r["scenario"] == "base"]
+        regional = {}
+        for r in base:
+            regional.setdefault(r["region"], []).append(r)
+        per_capita = {region: float(items[0]["regional_income_benchmark_1774_usd_per_person"])
+                      for region, items in regional.items()}
+        self.assertLess(per_capita["New England"], per_capita["Middle Colonies"])
+        self.assertLess(per_capita["Middle Colonies"], per_capita["South Atlantic"])
+        self.assertGreater(len({r["regional_income_relative_to_national_benchmark"] for r in base}), 1)
+        national = read_rows("colonial_13_colony_national_gdp.csv")
+        n = next(r for r in national if r["year"] == "1774" and r["scenario"] == "base")
+        self.assertEqual(int(n["gdp_2003_usd"]), 2376399 * 1430)
+        self.assertIn("Lindert-Williamson regional income-per-person ratios", n["method_note"])
 
     def test_thirteen_colony_geography_includes_maine_with_massachusetts(self):
         rows = read_rows("colonial_13_colony_sectoral_accounts.csv")

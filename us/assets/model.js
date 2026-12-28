@@ -1,5 +1,5 @@
 const fmt = (x, d=2) => Number.isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:d}) : "—";
-const state = {data:[], series:"GDPC1", growth:2, shock:0, horizon:10, range:"all"};
+const state = {data:[], series:"GDPHIST", growth:2, shock:0, horizon:10, range:"all"};
 async function loadData(){
   const status=document.querySelector("#status");
   try{
@@ -39,8 +39,9 @@ function drawChart(){
   ctx.fillStyle="currentColor";ctx.fillText(String(recent[0].year),p.l,H-8);ctx.fillText(String(base.year),X(recent.length-1)-12,H-8);ctx.fillText(String(forecast.at(-1).year),W-p.r-32,H-8);
 }
 function render(){
-  const gdp=latest("GDPC1"),cpi=latest("CPIAUCSL"),un=latest("UNRATE"),rate=latest("FEDFUNDS"),pop=latest("POPTHM");
-  document.querySelector("#gdp").textContent=gdp?fmt(gdp.value,1)+" bn USD":"—";
+  const gdp=latest("GDPC1"),cpi=latest("CPIAUCSL"),un=latest("UNRATE"),rate=latest("FEDFUNDS"),pop=latest("B230RC0A052NBEA");
+  document.querySelector("#gdp").textContent=gdp?fmt(gdp.value,1)+" bn 2017 USD":"—";
+  if(gdp){const month=+gdp.date.slice(5,7),quarter=Math.floor((month-1)/3)+1;document.querySelector("#latest-date").textContent=gdp.year+" Q"+quarter+" · quarterly SAAR";}else{document.querySelector("#latest-date").textContent="";}
   document.querySelector("#cpi").textContent=cpi?fmt(cpi.value,1):"—";
   document.querySelector("#unrate").textContent=un?fmt(un.value,1)+"%":"—";
   document.querySelector("#rate").textContent=rate?fmt(rate.value,2)+"%":"—";

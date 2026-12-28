@@ -33,7 +33,7 @@ async function loadColonialData(){
   const ageRows=age.map(r=>[r[0],r[1],r[2],fmt(r[4])+"%",en?"Published benchmark":"歴史的ベンチマーク"]);
   const laborGroups=new Map();
   laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!laborGroups.has(k))laborGroups.set(k,{});laborGroups.get(k)[r[2]]=r;});
-  const laborRows=[...laborGroups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[12]),fmt(b[12]),fmt(h[12]),fmt(b[8]),fmt(b[9]),(Number(b[15])*100).toFixed(1)+"%",(Number(b[16])*100).toFixed(1)+"%",(Number(b[17])*100).toFixed(1)+"%"];});
+  const laborRows=[...laborGroups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[14]),fmt(b[14]),fmt(h[14]),fmt(b[10]),fmt(b[11]),(Number(b[17])*100).toFixed(1)+"%",(Number(b[18])*100).toFixed(1)+"%",(Number(b[19])*100).toFixed(1)+"%"];});
   const labels=en?{
    population:"Regional colonial population estimates",
    populationNote:"Aggregated from colony-level estimates in Historical Statistics of the United States Series Z 1–19. Decennial estimates, not annual observations. Blank cells mean unavailable source values, not zero.",

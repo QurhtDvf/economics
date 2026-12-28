@@ -27,6 +27,7 @@ import urllib.error
 import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
+from html.parser import HTMLParser
 
 from openpyxl import load_workbook
 
@@ -79,6 +80,104 @@ NBS_RELEASES = [
         "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html; https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
     },
 ]
+
+class NBSHTMLTableParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tables = []
+        self.table = None
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        tag = tag.lower()
+        if tag == "table":
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in ("td", "th") and self.cell is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if self.table is not None and self.row:
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+
+def parse_nbs_html_series(url, value_index, target_year, minimum_value):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; economics-china-historical-data/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    with urllib.request.urlopen(req, timeout=120) as response:
+        html = response.read().decode("utf-8", "replace")
+    parser = NBSHTMLTableParser()
+    parser.feed(html)
+    candidates = []
+    for table in parser.tables:
+        values = {}
+        for row in table:
+            if len(row) <= value_index:
+                continue
+            match = re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*", row[0])
+            if not match:
+                continue
+            value = number(row[value_index].replace(",", "").replace(" ", ""))
+            if value is not None:
+                values[int(match.group(1))] = value
+        if values:
+            candidates.append(values)
+    levels = [x for x in candidates if x.get(target_year, 0) > minimum_value]
+    if not levels:
+        raise RuntimeError(f"NBS official HTML table has no annual level series for {target_year}: {url}")
+    return max(levels, key=lambda x: x[target_year])
+
+def build_nbs_employment_series():
+    yearbook_url = "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm"
+    sdds_url = "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html"
+    historical = parse_nbs_html_series(yearbook_url, value_index=2, target_year=2008, minimum_value=10000)
+    recent = parse_nbs_html_series(sdds_url, value_index=1, target_year=2025, minimum_value=10000)
+    checks = {2023: 74041, 2024: 73439, 2025: 72504}
+    for year, expected in checks.items():
+        observed = recent.get(year)
+        if observed is None or abs(observed - expected) / expected > 0.015:
+            raise RuntimeError(f"NBS employment SDDS cross-check failed for {year}: observed={observed}, expected={expected}")
+    merged = {}
+    for year, value in historical.items():
+        if year < 2005:
+            merged[year] = (value, "NBS China Statistical Yearbook 2009 historical table", yearbook_url, "published_historical_anchor")
+    for year, value in recent.items():
+        merged[year] = (value, "NBS SDDS annual time-series table", sdds_url, "published_annual_observation")
+    rows = [
+        {"year": year, "employment_10k_persons": fmt(value), "source": source,
+         "source_url": url, "data_class": classification}
+        for year, (value, source, url, classification) in sorted(merged.items())
+    ]
+    path = DATA / "historical" / "nbs_employment_long_run.csv"
+    write_csv(path, list(rows[0]), rows)
+    metadata = {
+        "yearbook_source_url": yearbook_url,
+        "sdds_source_url": sdds_url,
+        "rows": len(rows),
+        "year_min": rows[0]["year"],
+        "year_max": rows[-1]["year"],
+        "historical_yearbook_anchor_count": sum(r["data_class"] == "published_historical_anchor" for r in rows),
+        "annual_sdds_count": sum(r["data_class"] == "published_annual_observation" for r in rows),
+        "units": "10,000 persons",
+        "method": "NBS Yearbook 2009 historical anchors through 2004; NBS SDDS annual series from 2005; overlapping years use the SDDS series. No interpolation.",
+    }
+    return rows, metadata
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -258,12 +357,11 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "employment": (None, None), "fixed_asset_investment": (2024, 520916)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "fixed_asset_investment": (2024, 520916)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 5, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
-    "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 30, "min_year": 1978, "max_year": 2024, "value_min": 1000, "check_year": None},
     "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024, "value_min": 1000, "check_year": 2024},
 }
 
@@ -366,7 +464,9 @@ def download_nbs_yearbook_ocr():
 def main():
     source_manifest = download_sources()
     nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
+    nbs_employment_rows, nbs_employment_metadata = build_nbs_employment_series()
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
+    source_manifest["nbs_employment_long_run"] = nbs_employment_metadata
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
     if not mpd_all:
@@ -477,18 +577,20 @@ def main():
     # Attach NBS yearbook historical observations without overwriting PWT or MPD.
     yearbook_gdp = nbs_yearbook["gdp"]
     yearbook_population = nbs_yearbook["population"]
-    yearbook_employment = nbs_yearbook["employment"]
+    nbs_employment_by_year = {int(r["year"]): r for r in nbs_employment_rows}
     yearbook_investment = nbs_yearbook["fixed_asset_investment"]
     nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
         row["nbs_yearbook_gdp_current_100m_cny"] = fmt(yearbook_gdp.get(row["year"]))
         row["nbs_yearbook_population_10k_persons"] = fmt(yearbook_population.get(row["year"]))
-        row["nbs_yearbook_employment_10k_persons"] = fmt(yearbook_employment.get(row["year"]))
+        employment_observation = nbs_employment_by_year.get(row["year"])
+        row["nbs_official_employment_10k_persons"] = employment_observation.get("employment_10k_persons", "") if employment_observation else ""
+        row["nbs_official_employment_source"] = employment_observation.get("source", "") if employment_observation else ""
         row["nbs_yearbook_fixed_asset_investment_100m_cny"] = fmt(yearbook_investment.get(row["year"]))
         row["nbs_yearbook_gdp_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_gdp else ""
         row["nbs_yearbook_population_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_population else ""
-        row["nbs_yearbook_employment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_employment else ""
+        row["nbs_official_employment_class"] = employment_observation.get("data_class", "") if employment_observation else ""
         row["nbs_yearbook_investment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else ""
         row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
         row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
@@ -527,7 +629,8 @@ def main():
             "source": "National Bureau of Statistics of China",
             "yearbook_tables": nbs_yearbook_metadata,
             "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
-            "population_employment": "Official year-end population and employment for 2023-2025; separately labelled in the annual panel.",
+            "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
+            "employment_long_run": nbs_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
             "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
         },
@@ -543,13 +646,12 @@ def main():
         DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
         DATA / "historical" / "nbs_official_annual.csv",
+        DATA / "historical" / "nbs_employment_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
-        DATA / "historical" / "nbs_yearbook_ocr" / "employment.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",
         RAW / "nbs_statistical_yearbook_2025" / "E03-01.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E02-01.jpg",
-        RAW / "nbs_statistical_yearbook_2025" / "E04-02.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E10-01.jpg",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",

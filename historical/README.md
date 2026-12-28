@@ -8,9 +8,9 @@ Historical statistics are maintained independently of country models. Distinguis
 
 [国別Historical GDP統合ビュー / Country-by-country Historical GDP Atlas](./)
 
-各国の長期的な生産規模の推移を、歴史統計・国民経済計算・研究機関による歴史的推計に基づいて可視化する。系列ごとに対象期間、単位、価格基準、出典、推計上の位置づけを明示し、統計概念や価格基準の異なる系列は別々のグラフに表示する。表示値は各系列の初年を100とする指数であり、長期間の成長を読み取れるよう縦軸には対数目盛を用いる。このため、グラフは各系列の期間内の変化を示すものであり、異なる系列間のGDP水準を直接比較するものではない。中国・ドイツでは歴史的ベンチマークと各国公式統計を別々に表示し、米国では植民地期の実質推計と近代の名目GDPを分離する。
+各国の長期GDPを、実質成長率を連鎖した国別指数として表示する。日本・英国は既存の長期実質GDP系列、中国はMPD 2023からWu（2014）の1950–1952年ブリッジを経てNBS公式実質GDP成長率へ、ドイツはMPD 2023から1970年を接続点としてDestatis公式連鎖実質GDP成長率へ接続した。米国は植民地期の実質GDP推計、1790年以降の歴史GDP系列、BEA実質GDPの価格基準が異なるため、現時点では別系列を維持し、名目・実質を誤って接続しない。指数は国別の初年=100であり、国際的なGDP水準比較には使用しない。接続の詳細は[統合系列の方法論](./data/processed/linked_real_gdp_index.md)と[統合系列データ](./data/processed/linked_real_gdp_index.csv)を参照。
 
-The atlas presents long-run output trends using historical estimates and national accounts. Each source series is shown in its own chart with its period, unit, price basis, provenance, and estimation status. Values are indexed to 100 in each series' first year and plotted on a logarithmic scale so long-run changes remain visible. The charts describe within-series movements; they are not intended for direct comparison of GDP levels across series with different concepts or price bases.
+The atlas presents country-specific linked real-GDP growth indices. Japan and the UK retain their existing long-run real-GDP reconstructions. China links MPD 2023 to an explicitly identified Wu (2014) 1950–1952 bridge and then to official NBS real-GDP growth; Germany links MPD 2023 to Destatis chain-linked real-GDP growth at 1970. The US colonial reconstruction, nominal historical GDP and modern BEA real GDP remain separate until a source-consistent 1790–1928 real-GDP series and colonial bridge are integrated. Every index starts at 100 in its own first year; the indices are not comparable as absolute GDP levels across countries.
 
 ## Independent country data archives
 

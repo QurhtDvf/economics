@@ -83,3 +83,14 @@ The 1650 status shares, age-65-plus share, and occupational shares are not obser
 ## Virginia county-tithable transcriptions
 
 Published transcriptions of Washington's 1760, 1769, and 1770 estate/parish tithable lists, plus selected annual River Farm lists reproduced by the NPS, are recorded in `data/virginia_tithable_observations.csv`. These are samples, not complete county tax rolls; hired/free and enslaved workers may be mixed. Every row is marked `validation_only` and is excluded from direct calibration of Virginia's population, enslaved population, or labor force. Validation is implemented in `scripts/build_virginia_tithables.py`. Full county-roll transcription and coverage estimation remain outstanding.
+
+
+## Virginia, South Carolina, and New York archival data pipeline
+
+- `virginia_county_tithable_register.csv`: surviving holdings and year coverage for Virginia county tithable records. It is a finding-aid register, not a transcription of county counts.
+- `south_carolina_plantation_ledger_entries.csv`: folio-level transcription schema for the 1764 John Cordes Estate Book and 1764-1769 Weston Family Papers. Only source-visible quantities and amounts should be entered; blanks must not be imputed.
+- `new_york_naval_office_entries.csv`: transcription schema for New York Naval Office Shipping Lists (1713-1765), including vessels, cargo, enslaved people, and indentured servants.
+- `colonial_archival_gdp_value_added_bridge.csv`: gross-value-added bridge from plantation output/services less intermediate inputs. Asset appraisals, valuations/transfers of enslaved people, imported cargo, and re-exports are excluded from GDP.
+- `scripts/build_archival_microdata.py`: validates transcription schemas and calculates gross value added from available ledger entries. Empty templates remain empty when the finding aids do not expose item-level figures.
+
+This update clarifies Virginia county holdings, the Cordes/Weston accounting collections, and the coverage/fields of New York port records. Folio-level quantity transcription remains incomplete, and colony GDP has not yet been recalibrated from these archival records. Finding aids must not be mistaken for numeric observations.

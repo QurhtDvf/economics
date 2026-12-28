@@ -7,7 +7,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
-from colonial_labor_model import build_colonial_labor_model
 from colonial_integrated_model import main as build_integrated_colonial_model
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,10 +109,11 @@ def fetch_series(series: str) -> list[dict[str, str]]:
 def main() -> None:
     population_region_count = build_colonial_population_regions()
     colonial_count = build_colonial_panel()
-    labor_model_count = build_colonial_labor_model()
     from build_historical_evidence import build_colonial_gdp
     colonial_gdp_count = build_colonial_gdp()
     integrated_counts = build_integrated_colonial_model()
+    labor_model_count = integrated_counts["labor"]
+    colonial_gdp_count = integrated_counts["national_gdp"]
     all_rows = []
     failures = []
     for series in SERIES:

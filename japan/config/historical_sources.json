@@ -39,6 +39,15 @@
       "status": "transcribed_and_annualized"
     }
   ],
+  "historical_ltes_appendix_table1": [
+    {
+      "id": "fukao_makino_settsu_2019_appendix_table_1",
+      "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A692.pdf",
+      "coverage": "1874-1940; 67 annual rows and 37 numbered columns; derived annual macro factor panel 1885-1940 and growth-accounting observations 1886-1940",
+      "method": "Full source table extracted from the paper PDF with original missing-value marks preserved; 1934-1936 average-price yen; incomplete 1874-1884 factor data are not fabricated",
+      "status": "fully_transcribed_and_annual_factor_panel_derived"
+    }
+  ],
   "historical_jip2015_factor_panel": [
     {
       "id": "rieti_jip2015_macro_economy_excl_housing_unclassified",
@@ -62,8 +71,8 @@
       "id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl",
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=JP",
       "population_url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP",
-      "coverage": "2010 onward; latest common annual real GDP and population observations available from WDI",
-      "method": "Link annual real GDP growth rates to the 2010 historical GDP level; keep linked values distinct from the 1990 international-dollar benchmarks",
+      "coverage": "1970 onward; latest common annual real GDP and population observations available from WDI",
+      "method": "Use WDI annual GDP and population growth within 1971-2010 historical benchmark intervals while constraining each interval to published endpoint levels; link 2011 onward growth directly from the 2010 anchor; retain the 1990 international-dollar benchmark unit and data-class distinctions",
       "status": "automatically_refreshed_and_growth_linked"
     }
   ],
@@ -87,9 +96,9 @@
     {
       "id": "hit_u_fukao_makino_settsu_2019",
       "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf",
-      "coverage": "1874-1940 and 1937-1970 appendix series",
+      "coverage": "1874-1940 Appendix Table 1 and 1937-1970 Appendix Table 2",
       "method": "historical GDP, population, gainful employment, capital stock, factor shares and TFP estimates",
-      "status": "partially_imported_1937_1970_factor_panel"
+      "status": "appendix_table_1_and_table_2_imported"
     },
     {
       "id": "cabinet_office_sna",

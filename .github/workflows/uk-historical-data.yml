@@ -5,6 +5,7 @@ on:
       - 'uk/scripts/ingest_historical_data.py'
       - 'uk/scripts/extract_research_workbooks.py'
       - 'uk/scripts/build_historical_model_panel.py'
+      - 'uk/scripts/build_reconstructed_series.py'
       - 'uk/requirements.txt'
       - 'uk/data/historical/sources.json'
       - '.github/workflows/uk-historical-data.yml'
@@ -30,6 +31,8 @@ jobs:
         run: python uk/scripts/ingest_historical_data.py
       - name: Extract historical workbook tables
         run: python uk/scripts/extract_research_workbooks.py
+      - name: Map historical research workbooks into model series
+        run: python uk/scripts/build_reconstructed_series.py
       - name: Build source-preserving model input panel
         run: python uk/scripts/build_historical_model_panel.py
       - name: Validate data pipeline

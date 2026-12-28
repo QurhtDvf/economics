@@ -7,7 +7,8 @@ The pipeline preserves source observations and their original units. It does not
 interpolate missing years or silently splice incompatible territorial/price bases.
 """
 from __future__ import annotations
-import csv, datetime as dt, io, json, re, sys, urllib.request
+import csv, datetime as dt, io, json, re, sys, time, urllib.request
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,14 +17,33 @@ RAW = DATA / "raw"
 SOURCES = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
 USER_AGENT = "notate-lab-economics-historical-data/1.0"
 
-def download(url: str, dest: Path) -> bytes:
+def download(url: str, dest: Path, attempts: int = 5) -> bytes:
+    """Download with conservative retry/backoff for public statistical endpoints."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=90) as response:
-        payload = response.read()
-    dest.write_bytes(payload)
-    return payload
-
+    last_error = None
+    for attempt in range(attempts):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/csv,application/vnd.ms-excel,application/octet-stream,*/*",
+            "Accept-Language": "en-GB,en;q=0.9",
+            "Cache-Control": "no-cache"
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=120) as response:
+                payload = response.read()
+            if not payload:
+                raise ValueError(f"Empty response from {url}")
+            dest.write_bytes(payload)
+            return payload
+        except HTTPError as exc:
+            last_error = exc
+            if exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                raise
+        except (URLError, TimeoutError) as exc:
+            last_error = exc
+        if attempt + 1 < attempts:
+            time.sleep(min(30, 2 ** (attempt + 1)))
+    raise RuntimeError(f"Download failed after {attempts} attempts: {url}: {last_error}")
 def read_csv_bytes(payload: bytes):
     text = payload.decode("utf-8-sig", errors="replace")
     return list(csv.DictReader(io.StringIO(text)))
@@ -137,15 +157,24 @@ def parse_ons_csv(payload: bytes, series):
     return out
 
 def fetch_ons():
-    result = []
+    result, failures = [], []
     for series in SOURCES["ons_series"]:
         url = "https://www.ons.gov.uk/generator?format=csv&uri=" + series["url"].split(".uk",1)[1]
-        payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv")
-        result.extend(parse_ons_csv(payload, series))
+        try:
+            payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv")
+            rows = parse_ons_csv(payload, series)
+            if not rows:
+                raise ValueError("No parseable observations in ONS response")
+            result.extend(rows)
+            print(f"ONS {series['cdid']}: {len(rows)} observations")
+        except Exception as exc:
+            failures.append({"series_id":series["id"],"cdid":series["cdid"],"url":url,"error":str(exc)})
+            print(f"WARNING: ONS {series['cdid']} unavailable: {exc}",file=sys.stderr)
+        time.sleep(2.0)
     fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
     write_rows(DATA / "ons_series.csv", result, fields)
+    (DATA / "ons_download_status.json").write_text(json.dumps({"successful_series":len(SOURCES["ons_series"])-len(failures),"failed_series":failures},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return result
-
 def fetch_research_workbooks():
     """Keep the scholarly source workbooks byte-for-byte; no invented sheet mapping."""
     inventory = []

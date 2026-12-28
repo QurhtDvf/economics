@@ -2,7 +2,7 @@
 
 [日本語](#日本語) | [English](#english)
 
-本リポジトリは、日本・米国・英国の長期経済およびマクロ経済モデルと、AI推論市場モデルを管理する。日本・米国・英国の3か国モデルは、人口・労働・資本・生産性を供給側の共通基盤とし、国民経済計算・財政・金融・対外部門などを接続するという基本設計を共有する。一方、歴史統計の利用可能性、制度、分析期間、実装段階は国ごとに異なるため、各国モデルを同一の完成済みDSGEソルバーとみなすものではない。
+本リポジトリは、世界歴史経済統計と共通の経済モデル基盤を核に、国家・地域・超国家経済圏・歴史的政治体を対象とする長期経済およびマクロ経済モデルを構築する。日本・米国・英国は現在の実装対象であり、今後は他の国・地域へ拡張する。各モデルは人口・労働・資本・生産性・国民経済計算を共通の分析基盤としつつ、史料、制度、領域、分析期間、推定・解法の実装段階に応じて個別に構築する。
 
 ## 日本語
 
@@ -223,7 +223,7 @@ The repository separates world historical economic statistics (historical), shar
 Existing Japan, US, and UK models are relocated under regional hierarchies. Legacy GitHub Pages entry points redirect to the new locations. Historical data will be migrated separately with provenance and refresh workflows preserved.
 
 
-This repository maintains long-run and macroeconomic models for Japan, the United States, and the United Kingdom, alongside a separate AI inference market model. The three country models share a common analytical foundation—population, labor, capital accumulation, productivity, and national-account consistency—but differ in historical coverage, institutions, data availability, estimation methods, and implementation maturity. They should not be interpreted as three instances of one fully implemented DSGE solver.
+This repository develops a shared foundation for world historical economic statistics and macroeconomic models covering countries, subnational regions, supranational economic areas, and historical polities. Japan, the United States, and the United Kingdom are the current national implementations; the architecture is designed to expand to additional countries and regions. Models share analytical building blocks for population, labor, capital, productivity, and national accounting, while their data, territorial scope, institutions, estimation methods, and solution methods remain specific to each case. The repository also maintains a separate AI inference market model.
 
 ### Projects
 

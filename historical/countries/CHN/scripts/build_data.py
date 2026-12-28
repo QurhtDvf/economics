@@ -938,8 +938,8 @@ def main():
             "gdp_long_run": nbs_gdp_metadata,
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment_long_run": nbs_fai_metadata,
-            "fixed_asset_investment_note": "NBS total fixed-asset investment and excluding-rural-households values are retained separately from national-accounts gross fixed capital formation; the concepts are not interchangeable.",
-            "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated.",
+            "fixed_asset_investment_note": "The preferred 1995-2025 series uses Yearbook observations through 2011 and annual communiqués from 2012; 1997 and 2011 scope breaks are flagged, and post-2011 observations exclude rural households. Latest releases retain total and excluding-rural-households values separately. This is not national-accounts GFCF.",
+            "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment is available for 1995-2025 with 1997 and 2011 scope breaks; post-2011 values exclude rural households. No missing NBS observations are interpolated.",
         },
         "source_files": source_manifest,
     }

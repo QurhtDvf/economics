@@ -94,3 +94,11 @@ python -m unittest discover -s tests -v
 - `scripts/build_archival_microdata.py`：転写スキーマを検証し、利用可能な農園会計行から粗付加価値を生成する。現在の所蔵目録だけでは個別原簿の数値が得られないため、空テンプレートは空のまま維持する。
 
 今回、Virginiaの郡別所蔵範囲、South CarolinaのCordes／Weston会計資料、New Yorkの港湾記録の収録項目と残存期間を明確化した。ただし、郡税簿・農園会計・船舶返却簿のページ単位の数量転写は未完了であり、GDPへの植民地別再較正も未実施である。所蔵目録を数値データとして誤用しない。
+
+## New York奴隷貿易フローの年次データ
+
+- `colonial_new_york_slave_trade_flows.csv`：HSUS Series Z 150–154の公表集計表から転記したNew York港の年次輸入・輸出フロー。船舶別原簿の直接転写ではない。掲載年のみを保持し、欠落年は補間しない。
+- `colonial_archival_page_access_status.csv`：Virginia郡税簿、Cordes／Weston農園帳簿、New York Naval Office原簿の具体的な所在・オンライン画像の有無・取得すべき次の手順。
+- `colonial_annual_population_by_colony.csv`：New Yorkについて輸入・輸出フロー列を追加。港湾到着数を奴隷人口ストックへ加算せず、人口・GDPへの直接加算も行わない。
+
+今回の数値更新はNew Yorkの公表年次集計フローに限定される。Virginiaの原簿画像、South CarolinaのWPAタイプスクリプト／帳簿ページ、New Yorkの船舶別Naval Officeマニフェストは公開ウェブ上で閲覧できず、数量転写は未完了である。

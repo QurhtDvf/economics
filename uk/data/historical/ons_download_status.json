@@ -1,39 +1,26 @@
 {
-  "successful_series": 11,
+  "successful_series": 16,
   "cached_series": [
     "ABMI",
     "NPQT",
     "UKPOP",
     "L2KL",
     "L2KX",
-    "L2N8"
-  ],
-  "fresh_series": [
+    "L2N8",
     "MGRZ",
     "YBUS",
     "YBUV",
     "MLR2",
     "ABMM"
   ],
+  "fresh_series": [
+    "KL8S",
+    "KL8V",
+    "KL9D",
+    "MLR3",
+    "CIHA"
+  ],
   "failed_series": [
-    {
-      "series_id": "gva_agriculture_cvm",
-      "cdid": "KL8S",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8s/bb",
-      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8s/bb: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "series_id": "gva_manufacturing_cvm",
-      "cdid": "KL8V",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8v/bb",
-      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl8v/bb: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "series_id": "gva_construction_cvm",
-      "cdid": "KL9D",
-      "url": "https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl9d/bb",
-      "error": "Download failed after 1 attempts: https://www.ons.gov.uk/generator?format=csv&uri=/economy/grossdomesticproductgdp/timeseries/kl9d/bb: HTTP Error 429: Too Many Requests"
-    },
     {
       "series_id": "employment_rate_16_64",
       "cdid": "LF24",

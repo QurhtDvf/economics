@@ -1,21 +1,21 @@
 {
   "generated_from": "historical_observations_long.csv",
-  "rows": 63896,
+  "rows": 64321,
   "groups": {
-    "aggregate_gva": 2,
-    "agriculture": 7,
+    "aggregate_gva": 3,
+    "agriculture": 9,
     "capital_formation": 14,
     "capital_services": 3,
-    "capital_stock": 26,
-    "construction": 5,
+    "capital_stock": 27,
+    "construction": 7,
     "employment": 24,
     "gdp": 26,
     "gdp_deflator": 2,
     "hours_worked": 7,
     "industry": 4,
-    "manufacturing": 5,
+    "manufacturing": 7,
     "population": 16,
-    "services": 8,
+    "services": 9,
     "wages": 3
   },
   "series_candidates": {
@@ -40,6 +40,17 @@
         "first_year": 1955,
         "last_year": 2026,
         "observations": 574,
+        "status": "observed"
+      },
+      {
+        "source_id": "ons_bluebook_current_price",
+        "variable_id": "ons_gva_current_price_abml",
+        "variable": "Gross value added at basic prices, current prices",
+        "unit": "£ million, current prices",
+        "frequency": "annual",
+        "first_year": 2023,
+        "last_year": 2025,
+        "observations": 3,
         "status": "observed"
       }
     ],
@@ -109,6 +120,28 @@
         "last_year": 1990,
         "observations": 71,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_bluebook_current_price",
+        "variable_id": "ons_gva_current_price_kkd5",
+        "variable": "Agriculture, forestry and fishing",
+        "unit": "£ million, current prices",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 36,
+        "status": "observed"
+      },
+      {
+        "source_id": "ons_kl8s",
+        "variable_id": "gva_agriculture_cvm",
+        "variable": "Agriculture, forestry and fishing GVA",
+        "unit": "£m, chained volume measure",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 72,
+        "status": "observed"
       },
       {
         "source_id": "ons_l2kl",
@@ -599,6 +632,17 @@
         "last_year": 2025,
         "observations": 62,
         "status": "observed"
+      },
+      {
+        "source_id": "ons_mlr3",
+        "variable_id": "net_capital_stock_cvm",
+        "variable": "Net capital stock, total economy",
+        "unit": "£bn, chained volume measure",
+        "frequency": "annual",
+        "first_year": 1995,
+        "last_year": 2025,
+        "observations": 62,
+        "status": "observed"
       }
     ],
     "construction": [
@@ -645,6 +689,28 @@
         "last_year": 1990,
         "observations": 71,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_bluebook_current_price",
+        "variable_id": "ons_gva_current_price_kki3",
+        "variable": "Construction",
+        "unit": "£ million, current prices",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 36,
+        "status": "observed"
+      },
+      {
+        "source_id": "ons_kl9d",
+        "variable_id": "gva_construction_cvm",
+        "variable": "Construction GVA",
+        "unit": "£m, chained volume measure",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 72,
+        "status": "observed"
       },
       {
         "source_id": "ons_l2n8",
@@ -1407,6 +1473,28 @@
         "status": "reconstructed"
       },
       {
+        "source_id": "ons_bluebook_current_price",
+        "variable_id": "ons_gva_current_price_kke3",
+        "variable": "Manufacturing",
+        "unit": "£ million, current prices",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 36,
+        "status": "observed"
+      },
+      {
+        "source_id": "ons_kl8v",
+        "variable_id": "gva_manufacturing_cvm",
+        "variable": "Manufacturing GVA",
+        "unit": "£m, chained volume measure",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 72,
+        "status": "observed"
+      },
+      {
         "source_id": "ons_l2kx",
         "variable_id": "gva_manufacturing_index",
         "variable": "Manufacturing GVA volume index",
@@ -1684,6 +1772,17 @@
         "last_year": 1990,
         "observations": 71,
         "status": "reconstructed"
+      },
+      {
+        "source_id": "ons_bluebook_current_price",
+        "variable_id": "ons_gva_current_price_kkj7",
+        "variable": "Services, sections G-U",
+        "unit": "£ million, current prices",
+        "frequency": "annual",
+        "first_year": 1990,
+        "last_year": 2025,
+        "observations": 36,
+        "status": "observed"
       }
     ],
     "wages": [

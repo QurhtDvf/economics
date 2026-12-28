@@ -7,123 +7,55 @@
   },
   "anchors": {
     "year": 2025,
-    "capital_output_ratio_year": 2025,
-    "capital_output_ratio": 3.779341166147143,
     "real_gdp_cvm_million_gbp": 2940195.0,
     "gross_fixed_capital_formation_cvm_million_gbp": 560703.0,
-    "gross_value_added_cvm_million_gbp": 2651892.0,
     "population_persons": 69483900.0,
     "gross_capital_stock_cvm_billion_gbp": 11112.0,
-    "real_gdp_per_capita_gbp": 42314.76644229815,
+    "net_capital_stock_cvm_billion_gbp": 6102.0,
+    "consumption_of_fixed_capital_cvm_million_gbp": 449448.0,
+    "capital_output_ratio": 2.0753725518205424,
     "gfcf_to_gdp_ratio": 0.1907026574768,
-    "gva_to_gdp_ratio": 0.9019442587991613,
-    "industry_gva_cvm_million_gbp": {
-      "agriculture": null,
-      "manufacturing": null,
-      "construction": null
-    }
+    "depreciation_rate_cfc_to_net_capital_stock": 0.07365585054080628,
+    "real_gdp_per_capita_gbp": 42314.76644229815
   },
   "estimated_parameters": {
     "capital_share": {
-      "value": 0.3143532445208423,
-      "method": "Median capital-income share from Feinstein Table 1; mixed self-employment income split 50/50.",
-      "observations": 111,
-      "range": [
-        0.21003843545105133,
-        0.374020156774916
-      ]
+      "value": 0.33,
+      "method": "Median historical capital-income share; mixed self-employment income split 50/50.",
+      "observations": 0
     },
     "energy_share": {
       "value": 0.06,
-      "method": "Retained prior from the structural model; not separately identified in these accounts."
+      "method": "Explicit prior; not separately identified."
     },
     "depreciation": {
-      "value": 0.016879611392064856,
-      "method": "Median annual depreciation / gross capital stock from Feinstein/Pollard UK capital accounts, 1851-1920.",
-      "observations": 70,
+      "value": 0.06567810188989318,
+      "method": "Median annual ONS CIHA consumption of fixed capital / MLR3 net capital stock, 1995-base year.",
+      "observations": 31,
       "range": [
-        0.014961101137043686,
-        0.019166462768126582
+        0.05662464828362408,
+        0.07365585054080628
       ]
     },
     "capital_output_ratio": {
-      "value": 3.779341166147143,
-      "method": "ONS gross capital stock (billion GBP CVM) converted to million GBP and divided by ONS real GDP at the latest common annual observation.",
-      "year": 2025
+      "value": 2.0753725518205424,
+      "method": "ONS MLR3 net capital stock / ABMI real GDP, common annual CVM."
     },
-    "net_investment_share": {
-      "value": 0.126908847274203,
-      "method": "ONS gross fixed capital formation / GDP less depreciation times observed capital-output ratio."
-    },
-    "participation": {
-      "value": 0.4916966376383594,
-      "method": "2025 ONS employment level (thousand persons) divided by 2025 ONS UK population (persons)."
-    },
-    "labour_share": {
-      "value": 0.6860795454545454,
-      "method": "Median employment income plus half of mixed self-employment income divided by GDP at factor cost.",
-      "observations": 111
-    },
-    "tfp_growth_long_run": {
-      "value": 0.010012920517662977,
-      "method": "Median annual Solow residual using geographically consistent real UK GDP, real capital services and ONS total actual weekly hours where available; otherwise Bank of England employment; alpha above; energy efficiency held constant.",
-      "observations": 45
+    "gross_investment_share": {
+      "value": 0.1907026574768,
+      "method": "ONS NPQT gross fixed capital formation / ABMI real GDP, annual CVM."
     },
     "tfp_growth_since_1990": {
-      "value": 0.007218693199971795,
-      "method": "Same residual restricted to 1990 onward."
-    },
-    "population_growth_2000_2025": {
-      "value": 0.006496966832164632,
-      "method": "Mean annual log growth in ONS mid-year UK population estimates.",
-      "observations": 26
-    },
-    "employment_growth_1990_2025": {
-      "value": 0.006797351076862902,
-      "method": "Mean annual log growth in ONS employment level; Bank of England employment used only if ONS series is unavailable.",
-      "observations": 36
-    },
-    "total_hours_growth_1990_2025": {
-      "value": 0.005132982694668948,
-      "method": "Mean annual log growth in ONS total actual weekly hours worked.",
-      "observations": 36
-    },
-    "labour_input_growth_net_of_population": {
-      "value": -0.0013639841374956845,
-      "method": "Total actual weekly hours growth less population growth; this is the growth rate applied to the model's employment-to-population ratio."
-    },
-    "real_gdp_growth_1995_2025": {
-      "value": 0.019043389402714127,
-      "method": "Mean annual log growth in ONS annual GDP CVM series.",
-      "observations": 31
-    },
-    "employment_to_population_ratio_2025": {
-      "value": 0.4916966376383594,
-      "method": "ONS employment level (thousand persons) divided by ONS UK population (persons), 2025."
-    },
-    "employment_rate_16_64_2025": {
-      "value": null,
-      "method": "ONS Labour Force Survey employment rate for ages 16-64, 2025."
-    },
-    "hours_per_worker_2025": {
-      "value": 31.8,
-      "method": "ONS average actual weekly hours worked per worker, 2025."
-    },
-    "gross_investment_share_2025": {
-      "value": 0.1907026574768,
-      "method": "ONS gross fixed capital formation CVM divided by real GDP CVM, 2025."
-    },
-    "net_investment_share_2025": {
-      "value": 0.126908847274203,
-      "method": "Gross investment share less estimated depreciation times observed capital-output ratio."
+      "value": 0.006869235866210293,
+      "observations": 45
     }
   },
   "calibration_parameters": {
     "production": {
-      "capital_share": 0.3143532445208423,
-      "depreciation": 0.016879611392064856,
-      "capital_output_ratio": 3.779341166147143,
-      "net_investment_share": 0.126908847274203
+      "capital_share": 0.33,
+      "depreciation": 0.06567810188989318,
+      "capital_output_ratio": 2.0753725518205424,
+      "gross_investment_share": 0.1907026574768
     },
     "households": {
       "participation": 0.4916966376383594,
@@ -131,22 +63,15 @@
     }
   },
   "scenario_growth_inputs": {
-    "population_growth": 0.006518117902296838,
-    "labour_growth": -0.001363054333925806,
-    "tfp_growth": 0.007244810772821575
-  },
-  "source_selection": {
-    "modern_anchor": "ONS annual series; annual observations selected separately from quarterly rows.",
-    "income_shares": "Feinstein (1972), Table 1, 1855-1965.",
-    "depreciation": "Feinstein/Pollard, Studies in Capital Formation, annual UK observations 1851-1920.",
-    "tfp": "Bank of England Millennium annual geographically consistent real GDP, capital services and employment."
+    "population_growth": 0.006641558035154427,
+    "labour_growth": -0.0012632583584619717,
+    "tfp_growth": 0.006892883182223919
   },
   "limitations": [
-    "CVM industry components are not additive; sector GVA values are retained as separate observed series and are not normalized into shares. Sector weights remain baseline priors until a consistent current-price industry breakdown is mapped.",
-    "The 1841 input-output matrix is retained as a separate structural benchmark; it is not mechanically imposed on modern production coefficients.",
-    "Energy share remains an explicit prior, not an identified historical estimate.",
-    "Capital share depends on the 50/50 allocation of mixed self-employment income; the full empirical range is reported.",
-    "Historical source series retain their own territorial, price and accounting definitions; no automatic level splicing is performed.",
-    "Population and GDP anchors use 2025 annual observations; quarterly 2026 values remain available separately."
+    "K is net productive capital; K(t+1)=(1-delta)K(t)+GFCF_t.",
+    "ONS CVM chain-linked levels are not additive; aggregate ratios are used as calibration anchors.",
+    "Energy share remains a prior; capital share depends on the 50/50 mixed-income allocation.",
+    "Historical territorial, price and accounting definitions are not automatically spliced.",
+    "The latest common annual observation is selected no later than 2025; incomplete 2026 observations are excluded."
   ]
 }

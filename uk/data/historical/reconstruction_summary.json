@@ -1,8 +1,8 @@
 {
-  "reconstructed_rows": 43330,
+  "reconstructed_rows": 43585,
   "input_output_cells": 340,
   "industry_account_rows": 51,
-  "combined_rows": 134922,
+  "combined_rows": 135517,
   "sources": {
     "broadberry": 3966,
     "feinstein": 960,
@@ -10,6 +10,7 @@
     "sefton": 1491,
     "ons_bluebook": 294,
     "ons_population": 35995,
+    "ons_bluebook_current_price": 255,
     "horrell": 51
   }
 }

@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-28T09:26:17.042497+00:00",
-  "row_count": 87842,
-  "series_count": 159,
+  "generated_at_utc": "2026-12-28T09:31:16.264752+00:00",
+  "row_count": 88012,
+  "series_count": 164,
   "series": {
     "10-year-medium-term-government-bond-yields__annual": {
       "variable": "10 year/medium-term government bond yields",
@@ -267,6 +267,20 @@
       ],
       "sources": [
         "boe_millennium_v3_1"
+      ]
+    },
+    "capital_consumption_cvm__annual": {
+      "variable": "Consumption of fixed capital, total economy",
+      "unit": "£m, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1995,
+      "last_year": 2025,
+      "observations": 31,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_ciha"
       ]
     },
     "central-government-gross-debt-2__annual": {
@@ -801,6 +815,20 @@
         "ons_mlr2"
       ]
     },
+    "gva_agriculture_cvm__annual": {
+      "variable": "Agriculture, forestry and fishing GVA",
+      "unit": "£m, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2025,
+      "observations": 36,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_kl8s"
+      ]
+    },
     "gva_agriculture_index__annual": {
       "variable": "Agriculture, forestry and fishing GVA volume index",
       "unit": "chained volume index, 2023=100",
@@ -815,6 +843,20 @@
         "ons_l2kl"
       ]
     },
+    "gva_construction_cvm__annual": {
+      "variable": "Construction GVA",
+      "unit": "£m, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2025,
+      "observations": 36,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_kl9d"
+      ]
+    },
     "gva_construction_index__annual": {
       "variable": "Construction GVA volume index",
       "unit": "chained volume index, 2023=100",
@@ -827,6 +869,20 @@
       ],
       "sources": [
         "ons_l2n8"
+      ]
+    },
+    "gva_manufacturing_cvm__annual": {
+      "variable": "Manufacturing GVA",
+      "unit": "£m, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1990,
+      "last_year": 2025,
+      "observations": 36,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_kl8v"
       ]
     },
     "gva_manufacturing_index__annual": {
@@ -1331,6 +1387,20 @@
       ],
       "sources": [
         "boe_millennium_v3_1"
+      ]
+    },
+    "net_capital_stock_cvm__annual": {
+      "variable": "Net capital stock, total economy",
+      "unit": "£bn, chained volume measure",
+      "frequency": "annual",
+      "first_year": 1995,
+      "last_year": 2025,
+      "observations": 31,
+      "statuses": [
+        "observed"
+      ],
+      "sources": [
+        "ons_mlr3"
       ]
     },
     "nib-m1__quarterly": {

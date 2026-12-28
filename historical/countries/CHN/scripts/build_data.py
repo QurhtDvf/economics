@@ -385,11 +385,12 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "real_gdp_growth": (2024, 105.0)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 5, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
+    "real_gdp_growth": {"file": "E03-04.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-04.jpg", "min_rows": 40, "min_year": 1978, "max_year": 2024, "value_min": 80, "value_offset": 2, "check_year": 2024},
 }
 
 def parse_nbs_ocr_rows(ocr_text, spec):
@@ -406,7 +407,9 @@ def parse_nbs_ocr_rows(ocr_text, spec):
             continue
         year = int(tokens[year_index].replace(",", ""))
         value = None
-        for value_token in tokens[year_index + 1:]:
+        value_offset = spec.get("value_offset", 1)
+        value_tokens = tokens[year_index + value_offset:year_index + value_offset + 1]
+        for value_token in value_tokens:
             try:
                 candidate = float(value_token.replace(",", ""))
             except ValueError:
@@ -611,6 +614,11 @@ def main():
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
         row["nbs_yearbook_gdp_current_100m_cny"] = fmt(yearbook_gdp.get(row["year"]))
+        real_growth_index = nbs_yearbook["real_gdp_growth"].get(row["year"])
+        if row["year"] in nbs_by_year and nbs_by_year[row["year"]].get("real_gdp_growth_percent") not in (None, ""):
+            real_growth_index = 100.0 + float(nbs_by_year[row["year"]]["real_gdp_growth_percent"])
+        row["nbs_real_gdp_growth_index_previous_year_100"] = fmt(real_growth_index)
+        row["nbs_real_gdp_growth_percent"] = fmt(real_growth_index - 100.0) if real_growth_index is not None else ""
         row["nbs_yearbook_population_10k_persons"] = fmt(yearbook_population.get(row["year"]))
         population_observation = nbs_population_by_year.get(row["year"])
         row["nbs_official_population_10k_persons"] = population_observation.get("population_10k_persons", "") if population_observation else ""
@@ -648,6 +656,35 @@ def main():
         row["official_population_source"] = "NBS" if nbs and nbs.get("population_10k") else ""
         row["official_employment_source"] = "NBS" if nbs and nbs.get("employment_10k") else ""
         row["official_fixed_asset_investment_source"] = "NBS" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ""
+    # Chain official NBS real-GDP volume indices to 2020=100. The NBS
+    # yearbook publishes annual indices (preceding year=100) from 1978;
+    # 2025 uses the final-verified annual growth rate. 2020 current-price
+    # GDP is the 2020-price level anchor by construction.
+    growth_by_year = {
+        int(row["year"]): number(row.get("nbs_real_gdp_growth_index_previous_year_100"))
+        for row in annual
+        if number(row.get("nbs_real_gdp_growth_index_previous_year_100")) is not None
+    }
+    if 2020 not in yearbook_gdp or number(yearbook_gdp.get(2020)) is None:
+        raise RuntimeError("NBS 2020 current-price GDP anchor is missing; cannot construct 2020-price real GDP")
+    if 2020 not in growth_by_year or 2024 not in growth_by_year or 2025 not in growth_by_year:
+        raise RuntimeError(f"NBS real-GDP growth-index coverage is incomplete: {sorted(growth_by_year)}")
+    volume_index = {2020: 100.0}
+    for year in range(2021, max(growth_by_year) + 1):
+        if year in growth_by_year and year - 1 in volume_index:
+            volume_index[year] = volume_index[year - 1] * growth_by_year[year] / 100.0
+    for year in range(2019, min(growth_by_year) - 1, -1):
+        next_year = year + 1
+        if next_year in growth_by_year and next_year in volume_index:
+            volume_index[year] = volume_index[next_year] / (growth_by_year[next_year] / 100.0)
+    anchor_2020 = number(yearbook_gdp[2020])
+    for row in annual:
+        year = int(row["year"])
+        index_value = volume_index.get(year)
+        row["nbs_real_gdp_index_2020_100"] = fmt(index_value)
+        row["nbs_real_gdp_2020_100m_cny"] = fmt(anchor_2020 * index_value / 100.0) if index_value is not None else ""
+        row["nbs_real_gdp_volume_source"] = "NBS Statistical Yearbook 2025 table 3-4 (preceding year=100), chained to 2020=100" if index_value is not None else ""
+
     # Fail the build rather than publish a dashboard panel that silently
     # lacks the official NBS historical overlays.
     official_coverage = {
@@ -655,8 +692,9 @@ def main():
         "population": sum(bool(row.get("nbs_official_population_10k_persons")) for row in annual),
         "employment": sum(bool(row.get("nbs_official_employment_10k_persons")) for row in annual),
         "fixed_asset_investment": sum(bool(row.get("nbs_official_fixed_asset_investment_100m_cny")) for row in annual),
+        "real_gdp_volume": sum(bool(row.get("nbs_real_gdp_2020_100m_cny")) for row in annual),
     }
-    minimum_coverage = {"gdp": 40, "population": 40, "employment": 40, "fixed_asset_investment": 10}
+    minimum_coverage = {"gdp": 40, "population": 40, "employment": 40, "fixed_asset_investment": 10, "real_gdp_volume": 40}
     for series, minimum in minimum_coverage.items():
         if official_coverage[series] < minimum:
             raise RuntimeError(
@@ -686,11 +724,12 @@ def main():
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
             "yearbook_tables": nbs_yearbook_metadata,
-            "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
+            "GDP": "NBS current-price GDP anchors from Statistical Yearbook 2025 and final-verified 2023-2025 releases; kept separate from real GDP.",
+            "real_GDP": "NBS annual GDP volume indices (preceding year=100), Statistical Yearbook 2025 table 3-4, 1978-2024; 2025 final-verified growth rate; chained to 2020=100 and scaled by the 2020 current-price GDP anchor to obtain 2020-price CNY. Pre-1978 historical estimates remain a separate MPD series.",
             "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-            "coverage_warning": "NBS GDP historical values are published yearbook anchors rather than a complete annual series; population and employment before 2005 are sparse historical anchors; fixed-asset investment currently contains only recent official releases. No missing NBS years are interpolated or replaced by international estimates.",
+            "coverage_warning": "NBS real-GDP volume series begins in 1978 in the published annual index table; pre-1978 historical GDP remains a separate MPD reconstruction. Population and employment before 2005 are sparse historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated.",
         },
         "source_files": source_manifest,
     }
@@ -708,8 +747,10 @@ def main():
         DATA / "historical" / "nbs_population_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
+        DATA / "historical" / "nbs_yearbook_ocr" / "real_gdp_growth.txt",
         RAW / "nbs_statistical_yearbook_2025" / "E03-01.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E02-01.jpg",
+        RAW / "nbs_statistical_yearbook_2025" / "E03-04.jpg",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

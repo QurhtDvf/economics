@@ -591,14 +591,6 @@ def main():
     nbs_gdp_rows, nbs_gdp_metadata = build_nbs_gdp_series(nbs_yearbook["gdp"])
     nbs_real_gdp_history_rows, nbs_real_gdp_history_metadata = build_nbs_real_gdp_growth_history()
     nbs_employment_rows, nbs_population_rows, nbs_population_employment_metadata = build_nbs_population_employment_series()
-    # Cross-check NBS 2025 OCR GDP growth indices against the structured
-    # 2012 NBS table. Only replace OCR outliers (>2% relative difference);
-    # this catches dropped first/second-column cells without replacing the
-    # newer 2025 vintage where the two official releases agree.
-    legacy_growth_url = "https://www.stats.gov.cn/sj/ndsj/2012/html/C0204e.htm"
-    legacy_growth_by_year = parse_nbs_html_series(
-        legacy_growth_url, value_index=2, target_year=2011, minimum_value=80
-    )
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
     source_manifest["nbs_gdp_long_run"] = nbs_gdp_metadata
     source_manifest["nbs_real_gdp_growth_history"] = nbs_real_gdp_history_metadata
@@ -844,7 +836,7 @@ def main():
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
             "yearbook_tables": nbs_yearbook_metadata,
-            "GDP": "NBS current-price GDP observations from the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
+            "GDP": "NBS current-price GDP observations from the 2016 GDP revision table (1952-1977), the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
             "real_GDP": "Official NBS real-GDP growth rates for 1953-1977 from the 2016 GDP revision announcement; 1978-2024 volume indices from Statistical Yearbook 2025 table 3-4, with OCR anomalies cross-checked against the 2016 table; 2025 final-verified growth rate. Chained to 2020=100 and scaled by the latest NBS 2020 current-price GDP anchor to obtain 2020-price CNY. The 1952 volume level is back-chained from the 1953 growth rate.",
             "population_employment": "Population: NBS 2012 Yearbook historical observations before 2005 and annual SDDS observations 2005-2025. Employment: NBS 2009 Yearbook historical anchors before 2005 and annual SDDS observations 2005-2025. Latest 2023-2025 values are overlaid from NBS annual communiqués.",
             "gdp_long_run": nbs_gdp_metadata,
@@ -865,6 +857,7 @@ def main():
         DATA / "historical" / "pwt110_china.csv",
         DATA / "historical" / "nbs_official_annual.csv",
         DATA / "historical" / "nbs_gdp_long_run.csv",
+        DATA / "historical" / "nbs_real_gdp_growth_1953_2015.csv",
         DATA / "historical" / "nbs_employment_long_run.csv",
         DATA / "historical" / "nbs_population_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",

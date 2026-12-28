@@ -1,0 +1,13 @@
+year,geography,historical_race_or_descent_category,legal_status,race_status_cross_tab_observed,age_category,sex,persons,data_class,source_id,source_note
+1755,Maryland,European/White,free,0,all_ages,all,99352,direct_colonial_census,HSUS_Z24_132,"White free population; source reports 108,193 white total and 8,841 servants."
+1755,Maryland,European/White,servant_or_bonded,0,all_ages,all,8841,direct_colonial_census,HSUS_Z24_132,"White servants, separate from free and enslaved."
+1755,Maryland,Mulatto,free,1,all_ages,all,1460,direct_colonial_census,HSUS_Z24_132,Free status explicitly reported.
+1755,Maryland,Mulatto,enslaved,1,all_ages,all,2148,direct_colonial_census,HSUS_Z24_132,Slave status explicitly reported.
+1755,Maryland,Negro/African,free,1,all_ages,all,357,direct_colonial_census,HSUS_Z24_132,Free status explicitly reported.
+1755,Maryland,Negro/African,enslaved,1,all_ages,all,41347,direct_colonial_census,HSUS_Z24_132,Slave status explicitly reported.
+1774,New England,All non-enslaved,nonenslaved,0,all_ages,all,657567,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Free population denominator; excludes Native Americans.
+1774,New England,All,enslaved,0,all_ages,all,3996,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Enslaved population denominator; excludes Native Americans.
+1774,Middle Colonies,All non-enslaved,nonenslaved,0,all_ages,all,582134,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Free population denominator; Delaware included.
+1774,Middle Colonies,All,enslaved,0,all_ages,all,31551,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Enslaved population denominator.
+1774,South Atlantic,All non-enslaved,nonenslaved,0,all_ages,all,719875,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Free population denominator; Upper and Lower South combined.
+1774,South Atlantic,All,enslaved,0,all_ages,all,381276,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Enslaved population denominator; Upper and Lower South combined.

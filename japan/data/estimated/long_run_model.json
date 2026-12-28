@@ -4,7 +4,7 @@
     1721,
     2025
   ],
-  "historical_method": "Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; 2011-2025 linked by World Bank real GDP growth rates with annual population observations.",
+  "historical_method": "Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",
   "historical_unit": "million 1990 international dollars",
   "benchmark_count": 17,
   "wdi_growth_linked_rows": 15,
@@ -2862,8 +2862,8 @@
       "labour_input_index": 99.80019986673331,
       "capital_index": 100.1,
       "tfp_index": 101.00501670841679,
-      "real_gdp_index_2026_100": 100.90908985929946,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 100.90908985929946
     },
     {
       "year": 2028,
@@ -2871,8 +2871,8 @@
       "labour_input_index": 99.60079893439915,
       "capital_index": 100.29699999999998,
       "tfp_index": 102.02013400267555,
-      "real_gdp_index_2026_100": 101.86089880884198,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 101.86089880884198
     },
     {
       "year": 2029,
@@ -2880,8 +2880,8 @@
       "labour_input_index": 99.40179640539353,
       "capital_index": 100.58818999999997,
       "tfp_index": 103.04545339535164,
-      "real_gdp_index_2026_100": 102.85526647601138,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 102.85526647601138
     },
     {
       "year": 2030,
@@ -2889,8 +2889,8 @@
       "labour_input_index": 99.20319148370606,
       "capital_index": 100.97094129999996,
       "tfp_index": 104.08107741923877,
-      "real_gdp_index_2026_100": 103.89201982305862,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 103.89201982305862
     },
     {
       "year": 2031,
@@ -2898,8 +2898,8 @@
       "labour_input_index": 99.0049833749168,
       "capital_index": 101.44279825099996,
       "tfp_index": 105.12710963760233,
-      "real_gdp_index_2026_100": 104.97097646709743,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 104.97097646709743
     },
     {
       "year": 2032,
@@ -2907,8 +2907,8 @@
       "labour_input_index": 98.80717128619305,
       "capital_index": 102.00147043476996,
       "tfp_index": 106.18365465453587,
-      "real_gdp_index_2026_100": 106.09194789857344,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 106.09194789857344
     },
     {
       "year": 2033,
@@ -2916,8 +2916,8 @@
       "labour_input_index": 98.60975442628619,
       "capital_index": 102.64482525127785,
       "tfp_index": 107.25081812542155,
-      "real_gdp_index_2026_100": 107.25474257104682,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 107.25474257104682
     },
     {
       "year": 2034,
@@ -2925,8 +2925,8 @@
       "labour_input_index": 98.41273200552851,
       "capital_index": 103.37088089372529,
       "tfp_index": 108.32870676749575,
-      "real_gdp_index_2026_100": 108.45916883990117,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 108.45916883990117
     },
     {
       "year": 2035,
@@ -2934,8 +2934,8 @@
       "labour_input_index": 98.21610323583008,
       "capital_index": 104.17779969215057,
       "tfp_index": 109.41742837052091,
-      "real_gdp_index_2026_100": 109.70503773228006,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 109.70503773228006
     },
     {
       "year": 2036,
@@ -2943,8 +2943,8 @@
       "labour_input_index": 98.01986733067554,
       "capital_index": 105.06388180751682,
       "tfp_index": 110.51709180756463,
-      "real_gdp_index_2026_100": 110.9921655350505,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 110.9921655350505
     },
     {
       "year": 2037,
@@ -2952,8 +2952,8 @@
       "labour_input_index": 97.82402350512102,
       "capital_index": 106.02755925911424,
       "tfp_index": 111.62780704588698,
-      "real_gdp_index_2026_100": 112.32037619179842,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 112.32037619179842
     },
     {
       "year": 2038,
@@ -2961,8 +2961,8 @@
       "labour_input_index": 97.62857097579095,
       "capital_index": 107.06739026897125,
       "tfp_index": 112.7496851579374,
-      "real_gdp_index_2026_100": 113.68950350371715,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 113.68950350371715
     },
     {
       "year": 2039,
@@ -2970,8 +2970,8 @@
       "labour_input_index": 97.43350896087495,
       "capital_index": 108.18205390779167,
       "tfp_index": 113.88283833246201,
-      "real_gdp_index_2026_100": 115.0993931327025,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 115.0993931327025
     },
     {
       "year": 2040,
@@ -2979,8 +2979,8 @@
       "labour_input_index": 97.2388366801247,
       "capital_index": 109.37034502771644,
       "tfp_index": 115.02737988572254,
-      "real_gdp_index_2026_100": 116.549904407992,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 116.549904407992
     },
     {
       "year": 2041,
@@ -2988,8 +2988,8 @@
       "labour_input_index": 97.04455335485083,
       "capital_index": 110.63116946795125,
       "tfp_index": 116.1834242728281,
-      "real_gdp_index_2026_100": 118.04091194027833,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 118.04091194027833
     },
     {
       "year": 2042,
@@ -2997,8 +2997,8 @@
       "labour_input_index": 96.85065820791978,
       "capital_index": 111.96353952000675,
       "tfp_index": 117.3510870991808,
-      "real_gdp_index_2026_100": 119.5723070493834,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 119.5723070493834
     },
     {
       "year": 2043,
@@ -3006,8 +3006,8 @@
       "labour_input_index": 96.65715046375068,
       "capital_index": 113.36656963996853,
       "tfp_index": 118.53048513203632,
-      "real_gdp_index_2026_100": 121.14399901332686,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 121.14399901332686
     },
     {
       "year": 2044,
@@ -3015,8 +3015,8 @@
       "labour_input_index": 96.46402934831232,
       "capital_index": 114.83947239585147,
       "tfp_index": 119.72173631218077,
-      "real_gdp_index_2026_100": 122.75591614798175,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 122.75591614798175
     },
     {
       "year": 2045,
@@ -3024,8 +3024,8 @@
       "labour_input_index": 96.27129408911998,
       "capital_index": 116.38155463869789,
       "tfp_index": 120.92495976572488,
-      "real_gdp_index_2026_100": 124.40800672751288,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 124.40800672751288
     },
     {
       "year": 2046,
@@ -3033,8 +3033,8 @@
       "labour_input_index": 96.07894391523234,
       "capital_index": 117.99221388665477,
       "tfp_index": 122.1402758160167,
-      "real_gdp_index_2026_100": 126.10023975647964,
-      "scenario": "conditional"
+      "scenario": "conditional",
+      "real_gdp_index_base_100": 126.10023975647964
     }
   ],
   "forecast_assumptions": {
@@ -3056,5 +3056,6 @@
     "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
     "The 2026 onward path is a conditional normalized scenario, not an official forecast.",
     "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."
-  ]
+  ],
+  "forecast_population_base_million": 122.595
 }

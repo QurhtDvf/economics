@@ -1,0 +1,1572 @@
+[
+  {
+    "id": "broadberry_1270_1870",
+    "title": "British Economic Growth Dataset 1270–1870",
+    "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094858/TABLES-British-Economic-Growth-1270-1870-corrected.xlsx",
+    "format": "xlsx",
+    "territory": "England to 1700; Great Britain 1700–1870",
+    "status": "reconstructed",
+    "publisher": "Broadberry, Campbell, Klein, Overton and van Leeuwen; hosted by ESCoE",
+    "local_file": "data/historical/raw/broadberry_1270_1870.xlsx",
+    "bytes": 932336,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 3263,
+    "sheets": [
+      {
+        "sheet": "A1. Table of contents",
+        "rows": 37,
+        "columns": 14,
+        "nonempty_rows": 27,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A1._Table_of_contents.csv"
+      },
+      {
+        "sheet": "A2. Pop of Eng & GB 1086-1870",
+        "rows": 794,
+        "columns": 47,
+        "nonempty_rows": 791,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A2._Pop_of_Eng_GB_1086-1870.csv"
+      },
+      {
+        "sheet": "A3. Eng. Agriculture 1270-1870",
+        "rows": 614,
+        "columns": 47,
+        "nonempty_rows": 612,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A3._Eng._Agriculture_1270-1870.csv"
+      },
+      {
+        "sheet": "A4. Ind Production 1270-1870 ",
+        "rows": 611,
+        "columns": 54,
+        "nonempty_rows": 609,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A4._Ind_Production_1270-1870.csv"
+      },
+      {
+        "sheet": "A5. Service Sector 1270-1870",
+        "rows": 611,
+        "columns": 47,
+        "nonempty_rows": 608,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A5._Service_Sector_1270-1870.csv"
+      },
+      {
+        "sheet": "A6. English GDP(O) 1270-1700",
+        "rows": 440,
+        "columns": 47,
+        "nonempty_rows": 438,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A6._English_GDP_O_1270-1700.csv"
+      },
+      {
+        "sheet": "A7. GB GDP(O) 1700-1870",
+        "rows": 180,
+        "columns": 47,
+        "nonempty_rows": 178,
+        "csv": "data/historical/research_tables/broadberry_1270_1870/A7._GB_GDP_O_1700-1870.csv"
+      }
+    ]
+  },
+  {
+    "id": "feinstein_1855_1965",
+    "title": "National Income, Expenditure and Output of the United Kingdom 1855–1965",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/02122909/TABLES-Feinstein-1972-National-Income-Expenditure-and-Output-of-the-United-Kingdom-1855-1965.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; check source-specific coverage",
+    "status": "reconstructed",
+    "publisher": "Charles Feinstein; hosted by ESCoE",
+    "local_file": "data/historical/raw/feinstein_1855_1965.xlsx",
+    "bytes": 740505,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 5986,
+    "sheets": [
+      {
+        "sheet": "Front page",
+        "rows": 119,
+        "columns": 7,
+        "nonempty_rows": 78,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Front_page.csv"
+      },
+      {
+        "sheet": "Table 1",
+        "rows": 142,
+        "columns": 19,
+        "nonempty_rows": 136,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_1.csv"
+      },
+      {
+        "sheet": "Table 2",
+        "rows": 115,
+        "columns": 13,
+        "nonempty_rows": 107,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_2.csv"
+      },
+      {
+        "sheet": "Table 3",
+        "rows": 114,
+        "columns": 17,
+        "nonempty_rows": 108,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_3.csv"
+      },
+      {
+        "sheet": "Table 4",
+        "rows": 115,
+        "columns": 16,
+        "nonempty_rows": 106,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_4.csv"
+      },
+      {
+        "sheet": "Table 5",
+        "rows": 135,
+        "columns": 24,
+        "nonempty_rows": 128,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_5.csv"
+      },
+      {
+        "sheet": "Table 6",
+        "rows": 130,
+        "columns": 9,
+        "nonempty_rows": 125,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_6.csv"
+      },
+      {
+        "sheet": "Table 7",
+        "rows": 117,
+        "columns": 8,
+        "nonempty_rows": 110,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_7.csv"
+      },
+      {
+        "sheet": "Table 8",
+        "rows": 125,
+        "columns": 10,
+        "nonempty_rows": 113,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_8.csv"
+      },
+      {
+        "sheet": "Table 9",
+        "rows": 98,
+        "columns": 22,
+        "nonempty_rows": 77,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_9.csv"
+      },
+      {
+        "sheet": "Table 10",
+        "rows": 53,
+        "columns": 18,
+        "nonempty_rows": 48,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_10.csv"
+      },
+      {
+        "sheet": "Table 11",
+        "rows": 74,
+        "columns": 14,
+        "nonempty_rows": 64,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_11.csv"
+      },
+      {
+        "sheet": "Table 12",
+        "rows": 110,
+        "columns": 20,
+        "nonempty_rows": 101,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_12.csv"
+      },
+      {
+        "sheet": "Table 13",
+        "rows": 81,
+        "columns": 15,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_13.csv"
+      },
+      {
+        "sheet": "Table 14",
+        "rows": 93,
+        "columns": 19,
+        "nonempty_rows": 89,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_14.csv"
+      },
+      {
+        "sheet": "Table 15",
+        "rows": 125,
+        "columns": 26,
+        "nonempty_rows": 121,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_15.csv"
+      },
+      {
+        "sheet": "Table 16",
+        "rows": 70,
+        "columns": 24,
+        "nonempty_rows": 63,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_16.csv"
+      },
+      {
+        "sheet": "Table 17",
+        "rows": 149,
+        "columns": 11,
+        "nonempty_rows": 133,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_17.csv"
+      },
+      {
+        "sheet": "Table 18",
+        "rows": 128,
+        "columns": 15,
+        "nonempty_rows": 124,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_18.csv"
+      },
+      {
+        "sheet": "Table 19",
+        "rows": 129,
+        "columns": 23,
+        "nonempty_rows": 125,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_19.csv"
+      },
+      {
+        "sheet": "Table 20",
+        "rows": 151,
+        "columns": 16,
+        "nonempty_rows": 123,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_20.csv"
+      },
+      {
+        "sheet": "Table 21",
+        "rows": 130,
+        "columns": 8,
+        "nonempty_rows": 125,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_21.csv"
+      },
+      {
+        "sheet": "Table 22",
+        "rows": 93,
+        "columns": 20,
+        "nonempty_rows": 78,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_22.csv"
+      },
+      {
+        "sheet": "Table 23",
+        "rows": 112,
+        "columns": 10,
+        "nonempty_rows": 109,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_23.csv"
+      },
+      {
+        "sheet": "Table 24",
+        "rows": 145,
+        "columns": 68,
+        "nonempty_rows": 118,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_24.csv"
+      },
+      {
+        "sheet": "Table 25",
+        "rows": 71,
+        "columns": 51,
+        "nonempty_rows": 59,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_25.csv"
+      },
+      {
+        "sheet": "Table 26",
+        "rows": 36,
+        "columns": 21,
+        "nonempty_rows": 31,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_26.csv"
+      },
+      {
+        "sheet": "Table 27",
+        "rows": 55,
+        "columns": 23,
+        "nonempty_rows": 44,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_27.csv"
+      },
+      {
+        "sheet": "Table 28",
+        "rows": 41,
+        "columns": 21,
+        "nonempty_rows": 31,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_28.csv"
+      },
+      {
+        "sheet": "Table 29",
+        "rows": 59,
+        "columns": 7,
+        "nonempty_rows": 56,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_29.csv"
+      },
+      {
+        "sheet": "Table 30",
+        "rows": 63,
+        "columns": 11,
+        "nonempty_rows": 57,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_30.csv"
+      },
+      {
+        "sheet": "Table 31",
+        "rows": 54,
+        "columns": 5,
+        "nonempty_rows": 49,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_31.csv"
+      },
+      {
+        "sheet": "Table 32",
+        "rows": 75,
+        "columns": 20,
+        "nonempty_rows": 42,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_32.csv"
+      },
+      {
+        "sheet": "Table 33",
+        "rows": 99,
+        "columns": 21,
+        "nonempty_rows": 82,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_33.csv"
+      },
+      {
+        "sheet": "Table 34",
+        "rows": 46,
+        "columns": 20,
+        "nonempty_rows": 38,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_34.csv"
+      },
+      {
+        "sheet": "Table 35",
+        "rows": 53,
+        "columns": 20,
+        "nonempty_rows": 44,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_35.csv"
+      },
+      {
+        "sheet": "Table 36",
+        "rows": 27,
+        "columns": 20,
+        "nonempty_rows": 21,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_36.csv"
+      },
+      {
+        "sheet": "Table 37",
+        "rows": 83,
+        "columns": 14,
+        "nonempty_rows": 79,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_37.csv"
+      },
+      {
+        "sheet": "Table 38",
+        "rows": 44,
+        "columns": 20,
+        "nonempty_rows": 39,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_38.csv"
+      },
+      {
+        "sheet": "Table 39",
+        "rows": 142,
+        "columns": 15,
+        "nonempty_rows": 133,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_39.csv"
+      },
+      {
+        "sheet": "Table 40",
+        "rows": 143,
+        "columns": 8,
+        "nonempty_rows": 133,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_40.csv"
+      },
+      {
+        "sheet": "Table 41",
+        "rows": 115,
+        "columns": 20,
+        "nonempty_rows": 107,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_41.csv"
+      },
+      {
+        "sheet": "Table 42",
+        "rows": 118,
+        "columns": 13,
+        "nonempty_rows": 104,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_42.csv"
+      },
+      {
+        "sheet": "Table 43",
+        "rows": 137,
+        "columns": 13,
+        "nonempty_rows": 132,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_43.csv"
+      },
+      {
+        "sheet": "Table 44",
+        "rows": 77,
+        "columns": 12,
+        "nonempty_rows": 69,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_44.csv"
+      },
+      {
+        "sheet": "Table 45",
+        "rows": 69,
+        "columns": 16,
+        "nonempty_rows": 61,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_45.csv"
+      },
+      {
+        "sheet": "Table 46",
+        "rows": 132,
+        "columns": 14,
+        "nonempty_rows": 124,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_46.csv"
+      },
+      {
+        "sheet": "Table 47",
+        "rows": 128,
+        "columns": 6,
+        "nonempty_rows": 121,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_47.csv"
+      },
+      {
+        "sheet": "Table 48",
+        "rows": 135,
+        "columns": 13,
+        "nonempty_rows": 130,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_48.csv"
+      },
+      {
+        "sheet": "Table 49",
+        "rows": 34,
+        "columns": 5,
+        "nonempty_rows": 27,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_49.csv"
+      },
+      {
+        "sheet": "Table 50",
+        "rows": 26,
+        "columns": 7,
+        "nonempty_rows": 22,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_50.csv"
+      },
+      {
+        "sheet": "Table 51",
+        "rows": 132,
+        "columns": 13,
+        "nonempty_rows": 125,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_51.csv"
+      },
+      {
+        "sheet": "Table 52",
+        "rows": 116,
+        "columns": 13,
+        "nonempty_rows": 102,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_52.csv"
+      },
+      {
+        "sheet": "Table 53",
+        "rows": 123,
+        "columns": 7,
+        "nonempty_rows": 119,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_53.csv"
+      },
+      {
+        "sheet": "Table 54",
+        "rows": 71,
+        "columns": 6,
+        "nonempty_rows": 70,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_54.csv"
+      },
+      {
+        "sheet": "Table 55",
+        "rows": 132,
+        "columns": 14,
+        "nonempty_rows": 128,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_55.csv"
+      },
+      {
+        "sheet": "Table 56",
+        "rows": 89,
+        "columns": 16,
+        "nonempty_rows": 85,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_56.csv"
+      },
+      {
+        "sheet": "Table 57",
+        "rows": 397,
+        "columns": 8,
+        "nonempty_rows": 158,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_57.csv"
+      },
+      {
+        "sheet": "Table 58",
+        "rows": 39,
+        "columns": 15,
+        "nonempty_rows": 35,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_58.csv"
+      },
+      {
+        "sheet": "Table 59",
+        "rows": 74,
+        "columns": 40,
+        "nonempty_rows": 49,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_59.csv"
+      },
+      {
+        "sheet": "Table 60",
+        "rows": 80,
+        "columns": 9,
+        "nonempty_rows": 61,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_60.csv"
+      },
+      {
+        "sheet": "Table 61",
+        "rows": 115,
+        "columns": 16,
+        "nonempty_rows": 112,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_61.csv"
+      },
+      {
+        "sheet": "Table 62",
+        "rows": 92,
+        "columns": 10,
+        "nonempty_rows": 86,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_62.csv"
+      },
+      {
+        "sheet": "Table 63",
+        "rows": 175,
+        "columns": 10,
+        "nonempty_rows": 148,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_63.csv"
+      },
+      {
+        "sheet": "Table 64",
+        "rows": 116,
+        "columns": 12,
+        "nonempty_rows": 113,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_64.csv"
+      },
+      {
+        "sheet": "Table 65",
+        "rows": 187,
+        "columns": 5,
+        "nonempty_rows": 175,
+        "csv": "data/historical/research_tables/feinstein_1855_1965/Table_65.csv"
+      }
+    ]
+  },
+  {
+    "id": "feinstein_capital_1750_1920",
+    "title": "Studies in Capital Formation in the United Kingdom 1750–1920",
+    "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094855/TABLES-Studies-in-Capital-Formation-in-the-United-Kingdom-1750-1920.xlsx",
+    "format": "xlsx",
+    "territory": "Great Britain / UK; workbook notes govern",
+    "status": "reconstructed",
+    "publisher": "Feinstein and Pollard; hosted by ESCoE",
+    "local_file": "data/historical/raw/feinstein_capital_1750_1920.xlsx",
+    "bytes": 183790,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 1823,
+    "sheets": [
+      {
+        "sheet": "Front page",
+        "rows": 58,
+        "columns": 22,
+        "nonempty_rows": 29,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Front_page.csv"
+      },
+      {
+        "sheet": "Table I",
+        "rows": 114,
+        "columns": 11,
+        "nonempty_rows": 95,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_I.csv"
+      },
+      {
+        "sheet": "Table II",
+        "rows": 95,
+        "columns": 13,
+        "nonempty_rows": 88,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_II.csv"
+      },
+      {
+        "sheet": "Table III",
+        "rows": 98,
+        "columns": 11,
+        "nonempty_rows": 91,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_III.csv"
+      },
+      {
+        "sheet": "Table IV",
+        "rows": 89,
+        "columns": 13,
+        "nonempty_rows": 86,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_IV.csv"
+      },
+      {
+        "sheet": "Table V",
+        "rows": 90,
+        "columns": 11,
+        "nonempty_rows": 86,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_V.csv"
+      },
+      {
+        "sheet": "Table VI",
+        "rows": 94,
+        "columns": 12,
+        "nonempty_rows": 90,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_VI.csv"
+      },
+      {
+        "sheet": "Table VII",
+        "rows": 91,
+        "columns": 11,
+        "nonempty_rows": 86,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_VII.csv"
+      },
+      {
+        "sheet": "Table VIII",
+        "rows": 108,
+        "columns": 11,
+        "nonempty_rows": 96,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_VIII.csv"
+      },
+      {
+        "sheet": "Table IX",
+        "rows": 97,
+        "columns": 12,
+        "nonempty_rows": 92,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_IX.csv"
+      },
+      {
+        "sheet": "Table X",
+        "rows": 94,
+        "columns": 10,
+        "nonempty_rows": 88,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_X.csv"
+      },
+      {
+        "sheet": "Table XI",
+        "rows": 99,
+        "columns": 13,
+        "nonempty_rows": 91,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XI.csv"
+      },
+      {
+        "sheet": "Table XII",
+        "rows": 102,
+        "columns": 11,
+        "nonempty_rows": 92,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XII.csv"
+      },
+      {
+        "sheet": "Table XIII",
+        "rows": 96,
+        "columns": 12,
+        "nonempty_rows": 91,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XIII.csv"
+      },
+      {
+        "sheet": "Table XIV",
+        "rows": 95,
+        "columns": 11,
+        "nonempty_rows": 90,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XIV.csv"
+      },
+      {
+        "sheet": "Table XV",
+        "rows": 116,
+        "columns": 8,
+        "nonempty_rows": 102,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XV.csv"
+      },
+      {
+        "sheet": "Table XVI",
+        "rows": 111,
+        "columns": 8,
+        "nonempty_rows": 101,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XVI.csv"
+      },
+      {
+        "sheet": "Table XVII",
+        "rows": 75,
+        "columns": 8,
+        "nonempty_rows": 70,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XVII.csv"
+      },
+      {
+        "sheet": "Table XVIII",
+        "rows": 32,
+        "columns": 11,
+        "nonempty_rows": 26,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XVIII.csv"
+      },
+      {
+        "sheet": "Table XIX",
+        "rows": 31,
+        "columns": 5,
+        "nonempty_rows": 26,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XIX.csv"
+      },
+      {
+        "sheet": "Table XX",
+        "rows": 75,
+        "columns": 8,
+        "nonempty_rows": 69,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XX.csv"
+      },
+      {
+        "sheet": "Table XXI",
+        "rows": 40,
+        "columns": 12,
+        "nonempty_rows": 33,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XXI.csv"
+      },
+      {
+        "sheet": "Table XXII",
+        "rows": 38,
+        "columns": 5,
+        "nonempty_rows": 31,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XXII.csv"
+      },
+      {
+        "sheet": "Table XXIII",
+        "rows": 76,
+        "columns": 7,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/feinstein_capital_1750_1920/Table_XXIII.csv"
+      }
+    ]
+  },
+  {
+    "id": "solomou_thomas_gdp_income_1842_1920",
+    "title": "Updated estimates of GDP from the income side, 1842–1920",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/14105331/Updated-estimates-of-GDPI-1842-1920-Version-1.0-for-ESCoE-website.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; source-specific coverage and 1920 definitions to be checked",
+    "status": "reconstructed",
+    "publisher": "Solomos Solomou and Ryland Thomas; ESCoE",
+    "local_file": "data/historical/raw/solomou_thomas_gdp_income_1842_1920.xlsx",
+    "bytes": 769467,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 1036,
+    "sheets": [
+      {
+        "sheet": "Front page",
+        "rows": 118,
+        "columns": 7,
+        "nonempty_rows": 13,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Front_page.csv"
+      },
+      {
+        "sheet": "Wage incomes",
+        "rows": 93,
+        "columns": 46,
+        "nonempty_rows": 85,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Wage_incomes.csv"
+      },
+      {
+        "sheet": "Intermediate incomes",
+        "rows": 39,
+        "columns": 14,
+        "nonempty_rows": 34,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Intermediate_incomes.csv"
+      },
+      {
+        "sheet": "Salaries",
+        "rows": 469,
+        "columns": 13,
+        "nonempty_rows": 82,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Salaries.csv"
+      },
+      {
+        "sheet": "Profits and self-employed",
+        "rows": 94,
+        "columns": 82,
+        "nonempty_rows": 84,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Profits_and_self-employed.csv"
+      },
+      {
+        "sheet": "Rent",
+        "rows": 84,
+        "columns": 11,
+        "nonempty_rows": 82,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Rent.csv"
+      },
+      {
+        "sheet": "GDP(I) and productivity",
+        "rows": 203,
+        "columns": 122,
+        "nonempty_rows": 97,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/GDP_I_and_productivity.csv"
+      },
+      {
+        "sheet": "Constructed Bottom up deflator",
+        "rows": 162,
+        "columns": 48,
+        "nonempty_rows": 110,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Constructed_Bottom_up_deflator.csv"
+      },
+      {
+        "sheet": "Deflator Alts",
+        "rows": 100,
+        "columns": 39,
+        "nonempty_rows": 97,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Deflator_Alts.csv"
+      },
+      {
+        "sheet": "Evasion Alts",
+        "rows": 100,
+        "columns": 33,
+        "nonempty_rows": 95,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Evasion_Alts.csv"
+      },
+      {
+        "sheet": "Extended Productivity",
+        "rows": 95,
+        "columns": 12,
+        "nonempty_rows": 94,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Extended_Productivity.csv"
+      },
+      {
+        "sheet": "Aggregate Unemployment",
+        "rows": 93,
+        "columns": 51,
+        "nonempty_rows": 87,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Aggregate_Unemployment.csv"
+      },
+      {
+        "sheet": "Unskilled unemployment",
+        "rows": 76,
+        "columns": 26,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/solomou_thomas_gdp_income_1842_1920/Unskilled_unemployment.csv"
+      }
+    ]
+  },
+  {
+    "id": "sefton_weale_balanced_accounts_1920_1990",
+    "title": "Balanced National Accounts Estimates 1920–1990",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/20180355/SeftonWealeTables.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; 1920 dual-definition bridge must be retained",
+    "status": "reconstructed",
+    "publisher": "James Sefton and Martin Weale; ESCoE",
+    "local_file": "data/historical/raw/sefton_weale_balanced_accounts_1920_1990.xlsx",
+    "bytes": 200214,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 1926,
+    "sheets": [
+      {
+        "sheet": "Front Page",
+        "rows": 54,
+        "columns": 32,
+        "nonempty_rows": 27,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Front_Page.csv"
+      },
+      {
+        "sheet": "GNI",
+        "rows": 78,
+        "columns": 13,
+        "nonempty_rows": 75,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GNI.csv"
+      },
+      {
+        "sheet": "GDP",
+        "rows": 78,
+        "columns": 9,
+        "nonempty_rows": 75,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GDP.csv"
+      },
+      {
+        "sheet": "GDP KP",
+        "rows": 78,
+        "columns": 12,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GDP_KP.csv"
+      },
+      {
+        "sheet": "GDP(I)",
+        "rows": 75,
+        "columns": 6,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GDP_I.csv"
+      },
+      {
+        "sheet": "Cap acct",
+        "rows": 75,
+        "columns": 13,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Cap_acct.csv"
+      },
+      {
+        "sheet": "BOP curr",
+        "rows": 75,
+        "columns": 12,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/BOP_curr.csv"
+      },
+      {
+        "sheet": "Cons exp",
+        "rows": 76,
+        "columns": 23,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Cons_exp.csv"
+      },
+      {
+        "sheet": "Cons exp KP",
+        "rows": 78,
+        "columns": 41,
+        "nonempty_rows": 77,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Cons_exp_KP.csv"
+      },
+      {
+        "sheet": "GG exp",
+        "rows": 75,
+        "columns": 8,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GG_exp.csv"
+      },
+      {
+        "sheet": "GG exp KP",
+        "rows": 77,
+        "columns": 7,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GG_exp_KP.csv"
+      },
+      {
+        "sheet": "GFCF",
+        "rows": 86,
+        "columns": 9,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GFCF.csv"
+      },
+      {
+        "sheet": "GFCF KP",
+        "rows": 90,
+        "columns": 11,
+        "nonempty_rows": 77,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/GFCF_KP.csv"
+      },
+      {
+        "sheet": "XPT IMPT KP",
+        "rows": 89,
+        "columns": 10,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/XPT_IMPT_KP.csv"
+      },
+      {
+        "sheet": "Value Added by Industry",
+        "rows": 76,
+        "columns": 44,
+        "nonempty_rows": 75,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Value_Added_by_Industry.csv"
+      },
+      {
+        "sheet": "Manuf KP",
+        "rows": 79,
+        "columns": 17,
+        "nonempty_rows": 77,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Manuf_KP.csv"
+      },
+      {
+        "sheet": "Ind output KP",
+        "rows": 77,
+        "columns": 18,
+        "nonempty_rows": 77,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Ind_output_KP.csv"
+      },
+      {
+        "sheet": "Pers in",
+        "rows": 75,
+        "columns": 11,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Pers_in.csv"
+      },
+      {
+        "sheet": "Pers out",
+        "rows": 82,
+        "columns": 13,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Pers_out.csv"
+      },
+      {
+        "sheet": "Co in",
+        "rows": 77,
+        "columns": 8,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Co_in.csv"
+      },
+      {
+        "sheet": "Co out",
+        "rows": 75,
+        "columns": 13,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Co_out.csv"
+      },
+      {
+        "sheet": "PC in",
+        "rows": 50,
+        "columns": 6,
+        "nonempty_rows": 48,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/PC_in.csv"
+      },
+      {
+        "sheet": "PC out",
+        "rows": 49,
+        "columns": 6,
+        "nonempty_rows": 48,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/PC_out.csv"
+      },
+      {
+        "sheet": "CG in",
+        "rows": 75,
+        "columns": 11,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/CG_in.csv"
+      },
+      {
+        "sheet": "CG out",
+        "rows": 75,
+        "columns": 11,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/CG_out.csv"
+      },
+      {
+        "sheet": "LA in",
+        "rows": 75,
+        "columns": 10,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/LA_in.csv"
+      },
+      {
+        "sheet": "LA out",
+        "rows": 75,
+        "columns": 8,
+        "nonempty_rows": 74,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/LA_out.csv"
+      },
+      {
+        "sheet": "Sheet3",
+        "rows": 1,
+        "columns": 1,
+        "nonempty_rows": 0,
+        "csv": "data/historical/research_tables/sefton_weale_balanced_accounts_1920_1990/Sheet3.csv"
+      }
+    ]
+  },
+  {
+    "id": "ons_population_1838_2025",
+    "title": "UK Population Estimates 1838 to 2025",
+    "url": "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fpopulationandmigration%2Fpopulationestimates%2Fdatasets%2Fpopulationestimatesforukenglandandwalesscotlandandnorthernireland%2Fukpopulationestimates1838to2025%2Fukpopulationestimates18382025.xlsx",
+    "format": "xlsx",
+    "territory": "UK; workbook tables may provide constituent-country detail",
+    "status": "observed",
+    "publisher": "Office for National Statistics",
+    "local_file": "data/historical/raw/ons_population_1838_2025.xlsx",
+    "bytes": 992614,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 3238,
+    "sheets": [
+      {
+        "sheet": "Cover sheet",
+        "rows": 25,
+        "columns": 4,
+        "nonempty_rows": 25,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Cover_sheet.csv"
+      },
+      {
+        "sheet": "Contents",
+        "rows": 24,
+        "columns": 2,
+        "nonempty_rows": 24,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Contents.csv"
+      },
+      {
+        "sheet": "Notes",
+        "rows": 41,
+        "columns": 13,
+        "nonempty_rows": 39,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Notes.csv"
+      },
+      {
+        "sheet": "Related publications",
+        "rows": 18,
+        "columns": 1,
+        "nonempty_rows": 18,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Related_publications.csv"
+      },
+      {
+        "sheet": "Table 1",
+        "rows": 159,
+        "columns": 16,
+        "nonempty_rows": 159,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_1.csv"
+      },
+      {
+        "sheet": "Table 2",
+        "rows": 60,
+        "columns": 22,
+        "nonempty_rows": 59,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_2.csv"
+      },
+      {
+        "sheet": "Table 3",
+        "rows": 278,
+        "columns": 57,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_3.csv"
+      },
+      {
+        "sheet": "Table 4",
+        "rows": 91,
+        "columns": 4,
+        "nonempty_rows": 91,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_4.csv"
+      },
+      {
+        "sheet": "Table 5",
+        "rows": 82,
+        "columns": 26,
+        "nonempty_rows": 80,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_5.csv"
+      },
+      {
+        "sheet": "Table 6",
+        "rows": 278,
+        "columns": 67,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_6.csv"
+      },
+      {
+        "sheet": "Table 7",
+        "rows": 226,
+        "columns": 14,
+        "nonempty_rows": 190,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_7.csv"
+      },
+      {
+        "sheet": "Table 8",
+        "rows": 104,
+        "columns": 84,
+        "nonempty_rows": 76,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_8.csv"
+      },
+      {
+        "sheet": "Table 9",
+        "rows": 283,
+        "columns": 67,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_9.csv"
+      },
+      {
+        "sheet": "Table 10",
+        "rows": 58,
+        "columns": 9,
+        "nonempty_rows": 57,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_10.csv"
+      },
+      {
+        "sheet": "Table 11",
+        "rows": 278,
+        "columns": 57,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_11.csv"
+      },
+      {
+        "sheet": "Table 12",
+        "rows": 58,
+        "columns": 8,
+        "nonempty_rows": 57,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_12.csv"
+      },
+      {
+        "sheet": "Table 13",
+        "rows": 291,
+        "columns": 47,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_13.csv"
+      },
+      {
+        "sheet": "Table 14",
+        "rows": 156,
+        "columns": 4,
+        "nonempty_rows": 156,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_14.csv"
+      },
+      {
+        "sheet": "Table 15",
+        "rows": 89,
+        "columns": 26,
+        "nonempty_rows": 86,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_15.csv"
+      },
+      {
+        "sheet": "Table 16",
+        "rows": 278,
+        "columns": 67,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_16.csv"
+      },
+      {
+        "sheet": "Table 17",
+        "rows": 123,
+        "columns": 17,
+        "nonempty_rows": 116,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_17.csv"
+      },
+      {
+        "sheet": "Table 18",
+        "rows": 60,
+        "columns": 20,
+        "nonempty_rows": 59,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_18.csv"
+      },
+      {
+        "sheet": "Table 19",
+        "rows": 278,
+        "columns": 57,
+        "nonempty_rows": 278,
+        "csv": "data/historical/research_tables/ons_population_1838_2025/Table_19.csv"
+      }
+    ]
+  },
+  {
+    "id": "horrell_humphries_weale_io_1841",
+    "title": "1841 Input-output table - Horrell, Humphries and Weale",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/19131605/1841-Input-output-table-Horrell-Humphries-and-Weale.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom historical economy; source-specific scope",
+    "status": "reconstructed",
+    "publisher": "Sara Horrell, Jane Humphries and Martin Weale; ESCoE",
+    "local_file": "data/historical/raw/horrell_humphries_weale_io_1841.xlsx",
+    "bytes": 13123,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 27,
+    "sheets": [
+      {
+        "sheet": "Sheet1",
+        "rows": 30,
+        "columns": 25,
+        "nonempty_rows": 27,
+        "csv": "data/historical/research_tables/horrell_humphries_weale_io_1841/Sheet1.csv"
+      },
+      {
+        "sheet": "Sheet2",
+        "rows": 1,
+        "columns": 1,
+        "nonempty_rows": 0,
+        "csv": "data/historical/research_tables/horrell_humphries_weale_io_1841/Sheet2.csv"
+      },
+      {
+        "sheet": "Sheet3",
+        "rows": 1,
+        "columns": 1,
+        "nonempty_rows": 0,
+        "csv": "data/historical/research_tables/horrell_humphries_weale_io_1841/Sheet3.csv"
+      }
+    ]
+  },
+  {
+    "id": "ons_pre_esa95_bluebook_1948_1997",
+    "title": "Fifty Years of UK National Accounts - Blue Book data 1948 to 1997",
+    "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2018/10/16202313/Anne-Harrison-BB97.xlsx",
+    "format": "xlsx",
+    "territory": "United Kingdom; pre-ESA95 national accounts",
+    "status": "observed_reconstructed",
+    "publisher": "Anne Harrison / ONS; hosted by ESCoE",
+    "local_file": "data/historical/raw/ons_pre_esa95_bluebook_1948_1997.xlsx",
+    "bytes": 1639364,
+    "download_status": "downloaded",
+    "extraction_status": "extracted",
+    "nonempty_rows": 11731,
+    "sheets": [
+      {
+        "sheet": "Title",
+        "rows": 62,
+        "columns": 15,
+        "nonempty_rows": 2,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Title.csv"
+      },
+      {
+        "sheet": "Guide",
+        "rows": 69,
+        "columns": 9,
+        "nonempty_rows": 12,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Guide.csv"
+      },
+      {
+        "sheet": "Index",
+        "rows": 1493,
+        "columns": 10,
+        "nonempty_rows": 1259,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Index.csv"
+      },
+      {
+        "sheet": "GDP 1946,1947",
+        "rows": 30,
+        "columns": 9,
+        "nonempty_rows": 24,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/GDP_1946_1947.csv"
+      },
+      {
+        "sheet": "Table 1.1",
+        "rows": 55,
+        "columns": 42,
+        "nonempty_rows": 55,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_1.1.csv"
+      },
+      {
+        "sheet": "Tables 1.2,1.4 NSA",
+        "rows": 316,
+        "columns": 60,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Tables_1.2_1.4_NSA.csv"
+      },
+      {
+        "sheet": "Tables 1.2,1.4 SA",
+        "rows": 316,
+        "columns": 39,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Tables_1.2_1.4_SA.csv"
+      },
+      {
+        "sheet": "Table 1.3",
+        "rows": 316,
+        "columns": 41,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_1.3.csv"
+      },
+      {
+        "sheet": "Table 1.6",
+        "rows": 250,
+        "columns": 17,
+        "nonempty_rows": 249,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_1.6.csv"
+      },
+      {
+        "sheet": "Table 2.6",
+        "rows": 72,
+        "columns": 19,
+        "nonempty_rows": 72,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_2.6.csv"
+      },
+      {
+        "sheet": "Table 3.A rent",
+        "rows": 250,
+        "columns": 13,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_3.A_rent.csv"
+      },
+      {
+        "sheet": "Table 3.B dim",
+        "rows": 250,
+        "columns": 32,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_3.B_dim.csv"
+      },
+      {
+        "sheet": "Table 3.C curr tr",
+        "rows": 354,
+        "columns": 56,
+        "nonempty_rows": 347,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_3.C_curr_tr.csv"
+      },
+      {
+        "sheet": "Table 3.D cap tr",
+        "rows": 250,
+        "columns": 27,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_3.D_cap_tr.csv"
+      },
+      {
+        "sheet": "T 4.1 PERS curr",
+        "rows": 316,
+        "columns": 49,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.1_PERS_curr.csv"
+      },
+      {
+        "sheet": "T 4.2 PERS cap",
+        "rows": 316,
+        "columns": 10,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.2_PERS_cap.csv"
+      },
+      {
+        "sheet": "T 4.5 cons exp1",
+        "rows": 316,
+        "columns": 52,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.5_cons_exp1.csv"
+      },
+      {
+        "sheet": "T 4.6 cons exp2",
+        "rows": 316,
+        "columns": 25,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.6_cons_exp2.csv"
+      },
+      {
+        "sheet": "T 4.7 cons exp3",
+        "rows": 316,
+        "columns": 100,
+        "nonempty_rows": 315,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.7_cons_exp3.csv"
+      },
+      {
+        "sheet": "T 4.8 cons exp4",
+        "rows": 316,
+        "columns": 126,
+        "nonempty_rows": 315,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.8_cons_exp4.csv"
+      },
+      {
+        "sheet": "T 4.9 HH",
+        "rows": 316,
+        "columns": 32,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.9_HH.csv"
+      },
+      {
+        "sheet": "T 4.10 LAPF",
+        "rows": 316,
+        "columns": 31,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_4.10_LAPF.csv"
+      },
+      {
+        "sheet": "T 5.1 COS",
+        "rows": 316,
+        "columns": 30,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_5.1_COS.csv"
+      },
+      {
+        "sheet": "T 5.2 ICC ",
+        "rows": 316,
+        "columns": 42,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_5.2_ICC.csv"
+      },
+      {
+        "sheet": "T 5.4 FI",
+        "rows": 316,
+        "columns": 35,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_5.4_FI.csv"
+      },
+      {
+        "sheet": "T 6.1 PC op ",
+        "rows": 316,
+        "columns": 16,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_6.1_PC_op.csv"
+      },
+      {
+        "sheet": "T 6.2 PC curr",
+        "rows": 316,
+        "columns": 27,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_6.2_PC_curr.csv"
+      },
+      {
+        "sheet": "T 6.3 PC cap",
+        "rows": 250,
+        "columns": 15,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_6.3_PC_cap.csv"
+      },
+      {
+        "sheet": "Table 7.1,3 CG",
+        "rows": 296,
+        "columns": 68,
+        "nonempty_rows": 292,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_7.1_3_CG.csv"
+      },
+      {
+        "sheet": "Table 7.2A",
+        "rows": 296,
+        "columns": 24,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_7.2A.csv"
+      },
+      {
+        "sheet": "Table 7.2B",
+        "rows": 354,
+        "columns": 33,
+        "nonempty_rows": 282,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_7.2B.csv"
+      },
+      {
+        "sheet": "Table 7.2C",
+        "rows": 250,
+        "columns": 12,
+        "nonempty_rows": 247,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_7.2C.csv"
+      },
+      {
+        "sheet": "Table 7.2D",
+        "rows": 354,
+        "columns": 31,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_7.2D.csv"
+      },
+      {
+        "sheet": "Table 8.1-3 LA",
+        "rows": 296,
+        "columns": 46,
+        "nonempty_rows": 292,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_8.1-3_LA.csv"
+      },
+      {
+        "sheet": "Table 10.1",
+        "rows": 349,
+        "columns": 56,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/Table_10.1.csv"
+      },
+      {
+        "sheet": "T 13.1 gfcf1",
+        "rows": 316,
+        "columns": 23,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_13.1_gfcf1.csv"
+      },
+      {
+        "sheet": "T 13.2 gfcf2",
+        "rows": 250,
+        "columns": 13,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_13.2_gfcf2.csv"
+      },
+      {
+        "sheet": "T 13.3 gfcf3",
+        "rows": 316,
+        "columns": 23,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_13.3_gfcf3.csv"
+      },
+      {
+        "sheet": "T 13.4 gfcf4",
+        "rows": 250,
+        "columns": 10,
+        "nonempty_rows": 246,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_13.4_gfcf4.csv"
+      },
+      {
+        "sheet": "T 13.5 gfcf5",
+        "rows": 316,
+        "columns": 76,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_13.5_gfcf5.csv"
+      },
+      {
+        "sheet": "T 14.3 cfc",
+        "rows": 76,
+        "columns": 24,
+        "nonempty_rows": 72,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_14.3_cfc.csv"
+      },
+      {
+        "sheet": "T 15.4 ch invent",
+        "rows": 316,
+        "columns": 27,
+        "nonempty_rows": 312,
+        "csv": "data/historical/research_tables/ons_pre_esa95_bluebook_1948_1997/T_15.4_ch_invent.csv"
+      }
+    ]
+  }
+]

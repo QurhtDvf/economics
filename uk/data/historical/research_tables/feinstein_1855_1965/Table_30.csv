@@ -1,0 +1,58 @@
+﻿_source_row,col_1,col_2,col_3,col_4,col_5,col_6,col_7,col_8,col_9,col_10,col_11
+1,Front page,,,,,,,,,,
+4,"TABLE 30: GROSS TRADING PROFITS OF COMPANIES,",,,,,,,,,,
+5,"PUBLIC CORPORATIONS, LOCAL AUTHORITY TRADING ENTERPRISES;",,,,,,,,,,
+6,"AND NON-FARM INCOME FROM SELF-EMPLOYMENT,4 1927 AND 1937",,,,,,,,,,
+7,,,,,,,,,,£mn,
+8,By industry and type of enterpriseb,,,,,,,,,,
+10,,1927,,,,,1937,,,,
+11,,Individuals and firms,Companies,Local authorities and public corporations,Total,,Individuals and firms,Companies,Local authorities and public corporations,Total,
+12,Income from small holdings,6.3,0,0,6.3,0,6.6,0,0,6.6,0
+13,Fishing,0.7,1,0,1.7,0,0.5,1.3,0,1.8,0
+14,Coal mining,1,-3.7,0,-2.7,0,0.6,21,0,21.6,1.4432899320127035e-15
+15,Other mining and quarrying,1.2,2.9,0,4.1,0,1.2,3.9,0,5.1,0
+16,Treatment of non-metalliferous mining products other than coal,2.2,9.3,0,11.5,0,2.3,19.5,0,21.8,0
+17,Chemicals and allied trades,2.8,24.2,0,27,0,2.4,39.7,0,42.1,0
+18,Iron and steel,1,9.9,0,10.9,0,2.5,34.9,0,37.4,0
+19,Non-ferrous metals,1.5,2.4,0,3.9,0,1,7.5,0,8.5,0
+20,Shipbuilding and non-electrical engineering,6.6,19.4,0,26,0,6.9,36.1,0,43,0
+21,Electrical engineering and electrical goods,2.7,14.5,0,17.2,0,4,23.6,0,27.6,0
+22,Vehicles,1.4,11.8,0,13.2,0,8.4,27.6,0,36,0
+23,Metal goods not elsewhere specified,4.5,5.2,0,9.7,0,5.4,25.2,0,30.6,0
+24,"Precision instruments, jewellery etc.",4.9,2,0,6.9,0,1.9,4.1,0,6,0
+25,Cotton,0.6,15.7,0,16.3,1.4432899320127035e-15,0.7,11.4,0,12.1,0
+26,Wool,3.4,8.4,0,11.8,0,1.6,7.2,0,8.8,0
+27,Other textile industries,5.3,17.7,0,23,0,3.3,15.8,0,19.1,0
+28,"Leather, leather goods and fur",1.9,2.7,0,4.6,0,1,1.8,0,2.8,0
+29,Clothing,33,9.9,0,42.9,0,30.5,11.5,0,42,0
+30,Food,14.7,20.7,0,35.4,0,11.9,31.2,0,43.1,0
+31,Drink,3,32.9,0,35.9,0,2.4,35.9,0,38.3,0
+32,Tobacco,0.3,12.2,0,12.5,7.216449660063518e-16,0.2,15.5,0,15.7,-7.216449660063518e-16
+33,Manufactures of wood and cork,9.7,3.2,0,12.9,0,8,4.8,0,12.8,0
+34,Paper and printing,8.3,22,0,30.3,0,6.4,33.1,0,39.5,0
+35,Other manufacturing industries,3.3,5.9,0,9.2,0,2.2,8.9,0,11.1,0
+36,Total manufacturing,111.1,250,0,361.1,0,103,395.3,0,498.3,0
+38,Building and contracting,32.9,7,0,39.9,0,31.1,12,0,43.1,0
+39,Gas,0,12,6.2,18.2,0,0,11.3,5.2,16.5,0
+40,Electricity,0,8.1,11.4,19.5,0,0,16,20.3,36.3,-3.552713678800501e-15
+41,Water,0.3,2,8.8,11.1,-1.0547118733938987e-15,0.1,2.8,10.6,13.5,5.273559366969494e-16
+42,Railways,0,54.2,0,54.2,0,0,50.4,0,50.4,0
+43,Road transport,16.5,4.4,5.3,26.2,0,16,8.6,11.9,36.5,0
+44,Shipping,1.5,22.9,0,24.4,0,1.8,37.7,0,39.5,-2.886579864025407e-15
+45,"Other transport and communications, storage",4.8,6.9,5.9,17.6,0,1.9,6.7,6.4,15,0
+46,Distributive trades (wholesale),43.9,54.4,0,98.3,0,36.1,67.8,0,103.9,0
+47,Distributive trades (retail),168.8,55.1,0,223.9,0,147.1,81.4,0,228.5,0
+48,"Insurance, banking and financec",28.1,-33,0,-4.9,0,14.8,-38.2,0,-23.4,0
+49,Professional services,103.2,2.7,0,105.9,0,125.8,2.1,0,127.9,0
+50,Entertainment and sport,3,8,0,11,0,5.1,13.8,0,18.9,0
+51,Other services,77.4,13.8,1.5,92.7,0,65,18.7,1.4,85.1,0
+52,Total above,600.7,468.7,39.1,1108.5,0,556.7,712.6,55.8,1325.1,0
+53,Items not allocated by industryd,10,9,,19,0,13.2,4.2,,17.4,0
+54,,610.7,477.7,39.1,1127.5,0,569.9,716.8,55.8,1342.5,0
+56,Notes:,,,,,,,,,,
+57,a Before providing for depreciation and stock appreciation.,,,,,,,,,,
+58,b The classification by industry is based on the 1948 S.I.C.,,,,,,,,,,
+59,"c For companies, ‘national income profit’ excluding net",,,,,,,,,,
+60,interest received (see p. 141).,,,,,,,,,,
+62,d Bank interest (other than for professional persons) less,,,,,,,,,,
+63,new issue expenses and continuous losses.,,,,,,,,,,

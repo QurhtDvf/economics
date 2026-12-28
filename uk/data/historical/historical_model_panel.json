@@ -1,0 +1,407 @@
+{
+  "generated_from": "observations_long.csv",
+  "rows": 15529,
+  "groups": {
+    "capital_formation": 2,
+    "employment": 2,
+    "gdp": 18,
+    "hours_worked": 1,
+    "industry": 2,
+    "population": 2,
+    "services": 4,
+    "wages": 3
+  },
+  "series_candidates": {
+    "capital_formation": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-investment",
+        "variable": "Real investment",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1830,
+        "last_year": 2016,
+        "observations": 187,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gross-fixed-capital-formation",
+        "variable": "Gross fixed capital formation",
+        "unit": "Chained volume measure, £mn, 2013 reference year prices",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2016,
+        "observations": 248,
+        "status": "reconstructed"
+      }
+    ],
+    "employment": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "employment",
+        "variable": "Employment",
+        "unit": "000s",
+        "frequency": "annual",
+        "first_year": 1760,
+        "last_year": 2016,
+        "observations": 257,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "employment-in-heads",
+        "variable": "Employment in heads",
+        "unit": "000s",
+        "frequency": "quarterly",
+        "first_year": 1950,
+        "last_year": 2016,
+        "observations": 267,
+        "status": "reconstructed"
+      }
+    ],
+    "gdp": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "nominal-gdp-of-england-at-market-prices",
+        "variable": "Nominal GDP of England at market prices",
+        "unit": "£mn",
+        "frequency": "annual",
+        "first_year": 1086,
+        "last_year": 2016,
+        "observations": 748,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "composite-estimate-of-english-and-geographically-consistent",
+        "variable": "Composite estimate of English and (geographically-consistent) UK real GDP at factor cost",
+        "unit": "2013=100",
+        "frequency": "annual",
+        "first_year": 1270,
+        "last_year": 2016,
+        "observations": 747,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-deflator-at-market-prices",
+        "variable": "GDP deflator at market prices",
+        "unit": "2013=100",
+        "frequency": "annual",
+        "first_year": 1270,
+        "last_year": 2016,
+        "observations": 747,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "hp-filter-of-log-of-real-composite-estimate-of-english-and",
+        "variable": "HP-filter of log of real composite estimate of English and UK real GDP at factor cost",
+        "unit": "approx. % difference from trend",
+        "frequency": "annual",
+        "first_year": 1270,
+        "last_year": 2016,
+        "observations": 747,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-gdp-of-england-at-factor-cost",
+        "variable": "Real GDP of England at factor cost",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1270,
+        "last_year": 2016,
+        "observations": 747,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-gdp-of-england-at-market-prices",
+        "variable": "Real GDP of England at market prices",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1270,
+        "last_year": 2016,
+        "observations": 747,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "index-of-real-uk-gdp-at-market-prices-cost-based-on",
+        "variable": "Index of real UK GDP at market prices cost - based on changing political boundaries,",
+        "unit": "GB before 1801, GB+Ireland 1801-1920, GB + Northern Ireland after 1920.  Indexed to 100 in 1920",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "nominal-uk-gdp-at-market-prices",
+        "variable": "Nominal UK GDP at market prices",
+        "unit": "£mn",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "nominal-uk-gdp-at-market-prices-2",
+        "variable": "Nominal UK GDP at market prices",
+        "unit": "£mn",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-uk-gdp-at-factor-cost-geographically-consistent",
+        "variable": "Real UK GDP at factor cost, geographically-consistent estimate based on post-1922 borders",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-uk-gdp-at-market-prices-geographically-consistent",
+        "variable": "Real UK GDP at market prices, geographically-consistent estimate based on post-1922 borders",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-factor-cost",
+        "variable": "GDP at factor cost",
+        "unit": "Quarter on quarter growth %",
+        "frequency": "quarterly",
+        "first_year": 1920,
+        "last_year": 2016,
+        "observations": 322,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-factor-cost-1920-1938",
+        "variable": "GDP at factor cost 1920-1938",
+        "unit": "£mn, 1938 prices",
+        "frequency": "monthly",
+        "first_year": 1920,
+        "last_year": 1938,
+        "observations": 228,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-market-prices",
+        "variable": "GDP at market prices",
+        "unit": "Quarter on quarter growth %",
+        "frequency": "quarterly",
+        "first_year": 1920,
+        "last_year": 2016,
+        "observations": 322,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-market-prices-1920-1938",
+        "variable": "GDP at market prices 1920-1938",
+        "unit": "£mn, 1938 prices",
+        "frequency": "monthly",
+        "first_year": 1920,
+        "last_year": 1938,
+        "observations": 228,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-market-prices-2",
+        "variable": "GDP at market prices",
+        "unit": "Chained volume measure, £mn, 2013 reference year prices",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2016,
+        "observations": 248,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-at-market-prices-3",
+        "variable": "GDP at market prices",
+        "unit": "Current price measure",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2016,
+        "observations": 248,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "gdp-deflator-market-prices",
+        "variable": "GDP deflator (market prices)",
+        "unit": "2013=1",
+        "frequency": "quarterly",
+        "first_year": 1955,
+        "last_year": 2016,
+        "observations": 248,
+        "status": "reconstructed"
+      }
+    ],
+    "hours_worked": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "average-weekly-hours-worked",
+        "variable": "Average weekly hours worked",
+        "unit": "hours",
+        "frequency": "annual",
+        "first_year": 1260,
+        "last_year": 2016,
+        "observations": 757,
+        "status": "reconstructed"
+      }
+    ],
+    "industry": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "index-of-industrial-production",
+        "variable": "Index of Industrial Production",
+        "unit": "2012=100",
+        "frequency": "monthly",
+        "first_year": 1920,
+        "last_year": 2017,
+        "observations": 1081,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "index-of-industrial-production",
+        "variable": "Index of Industrial Production",
+        "unit": "Quarter on quarter growth %",
+        "frequency": "quarterly",
+        "first_year": 1920,
+        "last_year": 2016,
+        "observations": 349,
+        "status": "reconstructed"
+      }
+    ],
+    "population": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "population-england",
+        "variable": "Population (England)",
+        "unit": "000s",
+        "frequency": "annual",
+        "first_year": 1086,
+        "last_year": 2016,
+        "observations": 931,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "population-gb-ni",
+        "variable": "Population (GB+NI)",
+        "unit": "000s",
+        "frequency": "annual",
+        "first_year": 1700,
+        "last_year": 2016,
+        "observations": 317,
+        "status": "reconstructed"
+      }
+    ],
+    "services": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "capital-services-whole-economy",
+        "variable": "Capital Services, whole economy",
+        "unit": "£mn, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1760,
+        "last_year": 2016,
+        "observations": 257,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "real-government-consumption-of-goods-and-services",
+        "variable": "Real government consumption of goods and services",
+        "unit": "£mn, Chained Volume measure, 2013 prices",
+        "frequency": "annual",
+        "first_year": 1830,
+        "last_year": 2016,
+        "observations": 187,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "non-dwellings-capital-services",
+        "variable": "Non-dwellings Capital Services",
+        "unit": "Whole economy",
+        "frequency": "quarterly",
+        "first_year": 1965,
+        "last_year": 2015,
+        "observations": 201,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "non-dwellings-capital-services-2",
+        "variable": "Non-Dwellings Capital Services",
+        "unit": "Market sector",
+        "frequency": "quarterly",
+        "first_year": 1965,
+        "last_year": 2015,
+        "observations": 201,
+        "status": "reconstructed"
+      }
+    ],
+    "wages": [
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "earnings-per-head",
+        "variable": "Earnings per head",
+        "unit": "Average weekly earnings, £",
+        "frequency": "annual",
+        "first_year": 1209,
+        "last_year": 2016,
+        "observations": 808,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "spliced-average-weekly-earnings-series-1919-2015",
+        "variable": "Spliced Average Weekly Earnings series, 1919-2015",
+        "unit": "£",
+        "frequency": "monthly",
+        "first_year": 1919,
+        "last_year": 2017,
+        "observations": 1177,
+        "status": "reconstructed"
+      },
+      {
+        "source_id": "boe_millennium_v3_1",
+        "variable_id": "spliced-average-weekly-earnings-series-1919-2015",
+        "variable": "Spliced Average Weekly Earnings series, 1919-2015",
+        "unit": "£",
+        "frequency": "quarterly",
+        "first_year": 1919,
+        "last_year": 2016,
+        "observations": 392,
+        "status": "reconstructed"
+      }
+    ]
+  },
+  "policy": "Candidates remain source-separated. No automatic splicing, interpolation, unit conversion or calibration is performed."
+}

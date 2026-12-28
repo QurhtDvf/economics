@@ -34,6 +34,8 @@ def main():
  race_rows=read("colonial_population_by_race.csv")
  labor_anchor=read("colonial_labor_income_1774.csv")
  occupation_rows=read("colonial_occupation_mix_1774.csv")
+ age_rows=read("colonial_age_structure.csv")
+ sex_rows=read("colonial_age_sex_observations.csv")
  # Annual colony population and race panel. Race is only filled within actual benchmark coverage.
  colony_out=[]
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
@@ -72,6 +74,11 @@ def main():
   ens1774=int(anchor["enslaved_population_persons"]); free_lf1774=int(anchor["free_labor_force_persons"])
   ens_lf1774=int(anchor["enslaved_labor_force_persons"]); total_lf1774=int(anchor["total_labor_force_persons"])
   free_rate=free_lf1774/non1774; enslaved_rate=ens_lf1774/ens1774
+  ny_age=[(int(r["year"]),float(r["share_pct"])/100) for r in age_rows if r["geography"]=="colony" and r["region"]=="New York"]
+  ny_all=[r for r in sex_rows if r["colony"]=="New York" and r["year"]=="1703" and r["age_category"]=="all_ages" and r["sex"] in ("male","female")]
+  ny_m=sum(int(r["persons"]) for r in ny_all if r["sex"]=="male"); ny_f=sum(int(r["persons"]) for r in ny_all if r["sex"]=="female")
+  ri_all=[r for r in sex_rows if r["colony"]=="Rhode Island" and r["year"]=="1755" and r["age_category"] in ("children","adults") and r["sex"] in ("male","female")]
+  ri_m=sum(int(r["persons"]) for r in ri_all if r["sex"]=="male"); ri_f=sum(int(r["persons"]) for r in ri_all if r["sex"]=="female")
   occ_region="Southern Colonies" if region=="South Atlantic" else region
   occ=[r for r in occupation_rows if r["region"]==occ_region]
   get=lambda key: next(float(r["share_of_free_household_heads_pct"])/100 for r in occ if r["occupation_group"]==key)
@@ -90,6 +97,23 @@ def main():
    t=(year-1650)/124
    ens_base=spec["ens0"]+(ens1774/pop1774-spec["ens0"])*t
    under_base=spec["age0"]+(spec["age1774"]-spec["age0"])*t
+   age_class="New_England_1774_regional_age_anchor" if region=="New England" else "Lower_South_proxy_for_South_Atlantic" if region=="South Atlantic" else "regional_prior"
+   if region=="Middle Colonies" and ny_age:
+    ny_share=interpolate(ny_age,year)
+    if ny_share is not None:
+     under_base=.5*under_base+.5*ny_share
+     age_class="50pct_New_York_colony_age_observation_50pct_regional_prior"
+   if year==1774: under_base=spec["age1774"]
+   if region=="Middle Colonies" and ny_m+ny_f:
+    observed_male=ny_m/(ny_m+ny_f); weight=max(0,1-abs(year-1703)/71)
+    male_share=.5+(observed_male-.5)*.5*weight
+    sex_class="New_York_1703_all_age_sex_ratio_blended_with_regional_prior"
+   elif region=="New England" and ri_m+ri_f:
+    observed_male=ri_m/(ri_m+ri_f); weight=max(0,1-abs(year-1755)/105)
+    male_share=.5+(observed_male-.5)*weight
+    sex_class="Rhode_Island_1755_children_and_adults_sex_ratio_proxy"
+   else:
+    male_share=.5; sex_class="assumed_equal_sex_ratio_no_complete_regional_observation"
    for scenario,sign,tfp_growth in (("low",-1,.001),("base",0,.0025),("high",1,.004)):
     distance=(1774-year)/124
     under=max(.35,min(.62,under_base-sign*.02*distance))
@@ -103,6 +127,8 @@ def main():
      free_lf=round(nonenslaved*max(.12,min(.55,free_rate+sign*.025*distance))*age_adjustment)
      enslaved_lf=round(enslaved*max(.25,min(.85,enslaved_rate+sign*.03*distance))*age_adjustment)
     total_lf=free_lf+enslaved_lf
+    sex_weight=male_share*1.25+(1-male_share)*.75
+    male_lf=round(total_lf*male_share*1.25/sex_weight); female_lf=total_lf-male_lf
     sector_start=spec["sector0"]
     shares=tuple(sector_start[i]+(sector_end[i]-sector_start[i])*t for i in range(3))
     norm=sum(shares); shares=tuple(x/norm for x in shares)
@@ -122,7 +148,9 @@ def main():
      "agriculture_labor_share_model":round(shares[0],6),"craft_manufacturing_labor_share_model":round(shares[1],6),
      "trade_services_labor_share_model":round(shares[2],6),"agriculture_workers_model":ag_workers,
      "craft_manufacturing_workers_model":craft_workers,"trade_services_workers_model":trade_workers,
-     "age_input_class":"modeled_age_structure","status_input_class":"published_1774_anchor" if year==1774 else "scenario_status_estimate",
+     "male_share_population_model":round(male_share,6),"male_labor_force_persons_model":male_lf,"female_labor_force_persons_model":female_lf,
+     "male_participation_relative_weight":1.25,"female_participation_relative_weight":.75,
+     "age_input_class":age_class,"sex_input_class":sex_class,"status_input_class":"published_1774_anchor" if year==1774 else "scenario_status_estimate",
      "labor_input_class":"published_1774_labor_force" if year==1774 else "modeled_from_1774_rates_and_age"})
     effective_labor=ag_workers+1.20*craft_workers+1.35*trade_workers
     effective_anchor=total_lf1774*(sector_end[0]+1.20*sector_end[1]+1.35*sector_end[2])

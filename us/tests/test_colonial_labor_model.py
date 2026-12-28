@@ -232,6 +232,28 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertTrue(rows)
         self.assertTrue(all("not evidence" in r["method_note"] for r in rows))
 
+    def test_new_york_1755_kings_county_town_counts_are_preserved_without_colony_extrapolation(self):
+        towns = read_rows("colonial_new_york_1755_slave_census_town_counts.csv")
+        self.assertEqual(len(towns), 6)
+        self.assertEqual(sum(int(r["total_enslaved_persons_reported"]) for r in towns), 312)
+        self.assertTrue(all(r["year"] == "1755" and r["county"] == "Kings"
+                            for r in towns))
+        self.assertTrue(all(r["enslaved_persons_over_14"] == "" for r in towns))
+        ny_obs = [r for r in read_rows("colonial_legal_status_observations.csv")
+                  if r["source_id"] == "NY_1755_KINGS_COUNTY_TOWN_TOTALS"]
+        self.assertEqual(len(ny_obs), 6)
+        self.assertTrue(all(r["age_category"] == "over_14" for r in ny_obs))
+
+    def test_new_york_1774_race_only_estimate_is_used_as_weight_not_slave_count(self):
+        race = next(r for r in read_rows("colonial_population_by_race.csv")
+                    if r["year"] == "1774" and r["colony"] == "New York")
+        self.assertEqual(int(race["black_population_persons"]), 21149)
+        self.assertIn("not a legal-status count", race["status_note"])
+        model = next(r for r in self.colony_status if r["year"] == "1774"
+                     and r["colony"] == "New York" and r["scenario"] == "base")
+        self.assertEqual(int(model["black_population_persons_weight"]), 21149)
+        self.assertNotEqual(model["status_data_class"], "direct_colonial_census")
+
     def test_new_archival_inventory_rows_preserve_coverage_and_definition_limits(self):
         inventory = read_rows("colonial_archival_record_inventory.csv")
         by_id = {r["record_id"]: r for r in inventory}

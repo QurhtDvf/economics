@@ -11,7 +11,8 @@
 ## Model components
 - **Quarterly business-cycle model:** quarterly GDP growth, trend, output gap and conditional forecasts.
 - **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to the latest common year. From 1971–2010, annual World Bank real GDP and population growth are distributed within benchmark intervals while preserving both published endpoint levels. From 2011 onward, the series is linked directly using World Bank real GDP growth. Interpolation is used between benchmarks only through 1970.
-- **Quarterly GDP extension:** seasonally adjusted Cabinet Office SNA quarter-on-quarter growth from 2015 Q1 to the latest quarter, chained to the 2025 annual GDP anchor.\n- **Historical growth accounting:** factor inputs and TFP for 1937–1970 from Fukao, Makino and Settsu (2019), annual factor indices and period-average contributions from RIETI JIP 2015, and factor inputs/TFP from JIP 2026.
+- **Quarterly GDP extension:** seasonally adjusted Cabinet Office SNA quarter-on-quarter growth from 2015 Q1 to the latest quarter, chained to the 2025 annual GDP anchor.
+- **Historical growth accounting:** factor inputs and TFP for 1937–1970 from Fukao, Makino and Settsu (2019), annual factor indices and period-average contributions from RIETI JIP 2015, and factor inputs/TFP from JIP 2026.
 - **Conditional forecast:** a five-year age/sex cohort-component model starting from the latest official population base, linked to labour, capital and TFP.
 - **Latest SNA observations:** Cabinet Office Q3 2026 second preliminary and FY2025 annual estimates, displayed separately from the historical 1990 international-dollar series.
 

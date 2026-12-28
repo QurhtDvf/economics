@@ -57,7 +57,7 @@ class SouthCarolinaDaybookTests(unittest.TestCase):
         self.assertIn("SC_HENRY_LAURENS_ACCOUNT_BOOK", self.inventory)
         self.assertIn("SC_JOHN_CORDES_ESTATE_BOOK", self.inventory)
         self.assertIn("SC_PHILIP_PORCHER_ACCOUNT_BOOK", self.inventory)
-        self.assertIn("pages missing or damaged", self.inventory["SC_HENRY_LAURENS_ACCOUNT_BOOK"]["limitations"])
+        self.assertIn("pages missing or damaged", self.inventory["SC_HENRY_LAURENS_ACCOUNT_BOOK"]["access_status"])
         self.assertIn("outside the 1650-1774 baseline", self.inventory["SC_PHILIP_PORCHER_ACCOUNT_BOOK"]["limitations"])
 
 

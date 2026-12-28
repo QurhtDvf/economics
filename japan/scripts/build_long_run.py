@@ -73,63 +73,91 @@ def growth_accounting(rows):
             "capital_share":alpha,"labour_share":beta,"land_share":gamma})
     return out
 
-def forecast(population_base, horizon=20, base_year=2026, alpha=.35, depreciation=.05,
+def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
-             population_growth_pct=None, participation_hours_adjustment_pct=0.2):
-    """Cohort-consistent forecast: population is a state, not an imposed growth rate.
+             fertility_multiplier=None, net_migration_million=None,
+             participation_hours_adjustment_pct=.2):
+    """Five-year age-group/sex cohort-component scenario, interpolated to annual outputs.
 
-    The three broad age groups are advanced annually using transparent transition
-    rates. This is a compact scenario engine, not an age-sex official projection.
+    This is a transparent conditional projection, not the official IPSS projection.
+    Fertility is age-specific; survival is sex/age-specific; migration is allocated
+    by age and sex. The five-year cohort step avoids pretending 5-year bands are
+    single-year ages.
     """
-    groups = population_base.get("groups", {})
-    children = float(groups.get("children_0_14", 0.0))
-    working = float(groups.get("working_age_15_64", 0.0))
-    elderly = float(groups.get("elderly_65_plus", 0.0))
-    if min(children, working, elderly) < 0 or children + working + elderly <= 0:
-        raise ValueError("Population base must contain positive 0-14, 15-64 and 65+ groups")
-    assumptions = population_base.get("assumptions", {})
-    births = float(assumptions.get("annual_births_million", 0.67))
-    migration = float(assumptions.get("annual_net_migration_million", 0.30))
-    mort_c = float(assumptions.get("child_mortality_rate", 0.0005))
-    mort_w = float(assumptions.get("working_mortality_rate", 0.002))
-    mort_e = float(assumptions.get("elderly_mortality_rate", 0.045))
-    rates = (mort_c, mort_w, mort_e)
-    if births < 0 or any(x < 0 or x > 1 for x in rates):
-        raise ValueError("Invalid births or mortality assumption")
-    k = 100.0
-    inv = depreciation * k
-    tfp = 100.0
-    labour = 100.0
-    result = []
-    for step in range(1, int(horizon) + 1):
-        # Approximate one-year cohort transitions over the 15-year and 50-year bands.
-        c_to_w = children / 15.0
-        w_to_e = working / 50.0
-        children = children * (1.0 - mort_c) - c_to_w + births + migration * 0.10
-        working = working * (1.0 - mort_w) - w_to_e + c_to_w + migration * 0.75
-        elderly = elderly * (1.0 - mort_e) + w_to_e + migration * 0.15
-        children, working, elderly = max(0.0, children), max(0.0, working), max(0.0, elderly)
-        pop = children + working + elderly
-        labour *= math.exp(participation_hours_adjustment_pct / 100.0)
-        # Labour input follows working-age population and the participation/hours index.
-        labour_index = 100.0 * (working / float(groups["working_age_15_64"])) * labour / 100.0
-        inv *= 1.0 + investment_growth_pct / 100.0
-        k = (1.0 - depreciation) * k + inv
-        tfp *= math.exp(tfp_growth_pct / 100.0)
-        y = 100.0 * (tfp / 100.0) * (k / 100.0) ** alpha * (labour_index / 100.0) ** (1.0 - alpha)
-        result.append({
-            "year": base_year + step,
-            "population_million": pop,
-            "children_million": children,
-            "working_age_million": working,
-            "elderly_million": elderly,
-            "labour_input_index": labour_index,
-            "capital_index": k,
-            "tfp_index": tfp,
-            "real_gdp_index_base_100": y,
-            "scenario": "conditional"
-        })
-    return result
+    import copy
+    cohorts=copy.deepcopy(population_base.get("age_sex", []))
+    if len(cohorts)<20:
+        raise ValueError("Population base must contain all five-year age/sex cohorts")
+    male=[float(x["male_million"]) for x in cohorts]
+    female=[float(x["female_million"]) for x in cohorts]
+    if any(x<0 for x in male+female) or sum(male+female)<=0:
+        raise ValueError("Invalid age-sex population base")
+    assumptions=population_base.get("assumptions",{})
+    fertility=float(fertility_multiplier if fertility_multiplier is not None else assumptions.get("fertility_multiplier",1.0))
+    migration=float(net_migration_million if net_migration_million is not None else assumptions.get("annual_net_migration_million",.30))
+    if fertility<0 or abs(migration)>5: raise ValueError("Invalid fertility or migration assumption")
+    # Approximate annual age-specific fertility rates, applied to female population.
+    asfr=[0,0,.003,.025,.075,.095,.055,.012,.001,0,0,0,0,0,0,0,0,0,0,0,0]
+    # Five-year survival probabilities by age band; separate male/female schedules.
+    surv_m=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015]
+    surv_f=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035]
+    # Net migration allocation by five-year age group (sums to one), concentrated at working ages.
+    mig_age=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002]
+    k=100.; inv=depreciation*k; tfp=100.
+    def aggregates(m,f):
+        total=sum(m)+sum(f)
+        working=sum(m[3:13])+sum(f[3:13])
+        children=sum(m[:3])+sum(f[:3])
+        elderly=sum(m[13:])+sum(f[13:])
+        return total,children,working,elderly
+    base_total,base_child,base_work,base_old=aggregates(male,female)
+    points=[(0,male[:],female[:])]
+    years5=max(1,(int(horizon)+4)//5)
+    for block in range(1,years5+1):
+        births_per_year=sum(female[i]*asfr[i] for i in range(3,10))*fertility
+        births5=births_per_year*5
+        nm=[0.0]*len(male); nf=[0.0]*len(female)
+        for i in range(len(male)):
+            nm[i]+=male[i]*surv_m[i]
+            nf[i]+=female[i]*surv_f[i]
+        # Survivors age into the next five-year band; 100+ remains in the terminal band.
+        aged_m=[0.0]*len(male); aged_f=[0.0]*len(female)
+        aged_m[0]=births5*.512; aged_f[0]=births5*.488
+        for i in range(1,len(male)):
+            aged_m[i]=nm[i-1]; aged_f[i]=nf[i-1]
+        aged_m[-1]+=nm[-1]; aged_f[-1]+=nf[-1]
+        # Migration is split equally by sex and distributed over age groups.
+        for i,w in enumerate(mig_age):
+            aged_m[i]+=migration*5*w*.5
+            aged_f[i]+=migration*5*w*.5
+        male=[max(0,x) for x in aged_m]; female=[max(0,x) for x in aged_f]
+        points.append((block*5,male[:],female[:]))
+    # Annual interpolation of age-sex stocks between five-year cohort projections.
+    annual_pop={}
+    for yr in range(0,int(horizon)+1):
+        lo=(yr//5); hi=min(lo+1,len(points)-1)
+        t=(yr-lo*5)/5 if hi!=lo else 0
+        if yr==int(horizon): hi=lo; t=0
+        m=[points[lo][1][i]*(1-t)+points[hi][1][i]*t for i in range(len(male))]
+        f=[points[lo][2][i]*(1-t)+points[hi][2][i]*t for i in range(len(female))]
+        annual_pop[yr]=aggregates(m,f)
+    rows=[{"year":base_year,"population_million":base_total,"children_million":base_child,
+           "working_age_million":base_work,"elderly_million":base_old,
+           "labour_input_index":100.,"capital_index":100.,"tfp_index":100.,
+           "real_gdp_index_base_100":100.,"scenario":"conditional"}]
+    labour_adj=math.exp(participation_hours_adjustment_pct/100)
+    labour_base=base_work
+    for year in range(1,int(horizon)+1):
+        pop,children,working,elderly=annual_pop[year]
+        labour_index=100*(working/labour_base)*(labour_adj**year)
+        inv*=1+investment_growth_pct/100
+        k=(1-depreciation)*k+inv
+        tfp*=math.exp(tfp_growth_pct/100)
+        y=100*(tfp/100)*(k/100)**alpha*(labour_index/100)**(1-alpha)
+        rows.append({"year":base_year+year,"population_million":pop,"children_million":children,
+            "working_age_million":working,"elderly_million":elderly,"labour_input_index":labour_index,
+            "capital_index":k,"tfp_index":tfp,"real_gdp_index_base_100":y,"scenario":"conditional"})
+    return rows
 
 def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
@@ -194,18 +222,18 @@ def run(horizon=20):
         "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "jip2015_factor_period":[int(jip2015_indices[0]["year"]),int(jip2015_indices[-1]["year"])],"jip2015_factor_indices":jip2015_index_rows,"jip2015_factor_index_rows":len(jip2015_index_rows),"jip2015_growth_accounting_periods":jip2015_period_rows,"jip2015_growth_accounting_period_rows":len(jip2015_period_rows),
         "jip_latest_partial":{"year":int(jip[-1]["year"]),"real_value_added_million_yen_2015":fnum(jip[-1]["real_value_added_million_yen_2015"]),"labour_input_index_2015_1":fnum(jip[-1]["labour_input_index_2015_1"]),"capital_input_available":bool(jip[-1].get("capital_input_index_2015_1")),"tfp_growth_available":bool(jip[-1].get("tfp_growth_pct"))},
-        "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(popbase["groups"].values()),"forecast":forecast_rows,
+        "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(x["male_million"]+x["female_million"] for x in popbase["age_sex"]),"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
-            "population_growth_pct":-.4,
+            "fertility_multiplier":1.0,"net_migration_million":.30,
             "participation_hours_adjustment_pct":.2,"labour_growth_pct":-.2,"initial_capital_index":100,
             "initial_tfp_index":100,"initial_labour_index":100,
             "population_base_source":popbase["source"]},
         "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",
             "Historical GDP benchmarks use 1990 international dollars. Post-2010 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
             "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
-            "The 2026 onward path is a conditional normalized scenario, not an official forecast.",
-            "Quarterly GDP observations are maintained in the separate quarterly model and are not yet reconciled with the annual WDI series."]}
+            "The 2026 onward path is a conditional five-year age/sex cohort-component scenario, not an official IPSS forecast.",
+            "The latest Cabinet Office SNA quarterly and fiscal-year observations are displayed separately from the historical 1990 international-dollar reconstruction; they are not mechanically spliced into that incompatible price basis."]}
 
 def write_outputs(result):
     OUT.mkdir(parents=True,exist_ok=True)

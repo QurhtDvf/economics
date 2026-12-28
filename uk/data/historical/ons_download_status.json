@@ -11,15 +11,14 @@
     "YBUS",
     "YBUV",
     "MLR2",
-    "ABMM"
-  ],
-  "fresh_series": [
+    "ABMM",
     "KL8S",
     "KL8V",
     "KL9D",
     "MLR3",
     "CIHA"
   ],
+  "fresh_series": [],
   "failed_series": [
     {
       "series_id": "employment_rate_16_64",

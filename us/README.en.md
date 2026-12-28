@@ -105,3 +105,8 @@ The only new numeric series currently integrated is the published annual New Yor
 
 ### GDP methodology revision
 The primary GDP series now sums sectoral value added in agriculture, crafts/manufacturing, and trade services instead of converting population into GDP. See `data/colonial_sectoral_gdp_model.csv`, `data/colonial_sectoral_gdp_assumptions.csv`, and `scripts/colonial_sectoral_gdp.py`. Existing population, legal-status, tithable, and slave-trade-flow data remain as labor-input, validation, and supporting trade-activity series.
+
+- `colonial_colony_sector_assumptions.csv`: provisional colony-specific labor shares, 1774 value-added shares, productivity growth, and intermediate-input ratios; not observed historical sector shares.
+- `colonial_13_colony_sectoral_accounts.csv`: annual colony-year-scenario labor input, gross output, intermediate consumption, and value added for agriculture, manufacturing, trade, and other services. Unestablished or unallocated colony-years are blank.
+- `colonial_13_colony_national_gdp.csv`: annual 1650–1774 GDP scenarios aggregated from the colony accounts, with explicit colony coverage counts. Early predecessor-colony output is not allocated without evidence.
+- `colonial_sectoral_gdp_model.csv`: a separate regional three-sector calibration/comparison series, not the primary 13-colony account.

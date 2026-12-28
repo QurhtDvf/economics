@@ -278,7 +278,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         national = read_rows("colonial_13_colony_national_gdp.csv")
         n = next(r for r in national if r["year"] == "1774" and r["scenario"] == "base")
         self.assertAlmostEqual(int(n["gdp_2003_usd"]), 2376399 * 1430, delta=100)
-        self.assertIn("Lindert-Williamson regional income-per-person ratios", n["method_note"])
+        self.assertIn("Lindert-Williamson published regional gross-income-per-person ratios", n["method_note"])
 
     def test_thirteen_colony_geography_includes_maine_with_massachusetts(self):
         rows = read_rows("colonial_13_colony_sectoral_accounts.csv")

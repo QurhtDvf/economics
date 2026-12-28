@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
-from colonial_labor_model import build_colonial_labor_model
+from colonial_integrated_model import main as build_integrated_model
 
 def read_rows(name):
     with (DATA / name).open(encoding="utf-8-sig", newline="") as f:
@@ -15,46 +15,98 @@ def read_rows(name):
 class ColonialLaborModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        build_colonial_labor_model()
+        cls.counts = build_integrated_model()
         cls.rows = read_rows("colonial_labor_force_reconstruction.csv")
+        cls.status = read_rows("colonial_population_status_reconstruction.csv")
+        cls.gdp = read_rows("colonial_gdp_labor_model.csv")
 
-    def test_all_decennial_population_regions_have_three_scenarios(self):
+    def test_integrated_panel_covers_three_regions_annually(self):
+        self.assertEqual(self.counts["labor"], len(self.rows))
         keys = {(r["year"], r["region"]) for r in self.rows}
-        self.assertTrue(keys)
+        self.assertEqual({r["region"] for r in self.rows},
+                         {"New England", "Middle Colonies", "South Atlantic"})
+        self.assertEqual({int(r["year"]) for r in self.rows}, set(range(1650, 1775)))
         for key in keys:
-            scenarios = [r["scenario"] for r in self.rows if (r["year"], r["region"]) == key]
+            scenarios = [r["scenario"] for r in self.rows
+                         if (r["year"], r["region"]) == key]
             self.assertEqual(set(scenarios), {"low", "base", "high"})
 
-    def test_population_and_labor_force_accounting(self):
+    def test_population_labor_sex_and_sector_accounting(self):
         for r in self.rows:
             pop = int(r["population_persons"])
-            free_pop = int(r["free_population_persons_modeled"])
-            enslaved_pop = int(r["enslaved_population_persons_modeled"])
-            free_lf = int(r["free_labor_force_persons_modeled"])
-            enslaved_lf = int(r["enslaved_labor_force_persons_modeled"])
-            total_lf = int(r["total_labor_force_persons_modeled"])
-            self.assertEqual(free_pop + enslaved_pop, pop)
+            nonens = int(r["nonenslaved_population_persons_model"])
+            enslaved = int(r["enslaved_population_persons_model"])
+            free_lf = int(r["nonenslaved_labor_force_persons"])
+            enslaved_lf = int(r["enslaved_labor_force_persons"])
+            total_lf = int(r["total_labor_force_persons"])
+            self.assertEqual(nonens + enslaved, pop)
             self.assertEqual(free_lf + enslaved_lf, total_lf)
+            self.assertEqual(int(r["male_labor_force_persons_model"])
+                             + int(r["female_labor_force_persons_model"]), total_lf)
+            self.assertEqual(int(r["agriculture_workers_model"])
+                             + int(r["craft_manufacturing_workers_model"])
+                             + int(r["trade_services_workers_model"]), total_lf)
             self.assertLessEqual(total_lf, pop)
 
     def test_occupation_shares_sum_to_one(self):
         for r in self.rows:
-            shares = (float(r["agriculture_labor_share_assumed"])
-                      + float(r["craft_manufacturing_labor_share_assumed"])
-                      + float(r["trade_services_labor_share_assumed"]))
-            self.assertAlmostEqual(shares, 1.0, places=3)
+            shares = (float(r["agriculture_labor_share_model"])
+                      + float(r["craft_manufacturing_labor_share_model"])
+                      + float(r["trade_services_labor_share_model"]))
+            self.assertAlmostEqual(shares, 1.0, places=5)
 
-    def test_scenarios_are_not_labeled_as_observations(self):
-        self.assertTrue(all(r["data_class"] == "scenario_model_estimate" for r in self.rows))
-        self.assertTrue(all(r["confidence"] == "low" for r in self.rows))
+    def test_age_and_sex_evidence_is_used_without_claiming_full_coverage(self):
+        self.assertTrue(any("New_York" in r["age_input_class"] for r in self.rows))
+        self.assertTrue(any("Rhode_Island" in r["sex_input_class"] for r in self.rows))
+        self.assertTrue(any("assumed_equal_sex_ratio" in r["sex_input_class"] for r in self.rows))
+        self.assertTrue(all(float(r["male_participation_relative_weight"]) == 1.25
+                            and float(r["female_participation_relative_weight"]) == .75
+                            for r in self.rows))
+
+    def test_scenarios_are_explicitly_model_estimates(self):
+        self.assertTrue(all(r["labor_input_class"] in
+                            {"published_1774_labor_force", "modeled_from_1774_rates_and_age"}
+                            for r in self.rows))
+        self.assertTrue(all(r["legal_status_data_class"] in
+                            {"published_1774_regional_status_anchor", "modeled_status_share_scenario"}
+                            for r in self.status))
 
     def test_scenario_order_is_monotonic_for_labor_supply(self):
         groups = {}
         for r in self.rows:
-            groups.setdefault((r["year"], r["region"]), {})[r["scenario"]] = int(r["total_labor_force_persons_modeled"])
+            groups.setdefault((r["year"], r["region"]), {})[r["scenario"]] = int(r["total_labor_force_persons"])
         for values in groups.values():
             self.assertLessEqual(values["low"], values["base"])
             self.assertLessEqual(values["base"], values["high"])
+
+    def test_1774_population_and_labor_force_match_published_anchors(self):
+        anchors = read_rows("colonial_labor_income_1774.csv")
+        for anchor in [r for r in anchors if r["region"] in
+                       {"New England", "Middle Colonies", "South Atlantic"}]:
+            r = next(x for x in self.rows if x["year"] == "1774"
+                     and x["region"] == anchor["region"] and x["scenario"] == "base")
+            self.assertEqual(int(r["population_persons"]), int(anchor["population_total_persons"]))
+            self.assertEqual(int(r["nonenslaved_population_persons_model"]), int(anchor["population_free_persons"]))
+            self.assertEqual(int(r["enslaved_population_persons_model"]), int(anchor["enslaved_population_persons"]))
+            self.assertEqual(int(r["total_labor_force_persons"]), int(anchor["total_labor_force_persons"]))
+
+    def test_1774_gdp_is_exactly_calibrated_to_stated_benchmark(self):
+        for r in [x for x in self.gdp if x["year"] == "1774"]:
+            self.assertEqual(float(r["real_gdp_per_capita_2003_usd_model"]), 1430.0)
+            self.assertEqual(int(r["real_gdp_2003_usd_model"]),
+                             int(r["population_persons"]) * 1430)
+
+    def test_free_black_population_is_not_created_as_a_residual(self):
+        self.assertTrue(all(r["free_black_population_persons_observed"] == ""
+                            for r in self.status))
+        maryland = read_rows("colonial_legal_status_observations.csv")
+        md = [r for r in maryland if r["year"] == "1755" and r["geography"] == "Maryland"]
+        free_black = sum(int(r["persons"]) for r in md
+                         if r["legal_status"] == "free"
+                         and r["historical_race_or_descent_category"] in {"Mulatto", "Negro/African"})
+        enslaved = sum(int(r["persons"]) for r in md if r["legal_status"] == "enslaved")
+        self.assertEqual(free_black, 1817)
+        self.assertEqual(enslaved, 43495)
 
 if __name__ == "__main__":
     unittest.main()

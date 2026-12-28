@@ -1,0 +1,4 @@
+year,gdp_current_price_100m_cny,real_gdp_growth_percent,population_10k,employment_10k,release_date,classification,source_id,source_url
+2023,1294272,,,,2024-12-27,official_census_revised_gdp,NBS_2023_GDP_FIFTH_CENSUS_REVISION_2024-12-27,https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html
+2024,1348066,5.0,140828,73439,2025-12-26,official_final_verification,NBS_2024_GDP_FINAL_2025-12-26,https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html
+2025,1400573,5.0,140489,72504,2026-12-28,official_final_verification,NBS_2025_GDP_FINAL_2026-12-28,https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html

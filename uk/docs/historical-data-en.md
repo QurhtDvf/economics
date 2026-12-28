@@ -55,7 +55,7 @@ Workbook extraction preserves cell values and positions. It does not infer colum
 
 ## ONS series
 
-The registered modern series include real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), services GVA volume index (L2NC), industry GVA chained-volume levels (KL8S, KL8V, KL9D), aggregate GVA (ABMM) and gross capital stock (MLR2). L2NC is a volume index, while KL8S/KL8V/KL9D are chained-volume £m levels, not current-price values. MLR2 begins in 1995 and cannot replace historical capital estimates from 1750. If ONS rate limits or temporary failures occur, record the affected series and continue ingesting other source material.
+The registered modern series include real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), services GVA volume index (L2NC), industry GVA chained-volume levels (KL8S, KL8V, KL9D), aggregate GVA (ABMM) and gross capital stock (MLR2), employment level (MGRZ), employment rate (LF24), total actual weekly hours (YBUS) and average actual weekly hours (YBUV). L2NC is a volume index, while KL8S/KL8V/KL9D are chained-volume £m levels, not current-price values. MLR2 begins in 1995 and cannot replace historical capital estimates from 1750. If ONS rate limits or temporary failures occur, record the affected series and continue ingesting other source material.
 
 ## Territory and statistical bridges
 
@@ -70,10 +70,11 @@ Feinstein explicitly provides two definitions for 1920 and documents the statist
 1. Keep real-GDP price bases, market-price/factor-cost concepts, chain-volume methods and reference years distinct.
 2. Map industrial GVA across SIC revisions using an explicit concordance; never mix index and monetary-level series.
 3. Distinguish employment, labour force, hours worked and occupational composition.
-4. Treat gross fixed capital formation as a flow, capital stock as a stock, and depreciation separately.
-5. Preserve 1086 as a benchmark; do not interpolate it into an annual time series.
-6. Missing values are not zero. Any interpolation or imputation must be a separate derived series with method and uncertainty documented.
-7. Label data as `observed`, `reconstructed`, `calibrated` or `scenario`.
+4. Treat gross fixed capital formation as a flow, capital stock as a stock, and depreciation separately. Calibrate the GFCF/GDP ratio, capital-stock/GDP ratio and depreciation rate as distinct quantities.
+5. Labour input uses total actual hours as well as headcount. Employment/population sets the initial effective labour-supply ratio, average actual hours sets the base-year hours factor, and labour-input growth is total-hours growth less population growth.
+6. Preserve 1086 as a benchmark; do not interpolate it into an annual time series.
+7. Missing values are not zero. Any interpolation or imputation must be a separate derived series with method and uncertainty documented.
+8. Label data as `observed`, `reconstructed`, `calibrated` or `scenario`.
 
 ## Sources
 

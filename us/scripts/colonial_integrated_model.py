@@ -50,6 +50,8 @@ def main():
  evidence_rows=read("colonial_colony_legal_status_evidence.csv")
  colony_population_observations=read("colonial_colony_population_observations.csv")
  age_rows=read("colonial_age_structure.csv")
+ trade_flow_rows=read("colonial_new_york_slave_trade_flows.csv")
+ ny_trade_by_year={int(r["year"]):r for r in trade_flow_rows}
  sex_rows=read("colonial_age_sex_observations.csv")
  # Annual colony population and race panel. Race is only filled within actual benchmark coverage.
  colony_out=[]
@@ -224,6 +226,12 @@ def main():
     "population_source_id":"LINDERT_WILLIAMSON_2014_TABLE1;HSUS_Z1_19" if r["year"]==1774 else obs["source_id"] if obs else "HSUS_Z1_19",
     "race_data_class":"published_or_interpolated_race_only_weight" if r["black_population_persons_weight"]!="" else "not_available",
     "method_note":"Colony allocation reconciled to regional annual population totals; Maryland census population anchors are preserved. Black population is race-only and must not be read as enslaved population."})
+ for row in colony_population_reconciled:
+  flow=ny_trade_by_year.get(row["year"]) if row["colony_or_historical_unit"]=="New York" else None
+  row["enslaved_persons_imported_port_flow_observed"]=flow["enslaved_persons_imported_total"] if flow else ""
+  row["enslaved_persons_exported_port_flow_observed"]=flow["enslaved_persons_exported_from_new_york"] if flow else ""
+  row["port_flow_data_class"]="published_aggregate_not_original_manifest" if flow else "not_available"
+  row["port_flow_source_id"]=flow["source_id"] if flow else ""
  write("colonial_annual_population_by_colony.csv",colony_population_reconciled)
  write("colonial_colony_legal_status_reconstruction.csv",colony_legal_out)
  legal_reconciliation=[]

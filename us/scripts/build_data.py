@@ -4,6 +4,8 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -13,7 +15,8 @@ from build_archival_microdata import main as build_archival_microdata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-SERIES = ["GDPC1", "CPIAUCSL", "UNRATE", "FEDFUNDS", "POPTHM"]
+SERIES = ["GDPC1", "GDP", "CPIAUCSL", "UNRATE", "FEDFUNDS", "POPTHM"]
+MEASURINGWORTH_NOMINAL_GDP_URL = "https://www.measuringworth.com/datasets/usgdp/result.php?use%5B%5D=NOMINALGDP&year_result=2020&year_source=1790"
 BASE = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -89,6 +92,90 @@ def build_colonial_panel() -> int:
     write_csv(DATA / "colonial_regional_panel.csv", output, list(output[0].keys()))
     return len(output)
 
+class _TableRows(HTMLParser):
+    """Collect HTML table rows without a third-party parser."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.cell is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append(self.row)
+            self.row = None
+
+
+def parse_measuringworth_nominal_gdp(html):
+    parser = _TableRows()
+    parser.feed(html)
+    observations = {}
+    for cells in parser.rows:
+        if len(cells) < 2 or not re.fullmatch(r"\\d{4}", cells[0]):
+            continue
+        year = int(cells[0])
+        if not 1790 <= year <= 2020:
+            continue
+        raw = cells[1].replace(",", "").replace("$", "").strip()
+        try:
+            observations[year] = float(raw)
+        except ValueError:
+            continue
+    if len(observations) < 220 or min(observations, default=0) != 1790 or max(observations, default=0) != 2020:
+        raise RuntimeError("MeasuringWorth nominal GDP table did not return expected 1790-2020 coverage.")
+    return [
+        {"year": year, "gdp_nominal_million_usd": observations[year],
+         "gdp_nominal_billion_usd": round(observations[year] / 1000, 6),
+         "source": "MeasuringWorth; Johnston and Williamson; BEA from 1929",
+         "data_class": "historical_estimate_pre_1929_official_nipa_link_1929_2020",
+         "method_note": "1790-1928 historical reconstruction with benchmark estimates and interpolated annual values; 1929-2020 linked BEA nominal GDP. Current dollars; not level-comparable with the colonial 2003-dollar model."}
+        for year in sorted(observations)
+    ]
+
+
+def build_historical_nominal_gdp(fred_rows):
+    """Build 1790-present nominal GDP; keep the colonial real-dollar model separate."""
+    response = requests.get(MEASURINGWORTH_NOMINAL_GDP_URL, timeout=60)
+    response.raise_for_status()
+    rows = parse_measuringworth_nominal_gdp(response.text)
+    by_year = {}
+    for row in fred_rows:
+        if row["series"] == "GDP":
+            year = int(row["date"][:4])
+            if year >= 2021:
+                by_year.setdefault(year, []).append(float(row["value"]))
+    for year, quarterly_saar in sorted(by_year.items()):
+        if len(quarterly_saar) == 4:
+            annual_billions = sum(quarterly_saar) / 4
+            rows.append({
+                "year": year,
+                "gdp_nominal_million_usd": round(annual_billions * 1000, 3),
+                "gdp_nominal_billion_usd": round(annual_billions, 6),
+                "source": "FRED GDP; BEA NIPA quarterly nominal GDP",
+                "data_class": "official_quarterly_series_annualized_to_calendar_year",
+                "method_note": "Arithmetic mean of four quarterly GDP observations reported at seasonally adjusted annual rates; current dollars."
+            })
+    rows.sort(key=lambda row: int(row["year"]))
+    if rows[-1]["year"] < 2021:
+        raise RuntimeError("FRED did not return a complete post-2020 annual nominal GDP observation.")
+    write_csv(DATA / "historical_gdp_nominal_1790_present.csv", rows, list(rows[0].keys()))
+    return len(rows)
+
+
 def fetch_series(series: str) -> list[dict[str, str]]:
     response = requests.get(BASE.format(series=series), timeout=45)
     response.raise_for_status()
@@ -128,12 +215,19 @@ def main() -> None:
             failures.append(f"{series}: {exc}")
     if failures:
         raise RuntimeError("FRED update aborted; existing panel was not replaced. " + "; ".join(failures))
+    historical_gdp_rows = build_historical_nominal_gdp(all_rows)
+    historical_rows = read_csv(DATA / "historical_gdp_nominal_1790_present.csv")
+    all_rows.extend({"date": str(r["year"]) + "-01-01", "series": "GDPHIST",
+                     "value": str(r["gdp_nominal_billion_usd")} for r in historical_rows)
     all_rows.sort(key=lambda x: (x["date"], x["series"]))
     write_csv(DATA / "fred_observations.csv", all_rows, ["date", "series", "value"])
     metadata_path = DATA / "series_metadata.json"
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     metadata["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["observation_count"] = len(all_rows)
+    metadata["historical_nominal_gdp_rows"] = historical_gdp_rows
+    metadata["series"]["GDP"] = {"label": "Gross Domestic Product", "frequency": "quarterly", "unit": "Billions of Dollars", "seasonal_adjustment": "Seasonally Adjusted Annual Rate", "role": "output"}
+    metadata["series"]["GDPHIST"] = {"label": "Historical Nominal GDP, 1790-present", "frequency": "annual", "unit": "Billions of Current Dollars", "seasonal_adjustment": "Annual historical estimates; post-2020 annual mean of quarterly SAAR", "role": "long_run_output", "sources": "MeasuringWorth / Johnston and Williamson / BEA; FRED GDP for complete years after 2020", "caveat": "1790-1928 is a historical reconstruction with benchmark interpolation; 1929-2020 is the linked BEA series; post-2020 uses four-quarter annual means. Not level-comparable to the colonial model in 2003 dollars."}
     metadata["colonial_population_region_rows"] = population_region_count
     metadata["colonial_benchmark_rows"] = colonial_count
     metadata["colonial_labor_model_rows"] = labor_model_count
@@ -144,7 +238,7 @@ def main() -> None:
     metadata["virginia_tithable_validation_rows"] = virginia_tithable_count
     metadata["archival_microdata"] = archival_microdata_counts
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, {labor_model_count} labor model rows, {colonial_gdp_count} colonial GDP reconstruction rows, {virginia_tithable_count} Virginia tithable validation rows, and {len(all_rows)} FRED observations.")
+    print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, {labor_model_count} labor model rows, {colonial_gdp_count} colonial GDP reconstruction rows, {virginia_tithable_count} Virginia tithable validation rows, and {len(all_rows)} combined FRED and historical GDP observations; {historical_gdp_rows} long-run nominal GDP rows.")
 
 if __name__ == "__main__":
     main()

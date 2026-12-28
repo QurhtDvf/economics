@@ -16,7 +16,7 @@ The RIETI JIP 2015 workbook provides annual labour-input, man-hours, labour-qual
 
 The official RIETI JIP 2026 workbook is also transcribed for the macro aggregate code 201 (excluding housing and unclassified industries), covering 1994–2023. It provides real value added in 2015 chained prices, labour input, man-hours, labour quality, capital input, capital stock, capital quality and labour share. The complete capital/TFP panel covers 1994–2022; 2023 includes value added and labour input only. For 1995–2022, published value-added growth is decomposed into man-hours, labour quality, capital-stock, capital-quality and TFP contributions. The accounting residual is retained and checked; the components reconcile closely to published growth.
 
-Appendix Table 1 of the same paper covers 1874–1940 and provides important early observations, but its full 37-column, 67-year table has not yet been completely transcribed into machine-readable form. The model does not claim full factor coverage for 1874–1940. For 1971–1993, JIP 2015 supplies annual factor-input indices and period-average growth accounting, but not annual TFP contributions. The period averages are not decomposed into annual values. JIP 2015 and JIP 2026 overlap in 1994–2012 and remain separate vintages rather than being level-spliced.
+For 1971–1993, JIP 2015 supplies annual factor-input indices and period-average growth accounting, but not annual TFP contributions. The period averages are not decomposed into annual values. JIP 2015 and JIP 2026 overlap in 1994–2012 and remain separate vintages rather than being level-spliced.
 
 ## 3. Production function and forecast
 

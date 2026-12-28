@@ -71,3 +71,13 @@ New YorkではNaval Office Shipping Lists（1713～1765年）の記録項目と�
 GDPへの接続は `scripts/build_archival_microdata.py` に実装した。農園会計の生産物売上・サービス産出から中間投入を控除して粗付加価値を計算し、資産評価・奴隷化された人々の売買／評価・土地売却・輸入貨物・再輸出を除外する。労働日数と奴隷化された労働日数は別フィールドで保持する。出力 `colonial_archival_gdp_value_added_bridge.csv` は農園標本の検証値であり、標本の代表性・価格年・通貨換算・中間投入の完全性・地域カバレッジを確認するまでは植民地GDPへ単純外挿しない。
 
 `build_data.py` はこの検証処理を通常の構築工程から呼び出す。ただし、現在のオンライン所蔵目録だけではCordes・Westonの個別ページ、Virginiaの郡税簿原簿、New Yorkの個別船舶返却簿の数値を完全転写できない。従って今回完成したのは、史料所在の郡別登録、転写用スキーマ、GDPの二重計上を防ぐ会計接続、検証パイプラインである。原簿数量の全面転写と植民地別再較正は、原簿画像またはWPAタイプスクリプトのページ単位データ取得後に行う。
+
+## 8. New Yorkの奴隷貿易フローを年次植民地パネルへ追加
+
+New York港への奴隷化された人々の輸入について、HSUS Series Z 150–154（1975年版、p.1173）をAlan Singerが再掲した年次表から、掲載年の総数・出発地域別内訳・New Yorkからの輸出数を転記し、`colonial_new_york_slave_trade_flows.csv` に収録した。1718年517人、1717年334人、1721年205人、1731年309人など、表に掲載された年のみを保持する。欠落年はゼロでも補間値でもない。出発地域別の空欄もゼロとはみなさず「内訳未報告」とする。
+
+この系列はNaval Office原簿の船舶別マニフェストを直接転写したものではなく、HSUSの公表集計表の二次転記である。したがって、データ分類は `published_aggregate_series_not_original_naval_office_manifest` とする。`colonial_integrated_model.py` はこの年次フローをNew Yorkの `colonial_annual_population_by_colony.csv` に別列として結合する。輸入数は港への到着フローであり、New York居住の奴隷人口ストックとは異なる。植民地間再移送、輸出、死亡、出生、地域内移動を照合できないため、これを奴隷人口ストックへ加算せず、法的身分人口やGDPを機械的に増加させない。
+
+VirginiaではNorfolk Countyの1766年Joseph Hutchings作成のEast Division一覧（Box 1, Folder 24）等の具体的なフォルダを特定したが、ARVASの当該コレクションはオンライン画像を公開しておらず、個人別数量は閲覧できない。South CarolinaのCordesは1935～1937年WPAタイプスクリプトが存在すること、Westonは1764～1769年帳簿と館内マイクロフィルムがあることを確認したが、公開検索結果はページ本文・金額・人数を表示しない。New York Naval Officeの原簿はPRO CO 5/1222–1229のマイクロフィルムとして所在を確認したが、閲覧した公開ガイドは画像を含まない。これらの障害と次の取得手順を `colonial_archival_page_access_status.csv` に記録した。
+
+したがって今回、数値を実際にモデルの年次パネルへ追加できたのはNew Yorkの公表集計フローである。Virginiaの郡別tithables、Cordes／Westonの農園会計、New Yorkの船舶別原簿について、未閲覧のページから数値を推測して入力することはしていない。これらの一次史料数量を植民地別人口・労働投入・GDPへ反映するには、所蔵館での複写取得または閲覧可能な原簿画像が必要である。

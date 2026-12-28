@@ -102,3 +102,6 @@ This update clarifies Virginia county holdings, the Cordes/Weston accounting col
 - `colonial_annual_population_by_colony.csv`: adds separate New York import/export flow fields. Port arrivals are not added to enslaved-population stocks or GDP.
 
 The only new numeric series currently integrated is the published annual New York aggregate flow table. Virginia manuscript images, South Carolina WPA typescript/ledger pages, and vessel-level New York Naval Office manifests are not exposed by the public web records consulted; their folio-level transcription remains outstanding.
+
+### GDP methodology revision
+The primary GDP series now sums sectoral value added in agriculture, crafts/manufacturing, and trade services instead of converting population into GDP. See `data/colonial_sectoral_gdp_model.csv`, `data/colonial_sectoral_gdp_assumptions.csv`, and `scripts/colonial_sectoral_gdp.py`. Existing population, legal-status, tithable, and slave-trade-flow data remain as labor-input, validation, and supporting trade-activity series.

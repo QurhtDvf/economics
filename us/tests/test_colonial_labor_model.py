@@ -180,6 +180,9 @@ class ColonialLaborModelTests(unittest.TestCase):
         race = next(x for x in read_rows("colonial_population_by_race.csv")
                     if x["colony"] == "Georgia" and x["year"] == "1770")
         self.assertAlmostEqual(float(race["black_share_pct"]), 45.0, places=2)
+        raw = read_rows("colonial_population_by_colony.csv")
+        hsus = next(x for x in raw if x["colony_or_historical_unit"] == "Georgia" and x["year"] == "1770")
+        self.assertEqual(int(hsus["population_estimate_persons"]), 23375)
         source = read_rows("colonial_colony_population_by_colony.csv") if False else None
 
     def test_unanchored_historical_units_are_flagged_as_unobserved(self):

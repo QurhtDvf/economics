@@ -44,7 +44,7 @@ The script rebuilds the colonial panel using exact-year joins before updating pu
 | Official / published series | FRED series | Preserve frequency, units, seasonal adjustment |
 | Scenario | Future paths | Assumptions, never historical observations |
 
-The 1774 Lindert–Williamson social table estimates a total labor force of 800,021, a free labor force of 538,812, and a total population of 2,376,399 across the thirteen colonies. Regional total labor forces are 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. Indigenous populations are excluded. Enslaved labor is included in total labor force but kept distinct from the free labor force.
+The 1774 Lindert–Williamson social table estimates a total labor force of 800,021, including 538,812 free workers and 261,209 enslaved workers. Of the total population of 2,376,399, 1,959,577 were free and 416,822 were enslaved. Regional total labor forces are 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. Indigenous populations are excluded. Enslaved population and labor force are separated as the differences between total and free counts.
 
 ## Sources
 

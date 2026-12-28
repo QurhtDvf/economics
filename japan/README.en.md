@@ -11,23 +11,24 @@
 ## Model components
 - **Quarterly business-cycle model:** quarterly GDP growth, trend, output gap and conditional forecasts.
 - **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to 2025. Values between benchmarks through 2010 are log-linear interpolations; 2011 onward through the latest common year are linked using World Bank real GDP growth rates.
-- **Historical growth accounting:** GDP, labour, capital, land and TFP data for 1937–1970 from Appendix Table 2 of Fukao, Makino and Settsu (2019), with annual contributions and residuals recalculated.
+- **Historical growth accounting:** factor inputs and TFP for 1937–1970 from Fukao, Makino and Settsu (2019), plus 1994–2023 RIETI JIP 2026 data; annual contributions are recalculated through 2022.
 - **Conditional forecast:** GDP index scenarios from a normalized latest historical year + 1 base, driven by demographic, labour, capital and TFP assumptions.
 
 ## Data and outputs
-Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `gdp_wdi_link.csv`, `factor_panel_1937_1970.csv` and the separate population series `population_benchmarks.csv`. Model outputs are written to `data/estimated/`. Units, sources and statistical breaks are documented in `data/historical/README.md` and the model design document.
+Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `gdp_wdi_link.csv`, `factor_panel_1937_1970.csv`, `factor_panel_jip.csv` and the separate population series `population_benchmarks.csv`. Model outputs are written to `data/estimated/`. Units, sources and statistical breaks are documented in `data/historical/README.md` and the model design document.
 
 ## Run
 ```bash
 cd japan
 python -m pip install -r requirements.txt
 python scripts/refresh_wdi_data.py
+python scripts/refresh_jip2026_data.py
 python scripts/validate_historical_data.py
 python -m unittest discover -s tests -p "test_*.py"
 python scripts/build_long_run.py
 ```
 
-GitHub Actions refreshes World Bank GDP and population data monthly through the API, validates and rebuilds the estimates, and commits updated inputs and outputs to main. LTES/JIP/SNA source ingestion is not yet automated.
+GitHub Actions refreshes World Bank GDP/population and RIETI JIP 2026 data monthly, validates and rebuilds the estimates, and commits updated inputs and outputs to main. LTES/JIP/SNA source ingestion is not yet automated.
 
 ## Remaining statistical work
 The full row/column transcription of Appendix Table 1 (1874–1940), price-base/geography/definition bridges to JIP and SNA from 1971 onward, and a link to the modern quarterly GDP series remain incomplete. Missing periods are not represented as observed values.

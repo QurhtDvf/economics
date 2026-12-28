@@ -1,7 +1,7 @@
 {
   "country": "CHN",
   "country_name": "China",
-  "built_at": "2026-12-28T11:41:34Z",
+  "built_at": "2026-12-28T12:14:59Z",
   "mpd_rows": 776,
   "mpd_sources_rows": 181,
   "mpd_gdppc_values": 136,
@@ -16,10 +16,69 @@
   "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
   "official_statistics": {
     "source": "National Bureau of Statistics of China",
-    "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
-    "population_employment": "Official year-end population and employment for 2023-2025; separately labelled in the annual panel.",
+    "yearbook_tables": {
+      "gdp": {
+        "source": "National Bureau of Statistics of China, China Statistical Yearbook 2025",
+        "table_image": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
+        "local_image": "data/raw/nbs_statistical_yearbook_2025/E03-01.jpg",
+        "ocr_text": "data/historical/nbs_yearbook_ocr/gdp.txt",
+        "rows": 47,
+        "year_min": 1978,
+        "year_max": 2024,
+        "image_bytes": 765290,
+        "image_sha256": "73ceff096b6eaecac1b1634388c8061538896dbbdb58b519d980bda8159e3ea2",
+        "extraction": "Tesseract OCR psm=6; first numeric value after year; raw image and OCR text retained for audit."
+      },
+      "real_gdp_growth": {
+        "source": "National Bureau of Statistics of China, China Statistical Yearbook 2025",
+        "table_image": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-04.jpg",
+        "local_image": "data/raw/nbs_statistical_yearbook_2025/E03-04.jpg",
+        "ocr_text": "data/historical/nbs_yearbook_ocr/real_gdp_growth.txt",
+        "rows": 47,
+        "year_min": 1978,
+        "year_max": 2024,
+        "image_bytes": 483162,
+        "image_sha256": "bda85027e00d9674f7163bcd9a36c738ac1bd242135dd4492c8fb31f293adc72",
+        "extraction": "Tesseract OCR psm=6; first numeric value after year; raw image and OCR text retained for audit."
+      }
+    },
+    "GDP": "NBS current-price GDP anchors from Statistical Yearbook 2025 and final-verified 2023-2025 releases; kept separate from real GDP.",
+    "real_GDP": "NBS annual GDP volume indices (preceding year=100), Statistical Yearbook 2025 table 3-4, 1978-2024; 2025 final-verified growth rate; chained to 2020=100 and scaled by the 2020 current-price GDP anchor to obtain 2020-price CNY. Pre-1978 historical estimates remain a separate MPD series.",
+    "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
+    "gdp_long_run": {
+      "yearbook_2012_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm",
+      "yearbook_2025_ocr_source_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
+      "rows": 47,
+      "year_min": 1978,
+      "year_max": 2024,
+      "yearbook_2012_html_count": 34,
+      "yearbook_2025_ocr_count": 13,
+      "units": "100 million yuan, current prices",
+      "method": "NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for other identifiable years; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
+    },
+    "population_employment_long_run": {
+      "yearbook_employment_source_url": "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm",
+      "yearbook_population_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/D0301e.htm",
+      "sdds_source_url": "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html",
+      "employment_rows": 54,
+      "employment_year_min": 1952,
+      "employment_year_max": 2025,
+      "employment_historical_anchor_count": 33,
+      "employment_sdds_annual_count": 21,
+      "population_rows": 62,
+      "population_year_min": 1949,
+      "population_year_max": 2025,
+      "population_historical_anchor_count": 41,
+      "population_sdds_annual_count": 21,
+      "units": "10,000 persons",
+      "method": "Employment: NBS Yearbook 2009 historical anchors before 2005 plus NBS SDDS annual observations 2005-2025. Population: NBS Yearbook 2012 historical observations before 2005 plus NBS SDDS annual observations 2005-2025. No interpolation.",
+      "source_break_years": [
+        2005
+      ],
+      "census_revision_note": "NBS SDDS employment and population observations for 2011-2019 are revised after the Seventh National Population Census."
+    },
     "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-    "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates."
+    "coverage_warning": "NBS real-GDP volume series begins in 1978 in the published annual index table; pre-1978 historical GDP remains a separate MPD reconstruction. Population and employment before 2005 are sparse historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated."
   },
   "source_files": {
     "mpd2023_web.xlsx": {
@@ -29,7 +88,7 @@
       "bytes": 4903804,
       "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
       "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
-      "retrieved_at": "2026-12-28T11:41:29Z"
+      "retrieved_at": "2026-12-28T12:13:39Z"
     },
     "pwt110.xlsx": {
       "source": "Penn World Table 11.0",
@@ -38,7 +97,65 @@
       "bytes": 5839841,
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
       "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb",
-      "retrieved_at": "2026-12-28T11:41:29Z"
+      "retrieved_at": "2026-12-28T12:13:39Z"
+    },
+    "nbs_statistical_yearbook_2025": {
+      "gdp": {
+        "source": "National Bureau of Statistics of China, China Statistical Yearbook 2025",
+        "table_image": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
+        "local_image": "data/raw/nbs_statistical_yearbook_2025/E03-01.jpg",
+        "ocr_text": "data/historical/nbs_yearbook_ocr/gdp.txt",
+        "rows": 47,
+        "year_min": 1978,
+        "year_max": 2024,
+        "image_bytes": 765290,
+        "image_sha256": "73ceff096b6eaecac1b1634388c8061538896dbbdb58b519d980bda8159e3ea2",
+        "extraction": "Tesseract OCR psm=6; first numeric value after year; raw image and OCR text retained for audit."
+      },
+      "real_gdp_growth": {
+        "source": "National Bureau of Statistics of China, China Statistical Yearbook 2025",
+        "table_image": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-04.jpg",
+        "local_image": "data/raw/nbs_statistical_yearbook_2025/E03-04.jpg",
+        "ocr_text": "data/historical/nbs_yearbook_ocr/real_gdp_growth.txt",
+        "rows": 47,
+        "year_min": 1978,
+        "year_max": 2024,
+        "image_bytes": 483162,
+        "image_sha256": "bda85027e00d9674f7163bcd9a36c738ac1bd242135dd4492c8fb31f293adc72",
+        "extraction": "Tesseract OCR psm=6; first numeric value after year; raw image and OCR text retained for audit."
+      }
+    },
+    "nbs_gdp_long_run": {
+      "yearbook_2012_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm",
+      "yearbook_2025_ocr_source_url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg",
+      "rows": 47,
+      "year_min": 1978,
+      "year_max": 2024,
+      "yearbook_2012_html_count": 34,
+      "yearbook_2025_ocr_count": 13,
+      "units": "100 million yuan, current prices",
+      "method": "NBS Yearbook 2012 HTML table for 1978-2011; NBS Yearbook 2025 OCR observations for other identifiable years; 2023-2025 official revisions/final verifications override in the preferred annual panel. No interpolation."
+    },
+    "nbs_population_employment_long_run": {
+      "yearbook_employment_source_url": "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm",
+      "yearbook_population_source_url": "https://www.stats.gov.cn/sj/ndsj/2012/html/D0301e.htm",
+      "sdds_source_url": "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html",
+      "employment_rows": 54,
+      "employment_year_min": 1952,
+      "employment_year_max": 2025,
+      "employment_historical_anchor_count": 33,
+      "employment_sdds_annual_count": 21,
+      "population_rows": 62,
+      "population_year_min": 1949,
+      "population_year_max": 2025,
+      "population_historical_anchor_count": 41,
+      "population_sdds_annual_count": 21,
+      "units": "10,000 persons",
+      "method": "Employment: NBS Yearbook 2009 historical anchors before 2005 plus NBS SDDS annual observations 2005-2025. Population: NBS Yearbook 2012 historical observations before 2005 plus NBS SDDS annual observations 2005-2025. No interpolation.",
+      "source_break_years": [
+        2005
+      ],
+      "census_revision_note": "NBS SDDS employment and population observations for 2011-2019 are revised after the Seventh National Population Census."
     }
   }
 }

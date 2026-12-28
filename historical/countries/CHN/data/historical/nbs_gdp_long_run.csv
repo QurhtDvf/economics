@@ -1,0 +1,48 @@
+year,gdp_current_100m_cny,source,source_url,data_class
+1978,3645.2,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1979,4062.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1980,4545.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1981,4891.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1982,5323.4,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1983,5962.7,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1984,7208.1,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1985,9016,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1986,10275.2,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1987,12058.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1988,15042.8,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1989,16992.3,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1990,18667.8,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1991,21781.5,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1992,26923.5,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1993,35333.9,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1994,48197.9,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1995,60793.7,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1996,71176.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1997,78973,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1998,84402.3,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+1999,89677.1,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2000,99214.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2001,109655.2,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2002,120332.7,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2003,135822.8,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2004,159878.3,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2005,184937.4,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2006,216314.4,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2007,265810.3,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2008,314045.4,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2009,340902.8,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2010,401512.8,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2011,472881.6,NBS China Statistical Yearbook 2012,https://www.stats.gov.cn/sj/ndsj/2012/html/C0201e.htm,published_nbs_yearbook_observation
+2012,546259.7,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2013,598838.4,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2014,656600,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2015,699224,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2016,757492,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2017,846292.7,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2018,931972.5,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2019,1003108.4,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2020,1026751.9,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2021,1165816.8,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2022,1223706.8,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2023,1284773.9,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr
+2024,1339814.6,NBS China Statistical Yearbook 2025 OCR,https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg,published_nbs_yearbook_observation_ocr

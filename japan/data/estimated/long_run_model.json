@@ -1,0 +1,3057 @@
+{
+  "status": "ok",
+  "historical_period": [
+    1721,
+    2010
+  ],
+  "historical_method": "Published GDP-per-capita benchmarks; log-linear interpolation between benchmark years.",
+  "historical_unit": "million 1990 international dollars",
+  "benchmark_count": 17,
+  "annual_history_rows": 305,
+  "history": [
+    {
+      "year": 1721,
+      "gdp_per_capita_1990_intl_usd": 676.0000000000001,
+      "population_million": 31.299999999999997,
+      "real_gdp_million_1990_intl_usd": 21158.800000000003,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1722,
+      "gdp_per_capita_1990_intl_usd": 677.6539039411402,
+      "population_million": 31.29270175022585,
+      "real_gdp_million_1990_intl_usd": 21205.6215059063,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1723,
+      "gdp_per_capita_1990_intl_usd": 679.3118543293913,
+      "population_million": 31.285405202191324,
+      "real_gdp_million_1990_intl_usd": 21252.546621346974,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1724,
+      "gdp_per_capita_1990_intl_usd": 680.9738610648035,
+      "population_million": 31.278110355499596,
+      "real_gdp_million_1990_intl_usd": 21299.575575595572,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1725,
+      "gdp_per_capita_1990_intl_usd": 682.6399340716509,
+      "population_million": 31.270817209753993,
+      "real_gdp_million_1990_intl_usd": 21346.708598433113,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1726,
+      "gdp_per_capita_1990_intl_usd": 684.3100832984863,
+      "population_million": 31.263525764557876,
+      "real_gdp_million_1990_intl_usd": 21393.945920148974,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1727,
+      "gdp_per_capita_1990_intl_usd": 685.9843187182049,
+      "population_million": 31.25623601951475,
+      "real_gdp_million_1990_intl_usd": 21441.28777154224,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1728,
+      "gdp_per_capita_1990_intl_usd": 687.662650328099,
+      "population_million": 31.248947974228162,
+      "real_gdp_million_1990_intl_usd": 21488.734383922616,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1729,
+      "gdp_per_capita_1990_intl_usd": 689.3450881499228,
+      "population_million": 31.24166162830181,
+      "real_gdp_million_1990_intl_usd": 21536.285989111773,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1730,
+      "gdp_per_capita_1990_intl_usd": 691.0316422299477,
+      "population_million": 31.23437698133942,
+      "real_gdp_million_1990_intl_usd": 21583.942819444255,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1731,
+      "gdp_per_capita_1990_intl_usd": 692.7223226390256,
+      "population_million": 31.227094032944873,
+      "real_gdp_million_1990_intl_usd": 21631.70510776883,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1732,
+      "gdp_per_capita_1990_intl_usd": 694.4171394726482,
+      "population_million": 31.219812782722084,
+      "real_gdp_million_1990_intl_usd": 21679.573087449484,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1733,
+      "gdp_per_capita_1990_intl_usd": 696.1161028510048,
+      "population_million": 31.21253323027512,
+      "real_gdp_million_1990_intl_usd": 21727.546992366602,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1734,
+      "gdp_per_capita_1990_intl_usd": 697.8192229190474,
+      "population_million": 31.205255375208075,
+      "real_gdp_million_1990_intl_usd": 21775.62705691813,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1735,
+      "gdp_per_capita_1990_intl_usd": 699.5265098465462,
+      "population_million": 31.1979792171252,
+      "real_gdp_million_1990_intl_usd": 21823.813516020677,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1736,
+      "gdp_per_capita_1990_intl_usd": 701.2379738281552,
+      "population_million": 31.190704755630787,
+      "real_gdp_million_1990_intl_usd": 21872.106605110737,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1737,
+      "gdp_per_capita_1990_intl_usd": 702.9536250834681,
+      "population_million": 31.183431990329254,
+      "real_gdp_million_1990_intl_usd": 21920.506560145735,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1738,
+      "gdp_per_capita_1990_intl_usd": 704.6734738570846,
+      "population_million": 31.176160920825083,
+      "real_gdp_million_1990_intl_usd": 21969.013617605295,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1739,
+      "gdp_per_capita_1990_intl_usd": 706.3975304186662,
+      "population_million": 31.16889154672287,
+      "real_gdp_million_1990_intl_usd": 22017.62801449228,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1740,
+      "gdp_per_capita_1990_intl_usd": 708.1258050630021,
+      "population_million": 31.161623867627313,
+      "real_gdp_million_1990_intl_usd": 22066.349988334052,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1741,
+      "gdp_per_capita_1990_intl_usd": 709.858308110069,
+      "population_million": 31.15435788314316,
+      "real_gdp_million_1990_intl_usd": 22115.17977718359,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1742,
+      "gdp_per_capita_1990_intl_usd": 711.5950499050901,
+      "population_million": 31.1470935928753,
+      "real_gdp_million_1990_intl_usd": 22164.117619620614,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1743,
+      "gdp_per_capita_1990_intl_usd": 713.3360408186024,
+      "population_million": 31.13983099642867,
+      "real_gdp_million_1990_intl_usd": 22213.163754752823,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1744,
+      "gdp_per_capita_1990_intl_usd": 715.0812912465125,
+      "population_million": 31.13257009340834,
+      "real_gdp_million_1990_intl_usd": 22262.318422216995,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1745,
+      "gdp_per_capita_1990_intl_usd": 716.8308116101643,
+      "population_million": 31.12531088341943,
+      "real_gdp_million_1990_intl_usd": 22311.581862180232,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1746,
+      "gdp_per_capita_1990_intl_usd": 718.5846123563962,
+      "population_million": 31.1180533660672,
+      "real_gdp_million_1990_intl_usd": 22360.95431534105,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1747,
+      "gdp_per_capita_1990_intl_usd": 720.3427039576083,
+      "population_million": 31.110797540956952,
+      "real_gdp_million_1990_intl_usd": 22410.43602293064,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1748,
+      "gdp_per_capita_1990_intl_usd": 722.1050969118198,
+      "population_million": 31.103543407694126,
+      "real_gdp_million_1990_intl_usd": 22460.027226713963,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1749,
+      "gdp_per_capita_1990_intl_usd": 723.8718017427368,
+      "population_million": 31.096290965884208,
+      "real_gdp_million_1990_intl_usd": 22509.72816899099,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1750,
+      "gdp_per_capita_1990_intl_usd": 725.6428289998122,
+      "population_million": 31.089040215132826,
+      "real_gdp_million_1990_intl_usd": 22559.539092597915,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1751,
+      "gdp_per_capita_1990_intl_usd": 727.4181892583076,
+      "population_million": 31.081791155045654,
+      "real_gdp_million_1990_intl_usd": 22609.460240908193,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1752,
+      "gdp_per_capita_1990_intl_usd": 729.1978931193605,
+      "population_million": 31.074543785228496,
+      "real_gdp_million_1990_intl_usd": 22659.49185783394,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1753,
+      "gdp_per_capita_1990_intl_usd": 730.9819512100428,
+      "population_million": 31.067298105287207,
+      "real_gdp_million_1990_intl_usd": 22709.63418782691,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1754,
+      "gdp_per_capita_1990_intl_usd": 732.770374183429,
+      "population_million": 31.060054114827786,
+      "real_gdp_million_1990_intl_usd": 22759.88747587991,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1755,
+      "gdp_per_capita_1990_intl_usd": 734.5631727186549,
+      "population_million": 31.052811813456266,
+      "real_gdp_million_1990_intl_usd": 22810.25196752776,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1756,
+      "gdp_per_capita_1990_intl_usd": 736.3603575209867,
+      "population_million": 31.045571200778813,
+      "real_gdp_million_1990_intl_usd": 22860.727908848734,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1757,
+      "gdp_per_capita_1990_intl_usd": 738.1619393218791,
+      "population_million": 31.03833227640169,
+      "real_gdp_million_1990_intl_usd": 22911.315546465547,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1758,
+      "gdp_per_capita_1990_intl_usd": 739.967928879045,
+      "population_million": 31.031095039931206,
+      "real_gdp_million_1990_intl_usd": 22962.0151275467,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1759,
+      "gdp_per_capita_1990_intl_usd": 741.7783369765167,
+      "population_million": 31.023859490973813,
+      "real_gdp_million_1990_intl_usd": 23012.82689980768,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1760,
+      "gdp_per_capita_1990_intl_usd": 743.5931744247088,
+      "population_million": 31.016625629136012,
+      "real_gdp_million_1990_intl_usd": 23063.751111512025,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1761,
+      "gdp_per_capita_1990_intl_usd": 745.4124520604875,
+      "population_million": 31.009393454024437,
+      "real_gdp_million_1990_intl_usd": 23114.788011472785,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1762,
+      "gdp_per_capita_1990_intl_usd": 747.2361807472297,
+      "population_million": 31.00216296524577,
+      "real_gdp_million_1990_intl_usd": 23165.93784905346,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1763,
+      "gdp_per_capita_1990_intl_usd": 749.0643713748937,
+      "population_million": 30.994934162406828,
+      "real_gdp_million_1990_intl_usd": 23217.200874169488,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1764,
+      "gdp_per_capita_1990_intl_usd": 750.897034860078,
+      "population_million": 30.98770704511448,
+      "real_gdp_million_1990_intl_usd": 23268.57733728921,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1765,
+      "gdp_per_capita_1990_intl_usd": 752.7341821460927,
+      "population_million": 30.980481612975726,
+      "real_gdp_million_1990_intl_usd": 23320.067489435347,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1766,
+      "gdp_per_capita_1990_intl_usd": 754.5758242030194,
+      "population_million": 30.973257865597613,
+      "real_gdp_million_1990_intl_usd": 23371.671582185973,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1767,
+      "gdp_per_capita_1990_intl_usd": 756.4219720277811,
+      "population_million": 30.96603580258733,
+      "real_gdp_million_1990_intl_usd": 23423.38986767598,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1768,
+      "gdp_per_capita_1990_intl_usd": 758.2726366442038,
+      "population_million": 30.95881542355211,
+      "real_gdp_million_1990_intl_usd": 23475.222598598102,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1769,
+      "gdp_per_capita_1990_intl_usd": 760.1278291030862,
+      "population_million": 30.951596728099315,
+      "real_gdp_million_1990_intl_usd": 23527.17002820432,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1770,
+      "gdp_per_capita_1990_intl_usd": 761.9875604822644,
+      "population_million": 30.944379715836362,
+      "real_gdp_million_1990_intl_usd": 23579.232410307013,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1771,
+      "gdp_per_capita_1990_intl_usd": 763.8518418866747,
+      "population_million": 30.937164386370796,
+      "real_gdp_million_1990_intl_usd": 23631.409999280168,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1772,
+      "gdp_per_capita_1990_intl_usd": 765.7206844484261,
+      "population_million": 30.929950739310247,
+      "real_gdp_million_1990_intl_usd": 23683.703050060747,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1773,
+      "gdp_per_capita_1990_intl_usd": 767.5940993268607,
+      "population_million": 30.9227387742624,
+      "real_gdp_million_1990_intl_usd": 23736.11181814974,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1774,
+      "gdp_per_capita_1990_intl_usd": 769.4720977086257,
+      "population_million": 30.915528490835086,
+      "real_gdp_million_1990_intl_usd": 23788.636559613657,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1775,
+      "gdp_per_capita_1990_intl_usd": 771.3546908077346,
+      "population_million": 30.908319888636175,
+      "real_gdp_million_1990_intl_usd": 23841.27753108551,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1776,
+      "gdp_per_capita_1990_intl_usd": 773.2418898656405,
+      "population_million": 30.90111296727368,
+      "real_gdp_million_1990_intl_usd": 23894.034989766347,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1777,
+      "gdp_per_capita_1990_intl_usd": 775.1337061512965,
+      "population_million": 30.89390772635565,
+      "real_gdp_million_1990_intl_usd": 23946.90919342623,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1778,
+      "gdp_per_capita_1990_intl_usd": 777.0301509612287,
+      "population_million": 30.886704165490283,
+      "real_gdp_million_1990_intl_usd": 23999.900400405728,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1779,
+      "gdp_per_capita_1990_intl_usd": 778.9312356196015,
+      "population_million": 30.87950228428581,
+      "real_gdp_million_1990_intl_usd": 24053.008869617053,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1780,
+      "gdp_per_capita_1990_intl_usd": 780.8369714782826,
+      "population_million": 30.87230208235061,
+      "real_gdp_million_1990_intl_usd": 24106.23486054533,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1781,
+      "gdp_per_capita_1990_intl_usd": 782.7473699169162,
+      "population_million": 30.865103559293104,
+      "real_gdp_million_1990_intl_usd": 24159.578633249926,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1782,
+      "gdp_per_capita_1990_intl_usd": 784.6624423429853,
+      "population_million": 30.85790671472185,
+      "real_gdp_million_1990_intl_usd": 24213.040448365653,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1783,
+      "gdp_per_capita_1990_intl_usd": 786.582200191885,
+      "population_million": 30.850711548245446,
+      "real_gdp_million_1990_intl_usd": 24266.6205671041,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1784,
+      "gdp_per_capita_1990_intl_usd": 788.5066549269857,
+      "population_million": 30.84351805947264,
+      "real_gdp_million_1990_intl_usd": 24320.319251254845,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1785,
+      "gdp_per_capita_1990_intl_usd": 790.4358180397068,
+      "population_million": 30.83632624801221,
+      "real_gdp_million_1990_intl_usd": 24374.136763186812,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1786,
+      "gdp_per_capita_1990_intl_usd": 792.3697010495799,
+      "population_million": 30.82913611347308,
+      "real_gdp_million_1990_intl_usd": 24428.073365849472,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1787,
+      "gdp_per_capita_1990_intl_usd": 794.3083155043224,
+      "population_million": 30.821947655464218,
+      "real_gdp_million_1990_intl_usd": 24482.129322774184,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1788,
+      "gdp_per_capita_1990_intl_usd": 796.2516729799045,
+      "population_million": 30.81476087359472,
+      "real_gdp_million_1990_intl_usd": 24536.3048980755,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1789,
+      "gdp_per_capita_1990_intl_usd": 798.1997850806159,
+      "population_million": 30.80757576747377,
+      "real_gdp_million_1990_intl_usd": 24590.600356452356,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1790,
+      "gdp_per_capita_1990_intl_usd": 800.1526634391404,
+      "population_million": 30.80039233671061,
+      "real_gdp_million_1990_intl_usd": 24645.015963189482,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1791,
+      "gdp_per_capita_1990_intl_usd": 802.1103197166194,
+      "population_million": 30.79321058091461,
+      "real_gdp_million_1990_intl_usd": 24699.551984158607,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1792,
+      "gdp_per_capita_1990_intl_usd": 804.0727656027274,
+      "population_million": 30.786030499695205,
+      "real_gdp_million_1990_intl_usd": 24754.208685819838,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1793,
+      "gdp_per_capita_1990_intl_usd": 806.040012815736,
+      "population_million": 30.778852092661946,
+      "real_gdp_million_1990_intl_usd": 24808.98633522288,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1794,
+      "gdp_per_capita_1990_intl_usd": 808.0120731025896,
+      "population_million": 30.771675359424446,
+      "real_gdp_million_1990_intl_usd": 24863.885200008423,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1795,
+      "gdp_per_capita_1990_intl_usd": 809.9889582389701,
+      "population_million": 30.76450029959244,
+      "real_gdp_million_1990_intl_usd": 24918.905548409366,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1796,
+      "gdp_per_capita_1990_intl_usd": 811.9706800293717,
+      "population_million": 30.757326912775724,
+      "real_gdp_million_1990_intl_usd": 24974.0476492522,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1797,
+      "gdp_per_capita_1990_intl_usd": 813.9572503071695,
+      "population_million": 30.750155198584217,
+      "real_gdp_million_1990_intl_usd": 25029.311771958324,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1798,
+      "gdp_per_capita_1990_intl_usd": 815.9486809346882,
+      "population_million": 30.74298515662789,
+      "real_gdp_million_1990_intl_usd": 25084.698186545225,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1799,
+      "gdp_per_capita_1990_intl_usd": 817.9449838032776,
+      "population_million": 30.735816786516846,
+      "real_gdp_million_1990_intl_usd": 25140.20716362803,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1800,
+      "gdp_per_capita_1990_intl_usd": 819.9461708333783,
+      "population_million": 30.72865008786124,
+      "real_gdp_million_1990_intl_usd": 25195.838974420578,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1801,
+      "gdp_per_capita_1990_intl_usd": 821.9522539745982,
+      "population_million": 30.721485060271362,
+      "real_gdp_million_1990_intl_usd": 25251.593890736993,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1802,
+      "gdp_per_capita_1990_intl_usd": 823.9632452057781,
+      "population_million": 30.71432170335754,
+      "real_gdp_million_1990_intl_usd": 25307.47218499274,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1803,
+      "gdp_per_capita_1990_intl_usd": 825.9791565350695,
+      "population_million": 30.70716001673025,
+      "real_gdp_million_1990_intl_usd": 25363.47413020626,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1804,
+      "gdp_per_capita_1990_intl_usd": 827.9999999999999,
+      "population_million": 30.699999999999996,
+      "real_gdp_million_1990_intl_usd": 25419.59999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1804,
+      "gdp_per_capita_1990_intl_usd": 827.9999999999999,
+      "population_million": 30.699999999999996,
+      "real_gdp_million_1990_intl_usd": 25419.59999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1805,
+      "gdp_per_capita_1990_intl_usd": 829.7330449231297,
+      "population_million": 30.734889014500123,
+      "real_gdp_million_1990_intl_usd": 25501.753047375634,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1806,
+      "gdp_per_capita_1990_intl_usd": 831.4697171949384,
+      "population_million": 30.76981767862022,
+      "real_gdp_million_1990_intl_usd": 25584.171603382172,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1807,
+      "gdp_per_capita_1990_intl_usd": 833.2100244076447,
+      "population_million": 30.804786037420076,
+      "real_gdp_million_1990_intl_usd": 25666.856526111056,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1808,
+      "gdp_per_capita_1990_intl_usd": 834.953974169361,
+      "population_million": 30.83979413601072,
+      "real_gdp_million_1990_intl_usd": 25749.808676427107,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1809,
+      "gdp_per_capita_1990_intl_usd": 836.7015741041209,
+      "population_million": 30.874842019554453,
+      "real_gdp_million_1990_intl_usd": 25833.028917977266,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1810,
+      "gdp_per_capita_1990_intl_usd": 838.4528318519186,
+      "population_million": 30.909929733264853,
+      "real_gdp_million_1990_intl_usd": 25916.518117199736,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1811,
+      "gdp_per_capita_1990_intl_usd": 840.2077550687359,
+      "population_million": 30.945057322406928,
+      "real_gdp_million_1990_intl_usd": 26000.27714333287,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1812,
+      "gdp_per_capita_1990_intl_usd": 841.9663514265823,
+      "population_million": 30.980224832297115,
+      "real_gdp_million_1990_intl_usd": 26084.306868424403,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1813,
+      "gdp_per_capita_1990_intl_usd": 843.7286286135218,
+      "population_million": 31.015432308303353,
+      "real_gdp_million_1990_intl_usd": 26168.608167340306,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1814,
+      "gdp_per_capita_1990_intl_usd": 845.4945943337132,
+      "population_million": 31.050679795845113,
+      "real_gdp_million_1990_intl_usd": 26253.181917774087,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1815,
+      "gdp_per_capita_1990_intl_usd": 847.2642563074374,
+      "population_million": 31.085967340393516,
+      "real_gdp_million_1990_intl_usd": 26338.029000255803,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1816,
+      "gdp_per_capita_1990_intl_usd": 849.0376222711374,
+      "population_million": 31.12129498747136,
+      "real_gdp_million_1990_intl_usd": 26423.15029816135,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1817,
+      "gdp_per_capita_1990_intl_usd": 850.8146999774456,
+      "population_million": 31.156662782653136,
+      "real_gdp_million_1990_intl_usd": 26508.54669772147,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1818,
+      "gdp_per_capita_1990_intl_usd": 852.5954971952242,
+      "population_million": 31.19207077156517,
+      "real_gdp_million_1990_intl_usd": 26594.219088031226,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1819,
+      "gdp_per_capita_1990_intl_usd": 854.3800217095932,
+      "population_million": 31.227518999885643,
+      "real_gdp_million_1990_intl_usd": 26680.16836105903,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1820,
+      "gdp_per_capita_1990_intl_usd": 856.1682813219699,
+      "population_million": 31.2630075133446,
+      "real_gdp_million_1990_intl_usd": 26766.395411656078,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1821,
+      "gdp_per_capita_1990_intl_usd": 857.9602838500977,
+      "population_million": 31.298536357724096,
+      "real_gdp_million_1990_intl_usd": 26852.90113756557,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1822,
+      "gdp_per_capita_1990_intl_usd": 859.7560371280855,
+      "population_million": 31.334105578858225,
+      "real_gdp_million_1990_intl_usd": 26939.686439432182,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1823,
+      "gdp_per_capita_1990_intl_usd": 861.555549006437,
+      "population_million": 31.36971522263312,
+      "real_gdp_million_1990_intl_usd": 27026.75222081126,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1824,
+      "gdp_per_capita_1990_intl_usd": 863.3588273520897,
+      "population_million": 31.4053653349871,
+      "real_gdp_million_1990_intl_usd": 27114.09938817843,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1825,
+      "gdp_per_capita_1990_intl_usd": 865.1658800484446,
+      "population_million": 31.441055961910685,
+      "real_gdp_million_1990_intl_usd": 27201.728850938853,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1826,
+      "gdp_per_capita_1990_intl_usd": 866.9767149954048,
+      "population_million": 31.47678714944667,
+      "real_gdp_million_1990_intl_usd": 27289.641521436846,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1827,
+      "gdp_per_capita_1990_intl_usd": 868.7913401094086,
+      "population_million": 31.512558943690138,
+      "real_gdp_million_1990_intl_usd": 27377.838314965284,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1828,
+      "gdp_per_capita_1990_intl_usd": 870.6097633234614,
+      "population_million": 31.54837139078859,
+      "real_gdp_million_1990_intl_usd": 27466.320149775114,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1829,
+      "gdp_per_capita_1990_intl_usd": 872.4319925871758,
+      "population_million": 31.584224536941974,
+      "real_gdp_million_1990_intl_usd": 27555.08794708506,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1830,
+      "gdp_per_capita_1990_intl_usd": 874.2580358668005,
+      "population_million": 31.62011842840271,
+      "real_gdp_million_1990_intl_usd": 27644.142631090974,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1831,
+      "gdp_per_capita_1990_intl_usd": 876.0879011452606,
+      "population_million": 31.65605311147581,
+      "real_gdp_million_1990_intl_usd": 27733.48512897574,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1832,
+      "gdp_per_capita_1990_intl_usd": 877.9215964221872,
+      "population_million": 31.69202863251892,
+      "real_gdp_million_1990_intl_usd": 27823.116370918677,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1833,
+      "gdp_per_capita_1990_intl_usd": 879.7591297139578,
+      "population_million": 31.728045037942316,
+      "real_gdp_million_1990_intl_usd": 27913.03729010539,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1834,
+      "gdp_per_capita_1990_intl_usd": 881.6005090537258,
+      "population_million": 31.764102374209074,
+      "real_gdp_million_1990_intl_usd": 28003.24882273738,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1835,
+      "gdp_per_capita_1990_intl_usd": 883.445742491461,
+      "population_million": 31.800200687835055,
+      "real_gdp_million_1990_intl_usd": 28093.75190804191,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1836,
+      "gdp_per_capita_1990_intl_usd": 885.2948380939797,
+      "population_million": 31.836340025388957,
+      "real_gdp_million_1990_intl_usd": 28184.5474882816,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1837,
+      "gdp_per_capita_1990_intl_usd": 887.147803944985,
+      "population_million": 31.87252043349243,
+      "real_gdp_million_1990_intl_usd": 28275.63650876447,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1838,
+      "gdp_per_capita_1990_intl_usd": 889.0046481450968,
+      "population_million": 31.90874195882012,
+      "real_gdp_million_1990_intl_usd": 28367.019917853566,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1839,
+      "gdp_per_capita_1990_intl_usd": 890.865378811893,
+      "population_million": 31.945004648099665,
+      "real_gdp_million_1990_intl_usd": 28458.698666976994,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1840,
+      "gdp_per_capita_1990_intl_usd": 892.7300040799389,
+      "population_million": 31.98130854811185,
+      "real_gdp_million_1990_intl_usd": 28550.67371063768,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1841,
+      "gdp_per_capita_1990_intl_usd": 894.5985321008291,
+      "population_million": 32.01765370569061,
+      "real_gdp_million_1990_intl_usd": 28642.94600642349,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1842,
+      "gdp_per_capita_1990_intl_usd": 896.4709710432163,
+      "population_million": 32.05404016772313,
+      "real_gdp_million_1990_intl_usd": 28735.516515017014,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1843,
+      "gdp_per_capita_1990_intl_usd": 898.3473290928544,
+      "population_million": 32.090467981149814,
+      "real_gdp_million_1990_intl_usd": 28828.386200205696,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1844,
+      "gdp_per_capita_1990_intl_usd": 900.2276144526268,
+      "population_million": 32.126937192964476,
+      "real_gdp_million_1990_intl_usd": 28921.55602889178,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1845,
+      "gdp_per_capita_1990_intl_usd": 902.1118353425893,
+      "population_million": 32.163447850214325,
+      "real_gdp_million_1990_intl_usd": 29015.026971102503,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1846,
+      "gdp_per_capita_1990_intl_usd": 903.9999999999997,
+      "population_million": 32.2,
+      "real_gdp_million_1990_intl_usd": 29108.799999999992,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1846,
+      "gdp_per_capita_1990_intl_usd": 903.9999999999997,
+      "population_million": 32.2,
+      "real_gdp_million_1990_intl_usd": 29108.799999999992,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1847,
+      "gdp_per_capita_1990_intl_usd": 907.6829569230343,
+      "population_million": 32.28942251243922,
+      "real_gdp_million_1990_intl_usd": 29308.55850342802,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1848,
+      "gdp_per_capita_1990_intl_usd": 911.380918460778,
+      "population_million": 32.379093359839025,
+      "real_gdp_million_1990_intl_usd": 29509.68784521737,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1849,
+      "gdp_per_capita_1990_intl_usd": 915.0939457430414,
+      "population_million": 32.46901323184961,
+      "real_gdp_million_1990_intl_usd": 29712.19743271628,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1850,
+      "gdp_per_capita_1990_intl_usd": 918.8221001486846,
+      "population_million": 32.55918282003638,
+      "real_gdp_million_1990_intl_usd": 29916.0967378308,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1851,
+      "gdp_per_capita_1990_intl_usd": 922.565443306627,
+      "population_million": 32.64960281788532,
+      "real_gdp_million_1990_intl_usd": 30121.395297467665,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1852,
+      "gdp_per_capita_1990_intl_usd": 926.324037096869,
+      "population_million": 32.74027392080823,
+      "real_gdp_million_1990_intl_usd": 30328.102713980414,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1853,
+      "gdp_per_capita_1990_intl_usd": 930.0979436515134,
+      "population_million": 32.831196826148194,
+      "real_gdp_million_1990_intl_usd": 30536.228655618528,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1854,
+      "gdp_per_capita_1990_intl_usd": 933.8872253557963,
+      "population_million": 32.922372233184866,
+      "real_gdp_million_1990_intl_usd": 30745.782856979728,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1855,
+      "gdp_per_capita_1990_intl_usd": 937.6919448491125,
+      "population_million": 33.01380084313985,
+      "real_gdp_million_1990_intl_usd": 30956.775119465074,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1856,
+      "gdp_per_capita_1990_intl_usd": 941.5121650260548,
+      "population_million": 33.10548335918214,
+      "real_gdp_million_1990_intl_usd": 31169.215311737604,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1857,
+      "gdp_per_capita_1990_intl_usd": 945.3479490374532,
+      "population_million": 33.197420486433465,
+      "real_gdp_million_1990_intl_usd": 31383.113370183808,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1858,
+      "gdp_per_capita_1990_intl_usd": 949.1993602914171,
+      "population_million": 33.28961293197378,
+      "real_gdp_million_1990_intl_usd": 31598.479299378396,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1859,
+      "gdp_per_capita_1990_intl_usd": 953.0664624543876,
+      "population_million": 33.38206140484664,
+      "real_gdp_million_1990_intl_usd": 31815.323172552333,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1860,
+      "gdp_per_capita_1990_intl_usd": 956.9493194521848,
+      "population_million": 33.474766616064706,
+      "real_gdp_million_1990_intl_usd": 32033.655132063835,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1861,
+      "gdp_per_capita_1990_intl_usd": 960.8479954710673,
+      "population_million": 33.56772927861517,
+      "real_gdp_million_1990_intl_usd": 32253.48538987284,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1862,
+      "gdp_per_capita_1990_intl_usd": 964.7625549587931,
+      "population_million": 33.66095010746527,
+      "real_gdp_million_1990_intl_usd": 32474.824228018653,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1863,
+      "gdp_per_capita_1990_intl_usd": 968.693062625684,
+      "population_million": 33.754429819567775,
+      "real_gdp_million_1990_intl_usd": 32697.681999100823,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1864,
+      "gdp_per_capita_1990_intl_usd": 972.6395834456983,
+      "population_million": 33.848169133866506,
+      "real_gdp_million_1990_intl_usd": 32922.06912676346,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1865,
+      "gdp_per_capita_1990_intl_usd": 976.6021826575002,
+      "population_million": 33.942168771301844,
+      "real_gdp_million_1990_intl_usd": 33147.996106182625,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1866,
+      "gdp_per_capita_1990_intl_usd": 980.5809257655415,
+      "population_million": 34.03642945481631,
+      "real_gdp_million_1990_intl_usd": 33375.47350455732,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1867,
+      "gdp_per_capita_1990_intl_usd": 984.5758785411432,
+      "population_million": 34.1309519093601,
+      "real_gdp_million_1990_intl_usd": 33604.51196160373,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1868,
+      "gdp_per_capita_1990_intl_usd": 988.5871070235827,
+      "population_million": 34.22573686189665,
+      "real_gdp_million_1990_intl_usd": 33835.1221900528,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1869,
+      "gdp_per_capita_1990_intl_usd": 992.6146775211881,
+      "population_million": 34.32078504140828,
+      "real_gdp_million_1990_intl_usd": 34067.314976151494,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1870,
+      "gdp_per_capita_1990_intl_usd": 996.6586566124298,
+      "population_million": 34.41609717890173,
+      "real_gdp_million_1990_intl_usd": 34301.10118016703,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1871,
+      "gdp_per_capita_1990_intl_usd": 1000.7191111470241,
+      "population_million": 34.51167400741383,
+      "real_gdp_million_1990_intl_usd": 34536.49173689503,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1872,
+      "gdp_per_capita_1990_intl_usd": 1004.7961082470366,
+      "population_million": 34.60751626201713,
+      "real_gdp_million_1990_intl_usd": 34773.49765617084,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1873,
+      "gdp_per_capita_1990_intl_usd": 1008.8897153079954,
+      "population_million": 34.70362467982554,
+      "real_gdp_million_1990_intl_usd": 35012.13002338471,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1874,
+      "gdp_per_capita_1990_intl_usd": 1012.9999999999999,
+      "population_million": 34.8,
+      "real_gdp_million_1990_intl_usd": 35252.399999999994,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1874,
+      "gdp_per_capita_1990_intl_usd": 1012.9999999999999,
+      "population_million": 34.8,
+      "real_gdp_million_1990_intl_usd": 35252.399999999994,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1875,
+      "gdp_per_capita_1990_intl_usd": 1021.9449794553242,
+      "population_million": 35.09872553786712,
+      "real_gdp_million_1990_intl_usd": 35868.966348703674,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1876,
+      "gdp_per_capita_1990_intl_usd": 1030.968944752165,
+      "population_million": 35.4000153558197,
+      "real_gdp_million_1990_intl_usd": 36496.31647559987,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1877,
+      "gdp_per_capita_1990_intl_usd": 1040.0725933502752,
+      "population_million": 35.70389146581026,
+      "real_gdp_million_1990_intl_usd": 37134.63898954203,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1878,
+      "gdp_per_capita_1990_intl_usd": 1049.2566288681064,
+      "population_million": 36.010376068743405,
+      "real_gdp_million_1990_intl_usd": 37784.12579816244,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1879,
+      "gdp_per_capita_1990_intl_usd": 1058.5217611371963,
+      "population_million": 36.31949155609781,
+      "real_gdp_million_1990_intl_usd": 38444.972165568186,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1880,
+      "gdp_per_capita_1990_intl_usd": 1067.8687062570245,
+      "population_million": 36.63126051156205,
+      "real_gdp_million_1990_intl_usd": 39117.3767710458,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1881,
+      "gdp_per_capita_1990_intl_usd": 1077.298186650364,
+      "population_million": 36.94570571268466,
+      "real_gdp_million_1990_intl_usd": 39801.541768793184,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1882,
+      "gdp_per_capita_1990_intl_usd": 1086.8109311191158,
+      "population_million": 37.26285013253817,
+      "real_gdp_million_1990_intl_usd": 40497.672848695875,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1883,
+      "gdp_per_capita_1990_intl_usd": 1096.4076749006385,
+      "population_million": 37.58271694139749,
+      "real_gdp_million_1990_intl_usd": 41205.979298166465,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1884,
+      "gdp_per_capita_1990_intl_usd": 1106.0891597245736,
+      "population_million": 37.90532950843274,
+      "real_gdp_million_1990_intl_usd": 41926.67406506546,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1885,
+      "gdp_per_capita_1990_intl_usd": 1115.856133870174,
+      "population_million": 38.230711403416564,
+      "real_gdp_million_1990_intl_usd": 42659.973821722786,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1886,
+      "gdp_per_capita_1990_intl_usd": 1125.7093522241387,
+      "population_million": 38.55888639844613,
+      "real_gdp_million_1990_intl_usd": 43406.09903007894,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1887,
+      "gdp_per_capita_1990_intl_usd": 1135.6495763389564,
+      "population_million": 38.889878469679836,
+      "real_gdp_million_1990_intl_usd": 44165.27400796541,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1888,
+      "gdp_per_capita_1990_intl_usd": 1145.6775744917697,
+      "population_million": 39.22371179908909,
+      "real_gdp_million_1990_intl_usd": 44937.726996544596,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1889,
+      "gdp_per_capita_1990_intl_usd": 1155.7941217437487,
+      "population_million": 39.56041077622494,
+      "real_gdp_million_1990_intl_usd": 45723.69022892884,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1890,
+      "gdp_per_capita_1990_intl_usd": 1165.9999999999998,
+      "population_million": 39.9,
+      "real_gdp_million_1990_intl_usd": 46523.39999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1890,
+      "gdp_per_capita_1990_intl_usd": 1165.9999999999998,
+      "population_million": 39.9,
+      "real_gdp_million_1990_intl_usd": 46523.39999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1891,
+      "gdp_per_capita_1990_intl_usd": 1180.1781779740727,
+      "population_million": 40.32943678016861,
+      "real_gdp_million_1990_intl_usd": 47595.92121793995,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1892,
+      "gdp_per_capita_1990_intl_usd": 1194.528757946999,
+      "population_million": 40.76349551392526,
+      "real_gdp_million_1990_intl_usd": 48693.1676658272,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1893,
+      "gdp_per_capita_1990_intl_usd": 1209.0538362706016,
+      "population_million": 41.202225946554776,
+      "real_gdp_million_1990_intl_usd": 49815.70934357017,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1894,
+      "gdp_per_capita_1990_intl_usd": 1223.7555347876514,
+      "population_million": 41.64567835874197,
+      "real_gdp_million_1990_intl_usd": 50964.1293914968,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1895,
+      "gdp_per_capita_1990_intl_usd": 1238.6360011418333,
+      "population_million": 42.09390357233384,
+      "real_gdp_million_1990_intl_usd": 52139.02439328552,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1896,
+      "gdp_per_capita_1990_intl_usd": 1253.6974090914741,
+      "population_million": 42.54695295616422,
+      "real_gdp_million_1990_intl_usd": 53341.00468587992,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1897,
+      "gdp_per_capita_1990_intl_usd": 1268.9419588270941,
+      "population_million": 43.004878431940675,
+      "real_gdp_million_1990_intl_usd": 54570.69467654785,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1898,
+      "gdp_per_capita_1990_intl_usd": 1284.3718772928053,
+      "population_million": 43.46773248019521,
+      "real_gdp_million_1990_intl_usd": 55828.73316724977,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1899,
+      "gdp_per_capita_1990_intl_usd": 1299.9894185116314,
+      "population_million": 43.935568146298614,
+      "real_gdp_million_1990_intl_usd": 57115.77368648489,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1900,
+      "gdp_per_capita_1990_intl_usd": 1315.796863914777,
+      "population_million": 44.40843904653986,
+      "real_gdp_million_1990_intl_usd": 58432.48482878768,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1901,
+      "gdp_per_capita_1990_intl_usd": 1331.7965226749063,
+      "population_million": 44.886399374270695,
+      "real_gdp_million_1990_intl_usd": 59779.550602050804,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1902,
+      "gdp_per_capita_1990_intl_usd": 1347.990732043462,
+      "population_million": 45.36950390611656,
+      "real_gdp_million_1990_intl_usd": 61157.67078285477,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1903,
+      "gdp_per_capita_1990_intl_usd": 1364.381857692101,
+      "population_million": 45.85780800825416,
+      "real_gdp_million_1990_intl_usd": 62567.56127998952,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1904,
+      "gdp_per_capita_1990_intl_usd": 1380.97229405827,
+      "population_million": 46.35136764275681,
+      "real_gdp_million_1990_intl_usd": 64009.954506356145,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1905,
+      "gdp_per_capita_1990_intl_usd": 1397.7644646949955,
+      "population_million": 46.85023937400787,
+      "real_gdp_million_1990_intl_usd": 65485.59975944251,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1906,
+      "gdp_per_capita_1990_intl_usd": 1414.76082262491,
+      "population_million": 47.3544803751834,
+      "real_gdp_million_1990_intl_usd": 66995.26361056961,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1907,
+      "gdp_per_capita_1990_intl_usd": 1431.963850698599,
+      "population_million": 47.86414843480436,
+      "real_gdp_million_1990_intl_usd": 68539.73030311178,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1908,
+      "gdp_per_capita_1990_intl_usd": 1449.376061957297,
+      "population_million": 48.37930196335962,
+      "real_gdp_million_1990_intl_usd": 70119.8021598971,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1909,
+      "gdp_per_capita_1990_intl_usd": 1466.9999999999995,
+      "population_million": 48.900000000000006,
+      "real_gdp_million_1990_intl_usd": 71736.29999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1909,
+      "gdp_per_capita_1990_intl_usd": 1466.9999999999995,
+      "population_million": 48.900000000000006,
+      "real_gdp_million_1990_intl_usd": 71736.29999999999,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1910,
+      "gdp_per_capita_1990_intl_usd": 1499.7296470871934,
+      "population_million": 49.51444896247423,
+      "real_gdp_million_1990_intl_usd": 74258.28706820833,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1911,
+      "gdp_per_capita_1990_intl_usd": 1533.189512169242,
+      "population_million": 50.13661873328149,
+      "real_gdp_million_1990_intl_usd": 76868.93801749512,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1912,
+      "gdp_per_capita_1990_intl_usd": 1567.3958868461925,
+      "population_million": 50.76660632760932,
+      "real_gdp_million_1990_intl_usd": 79571.36994703473,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1913,
+      "gdp_per_capita_1990_intl_usd": 1602.3654261934284,
+      "population_million": 51.404509979681634,
+      "real_gdp_million_1990_intl_usd": 82368.80954185691,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1914,
+      "gdp_per_capita_1990_intl_usd": 1638.1151568710234,
+      "population_million": 52.050429158076554,
+      "real_gdp_million_1990_intl_usd": 85264.59692548666,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1915,
+      "gdp_per_capita_1990_intl_usd": 1674.662485414017,
+      "population_million": 52.70446458123642,
+      "real_gdp_million_1990_intl_usd": 88262.18964802842,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1916,
+      "gdp_per_capita_1990_intl_usd": 1712.0252067076528,
+      "population_million": 53.36671823317304,
+      "real_gdp_million_1990_intl_usd": 91365.16681445713,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1917,
+      "gdp_per_capita_1990_intl_usd": 1750.2215126517028,
+      "population_million": 54.0372933793699,
+      "real_gdp_million_1990_intl_usd": 94577.23335804463,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1918,
+      "gdp_per_capita_1990_intl_usd": 1789.2700010181002,
+      "population_million": 54.71629458288459,
+      "real_gdp_million_1990_intl_usd": 97902.22446402459,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1919,
+      "gdp_per_capita_1990_intl_usd": 1829.1896845061883,
+      "population_million": 55.40382772065328,
+      "real_gdp_million_1990_intl_usd": 101344.11014877699,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1920,
+      "gdp_per_capita_1990_intl_usd": 1870.000000000001,
+      "population_million": 56.100000000000016,
+      "real_gdp_million_1990_intl_usd": 104907.00000000009,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1920,
+      "gdp_per_capita_1990_intl_usd": 1870.000000000001,
+      "population_million": 56.100000000000016,
+      "real_gdp_million_1990_intl_usd": 104907.00000000009,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1921,
+      "gdp_per_capita_1990_intl_usd": 1891.5476623921732,
+      "population_million": 56.905861587635926,
+      "real_gdp_million_1990_intl_usd": 107640.14946250529,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1922,
+      "gdp_per_capita_1990_intl_usd": 1913.3436144926702,
+      "population_million": 57.723299162766125,
+      "real_gdp_million_1990_intl_usd": 110444.50586052866,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1923,
+      "gdp_per_capita_1990_intl_usd": 1935.390717297647,
+      "population_million": 58.55247901137378,
+      "real_gdp_million_1990_intl_usd": 113321.92435337811,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1924,
+      "gdp_per_capita_1990_intl_usd": 1957.691864769986,
+      "population_million": 59.393569808096125,
+      "real_gdp_million_1990_intl_usd": 116274.30843295805,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1925,
+      "gdp_per_capita_1990_intl_usd": 1980.2499842191658,
+      "population_million": 60.24674265053676,
+      "real_gdp_million_1990_intl_usd": 119303.61118298156,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1926,
+      "gdp_per_capita_1990_intl_usd": 2003.0680366855058,
+      "population_million": 61.11217109407069,
+      "real_gdp_million_1990_intl_usd": 122411.83657098889,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1927,
+      "gdp_per_capita_1990_intl_usd": 2026.1490173288485,
+      "population_million": 61.990031187149924,
+      "real_gdp_million_1990_intl_usd": 125601.04077402849,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1928,
+      "gdp_per_capita_1990_intl_usd": 2049.4959558217006,
+      "population_million": 62.880501507115625,
+      "real_gdp_million_1990_intl_usd": 128873.33353887382,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1929,
+      "gdp_per_capita_1990_intl_usd": 2073.1119167469246,
+      "population_million": 63.783763196525065,
+      "real_gdp_million_1990_intl_usd": 132230.87957768003,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1930,
+      "gdp_per_capita_1990_intl_usd": 2097.0000000000005,
+      "population_million": 64.7,
+      "real_gdp_million_1990_intl_usd": 135675.90000000002,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1930,
+      "gdp_per_capita_1990_intl_usd": 2097.0000000000005,
+      "population_million": 64.7,
+      "real_gdp_million_1990_intl_usd": 135675.90000000002,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1931,
+      "gdp_per_capita_1990_intl_usd": 2178.54517013716,
+      "population_million": 65.38629682432261,
+      "real_gdp_million_1990_intl_usd": 142447.00113978275,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1932,
+      "gdp_per_capita_1990_intl_usd": 2263.2613535183336,
+      "population_million": 66.07987345283487,
+      "real_gdp_million_1990_intl_usd": 149556.02383118327,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1933,
+      "gdp_per_capita_1990_intl_usd": 2351.2718600216767,
+      "population_million": 66.78080710511185,
+      "real_gdp_million_1990_intl_usd": 157019.83253578513,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1934,
+      "gdp_per_capita_1990_intl_usd": 2442.7047946254834,
+      "population_million": 67.48917581982491,
+      "real_gdp_million_1990_intl_usd": 164856.13336040854,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1935,
+      "gdp_per_capita_1990_intl_usd": 2537.693243873261,
+      "population_million": 68.2050584634307,
+      "real_gdp_million_1990_intl_usd": 173083.51606062887,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1936,
+      "gdp_per_capita_1990_intl_usd": 2636.375469589794,
+      "population_million": 68.92853473895141,
+      "real_gdp_million_1990_intl_usd": 181721.49814053948,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1937,
+      "gdp_per_capita_1990_intl_usd": 2738.895110130153,
+      "population_million": 69.6596851948486,
+      "real_gdp_million_1990_intl_usd": 190790.5711533767,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1938,
+      "gdp_per_capita_1990_intl_usd": 2845.4013894546156,
+      "population_million": 70.39859123399137,
+      "real_gdp_million_1990_intl_usd": 200312.24931284657,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1939,
+      "gdp_per_capita_1990_intl_usd": 2956.0493343337694,
+      "population_million": 71.14533512271888,
+      "real_gdp_million_1990_intl_usd": 210309.12053046608,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1940,
+      "gdp_per_capita_1990_intl_usd": 3070.9999999999995,
+      "population_million": 71.9,
+      "real_gdp_million_1990_intl_usd": 220804.9,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1940,
+      "gdp_per_capita_1990_intl_usd": 3070.9999999999995,
+      "population_million": 71.9,
+      "real_gdp_million_1990_intl_usd": 220804.9,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1941,
+      "gdp_per_capita_1990_intl_usd": 2823.396665248677,
+      "population_million": 72.75462811607483,
+      "real_gdp_million_1990_intl_usd": 205415.1744043333,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1942,
+      "gdp_per_capita_1990_intl_usd": 2595.756668621736,
+      "population_million": 73.61941463572109,
+      "real_gdp_million_1990_intl_usd": 191098.08648070163,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1943,
+      "gdp_per_capita_1990_intl_usd": 2386.4704402421444,
+      "population_million": 74.49448030521562,
+      "real_gdp_million_1990_intl_usd": 177778.87520959767,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1944,
+      "gdp_per_capita_1990_intl_usd": 2194.058183879588,
+      "population_million": 75.37994730606701,
+      "real_gdp_million_1990_intl_usd": 165387.9902872884,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1945,
+      "gdp_per_capita_1990_intl_usd": 2017.1594137828715,
+      "population_million": 76.2759392720754,
+      "real_gdp_million_1990_intl_usd": 153860.72894779753,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1946,
+      "gdp_per_capita_1990_intl_usd": 1854.5233351187028,
+      "population_million": 77.18258130659461,
+      "real_gdp_million_1990_intl_usd": 143136.89809777628,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1947,
+      "gdp_per_capita_1990_intl_usd": 1705.0000000000005,
+      "population_million": 78.1,
+      "real_gdp_million_1990_intl_usd": 133160.50000000003,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1947,
+      "gdp_per_capita_1990_intl_usd": 1705.0000000000005,
+      "population_million": 78.1,
+      "real_gdp_million_1990_intl_usd": 133160.50000000003,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1948,
+      "gdp_per_capita_1990_intl_usd": 1820.6454157414037,
+      "population_million": 79.76428281642214,
+      "real_gdp_million_1990_intl_usd": 145222.47584961978,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1949,
+      "gdp_per_capita_1990_intl_usd": 1944.1347389209295,
+      "population_million": 81.46403089908037,
+      "real_gdp_million_1990_intl_usd": 158377.05244343015,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1950,
+      "gdp_per_capita_1990_intl_usd": 2076,
+      "population_million": 83.19999999999999,
+      "real_gdp_million_1990_intl_usd": 172723.19999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1950,
+      "gdp_per_capita_1990_intl_usd": 2076,
+      "population_million": 83.19999999999999,
+      "real_gdp_million_1990_intl_usd": 172723.19999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1951,
+      "gdp_per_capita_1990_intl_usd": 2215.9417688662397,
+      "population_million": 84.1677429565338,
+      "real_gdp_million_1990_intl_usd": 186510.8172085805,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1952,
+      "gdp_per_capita_1990_intl_usd": 2365.3169185963557,
+      "population_million": 85.14674224035038,
+      "real_gdp_million_1990_intl_usd": 201399.0299844637,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1953,
+      "gdp_per_capita_1990_intl_usd": 2524.7613470730503,
+      "population_million": 86.13712877971214,
+      "real_gdp_million_1990_intl_usd": 217475.69329087084,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1954,
+      "gdp_per_capita_1990_intl_usd": 2694.953817629174,
+      "population_million": 87.13903502577726,
+      "real_gdp_million_1990_intl_usd": 234835.67510724074,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1955,
+      "gdp_per_capita_1990_intl_usd": 2876.618848579006,
+      "population_million": 88.15259497031269,
+      "real_gdp_million_1990_intl_usd": 253581.4162427524,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1956,
+      "gdp_per_capita_1990_intl_usd": 3070.529797530891,
+      "population_million": 89.17794416361434,
+      "real_gdp_million_1990_intl_usd": 273823.5348369238,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1957,
+      "gdp_per_capita_1990_intl_usd": 3277.5121536113134,
+      "population_million": 90.21521973263489,
+      "real_gdp_million_1990_intl_usd": 295681.47911442607,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1958,
+      "gdp_per_capita_1990_intl_usd": 3498.447051615632,
+      "population_million": 91.26456039932248,
+      "real_gdp_million_1990_intl_usd": 319284.2322460065,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1959,
+      "gdp_per_capita_1990_intl_usd": 3734.2750230452916,
+      "population_million": 92.3261064991735,
+      "real_gdp_million_1990_intl_usd": 344771.0734748832,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1960,
+      "gdp_per_capita_1990_intl_usd": 3986.0000000000005,
+      "population_million": 93.4,
+      "real_gdp_million_1990_intl_usd": 372292.4000000001,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1960,
+      "gdp_per_capita_1990_intl_usd": 3986.0000000000005,
+      "population_million": 93.4,
+      "real_gdp_million_1990_intl_usd": 372292.4000000001,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1961,
+      "gdp_per_capita_1990_intl_usd": 4357.359322962373,
+      "population_million": 94.3821930331771,
+      "real_gdp_million_1990_intl_usd": 411257.1287347486,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1962,
+      "gdp_per_capita_1990_intl_usd": 4763.316675716794,
+      "population_million": 95.3747147939175,
+      "real_gdp_million_1990_intl_usd": 454299.96941960044,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1963,
+      "gdp_per_capita_1990_intl_usd": 5207.095415242526,
+      "population_million": 96.3776738989693,
+      "real_gdp_million_1990_intl_usd": 501847.7438910623,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1964,
+      "gdp_per_capita_1990_intl_usd": 5692.219205509705,
+      "population_million": 97.39118010729236,
+      "real_gdp_million_1990_intl_usd": 554371.9458539842,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1965,
+      "gdp_per_capita_1990_intl_usd": 6222.539995853783,
+      "population_million": 98.41534433207049,
+      "real_gdp_million_1990_intl_usd": 612393.4163120305,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1966,
+      "gdp_per_capita_1990_intl_usd": 6802.268605980864,
+      "population_million": 99.4502786528487,
+      "real_gdp_million_1990_intl_usd": 676487.5083363216,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1967,
+      "gdp_per_capita_1990_intl_usd": 7436.008160452842,
+      "population_million": 100.49609632779881,
+      "real_gdp_million_1990_intl_usd": 747289.7923871669,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1968,
+      "gdp_per_capita_1990_intl_usd": 8128.790638126811,
+      "population_million": 101.55291180611421,
+      "real_gdp_million_1990_intl_usd": 825502.3587640589,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1969,
+      "gdp_per_capita_1990_intl_usd": 8886.11682675644,
+      "population_million": 102.62084074053395,
+      "real_gdp_million_1990_intl_usd": 911900.7796803516,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1970,
+      "gdp_per_capita_1990_intl_usd": 9713.999999999998,
+      "population_million": 103.7,
+      "real_gdp_million_1990_intl_usd": 1007341.7999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1970,
+      "gdp_per_capita_1990_intl_usd": 9713.999999999998,
+      "population_million": 103.7,
+      "real_gdp_million_1990_intl_usd": 1007341.7999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1971,
+      "gdp_per_capita_1990_intl_usd": 10033.6609707238,
+      "population_million": 104.96791486772058,
+      "real_gdp_million_1990_intl_usd": 1053212.4705865064,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1972,
+      "gdp_per_capita_1990_intl_usd": 10363.841103091014,
+      "population_million": 106.25133222446505,
+      "real_gdp_million_1990_intl_usd": 1101171.9241660896,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1973,
+      "gdp_per_capita_1990_intl_usd": 10704.886553723229,
+      "population_million": 107.5504416154247,
+      "real_gdp_million_1990_intl_usd": 1151315.276295955,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1974,
+      "gdp_per_capita_1990_intl_usd": 11057.154870302533,
+      "population_million": 108.86543490331391,
+      "real_gdp_million_1990_intl_usd": 1203741.9737487808,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1975,
+      "gdp_per_capita_1990_intl_usd": 11421.015366419922,
+      "population_million": 110.19650629670609,
+      "real_gdp_million_1990_intl_usd": 1258555.99174047,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1976,
+      "gdp_per_capita_1990_intl_usd": 11796.849508758945,
+      "population_million": 111.5438523787163,
+      "real_gdp_million_1990_intl_usd": 1315866.0401389396,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1977,
+      "gdp_per_capita_1990_intl_usd": 12185.051317020476,
+      "population_million": 112.90767213603358,
+      "real_gdp_million_1990_intl_usd": 1375785.779062892,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1978,
+      "gdp_per_capita_1990_intl_usd": 12586.02777700793,
+      "population_million": 114.28816698830936,
+      "real_gdp_million_1990_intl_usd": 1438434.0442981822,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1979,
+      "gdp_per_capita_1990_intl_usd": 13000.199267305965,
+      "population_million": 115.68554081790433,
+      "real_gdp_million_1990_intl_usd": 1503935.0829788141,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1980,
+      "gdp_per_capita_1990_intl_usd": 13428.000000000004,
+      "population_million": 117.09999999999995,
+      "real_gdp_million_1990_intl_usd": 1572418.7999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1980,
+      "gdp_per_capita_1990_intl_usd": 13428.000000000004,
+      "population_million": 117.09999999999995,
+      "real_gdp_million_1990_intl_usd": 1572418.7999999998,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1981,
+      "gdp_per_capita_1990_intl_usd": 13886.748365811294,
+      "population_million": 117.73431264138539,
+      "real_gdp_million_1990_intl_usd": 1634946.7736726745,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1982,
+      "gdp_per_capita_1990_intl_usd": 14361.169211748802,
+      "population_million": 118.37206125652857,
+      "real_gdp_million_1990_intl_usd": 1699961.2016485012,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1983,
+      "gdp_per_capita_1990_intl_usd": 14851.797965623478,
+      "population_million": 119.01326445756928,
+      "real_gdp_million_1990_intl_usd": 1767560.9589531363,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1984,
+      "gdp_per_capita_1990_intl_usd": 15359.188347369798,
+      "population_million": 119.65794095746676,
+      "real_gdp_million_1990_intl_usd": 1837848.852424187,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1985,
+      "gdp_per_capita_1990_intl_usd": 15883.912993969714,
+      "population_million": 120.30610957054509,
+      "real_gdp_million_1990_intl_usd": 1910931.7770615253,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1986,
+      "gdp_per_capita_1990_intl_usd": 16426.564105726662,
+      "population_million": 120.95778921304293,
+      "real_gdp_million_1990_intl_usd": 1986920.8785950227,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1987,
+      "gdp_per_capita_1990_intl_usd": 16987.7541146183,
+      "population_million": 121.6129989036653,
+      "real_gdp_million_1990_intl_usd": 2065931.722516811,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1988,
+      "gdp_per_capita_1990_intl_usd": 17568.11637548255,
+      "population_million": 122.27175776413829,
+      "real_gdp_million_1990_intl_usd": 2148084.4698351934,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1989,
+      "gdp_per_capita_1990_intl_usd": 18168.305880817345,
+      "population_million": 122.93408501976785,
+      "real_gdp_million_1990_intl_usd": 2233504.0598175474,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1990,
+      "gdp_per_capita_1990_intl_usd": 18788.99999999999,
+      "population_million": 123.60000000000005,
+      "real_gdp_million_1990_intl_usd": 2322320.3999999994,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1990,
+      "gdp_per_capita_1990_intl_usd": 18788.99999999999,
+      "population_million": 123.60000000000005,
+      "real_gdp_million_1990_intl_usd": 2322320.3999999994,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 1991,
+      "gdp_per_capita_1990_intl_usd": 18953.190593146624,
+      "population_million": 123.92610096532589,
+      "real_gdp_million_1990_intl_usd": 2348795.0110613536,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1992,
+      "gdp_per_capita_1990_intl_usd": 19118.815991279072,
+      "population_million": 124.25306230152229,
+      "real_gdp_million_1990_intl_usd": 2375571.434495739,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1993,
+      "gdp_per_capita_1990_intl_usd": 19285.888732663367,
+      "population_million": 124.5808862785548,
+      "real_gdp_million_1990_intl_usd": 2402653.110984796,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1994,
+      "gdp_per_capita_1990_intl_usd": 19454.421465133248,
+      "population_million": 124.90957517237842,
+      "real_gdp_million_1990_intl_usd": 2430043.520434194,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1995,
+      "gdp_per_capita_1990_intl_usd": 19624.426947047392,
+      "population_million": 125.23913126495249,
+      "real_gdp_million_1990_intl_usd": 2457746.182420739,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1996,
+      "gdp_per_capita_1990_intl_usd": 19795.918048255466,
+      "population_million": 125.56955684425728,
+      "real_gdp_million_1990_intl_usd": 2485764.656644673,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1997,
+      "gdp_per_capita_1990_intl_usd": 19968.90775107232,
+      "population_million": 125.90085420430958,
+      "real_gdp_million_1990_intl_usd": 2514102.5433870633,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1998,
+      "gdp_per_capita_1990_intl_usd": 20143.409151260672,
+      "population_million": 126.2330256451783,
+      "real_gdp_million_1990_intl_usd": 2542763.483972408,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 1999,
+      "gdp_per_capita_1990_intl_usd": 20319.43545902274,
+      "population_million": 126.5660734730012,
+      "real_gdp_million_1990_intl_usd": 2571751.161236578,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2000,
+      "gdp_per_capita_1990_intl_usd": 20497,
+      "population_million": 126.89999999999996,
+      "real_gdp_million_1990_intl_usd": 2601069.2999999993,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 2000,
+      "gdp_per_capita_1990_intl_usd": 20497,
+      "population_million": 126.89999999999996,
+      "real_gdp_million_1990_intl_usd": 2601069.2999999993,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 2001,
+      "gdp_per_capita_1990_intl_usd": 20641.62072505869,
+      "population_million": 127.01949239908544,
+      "real_gdp_million_1990_intl_usd": 2621888.1867913967,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2002,
+      "gdp_per_capita_1990_intl_usd": 20787.261850864637,
+      "population_million": 127.139097315377,
+      "real_gdp_million_1990_intl_usd": 2642873.707377303,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2003,
+      "gdp_per_capita_1990_intl_usd": 20933.930577061492,
+      "population_million": 127.25881485482363,
+      "real_gdp_million_1990_intl_usd": 2664027.1954899994,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2004,
+      "gdp_per_capita_1990_intl_usd": 21081.634154091444,
+      "population_million": 127.37864512347434,
+      "real_gdp_million_1990_intl_usd": 2685349.9955369304,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2005,
+      "gdp_per_capita_1990_intl_usd": 21230.379883553684,
+      "population_million": 127.4985882274781,
+      "real_gdp_million_1990_intl_usd": 2706843.4626861457,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2006,
+      "gdp_per_capita_1990_intl_usd": 21380.175118565196,
+      "population_million": 127.61864427308339,
+      "real_gdp_million_1990_intl_usd": 2728508.9629524,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2007,
+      "gdp_per_capita_1990_intl_usd": 21531.02726412448,
+      "population_million": 127.73881336663915,
+      "real_gdp_million_1990_intl_usd": 2750347.8732840163,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2008,
+      "gdp_per_capita_1990_intl_usd": 21682.943777477467,
+      "population_million": 127.85909561459432,
+      "real_gdp_million_1990_intl_usd": 2772361.5816503647,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2009,
+      "gdp_per_capita_1990_intl_usd": 21835.932168486182,
+      "population_million": 127.97949112349819,
+      "real_gdp_million_1990_intl_usd": 2794551.487130086,
+      "data_class": "log_interpolated",
+      "source_id": "interpolation_between_published_benchmarks"
+    },
+    {
+      "year": 2010,
+      "gdp_per_capita_1990_intl_usd": 21990.000000000007,
+      "population_million": 128.10000000000005,
+      "real_gdp_million_1990_intl_usd": 2816919.000000002,
+      "data_class": "benchmark",
+      "source_id": "saito_settsu_2024_table1"
+    }
+  ],
+  "factor_period": [
+    1937,
+    1970
+  ],
+  "factor_diagnostics": [
+    {
+      "year": 1938,
+      "gdp_growth_log_pct": 4.841805433466344,
+      "capital_contribution_pp": 1.6227962972224044,
+      "labour_contribution_pp": 0.24181830460490034,
+      "land_contribution_pp": -0.015261709960605075,
+      "published_tfp_growth_pct": 2.415046023228312,
+      "accounting_gap_pp": 0.5774065183713324,
+      "capital_share": 0.367,
+      "labour_share": 0.5814999999999999,
+      "land_share": 0.052000000000000005
+    },
+    {
+      "year": 1939,
+      "gdp_growth_log_pct": 12.485178522931289,
+      "capital_contribution_pp": 2.3872340256628855,
+      "labour_contribution_pp": 0.6438273082929623,
+      "land_contribution_pp": -0.0008818486179473452,
+      "published_tfp_growth_pct": 9.116038627871118,
+      "accounting_gap_pp": 0.3389604097222705,
+      "capital_share": 0.3685,
+      "labour_share": 0.5774999999999999,
+      "land_share": 0.054000000000000006
+    },
+    {
+      "year": 1940,
+      "gdp_growth_log_pct": 1.809558551301029,
+      "capital_contribution_pp": 2.2647059840157544,
+      "labour_contribution_pp": 0.523023805976798,
+      "land_contribution_pp": -0.0008329930602431468,
+      "published_tfp_growth_pct": -1.3958352250706914,
+      "accounting_gap_pp": 0.4184969794394111,
+      "capital_share": 0.3575,
+      "labour_share": 0.5914999999999999,
+      "land_share": 0.051000000000000004
+    },
+    {
+      "year": 1941,
+      "gdp_growth_log_pct": 2.1187689311919686,
+      "capital_contribution_pp": 1.507874258263563,
+      "labour_contribution_pp": 0.13526992038280974,
+      "land_contribution_pp": -0.013400978578670892,
+      "published_tfp_growth_pct": 0.4008021397538868,
+      "accounting_gap_pp": 0.0882235913703801,
+      "capital_share": 0.374,
+      "labour_share": 0.587,
+      "land_share": 0.039
+    },
+    {
+      "year": 1942,
+      "gdp_growth_log_pct": 0.16113785026359917,
+      "capital_contribution_pp": 1.3682901833419587,
+      "labour_contribution_pp": -0.5830722142590193,
+      "land_contribution_pp": -0.011430463147842037,
+      "published_tfp_growth_pct": -0.6018072325563021,
+      "accounting_gap_pp": -0.01084242311519612,
+      "capital_share": 0.41100000000000003,
+      "labour_share": 0.56,
+      "land_share": 0.029
+    },
+    {
+      "year": 1943,
+      "gdp_growth_log_pct": -2.2078284366339687,
+      "capital_contribution_pp": 1.455663040226676,
+      "labour_contribution_pp": -0.125859484531238,
+      "land_contribution_pp": -0.012623795491042592,
+      "published_tfp_growth_pct": -3.480392219469212,
+      "accounting_gap_pp": -0.04461597736915257,
+      "capital_share": 0.437,
+      "labour_share": 0.5405,
+      "land_share": 0.0225
+    },
+    {
+      "year": 1944,
+      "gdp_growth_log_pct": -2.4013625295374674,
+      "capital_contribution_pp": 0.7922027319014039,
+      "labour_contribution_pp": 0.3406178939176457,
+      "land_contribution_pp": -0.023724198880699716,
+      "published_tfp_growth_pct": -3.6059049815702413,
+      "accounting_gap_pp": 0.09544602509442379,
+      "capital_share": 0.448,
+      "labour_share": 0.533,
+      "land_share": 0.018500000000000003
+    },
+    {
+      "year": 1945,
+      "gdp_growth_log_pct": -20.904104810491784,
+      "capital_contribution_pp": -13.505455949697783,
+      "labour_contribution_pp": -5.948254533462538,
+      "land_contribution_pp": -0.049976257379174195,
+      "published_tfp_growth_pct": -1.304366319202934,
+      "accounting_gap_pp": -0.09605175074935524,
+      "capital_share": 0.4225,
+      "labour_share": 0.5640000000000001,
+      "land_share": 0.013000000000000001
+    },
+    {
+      "year": 1946,
+      "gdp_growth_log_pct": -25.700792368253744,
+      "capital_contribution_pp": 0.03192340381095328,
+      "labour_contribution_pp": 4.142023521603069,
+      "land_contribution_pp": 0.004127928629175253,
+      "published_tfp_growth_pct": -29.868328351375446,
+      "accounting_gap_pp": -0.010538870921493526,
+      "capital_share": 0.3755,
+      "labour_share": 0.615,
+      "land_share": 0.0095
+    },
+    {
+      "year": 1947,
+      "gdp_growth_log_pct": 4.159757759952832,
+      "capital_contribution_pp": 0.2692785816045121,
+      "labour_contribution_pp": 3.1014228038828713,
+      "land_contribution_pp": 0.0037383231318240547,
+      "published_tfp_growth_pct": 0.5882369903066613,
+      "accounting_gap_pp": 0.19708106102696343,
+      "capital_share": 0.2575,
+      "labour_share": 0.7335,
+      "land_share": 0.009
+    },
+    {
+      "year": 1948,
+      "gdp_growth_log_pct": 7.38946613503884,
+      "capital_contribution_pp": 0.5197505014872367,
+      "labour_contribution_pp": 1.9867185914567596,
+      "land_contribution_pp": 0.0034132087108192945,
+      "published_tfp_growth_pct": 5.143991120476204,
+      "accounting_gap_pp": -0.26440728709217964,
+      "capital_share": 0.192,
+      "labour_share": 0.7985,
+      "land_share": 0.009
+    },
+    {
+      "year": 1949,
+      "gdp_growth_log_pct": 1.4724346439428566,
+      "capital_contribution_pp": 0.6493191456157614,
+      "labour_contribution_pp": 4.905992848899617,
+      "land_contribution_pp": 0.003554568027434498,
+      "published_tfp_growth_pct": -4.2680731114880555,
+      "accounting_gap_pp": 0.1816411928880992,
+      "capital_share": 0.2345,
+      "labour_share": 0.7565,
+      "land_share": 0.009
+    },
+    {
+      "year": 1950,
+      "gdp_growth_log_pct": 14.334056542214716,
+      "capital_contribution_pp": 0.7446903384213469,
+      "labour_contribution_pp": 1.0026719820789205,
+      "land_contribution_pp": 0.0037372835336712943,
+      "published_tfp_growth_pct": 12.550508175029396,
+      "accounting_gap_pp": 0.032448763151382565,
+      "capital_share": 0.244,
+      "labour_share": 0.747,
+      "land_share": 0.0095
+    },
+    {
+      "year": 1951,
+      "gdp_growth_log_pct": 9.08738531766483,
+      "capital_contribution_pp": 1.0851964628774133,
+      "labour_contribution_pp": -1.0459024208431282,
+      "land_contribution_pp": 0.004260399488979723,
+      "published_tfp_growth_pct": 9.063727410493232,
+      "accounting_gap_pp": -0.019896534351664386,
+      "capital_share": 0.2495,
+      "labour_share": 0.738,
+      "land_share": 0.0125
+    },
+    {
+      "year": 1952,
+      "gdp_growth_log_pct": 9.085877923591829,
+      "capital_contribution_pp": 1.268744376545133,
+      "labour_contribution_pp": 1.9614955396790688,
+      "land_contribution_pp": 0.004332684360386096,
+      "published_tfp_growth_pct": 5.910811225440953,
+      "accounting_gap_pp": -0.059505902433711455,
+      "capital_share": 0.242,
+      "labour_share": 0.741,
+      "land_share": 0.017
+    },
+    {
+      "year": 1953,
+      "gdp_growth_log_pct": 3.3137876825070482,
+      "capital_contribution_pp": 1.3105065350723497,
+      "labour_contribution_pp": 4.003535570095695,
+      "land_contribution_pp": 0.003729762884790368,
+      "published_tfp_growth_pct": -2.0067563050809256,
+      "accounting_gap_pp": 0.002772119535138451,
+      "capital_share": 0.228,
+      "labour_share": 0.752,
+      "land_share": 0.02
+    },
+    {
+      "year": 1954,
+      "gdp_growth_log_pct": 2.923903464153534,
+      "capital_contribution_pp": 1.5352587019346022,
+      "labour_contribution_pp": 0.9041435813034033,
+      "land_contribution_pp": 0.012306810794131054,
+      "published_tfp_growth_pct": 0.44943895878392676,
+      "accounting_gap_pp": 0.02275541133747061,
+      "capital_share": 0.2265,
+      "labour_share": 0.75,
+      "land_share": 0.0235
+    },
+    {
+      "year": 1955,
+      "gdp_growth_log_pct": 8.932139566261183,
+      "capital_contribution_pp": 1.2526292742831635,
+      "labour_contribution_pp": 2.2340900471831415,
+      "land_contribution_pp": 0.02445258965298692,
+      "published_tfp_growth_pct": 5.453914199635352,
+      "accounting_gap_pp": -0.032946544493460905,
+      "capital_share": 0.223,
+      "labour_share": 0.746,
+      "land_share": 0.031
+    },
+    {
+      "year": 1956,
+      "gdp_growth_log_pct": 6.785792582426439,
+      "capital_contribution_pp": 1.4847701650157692,
+      "labour_contribution_pp": 1.8008275415505266,
+      "land_contribution_pp": 0.018866236251314963,
+      "published_tfp_growth_pct": 3.545731183672942,
+      "accounting_gap_pp": -0.06440254406411361,
+      "capital_share": 0.225,
+      "labour_share": 0.7384999999999999,
+      "land_share": 0.0365
+    },
+    {
+      "year": 1957,
+      "gdp_growth_log_pct": 7.664774282537651,
+      "capital_contribution_pp": 1.8267216704567406,
+      "labour_contribution_pp": 2.3772513556956434,
+      "land_contribution_pp": 0.020054784176940087,
+      "published_tfp_growth_pct": 3.424302342221266,
+      "accounting_gap_pp": 0.01644412998706013,
+      "capital_share": 0.248,
+      "labour_share": 0.713,
+      "land_share": 0.039
+    },
+    {
+      "year": 1958,
+      "gdp_growth_log_pct": 6.530133289317666,
+      "capital_contribution_pp": 1.8894500332937818,
+      "labour_contribution_pp": 0.8126508046858107,
+      "land_contribution_pp": 0.013875136504224651,
+      "published_tfp_growth_pct": 3.693325504568237,
+      "accounting_gap_pp": 0.1208318102656114,
+      "capital_share": 0.255,
+      "labour_share": 0.703,
+      "land_share": 0.041999999999999996
+    },
+    {
+      "year": 1959,
+      "gdp_growth_log_pct": 8.940873936244689,
+      "capital_contribution_pp": 2.0793667618608294,
+      "labour_contribution_pp": 1.0675363648628937,
+      "land_contribution_pp": 0.006328280415639515,
+      "published_tfp_growth_pct": 5.9276609929540305,
+      "accounting_gap_pp": -0.14001846384870476,
+      "capital_share": 0.2495,
+      "labour_share": 0.703,
+      "land_share": 0.048
+    },
+    {
+      "year": 1960,
+      "gdp_growth_log_pct": 11.747207303791264,
+      "capital_contribution_pp": 3.010588204517574,
+      "labour_contribution_pp": 1.7121647497328352,
+      "land_contribution_pp": 0,
+      "published_tfp_growth_pct": 6.947237281476718,
+      "accounting_gap_pp": 0.07721706806413575,
+      "capital_share": 0.273,
+      "labour_share": 0.6815,
+      "land_share": 0.046
+    },
+    {
+      "year": 1961,
+      "gdp_growth_log_pct": 11.974825912330827,
+      "capital_contribution_pp": 3.9291355309236047,
+      "labour_contribution_pp": 1.208597633503719,
+      "land_contribution_pp": 0.008405991542294258,
+      "published_tfp_growth_pct": 6.809761627944029,
+      "accounting_gap_pp": 0.018925128417180304,
+      "capital_share": 0.299,
+      "labour_share": 0.6645000000000001,
+      "land_share": 0.036500000000000005
+    },
+    {
+      "year": 1962,
+      "gdp_growth_log_pct": 7.7648092506781525,
+      "capital_contribution_pp": 3.7866609956826323,
+      "labour_contribution_pp": 1.3262927994290754,
+      "land_contribution_pp": -0.00213675221372079,
+      "published_tfp_growth_pct": 2.6296952290462117,
+      "accounting_gap_pp": 0.024296978733953978,
+      "capital_share": 0.2975,
+      "labour_share": 0.67,
+      "land_share": 0.0325
+    },
+    {
+      "year": 1963,
+      "gdp_growth_log_pct": 8.654477910777391,
+      "capital_contribution_pp": 3.512982161345453,
+      "labour_contribution_pp": 0.8712906462581221,
+      "land_contribution_pp": -0.010030480229472316,
+      "published_tfp_growth_pct": 4.332268198729855,
+      "accounting_gap_pp": -0.05203261532656622,
+      "capital_share": 0.28600000000000003,
+      "labour_share": 0.6855,
+      "land_share": 0.028999999999999998
+    },
+    {
+      "year": 1964,
+      "gdp_growth_log_pct": 11.087642321900613,
+      "capital_contribution_pp": 3.6476984078134005,
+      "labour_contribution_pp": 1.2391301030366149,
+      "land_contribution_pp": -0.007692314011435994,
+      "published_tfp_growth_pct": 6.234313057413535,
+      "accounting_gap_pp": -0.02580693235150111,
+      "capital_share": 0.28300000000000003,
+      "labour_share": 0.6924999999999999,
+      "land_share": 0.0245
+    },
+    {
+      "year": 1965,
+      "gdp_growth_log_pct": 5.418490519142286,
+      "capital_contribution_pp": 3.1573069239846268,
+      "labour_contribution_pp": 1.4184814887174664,
+      "land_contribution_pp": -0.013513780351573508,
+      "published_tfp_growth_pct": 0.8207980417829582,
+      "accounting_gap_pp": 0.03541784500880796,
+      "capital_share": 0.274,
+      "labour_share": 0.7035,
+      "land_share": 0.022
+    },
+    {
+      "year": 1966,
+      "gdp_growth_log_pct": 10.200625602851277,
+      "capital_contribution_pp": 3.128733818810084,
+      "labour_contribution_pp": 1.7138137767831898,
+      "land_contribution_pp": -0.0032247318769305132,
+      "published_tfp_growth_pct": 5.435400073883141,
+      "accounting_gap_pp": -0.07409733474820701,
+      "capital_share": 0.268,
+      "labour_share": 0.711,
+      "land_share": 0.0215
+    },
+    {
+      "year": 1967,
+      "gdp_growth_log_pct": 11.381478390162627,
+      "capital_contribution_pp": 3.5111585430822605,
+      "labour_contribution_pp": 1.6954642143132288,
+      "land_contribution_pp": -0.01910362241325628,
+      "published_tfp_growth_pct": 6.130750055612471,
+      "accounting_gap_pp": 0.06320919956792359,
+      "capital_share": 0.278,
+      "labour_share": 0.702,
+      "land_share": 0.02
+    },
+    {
+      "year": 1968,
+      "gdp_growth_log_pct": 11.575815030750272,
+      "capital_contribution_pp": 4.097084452096428,
+      "labour_contribution_pp": 1.0131472663194157,
+      "land_contribution_pp": -0.012774639627640874,
+      "published_tfp_growth_pct": 6.461436777570532,
+      "accounting_gap_pp": 0.01692117439153762,
+      "capital_share": 0.2925,
+      "labour_share": 0.6890000000000001,
+      "land_share": 0.018000000000000002
+    },
+    {
+      "year": 1969,
+      "gdp_growth_log_pct": 12.22140880505794,
+      "capital_contribution_pp": 4.308087779597256,
+      "labour_contribution_pp": 0.9525526137522791,
+      "land_contribution_pp": -0.01225642217678267,
+      "published_tfp_growth_pct": 7.02813849482804,
+      "accounting_gap_pp": -0.05511366094285197,
+      "capital_share": 0.3035,
+      "labour_share": 0.681,
+      "land_share": 0.016
+    },
+    {
+      "year": 1970,
+      "gdp_growth_log_pct": 11.237808005381547,
+      "capital_contribution_pp": 4.243451316584986,
+      "labour_contribution_pp": 1.0959799491724487,
+      "land_contribution_pp": -0.012980869244246672,
+      "published_tfp_growth_pct": 5.868899634867958,
+      "accounting_gap_pp": 0.042457974000400966,
+      "capital_share": 0.306,
+      "labour_share": 0.681,
+      "land_share": 0.0135
+    }
+  ],
+  "factor_diagnostic_rows": 33,
+  "forecast_base_year": 2026,
+  "forecast": [
+    {
+      "year": 2027,
+      "population_million": 122.10559945362664,
+      "working_age_labour_index": 99.80019986673331,
+      "capital_index": 100.1,
+      "tfp_index": 101.00501670841679,
+      "real_gdp_index_2026_100": 100.90908985929946,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2028,
+      "population_million": 121.61815259944946,
+      "working_age_labour_index": 99.60079893439915,
+      "capital_index": 100.29699999999998,
+      "tfp_index": 102.02013400267555,
+      "real_gdp_index_2026_100": 101.86089880884198,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2029,
+      "population_million": 121.13265163830839,
+      "working_age_labour_index": 99.40179640539353,
+      "capital_index": 100.58818999999997,
+      "tfp_index": 103.04545339535164,
+      "real_gdp_index_2026_100": 102.85526647601138,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2030,
+      "population_million": 120.6490888021777,
+      "working_age_labour_index": 99.20319148370606,
+      "capital_index": 100.97094129999996,
+      "tfp_index": 104.08107741923877,
+      "real_gdp_index_2026_100": 103.89201982305862,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2031,
+      "population_million": 120.16745635404169,
+      "working_age_labour_index": 99.0049833749168,
+      "capital_index": 101.44279825099996,
+      "tfp_index": 105.12710963760233,
+      "real_gdp_index_2026_100": 104.97097646709743,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2032,
+      "population_million": 119.68774658777092,
+      "working_age_labour_index": 98.80717128619305,
+      "capital_index": 102.00147043476996,
+      "tfp_index": 106.18365465453587,
+      "real_gdp_index_2026_100": 106.09194789857344,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2033,
+      "population_million": 119.20995182799889,
+      "working_age_labour_index": 98.60975442628619,
+      "capital_index": 102.64482525127785,
+      "tfp_index": 107.25081812542155,
+      "real_gdp_index_2026_100": 107.25474257104682,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2034,
+      "population_million": 118.73406442999926,
+      "working_age_labour_index": 98.41273200552851,
+      "capital_index": 103.37088089372529,
+      "tfp_index": 108.32870676749575,
+      "real_gdp_index_2026_100": 108.45916883990117,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2035,
+      "population_million": 118.2600767795635,
+      "working_age_labour_index": 98.21610323583008,
+      "capital_index": 104.17779969215057,
+      "tfp_index": 109.41742837052091,
+      "real_gdp_index_2026_100": 109.70503773228006,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2036,
+      "population_million": 117.7879812928791,
+      "working_age_labour_index": 98.01986733067554,
+      "capital_index": 105.06388180751682,
+      "tfp_index": 110.51709180756463,
+      "real_gdp_index_2026_100": 110.9921655350505,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2037,
+      "population_million": 117.3177704164082,
+      "working_age_labour_index": 97.82402350512102,
+      "capital_index": 106.02755925911424,
+      "tfp_index": 111.62780704588698,
+      "real_gdp_index_2026_100": 112.32037619179842,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2038,
+      "population_million": 116.84943662676673,
+      "working_age_labour_index": 97.62857097579095,
+      "capital_index": 107.06739026897125,
+      "tfp_index": 112.7496851579374,
+      "real_gdp_index_2026_100": 113.68950350371715,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2039,
+      "population_million": 116.38297243060408,
+      "working_age_labour_index": 97.43350896087495,
+      "capital_index": 108.18205390779167,
+      "tfp_index": 113.88283833246201,
+      "real_gdp_index_2026_100": 115.0993931327025,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2040,
+      "population_million": 115.91837036448317,
+      "working_age_labour_index": 97.2388366801247,
+      "capital_index": 109.37034502771644,
+      "tfp_index": 115.02737988572254,
+      "real_gdp_index_2026_100": 116.549904407992,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2041,
+      "population_million": 115.45562299476101,
+      "working_age_labour_index": 97.04455335485083,
+      "capital_index": 110.63116946795125,
+      "tfp_index": 116.1834242728281,
+      "real_gdp_index_2026_100": 118.04091194027833,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2042,
+      "population_million": 114.99472291746983,
+      "working_age_labour_index": 96.85065820791978,
+      "capital_index": 111.96353952000675,
+      "tfp_index": 117.3510870991808,
+      "real_gdp_index_2026_100": 119.5723070493834,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2043,
+      "population_million": 114.53566275819854,
+      "working_age_labour_index": 96.65715046375068,
+      "capital_index": 113.36656963996853,
+      "tfp_index": 118.53048513203632,
+      "real_gdp_index_2026_100": 121.14399901332686,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2044,
+      "population_million": 114.07843517197482,
+      "working_age_labour_index": 96.46402934831232,
+      "capital_index": 114.83947239585147,
+      "tfp_index": 119.72173631218077,
+      "real_gdp_index_2026_100": 122.75591614798175,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2045,
+      "population_million": 113.62303284314751,
+      "working_age_labour_index": 96.27129408911998,
+      "capital_index": 116.38155463869789,
+      "tfp_index": 120.92495976572488,
+      "real_gdp_index_2026_100": 124.40800672751288,
+      "scenario": "conditional"
+    },
+    {
+      "year": 2046,
+      "population_million": 113.16944848526967,
+      "working_age_labour_index": 96.07894391523234,
+      "capital_index": 117.99221388665477,
+      "tfp_index": 122.1402758160167,
+      "real_gdp_index_2026_100": 126.10023975647964,
+      "scenario": "conditional"
+    }
+  ],
+  "forecast_assumptions": {
+    "capital_share": 0.35,
+    "depreciation": 0.05,
+    "investment_growth_pct": 2,
+    "tfp_growth_pct": 1,
+    "population_growth_pct": -0.4,
+    "labour_growth_pct": -0.2,
+    "initial_capital_index": 100,
+    "initial_tfp_index": 100,
+    "initial_labour_index": 100,
+    "population_base_source": "Statistics Bureau of Japan, Population Estimates, July 1, 2026 final estimates (released December 21, 2026)"
+  },
+  "limitations": [
+    "Annual values between historical benchmarks are interpolations, not observed annual GDP.",
+    "Historical GDP benchmarks use 1990 international dollars and are not directly comparable to yen-denominated SNA.",
+    "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
+    "The 2026 onward path is a conditional normalized scenario, not an official forecast."
+  ]
+}

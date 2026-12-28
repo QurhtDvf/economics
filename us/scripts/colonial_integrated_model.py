@@ -150,15 +150,31 @@ def main():
    raw_other=sum(colony_status_index[(year,c,"base")]["population_persons"] for c in other)
    target_other=max(0,round(regional_pop)-fixed_md)
    for scenario in ("low","base","high"):
+    allocated_other=0
     for c in members:
      old=colony_status_index[(year,c,scenario)]
      if direct_md and c=="Maryland": new_pop=fixed_md
-     elif raw_other>0: new_pop=round(target_other*old["population_persons"]/raw_other)
+     elif raw_other>0:
+      if c==other[-1]: new_pop=target_other-allocated_other
+      else:
+       new_pop=round(target_other*old["population_persons"]/raw_other)
+       allocated_other+=new_pop
      else: new_pop=old["population_persons"]
      old["population_persons"]=new_pop
      old["enslaved_population_persons_model"]=min(new_pop,old["enslaved_population_persons_model"])
      old["nonenslaved_population_persons_model"]=new_pop-old["enslaved_population_persons_model"]
      old["enslaved_share_model"]=round(old["enslaved_population_persons_model"]/new_pop,6) if new_pop else 0
+ colony_population_reconciled=[]
+ for r in colony_legal_out:
+  if r["scenario"]=="base":
+   obs=next((x for x in colony_population_observations if x["colony"]==r["colony"] and int(x["year"])==r["year"]),None)
+   source_points=[int(x["year"]) for x in colony_rows if x["colony_or_historical_unit"]==r["colony"] and x["population_estimate_persons"].strip()]
+   colony_population_reconciled.append({"year":r["year"],"colony_or_historical_unit":r["colony"],"region":r["region"],
+    "population_persons":r["population_persons"],
+    "population_data_class":obs["data_class"] if obs else "historical_decennial_colony_estimate" if r["year"] in source_points else "regional_reconciled_annual_estimate",
+    "population_source_id":obs["source_id"] if obs else "HSUS_Z1_19",
+    "method_note":"Colony allocation reconciled to regional annual population totals; direct Maryland census population anchors are preserved."})
+ write("colonial_annual_population_by_colony.csv",colony_population_reconciled)
  write("colonial_colony_legal_status_reconstruction.csv",colony_legal_out)
  legal_reconciliation=[]
  for region,spec in REGIONS.items():
@@ -317,5 +333,5 @@ def main():
    "benchmark_source_id":"LINDERT_WILLIAMSON_2014_TABLE1","population_source_id":"HSUS_Z1_19",
    "is_direct_gdp_observation":"false","method_note":"Aggregated base scenario from regional Cobb-Douglas model; not a direct historical GDP observation."})
  write("colonial_gdp_reconstruction.csv",aggregate)
- return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_out),"colony_legal_status":len(colony_legal_out),"national_gdp":len(aggregate)}
+ return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_population_reconciled),"colony_legal_status":len(colony_legal_out),"national_gdp":len(aggregate)}
 if __name__=="__main__": print(main())

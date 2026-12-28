@@ -7,7 +7,8 @@
 
 Selected copies of existing national-model datasets are stored by country.
 
-- **Japan:** long-run annual GDP, GDP per capita and population; population benchmarks; annual factor panel; JIP capital-stock and factor-input indices. The modern JIP capital index is not spliced onto early historical capital data.
+- **Japan:** long-run annual GDP, GDP per capita and population; population benchmarks; annual factor panel; JIP capital-stock and factor-input indices.
+- **China:** MPD 2023 historical GDP-per-capita and population estimates, annual log-linear bridge between published anchors, PWT 11.0 real GDP/capital stock/labour inputs for 1952–2023, and the NBS 2025 final GDP release. MPD and PWT price bases remain separate. The modern JIP capital index is not spliced onto early historical capital data.
 - **United Kingdom:** historical model panel, historical GDP index and 2025 calibration anchors including GDP, population, gross/net capital stock, GFCF and depreciation. Source-defined territorial coverage and units are retained.
 - **United States:** colonial GDP reconstruction, colony-level annual population, 13-colony accounts, long-run nominal GDP, real GDP per capita, FRED observations and series metadata. Colonial GDP is a reconstruction in 2003 USD; 1790+ nominal GDP is current USD. The current model data directory does not contain a continuous historical capital-stock series.
 

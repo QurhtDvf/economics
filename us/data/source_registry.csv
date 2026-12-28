@@ -8,3 +8,4 @@ fred_cpiau,1947-present,United States,CPI,https://fred.stlouisfed.org/series/CPI
 fred_unrate,1948-present,United States,Unemployment rate,https://fred.stlouisfed.org/series/UNRATE,official_published,monthly,Seasonally adjusted percent
 fred_fedfunds,1954-present,United States,Federal funds effective rate,https://fred.stlouisfed.org/series/FEDFUNDS,official_published,monthly,Not seasonally adjusted percent
 fred_popthm,1952-present,United States,Civilian noninstitutional population,https://fred.stlouisfed.org/series/POPTHM,official_published,monthly,Thousands of persons
+colonial_age_structure,1703-1774,New York and selected colonial regions,Under-16 population shares,https://www.nber.org/system/files/working_papers/w19861/w19861.pdf,research_estimate,benchmark_years,New York colony observations are not regional averages; 1774 regional and all-colonies shares are summary estimates

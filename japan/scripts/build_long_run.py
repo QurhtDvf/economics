@@ -18,7 +18,9 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 def fnum(v):
-    return None if v is None or str(v).strip() in ("", "—", "-") else float(v)
+    if v is None: return None
+    value=str(v).strip().replace(",","").replace("%","")
+    return None if value in ("","—","–","―","-") else float(value)
 
 def interpolate_benchmarks(rows, first, last):
     rows = sorted(rows, key=lambda r: int(r["year"]))
@@ -251,6 +253,23 @@ def run(horizon=20):
     # GDP and population are separately constrained to both endpoint benchmarks.
     postwar_benchmarks=sorted(y for y in benchmark_by_year if 1970<=y<=2010)
     history_by_year={int(r["year"]):r for r in history}
+    # Use published annual GDP-per-capita observations from Appendix Table 1
+    # for 1885-1940, except at the benchmark years retained from Saito & Settsu.
+    appendix_raw=read_csv(DATA/"ltes_appendix_table1_1874_1940.csv")
+    for row in appendix_raw:
+        year=int(row["year"])
+        if not 1885<=year<=1940 or year in benchmark_by_year:
+            continue
+        gdp_pc=fnum(row["gdp_per_capita_1990_intl_usd"])
+        population_thousand=fnum(row["population_thousand"])
+        if gdp_pc is None or population_thousand is None or gdp_pc<=0 or population_thousand<=0:
+            continue
+        population=population_thousand/1000
+        linked_gdp=gdp_pc*population
+        history_by_year[year]={"year":year,"gdp_per_capita_1990_intl_usd":gdp_pc,
+            "population_million":population,"real_gdp_million_1990_intl_usd":linked_gdp,
+            "data_class":"appendix1_annual_estimate",
+            "source_id":"fukao_makino_settsu_2019_appendix_table1"}
     for left_year,right_year in zip(postwar_benchmarks[:-1],postwar_benchmarks[1:]):
         if any(y not in wdi_by_year for y in range(left_year,right_year+1)):
             raise RuntimeError(f"WDI observations missing inside {left_year}-{right_year} benchmark interval")
@@ -327,7 +346,7 @@ def run(horizon=20):
     forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
-        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation through 1970; 1971-2010 annual WDI growth rates distributed within each historical benchmark interval while preserving both endpoint GDP and population benchmarks; post-2010 levels linked directly by WDI real GDP growth.",
+        "historical_method":"Published benchmarks are retained; 1885-1940 annual GDP-per-capita observations from Fukao et al. Appendix Table 1 replace interpolated values except at published benchmark years; log-linear interpolation is used for remaining pre-1971 gaps; 1971-2010 WDI growth is constrained to historical benchmark endpoints; post-2010 growth is linked directly to WDI; quarterly SNA growth is chained from the 2025 annual anchor.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"quarterly_sna_bridge":quarterly,"quarterly_sna_bridge_period":[quarterly[0]["quarter"],quarterly[-1]["quarter"]],"quarterly_sna_bridge_rows":len(quarterly),"quarterly_sna_anchor_year":2025,"quarterly_sna_anchor_annual_gdp_million_1990_intl_usd":next(r["real_gdp_million_1990_intl_usd"] for r in history if r["year"]==2025),"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],

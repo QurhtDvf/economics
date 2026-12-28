@@ -61,8 +61,10 @@ def build_colonial_labor_model() -> int:
             slave_lfp = clamp(float(a["enslaved_labor_participation_1774"])+s["enslaved_lfp_pp"], 0.25, 0.85)
             # Participation rates are calibrated to 1774 published population/labor totals,
             # then applied to a modeled working-age population share. This is not an observed historical rate.
-            free_workers = round(free_pop*working_age_share*free_lfp)
-            enslaved_workers = round(enslaved_pop*working_age_share*slave_lfp)
+            anchor_working_age = max(0.01, 1-age_anchor-age65)
+            age_adjustment = working_age_share/anchor_working_age
+            free_workers = round(free_pop*free_lfp*age_adjustment)
+            enslaved_workers = round(enslaved_pop*slave_lfp*age_adjustment)
             total_workers = free_workers+enslaved_workers
             ag = clamp(ag_base, 0.35, 0.95)
             cr = clamp(cr_base, 0.02, 0.40)

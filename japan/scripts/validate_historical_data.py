@@ -54,7 +54,7 @@ for r in appendix_factors:
 wdi_path=ROOT/"data/historical/gdp_wdi_link.csv"
 with wdi_path.open(encoding="utf-8-sig",newline="") as f: wdi=list(csv.DictReader(f))
 wdi_years=[int(r["year"]) for r in wdi]
-if not wdi_years or wdi_years[0]!=1970 or wdi_years[-1]<2025 or wdi_years!=list(range(2010,wdi_years[-1]+1)): raise SystemExit("WDI bridge must cover 1970 through its latest common year without gaps")
+if not wdi_years or wdi_years[0]!=1970 or wdi_years[-1]<2025 or wdi_years!=list(range(1970,wdi_years[-1]+1)): raise SystemExit("WDI bridge must cover 1970 through its latest common year without gaps")
 for r in wdi:
  if float(r["gdp_constant_2015_usd"])<=0 or float(r["population_million"])<=0: raise SystemExit(f"Invalid WDI bridge value in {r['year']}")
 jip_path=ROOT/"data/historical/factor_panel_jip.csv"

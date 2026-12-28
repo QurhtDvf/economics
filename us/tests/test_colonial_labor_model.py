@@ -158,6 +158,12 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(anchors[("1750", "Virginia")], 107100)
         self.assertEqual(anchors[("1770", "Virginia")], 187600)
 
+    def test_unanchored_historical_units_are_flagged_as_unobserved(self):
+        rows = [r for r in self.colony_status
+                if r["status_data_class"] == "no_colony_legal_status_anchor"]
+        self.assertTrue(rows)
+        self.assertTrue(all("not evidence" in r["method_note"] for r in rows))
+
     def test_virginia_county_and_estate_records_are_not_misused_as_colony_totals(self):
         local = [r for r in self.evidence if r["geography"] in {"county", "plantation"}]
         self.assertTrue(local)

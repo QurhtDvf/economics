@@ -12,6 +12,7 @@ import requests
 from colonial_integrated_model import main as build_integrated_colonial_model
 from build_virginia_tithables import build as build_virginia_tithable_observations
 from build_archival_microdata import main as build_archival_microdata
+from colonial_13_colony_accounts import main as build_13_colony_accounts
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -234,6 +235,7 @@ def main() -> None:
     virginia_tithable_count = build_virginia_tithable_observations()
     archival_microdata_counts = build_archival_microdata()
     integrated_counts = build_integrated_colonial_model()
+    colony_accounts_counts = build_13_colony_accounts()
     labor_model_count = integrated_counts["labor"]
     colonial_gdp_count = integrated_counts["national_gdp"]
     all_rows = []
@@ -271,8 +273,9 @@ def main() -> None:
     metadata["colonial_labor_model_rows"] = labor_model_count
     metadata["colonial_gdp_reconstruction_rows"] = colonial_gdp_count
     metadata["colonial_gdp_labor_model_rows"] = integrated_counts["gdp"]
-    metadata["colonial_method"] = "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed from annual 13-colony gross output less intermediate consumption in agriculture, manufacturing, trade, and other services. Population informs labor supply only. Colony-sector shares, productivity and input ratios remain explicit calibration assumptions pending archival production and price series."
+    metadata["colonial_method"] = "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed from annual 13-colony gross output less intermediate consumption in agriculture, manufacturing, trade, and other services. 1774 regional income-per-person ratios use Lindert-Williamson Table 1; the national 1,430 2003-USD/person level is an explicit normalization. Colony-sector shares, productivity growth and input ratios remain assumptions pending archival production and price series."
     metadata["colonial_integrated_model"] = integrated_counts
+    metadata["colonial_13_colony_accounts"] = colony_accounts_counts
     metadata["virginia_tithable_validation_rows"] = virginia_tithable_count
     metadata["archival_microdata"] = archival_microdata_counts
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

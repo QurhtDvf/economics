@@ -55,6 +55,16 @@ def validate():
         if len(ids) != len(set(ids)):
             raise ValueError(f"Duplicate record ID in {name}")
         counts[name] = len(rows)
+    flow_rows = read("colonial_new_york_slave_trade_flows.csv")
+    years = [r["year"] for r in flow_rows]
+    if len(years) != len(set(years)):
+        raise ValueError("Duplicate year in New York published slave-trade flow series")
+    for r in flow_rows:
+        if not r["enslaved_persons_imported_total"].strip() or not r["source_url"].startswith("https://"):
+            raise ValueError("New York flow rows require a reported total and source URL")
+        if r["data_class"] != "published_aggregate_series_not_original_naval_office_manifest":
+            raise ValueError("New York flow data class must preserve its published-aggregate provenance")
+    counts["colonial_new_york_slave_trade_flows.csv"] = len(flow_rows)
     return counts
 
 def build_gdp_bridge():
@@ -109,7 +119,7 @@ def build_gdp_bridge():
 def main():
     counts=validate()
     bridge_rows=build_gdp_bridge()
-    return {"validated_source_rows":counts,"gdp_value_added_bridge_rows":bridge_rows}
+    return {"validated_source_rows":counts,"gdp_value_added_bridge_rows":bridge_rows,"new_york_slave_trade_flow_observations":counts["colonial_new_york_slave_trade_flows.csv"]}
 
 if __name__ == "__main__":
     print(main())

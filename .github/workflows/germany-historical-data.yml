@@ -1,4 +1,4 @@
-name: Build Germany historical data
+name: Build Germany historical data # long-run Destatis official series
 on:
   workflow_dispatch:
   push:

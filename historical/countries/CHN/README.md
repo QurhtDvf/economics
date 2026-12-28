@@ -32,6 +32,19 @@ The official real-GDP series is constructed separately from nominal GDP and from
 8. Original Yearbook GDP and real-GDP-growth table images and their OCR text are preserved under `data/raw/nbs_statistical_yearbook_2025/` and `data/historical/nbs_yearbook_ocr/`. OCR-derived observations carry an explicit `published_nbs_yearbook_observation_ocr` class; they are not silently treated as exact machine-readable source values.
 9. The archive is not a complete annual NBS macroeconomic panel for every indicator back to 1949. The annual panel exposes each official NBS series in its own columns; missing observations remain blank and are never represented as zero or silently filled from PWT/MPD. PWT remains the separate real-output and capital-stock benchmark for 1952–2023.
 
+## Official NBS coverage
+
+| Indicator | Official NBS coverage in this archive | Treatment |
+|---|---|---|
+| Current-price GDP | 1978–2024 Yearbook observations, plus 2023–2025 revised/final releases | 1978–2011 HTML table; 2012–2024 Yearbook OCR observations; latest releases override overlapping years |
+| Real GDP volume | 1978–2025 | Annual NBS volume indices (previous year=100), chained to 2020=100 |
+| Population | 1949–2025 | Historical Yearbook observations before 2005; annual SDDS series from 2005 |
+| Employment | 1952–2025 | Historical Yearbook anchors before 2005; annual SDDS series from 2005 |
+| Fixed-asset investment | 2024–2025 | Latest verified NBS releases only; historical Yearbook table not yet transcribed |
+| Capital stock | No long-run NBS capital-stock series currently integrated | PWT `rnna` remains a separate international-database estimate; it is not labelled as NBS data |
+
+The NBS current-price GDP series does not extend to 1952 in this archive. Before 1978, the long-run GDP reconstruction remains MPD-based and is kept separate from the NBS national-accounts series. Historical population and employment before 2005 are published benchmark observations, not a complete annual series. The source and data-class columns make these distinctions explicit.
+
 ## Official NBS extracts
 
 - `data/historical/nbs_official_annual.csv`: latest NBS GDP, population, employment and fixed-asset-investment releases.

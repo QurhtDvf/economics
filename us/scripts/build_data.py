@@ -7,6 +7,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
+from colonial_labor_model import build_colonial_labor_model
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -108,6 +109,7 @@ def fetch_series(series: str) -> list[dict[str, str]]:
 def main() -> None:
     population_region_count = build_colonial_population_regions()
     colonial_count = build_colonial_panel()
+    labor_model_count = build_colonial_labor_model()
     all_rows = []
     failures = []
     for series in SERIES:
@@ -126,9 +128,10 @@ def main() -> None:
     metadata["observation_count"] = len(all_rows)
     metadata["colonial_population_region_rows"] = population_region_count
     metadata["colonial_benchmark_rows"] = colonial_count
+    metadata["colonial_labor_model_rows"] = labor_model_count
     metadata["colonial_method"] = "Exact-year joins only; no annual interpolation; derived income is not GDP."
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, and {len(all_rows)} FRED observations.")
+    print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, {labor_model_count} labor model rows, and {len(all_rows)} FRED observations.")
 
 if __name__ == "__main__":
     main()

@@ -6,7 +6,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained in data/raw; the China-only extract is data/historical/mpd2023_china.csv. The workbook's complete Sources sheet is preserved as data/historical/mpd2023_sources.csv.
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
-- **National Bureau of Statistics of China (NBS):** historical GDP and real-GDP-growth tables from the China Statistical Yearbook 2025, plus historical population from the 2012 Statistical Yearbook; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
+- **National Bureau of Statistics of China (NBS):** historical GDP from the 2012 Statistical Yearbook HTML table (1978–2011) and identifiable 2025 Yearbook OCR observations, real-GDP-growth indices from the 2025 Yearbook, and historical population from the 2012 Statistical Yearbook; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
 
 ## Official real-GDP bridge
 
@@ -34,6 +34,7 @@ The official real-GDP series is constructed separately from nominal GDP and from
 ## Official NBS extracts
 
 - `data/historical/nbs_official_annual.csv`: latest NBS GDP, population, employment and fixed-asset-investment releases.
+- `data/historical/nbs_gdp_long_run.csv`: NBS current-price GDP observations from the 2012 HTML table and 2025 Yearbook OCR.
 - `data/derived/china_long_run_annual.csv`: annual master panel with historical NBS GDP, population, employment and fixed-asset-investment observations alongside separately labelled MPD and PWT series.
 - `data/historical/nbs_population_long_run.csv`: 2012 Yearbook population anchors and annual SDDS observations for 2005–2025.
 - `data/historical/nbs_employment_long_run.csv`: historical Yearbook employment anchors and annual SDDS observations for 2005–2025.

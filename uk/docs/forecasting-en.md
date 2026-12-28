@@ -1,0 +1,3 @@
+# FLAIR Integration
+
+The DSGE supplies structurally constrained medium- and long-run paths; time-series methods capture local dynamics in observed series. They are complements. `LevelShapeRidge` is an independent experiment combining period-wise level/shape decomposition with a ridge trend. It is not an official port of Mellon-Inc/FLAIR and makes no numerical-equivalence claim. Check periodicity, sample length and structural breaks series by series; use rolling-origin MAE/RMSE evaluation. Do not impose periodicity mechanically on annual long-run GDP. Forecasts do not automatically become DSGE shocks; differences are diagnostic evidence.

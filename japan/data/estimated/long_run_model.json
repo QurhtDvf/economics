@@ -4,7 +4,7 @@
     1721,
     2025
   ],
-  "historical_method": "Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",
+  "historical_method": "Published GDP-per-capita benchmarks through 2010; log-linear interpolation through 1970; 1971-2010 annual WDI growth rates distributed within each historical benchmark interval while preserving both endpoint GDP and population benchmarks; post-2010 levels linked directly by WDI real GDP growth.",
   "historical_unit": "million 1990 international dollars",
   "benchmark_count": 17,
   "wdi_growth_linked_rows": 15,
@@ -2012,75 +2012,75 @@
     },
     {
       "year": 1971,
-      "gdp_per_capita_1990_intl_usd": 10033.6609707238,
-      "population_million": 104.96791486772058,
-      "real_gdp_million_1990_intl_usd": 1053212.4705865064,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 9958.762404683344,
+      "population_million": 105.9967425890176,
+      "real_gdp_million_1990_intl_usd": 1055596.3751144065,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1972,
-      "gdp_per_capita_1990_intl_usd": 10363.841103091014,
-      "population_million": 106.25133222446505,
-      "real_gdp_million_1990_intl_usd": 1101171.9241660896,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 10656.134962468623,
+      "population_million": 107.48807038060087,
+      "real_gdp_million_1990_intl_usd": 1145407.384831009,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1973,
-      "gdp_per_capita_1990_intl_usd": 10704.886553723229,
-      "population_million": 107.5504416154247,
-      "real_gdp_million_1990_intl_usd": 1151315.276295955,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 11361.547557154661,
+      "population_million": 109.00736716960112,
+      "real_gdp_million_1990_intl_usd": 1238492.386177643,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1974,
-      "gdp_per_capita_1990_intl_usd": 11057.154870302533,
-      "population_million": 108.86543490331391,
-      "real_gdp_million_1990_intl_usd": 1203741.9737487808,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 11084.177361606919,
+      "population_million": 110.46237904877842,
+      "real_gdp_million_1990_intl_usd": 1224384.601161712,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1975,
-      "gdp_per_capita_1990_intl_usd": 11421.015366419922,
-      "population_million": 110.19650629670609,
-      "real_gdp_million_1990_intl_usd": 1258555.99174047,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 11292.592055880777,
+      "population_million": 111.87316681646399,
+      "real_gdp_million_1990_intl_usd": 1263338.0348578263,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1976,
-      "gdp_per_capita_1990_intl_usd": 11796.849508758945,
-      "population_million": 111.5438523787163,
-      "real_gdp_million_1990_intl_usd": 1315866.0401389396,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 11626.876789698019,
+      "population_million": 113.07429738201917,
+      "real_gdp_million_1990_intl_usd": 1314700.92374241,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1977,
-      "gdp_per_capita_1990_intl_usd": 12185.051317020476,
-      "population_million": 112.90767213603358,
-      "real_gdp_million_1990_intl_usd": 1375785.779062892,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 12031.32765592711,
+      "population_million": 114.17006578823877,
+      "real_gdp_million_1990_intl_usd": 1373617.469997055,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1978,
-      "gdp_per_capita_1990_intl_usd": 12586.02777700793,
-      "population_million": 114.28816698830936,
-      "real_gdp_million_1990_intl_usd": 1438434.0442981822,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 12562.27411969303,
+      "population_million": 115.20960997730579,
+      "real_gdp_million_1990_intl_usd": 1447294.7017578364,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1979,
-      "gdp_per_capita_1990_intl_usd": 13000.199267305965,
-      "population_million": 115.68554081790433,
-      "real_gdp_million_1990_intl_usd": 1503935.0829788141,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 13151.416179254955,
+      "population_million": 116.1849157070726,
+      "real_gdp_million_1990_intl_usd": 1527996.1802153678,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1980,
@@ -2092,75 +2092,75 @@
     },
     {
       "year": 1981,
-      "gdp_per_capita_1990_intl_usd": 13886.748365811294,
-      "population_million": 117.73431264138539,
-      "real_gdp_million_1990_intl_usd": 1634946.7736726745,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 13819.86656745471,
+      "population_million": 117.93824100750514,
+      "real_gdp_million_1990_intl_usd": 1629890.7539240364,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1982,
-      "gdp_per_capita_1990_intl_usd": 14361.169211748802,
-      "population_million": 118.37206125652857,
-      "real_gdp_million_1990_intl_usd": 1699961.2016485012,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 14105.66548879283,
+      "population_million": 118.74114774769114,
+      "real_gdp_million_1990_intl_usd": 1674922.9098842575,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1983,
-      "gdp_per_capita_1990_intl_usd": 14851.797965623478,
-      "population_million": 119.01326445756928,
-      "real_gdp_million_1990_intl_usd": 1767560.9589531363,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 14426.443864129462,
+      "population_million": 119.5518244877036,
+      "real_gdp_million_1990_intl_usd": 1724707.684826114,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1984,
-      "gdp_per_capita_1990_intl_usd": 15359.188347369798,
-      "population_million": 119.65794095746676,
-      "real_gdp_million_1990_intl_usd": 1837848.852424187,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 14901.082491695368,
+      "population_million": 120.31115553516203,
+      "real_gdp_million_1990_intl_usd": 1792766.4533006412,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1985,
-      "gdp_per_capita_1990_intl_usd": 15883.912993969714,
-      "population_million": 120.30610957054509,
-      "real_gdp_million_1990_intl_usd": 1910931.7770615253,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 15502.526742460099,
+      "population_million": 121.04821490054096,
+      "real_gdp_million_1990_intl_usd": 1876553.188622693,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1986,
-      "gdp_per_capita_1990_intl_usd": 16426.564105726662,
-      "population_million": 120.95778921304293,
-      "real_gdp_million_1990_intl_usd": 1986920.8785950227,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 15850.824912633938,
+      "population_million": 121.6758738270906,
+      "real_gdp_million_1990_intl_usd": 1928662.9721249514,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1987,
-      "gdp_per_capita_1990_intl_usd": 16987.7541146183,
-      "population_million": 121.6129989036653,
-      "real_gdp_million_1990_intl_usd": 2065931.722516811,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 16435.458794185863,
+      "population_million": 122.24525571073502,
+      "real_gdp_million_1990_intl_usd": 2009156.8630184997,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1988,
-      "gdp_per_capita_1990_intl_usd": 17568.11637548255,
-      "population_million": 122.27175776413829,
-      "real_gdp_million_1990_intl_usd": 2148084.4698351934,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 17387.397119861536,
+      "population_million": 122.73636120184233,
+      "real_gdp_million_1990_intl_usd": 2134065.8532631984,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1989,
-      "gdp_per_capita_1990_intl_usd": 18168.305880817345,
-      "population_million": 122.93408501976785,
-      "real_gdp_million_1990_intl_usd": 2233504.0598175474,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 18065.48854207783,
+      "population_million": 123.20929429649655,
+      "real_gdp_million_1990_intl_usd": 2225836.094390854,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1990,
@@ -2172,75 +2172,75 @@
     },
     {
       "year": 1991,
-      "gdp_per_capita_1990_intl_usd": 18953.190593146624,
-      "population_million": 123.92610096532589,
-      "real_gdp_million_1990_intl_usd": 2348795.0110613536,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19339.83486998756,
+      "population_million": 124.07980117201637,
+      "real_gdp_million_1990_intl_usd": 2399682.8653676854,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1992,
-      "gdp_per_capita_1990_intl_usd": 19118.815991279072,
-      "population_million": 124.25306230152229,
-      "real_gdp_million_1990_intl_usd": 2375571.434495739,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19416.42866942283,
+      "population_million": 124.53452832801572,
+      "real_gdp_million_1990_intl_usd": 2418015.786161134,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1993,
-      "gdp_per_capita_1990_intl_usd": 19285.888732663367,
-      "population_million": 124.5808862785548,
-      "real_gdp_million_1990_intl_usd": 2402653.110984796,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19238.33292299759,
+      "population_million": 124.93215906777112,
+      "real_gdp_million_1990_intl_usd": 2403486.468934673,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1994,
-      "gdp_per_capita_1990_intl_usd": 19454.421465133248,
-      "population_million": 124.90957517237842,
-      "real_gdp_million_1990_intl_usd": 2430043.520434194,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19360.09776719754,
+      "population_million": 125.27470415209824,
+      "real_gdp_million_1990_intl_usd": 2425330.5201413697,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1995,
-      "gdp_per_capita_1990_intl_usd": 19624.426947047392,
-      "population_million": 125.23913126495249,
-      "real_gdp_million_1990_intl_usd": 2457746.182420739,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19751.67531100022,
+      "population_million": 125.56217247255225,
+      "real_gdp_million_1990_intl_usd": 2480063.2620216617,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1996,
-      "gdp_per_capita_1990_intl_usd": 19795.918048255466,
-      "population_million": 125.56955684425728,
-      "real_gdp_million_1990_intl_usd": 2485764.656644673,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20297.145783380583,
+      "population_million": 125.84060350062165,
+      "real_gdp_million_1990_intl_usd": 2554205.0747207105,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1997,
-      "gdp_per_capita_1990_intl_usd": 19968.90775107232,
-      "population_million": 125.90085420430958,
-      "real_gdp_million_1990_intl_usd": 2514102.5433870633,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20508.815247892155,
+      "population_million": 126.13401335567491,
+      "real_gdp_million_1990_intl_usd": 2586859.176386698,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1998,
-      "gdp_per_capita_1990_intl_usd": 20143.409151260672,
-      "population_million": 126.2330256451783,
-      "real_gdp_million_1990_intl_usd": 2542763.483972408,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20074.928291807224,
+      "population_million": 126.47041521485322,
+      "real_gdp_million_1990_intl_usd": 2538884.5164732635,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 1999,
-      "gdp_per_capita_1990_intl_usd": 20319.43545902274,
-      "population_million": 126.5660734730012,
-      "real_gdp_million_1990_intl_usd": 2571751.161236578,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 19953.076589972636,
+      "population_million": 126.69472413321594,
+      "real_gdp_million_1990_intl_usd": 2527949.534175512,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2000,
@@ -2252,75 +2252,75 @@
     },
     {
       "year": 2001,
-      "gdp_per_capita_1990_intl_usd": 20641.62072505869,
-      "population_million": 127.01949239908544,
-      "real_gdp_million_1990_intl_usd": 2621888.1867913967,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20553.558937804184,
+      "population_million": 127.20340191886031,
+      "real_gdp_million_1990_intl_usd": 2614482.618428489,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2002,
-      "gdp_per_capita_1990_intl_usd": 20787.261850864637,
-      "population_million": 127.139097315377,
-      "real_gdp_million_1990_intl_usd": 2642873.707377303,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20570.981641814036,
+      "population_million": 127.49678666616055,
+      "real_gdp_million_1990_intl_usd": 2622734.057899869,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2003,
-      "gdp_per_capita_1990_intl_usd": 20933.930577061492,
-      "population_million": 127.25881485482363,
-      "real_gdp_million_1990_intl_usd": 2664027.1954899994,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 20858.705682858028,
+      "population_million": 127.76714988493444,
+      "real_gdp_million_1990_intl_usd": 2665057.3753874553,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2004,
-      "gdp_per_capita_1990_intl_usd": 21081.634154091444,
-      "population_million": 127.37864512347434,
-      "real_gdp_million_1990_intl_usd": 2685349.9955369304,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 21341.791370631745,
+      "population_million": 127.80741785322216,
+      "real_gdp_million_1990_intl_usd": 2727639.247442622,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2005,
-      "gdp_per_capita_1990_intl_usd": 21230.379883553684,
-      "population_million": 127.4985882274781,
-      "real_gdp_million_1990_intl_usd": 2706843.4626861457,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 21784.754859509914,
+      "population_million": 127.81667343453093,
+      "real_gdp_million_1990_intl_usd": 2784454.8977292893,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2006,
-      "gdp_per_capita_1990_intl_usd": 21380.175118565196,
-      "population_million": 127.61864427308339,
-      "real_gdp_million_1990_intl_usd": 2728508.9629524,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 22159.016498981346,
+      "population_million": 127.89495065881907,
+      "real_gdp_million_1990_intl_usd": 2834026.321785177,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2007,
-      "gdp_per_capita_1990_intl_usd": 21531.02726412448,
-      "population_million": 127.73881336663915,
-      "real_gdp_million_1990_intl_usd": 2750347.8732840163,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 22568.487509345057,
+      "population_million": 128.03924417676495,
+      "real_gdp_million_1990_intl_usd": 2889652.082909302,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2008,
-      "gdp_per_capita_1990_intl_usd": 21682.943777477467,
-      "population_million": 127.85909561459432,
-      "real_gdp_million_1990_intl_usd": 2772361.5816503647,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 22346.251192969215,
+      "population_million": 128.09850786160993,
+      "real_gdp_million_1990_intl_usd": 2862521.434120077,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2009,
-      "gdp_per_capita_1990_intl_usd": 21835.932168486182,
-      "population_million": 127.97949112349819,
-      "real_gdp_million_1990_intl_usd": 2794551.487130086,
-      "data_class": "log_interpolated",
-      "source_id": "interpolation_between_published_benchmarks"
+      "gdp_per_capita_1990_intl_usd": 21071.310470511617,
+      "population_million": 128.07974898919875,
+      "real_gdp_million_1990_intl_usd": 2698808.1559366034,
+      "data_class": "wdi_growth_benchmark_constrained",
+      "source_id": "world_bank_wdi_growth_constrained_to_saito_settsu_2024_benchmarks"
     },
     {
       "year": 2010,
@@ -2332,125 +2332,557 @@
     },
     {
       "year": 2011,
-      "gdp_per_capita_1990_intl_usd": 21991.778973829623,
-      "population_million": 127.833,
+      "gdp_per_capita_1990_intl_usd": 21986.628674304135,
+      "population_million": 127.86294448348559,
       "real_gdp_million_1990_intl_usd": 2811275.081561562,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2012,
-      "gdp_per_capita_1990_intl_usd": 22390.139914200034,
-      "population_million": 127.629,
+      "gdp_per_capita_1990_intl_usd": 22384.896321714274,
+      "population_million": 127.65889669711878,
       "real_gdp_million_1990_intl_usd": 2857631.1671094364,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2013,
-      "gdp_per_capita_1990_intl_usd": 22870.304553636306,
-      "population_million": 127.445,
+      "gdp_per_capita_1990_intl_usd": 22864.948510415314,
+      "population_million": 127.47485359568985,
       "real_gdp_million_1990_intl_usd": 2914705.9638381787,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2014,
-      "gdp_per_capita_1990_intl_usd": 23108.13300652024,
-      "population_million": 127.276,
+      "gdp_per_capita_1990_intl_usd": 23102.721265769294,
+      "population_million": 127.3058140079644,
       "real_gdp_million_1990_intl_usd": 2941110.7365378696,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2015,
-      "gdp_per_capita_1990_intl_usd": 23549.052342394665,
-      "population_million": 127.141,
+      "gdp_per_capita_1990_intl_usd": 23543.537341846095,
+      "population_million": 127.17078238463341,
       "real_gdp_million_1990_intl_usd": 2994050.0638644,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2016,
-      "gdp_per_capita_1990_intl_usd": 23727.2003562554,
-      "population_million": 127.076,
+      "gdp_per_capita_1990_intl_usd": 23721.643634860488,
+      "population_million": 127.10576715858515,
       "real_gdp_million_1990_intl_usd": 3015157.7124715107,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2017,
-      "gdp_per_capita_1990_intl_usd": 24132.149679634993,
-      "population_million": 126.972,
+      "gdp_per_capita_1990_intl_usd": 24126.49812233297,
+      "population_million": 127.00174279690793,
       "real_gdp_million_1990_intl_usd": 3064107.309122614,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2018,
-      "gdp_per_capita_1990_intl_usd": 24364.34040955001,
-      "population_million": 126.811,
+      "gdp_per_capita_1990_intl_usd": 24358.634475027862,
+      "population_million": 126.84070508315766,
       "real_gdp_million_1990_intl_usd": 3089666.371675446,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2019,
-      "gdp_per_capita_1990_intl_usd": 24323.31892986209,
-      "population_million": 126.633,
+      "gdp_per_capita_1990_intl_usd": 24317.622602243853,
+      "population_million": 126.66266338721012,
       "real_gdp_million_1990_intl_usd": 3080134.846045226,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2020,
-      "gdp_per_capita_1990_intl_usd": 23350.076934827364,
-      "population_million": 126.261,
+      "gdp_per_capita_1990_intl_usd": 23344.608532734896,
+      "population_million": 126.29057624736473,
       "real_gdp_million_1990_intl_usd": 2948204.0638682377,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2021,
-      "gdp_per_capita_1990_intl_usd": 24293.802633307983,
-      "population_million": 125.681593,
+      "gdp_per_capita_1990_intl_usd": 24288.113218171377,
+      "population_million": 125.71103352307333,
       "real_gdp_million_1990_intl_usd": 3053283.8149817423,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2022,
-      "gdp_per_capita_1990_intl_usd": 24726.8177004312,
-      "population_million": 125.124989,
+      "gdp_per_capita_1990_intl_usd": 24721.026876613767,
+      "population_million": 125.1542991403139,
       "real_gdp_million_1990_intl_usd": 3093942.792771459,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2023,
-      "gdp_per_capita_1990_intl_usd": 25026.721147405766,
-      "population_million": 124.51665,
+      "gdp_per_capita_1990_intl_usd": 25020.860088589045,
+      "population_million": 124.54581763879128,
       "real_gdp_million_1990_intl_usd": 3116243.477759122,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2024,
-      "gdp_per_capita_1990_intl_usd": 25075.64077716973,
-      "population_million": 123.975371,
+      "gdp_per_capita_1990_intl_usd": 25069.76826176524,
+      "population_million": 124.00441184586555,
       "real_gdp_million_1990_intl_usd": 3108761.8684123456,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     },
     {
       "year": 2025,
-      "gdp_per_capita_1990_intl_usd": 25500.00964450523,
-      "population_million": 123.366734,
+      "gdp_per_capita_1990_intl_usd": 25494.037745291058,
+      "population_million": 123.39563227453736,
       "real_gdp_million_1990_intl_usd": 3145852.906811111,
       "data_class": "wdi_growth_linked",
       "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     }
   ],
+  "quarterly_sna_bridge": [
+    {
+      "quarter": "2015-Q1",
+      "year": 2015,
+      "quarter_number": 1,
+      "qoq_growth_pct": 1.5,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2959134.9549403107,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2015-Q2",
+      "year": 2015,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2965053.2248501913,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2015-Q3",
+      "year": 2015,
+      "quarter_number": 3,
+      "qoq_growth_pct": 0.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2968018.278075041,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2015-Q4",
+      "year": 2015,
+      "quarter_number": 4,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2962082.241518891,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2016-Q1",
+      "year": 2016,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.8,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2985778.899451042,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2016-Q2",
+      "year": 2016,
+      "quarter_number": 2,
+      "qoq_growth_pct": -0.3,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2976821.5627526892,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2016-Q3",
+      "year": 2016,
+      "quarter_number": 3,
+      "qoq_growth_pct": 0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2982775.205878195,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2016-Q4",
+      "year": 2016,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.0,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2982775.205878195,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2017-Q1",
+      "year": 2017,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.7,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3003654.632319342,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2017-Q2",
+      "year": 2017,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3015669.2508486193,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2017-Q3",
+      "year": 2017,
+      "quarter_number": 3,
+      "qoq_growth_pct": 1.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3048841.612607954,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2017-Q4",
+      "year": 2017,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3051890.454220562,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2018-Q1",
+      "year": 2018,
+      "quarter_number": 1,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3045786.67331212,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2018-Q2",
+      "year": 2018,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.6,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3064061.393351993,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2018-Q3",
+      "year": 2018,
+      "quarter_number": 3,
+      "qoq_growth_pct": -0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3051805.147778585,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2018-Q4",
+      "year": 2018,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.0,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3051805.147778585,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2019-Q1",
+      "year": 2019,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3054856.952926364,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2019-Q2",
+      "year": 2019,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3067076.38073807,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2019-Q3",
+      "year": 2019,
+      "quarter_number": 3,
+      "qoq_growth_pct": 0.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3070143.4571188074,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2019-Q4",
+      "year": 2019,
+      "quarter_number": 4,
+      "qoq_growth_pct": -2.9,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2981109.2968623624,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2020-Q1",
+      "year": 2020,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.3,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2990052.624752949,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2020-Q2",
+      "year": 2020,
+      "quarter_number": 2,
+      "qoq_growth_pct": -7.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2774768.8357707364,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2020-Q3",
+      "year": 2020,
+      "quarter_number": 3,
+      "qoq_growth_pct": 5.0,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2913507.2775592734,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2020-Q4",
+      "year": 2020,
+      "quarter_number": 4,
+      "qoq_growth_pct": 1.7,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2963036.901277781,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2021-Q1",
+      "year": 2021,
+      "quarter_number": 1,
+      "qoq_growth_pct": 1.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 2998593.344093114,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2021-Q2",
+      "year": 2021,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.6,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3016584.9041576725,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2021-Q3",
+      "year": 2021,
+      "quarter_number": 3,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3010551.7343493574,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2021-Q4",
+      "year": 2021,
+      "quarter_number": 4,
+      "qoq_growth_pct": 1.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3043667.8034272,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2022-Q1",
+      "year": 2022,
+      "quarter_number": 1,
+      "qoq_growth_pct": -0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3031493.132213491,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2022-Q2",
+      "year": 2022,
+      "quarter_number": 2,
+      "qoq_growth_pct": 1.0,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3061808.063535626,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2022-Q3",
+      "year": 2022,
+      "quarter_number": 3,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3055684.447408554,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2022-Q4",
+      "year": 2022,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3067907.1851981883,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2023-Q1",
+      "year": 2023,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.7,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3089382.5354945753,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2023-Q2",
+      "year": 2023,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3095561.3005655645,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2023-Q3",
+      "year": 2023,
+      "quarter_number": 3,
+      "qoq_growth_pct": -1.1,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3061510.1262593432,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2023-Q4",
+      "year": 2023,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.5,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3076817.6768906396,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2024-Q1",
+      "year": 2024,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.3,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3086048.129921311,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2024-Q2",
+      "year": 2024,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.0,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3086048.129921311,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2024-Q3",
+      "year": 2024,
+      "quarter_number": 3,
+      "qoq_growth_pct": 0.8,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3110736.514960681,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2024-Q4",
+      "year": 2024,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.3,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3120068.724505563,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2025-Q1",
+      "year": 2025,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.4,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3132548.999403585,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2025-Q2",
+      "year": 2025,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.6,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3151344.293400007,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2025-Q3",
+      "year": 2025,
+      "quarter_number": 3,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3145041.604813207,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2025-Q4",
+      "year": 2025,
+      "quarter_number": 4,
+      "qoq_growth_pct": 0.3,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3154476.7296276465,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2026-Q1",
+      "year": 2026,
+      "quarter_number": 1,
+      "qoq_growth_pct": 0.5,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3170249.1132757845,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2026-Q2",
+      "year": 2026,
+      "quarter_number": 2,
+      "qoq_growth_pct": 0.6,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3189270.6079554386,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    },
+    {
+      "quarter": "2026-Q3",
+      "year": 2026,
+      "quarter_number": 3,
+      "qoq_growth_pct": -0.2,
+      "real_gdp_index_million_1990_intl_usd_equivalent": 3182892.066739528,
+      "data_class": "sna_quarterly_growth_linked",
+      "source_id": "cabinet_office_sna_qoq_sa_growth"
+    }
+  ],
+  "quarterly_sna_bridge_period": [
+    "2015-Q1",
+    "2026-Q3"
+  ],
+  "quarterly_sna_bridge_rows": 47,
+  "quarterly_sna_anchor_year": 2025,
+  "quarterly_sna_anchor_annual_gdp_million_1990_intl_usd": 3145852.906811111,
   "appendix1_factor_period": [
     1885,
     1940

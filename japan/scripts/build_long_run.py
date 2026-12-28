@@ -114,7 +114,7 @@ def run(horizon=20):
     diagnostics=growth_accounting(factors)
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
     forecast_base_year=max(2026,history[-1]["year"])
-    if forecast_base_year>2026:
+    if int(wdi[-1]["year"])>=forecast_base_year:
         popbase={**popbase,"groups":{"total":float(wdi[-1]["population_million"])},"source":"World Bank WDI population total through "+str(forecast_base_year)}
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],

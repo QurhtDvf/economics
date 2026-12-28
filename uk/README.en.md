@@ -10,7 +10,7 @@ An executable annual dynamic model linking UK demographics, labour, capital, pro
 - The base-year investment share reproduces observed GFCF/GDP; subsequent investment is endogenous to replacement needs and adjustment towards a calibrated capital-output target.
 - Scenario runs for ageing, productivity, fiscal expansion, trade disruption and energy transition.
 - Historical source ingestion and reconstruction using Domesday-era benchmarks, Broadberry and Feinstein research tables, ONS and Bank of England series.
-- An independent FLAIR-inspired Level/Shape and Ridge forecasting experiment, not an official port of FLAIR.
+- An independent Level/Shape and ridge-regularized trend forecasting experiment.
 
 ## Reproducible run
 

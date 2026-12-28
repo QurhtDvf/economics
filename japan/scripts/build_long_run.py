@@ -157,7 +157,7 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
         rows.append({"year":base_year+year,"population_million":pop,"children_million":children,
             "working_age_million":working,"elderly_million":elderly,"labour_input_index":labour_index,
             "capital_index":k,"tfp_index":tfp,"real_gdp_index_base_100":y,"scenario":"conditional"})
-    return rows
+    return rows[1:]
 
 def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")

@@ -263,7 +263,7 @@ NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (2023, 140967), "em
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
-    "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024, "value_min": 1000, "check_year": 2023},
+    "employment": {"file": "E04-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-01.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024, "value_min": 1000, "check_year": 2023},
     "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024, "value_min": 1000, "check_year": 2024},
 }
 
@@ -529,7 +529,7 @@ def main():
         DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",
         RAW / "nbs_statistical_yearbook_2025" / "E03-01.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E02-01.jpg",
-        RAW / "nbs_statistical_yearbook_2025" / "E04-02.jpg",
+        RAW / "nbs_statistical_yearbook_2025" / "E04-01.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E10-01.jpg",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",

@@ -15,6 +15,8 @@ PATTERNS={
  "wages":r"\b(wage|earnings|labour income|labor income|pay)\b",
  "capital_formation":r"\b(gross fixed capital formation|gross domestic fixed capital formation|capital formation|investment)\b",
  "capital_stock":r"\b(gross capital stock|net capital stock|capital stock)\b",
+ "capital_services":r"\bcapital services\b",
+ "gdp_deflator":r"\b(gdp deflator|deflator at market prices)\b",
  "agriculture":r"\b(agriculture|agricultural|forestry|fishing)\b",
  "manufacturing":r"\b(manufacturing|manufactured)\b",
  "construction":r"\b(construction)\b",
@@ -32,6 +34,8 @@ def main():
     for row in rows:
         label=(row.get("variable","")+" "+row.get("variable_id","")).lower()
         groups=[g for g,p in PATTERNS.items() if re.search(p,label)]
+        if "gdp_deflator" in groups: groups=[g for g in groups if g!="gdp"]
+        if "capital_services" in groups: groups=[g for g in groups if g!="services"]
         if not groups: continue
         try: value=float(row["value"])
         except (ValueError,TypeError): continue
@@ -47,7 +51,7 @@ def main():
     with (DATA/"historical_model_panel.csv").open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(panel)
     catalog={g:sorted(v.values(),key=lambda x:(x["first_year"],x["source_id"],x["variable_id"])) for g,v in sorted(candidates.items())}
-    payload={"generated_from":"observations_long.csv","rows":len(panel),"groups":{g:len(v) for g,v in catalog.items()},"series_candidates":catalog,"policy":"Candidates remain source-separated. No automatic splicing, interpolation, unit conversion or calibration is performed."}
+    payload={"generated_from":"historical_observations_long.csv","rows":len(panel),"groups":{g:len(v) for g,v in catalog.items()},"series_candidates":catalog,"policy":"Candidates remain source-separated. No automatic splicing, interpolation, unit conversion or calibration is performed."}
     (DATA/"historical_model_panel.json").write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Built {len(panel)} source-preserving model-panel rows across {sum(map(len,catalog.values()))} candidate series.")
 if __name__=="__main__": main()

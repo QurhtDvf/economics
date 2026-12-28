@@ -19,6 +19,7 @@ Bank of England Millennium v3.1、Broadberry・Feinsteinの歴史研究資料、
 cd uk
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
+python scripts/build_reconstructed_series.py
 python scripts/build_historical_model_panel.py
 python -m unittest discover -s tests -v
 ```

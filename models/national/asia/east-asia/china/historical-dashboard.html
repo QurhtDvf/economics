@@ -22,7 +22,7 @@ header,main{max-width:1280px;margin:auto;padding:24px}header small{letter-spacin
 <div class="grid">
 <section class="panel"><h2>Historical GDP per capita</h2><p class="status">MPD 2023 · 2011 international dollars · annual interpolation identified</p><div class="chartbox"><canvas id="gdppc"></canvas></div></section>
 <section class="panel"><h2>Historical population</h2><p class="status">MPD 2023 · thousands of persons · annual interpolation identified</p><div class="chartbox"><canvas id="population"></canvas></div></section>
-<section class="panel"><h2>Official real GDP · NBS</h2><p class="status">NBS annual volume index · chained to 2020 prices · 100 million CNY · 1978–2025</p><div class="chartbox"><canvas id="nbsRealGDP"></canvas></div></section>
+<section class="panel"><h2>Official real GDP · NBS</h2><p class="status" id="nbsRealGDPStatus">NBS annual volume index · chained to 2020 prices · 100 million CNY · 1978–2025</p><div class="chartbox"><canvas id="nbsRealGDP"></canvas></div></section>
 <section class="panel"><h2>Real GDP · international benchmark</h2><p class="status">PWT 11.0 · million 2021 USD · independent comparison series</p><div class="chartbox"><canvas id="gdp"></canvas></div></section>
 <section class="panel"><h2>Real GDP index comparison</h2><p class="status">NBS and PWT independently rebased to 2020=100 · overlap through 2023 · compares growth paths, not currency levels</p><div class="chartbox"><canvas id="realGDPIndexCompare"></canvas></div></section>
 <section class="panel"><h2>Capital stock</h2><p class="status">PWT 11.0 rnna · million 2021 USD</p><div class="chartbox"><canvas id="capital"></canvas></div></section>
@@ -82,6 +82,17 @@ function drawDots(id,label,rows,yField,unit){
     {label:label+' · published NBS observations · '+unit,data:points,showLine:false,borderColor:'#65d6c8',backgroundColor:'#65d6c8',pointRadius:3,pointHoverRadius:5}
   ]},options:{...commonOptions,plugins:{...commonOptions.plugins,tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y.toLocaleString(undefined,{maximumFractionDigits:2})}}}}});
 }
+function drawOptionalDots(id,label,rows,yFields,unit){
+  const field=yFields.find(key=>rows.some(r=>toNumber(r[key])!==null));
+  if(!field){
+    const canvas=document.getElementById(id);
+    if(canvas)canvas.parentElement.innerHTML='<p class="status">Historical NBS observations will appear after the official-series rebuild.</p>';
+    return 0;
+  }
+  const selected=rows.filter(r=>toNumber(r[field])!==null);
+  drawDots(id,label,selected,field,unit);
+  return selected.length;
+}
 function drawHistorical(id,label,rows,yField,classField,unit){
   const published=rows.filter(r=>r[classField]==='published_estimate').map(r=>({x:toNumber(r.year),y:toNumber(r[yField])})).filter(p=>p.x!==null&&p.y!==null);
   const interpolated=rows.filter(r=>r[classField]==='log_linear_interpolation').map(r=>({x:toNumber(r.year),y:toNumber(r[yField])})).filter(p=>p.x!==null&&p.y!==null);
@@ -130,30 +141,36 @@ function setText(id,value){document.getElementById(id).textContent=value;}
     setText('nbsMetric',(toNumber(latestNbs.nbs_official_gdp_current_100m_cny)/10000).toFixed(2)+' tn CNY');
     drawHistorical('gdppc','GDP per capita',gdpHistory,'mpd_gdp_per_capita_2011_usd','mpd_gdp_per_capita_class','2011 intl. USD');
     drawHistorical('population','Population',populationHistory,'mpd_population_thousand','mpd_population_class','thousand persons');
-    drawLine('nbsRealGDP','NBS real GDP at constant 2020 prices',annual,'nbs_real_gdp_2020_100m_cny','100 million 2020 CNY');
+    const realGDPRows=annual.filter(r=>toNumber(r.nbs_real_gdp_2020_100m_cny)!==null);
+    if(realGDPRows.length){
+      drawLine('nbsRealGDP','NBS real GDP at constant 2020 prices',realGDPRows,'nbs_real_gdp_2020_100m_cny','100 million 2020 CNY');
+      setText('nbsRealGDPStatus','NBS chained volume series · '+realGDPRows[0].year+'–'+realGDPRows[realGDPRows.length-1].year+' · 2020 prices · 100 million CNY');
+    }else{
+      setText('nbsRealGDPStatus','NBS official real-GDP volume series is being regenerated from Statistical Yearbook table 3-4; chart will populate when the build completes.');
+    }
     drawLine('gdp','PWT real GDP',pwtGDP,'rgdpna','million 2021 USD');
-    drawNbsPwtIndexComparison(annual,pwt);
+    if(annual.some(r=>toNumber(r.nbs_real_gdp_index_2020_100)!==null))drawNbsPwtIndexComparison(annual,pwt);
     drawLine('capital','Capital stock',pwtCapital,'rnna','million 2021 USD');
     drawLine('labour','Employment',pwt,'emp','million persons');
     drawLine('humanCapital','Human capital',pwt,'hc','index');
     drawLine('investment','Investment share',pwt,'csh_i','share');
     drawLine('depreciation','Depreciation rate',pwt,'delta','rate');
-    drawDots('nbsGDP','Official nominal GDP',nbs,'nbs_official_gdp_current_100m_cny','100 million CNY');
-    drawDots('nbsPopulation','Official population',nbs,'nbs_official_population_10k_persons','10,000 persons');
-    drawDots('nbsEmployment','Official employment',nbs,'nbs_official_employment_10k_persons','10,000 persons');
-    drawDots('nbsInvestment','Official fixed-asset investment',nbs,'nbs_official_fixed_asset_investment_100m_cny','100 million CNY');
-    drawDots('nbsGDPHistory','NBS historical GDP',annual,'nbs_official_gdp_current_100m_cny','100 million CNY');
-    drawDots('nbsPopulationHistory','NBS historical population',annual,'nbs_official_population_10k_persons','10,000 persons');
-    drawDots('nbsEmploymentHistory','NBS historical employment',annual,'nbs_official_employment_10k_persons','10,000 persons');
-    drawDots('nbsInvestmentHistory','NBS historical fixed-asset investment',annual,'nbs_official_fixed_asset_investment_100m_cny','100 million CNY');
+    drawOptionalDots('nbsGDP','Official nominal GDP',nbs,['nbs_official_gdp_current_100m_cny','nbs_gdp_current_100m_cny'],'100 million CNY');
+    drawOptionalDots('nbsPopulation','Official population',nbs,['nbs_official_population_10k_persons','nbs_population_10k_persons'],'10,000 persons');
+    drawOptionalDots('nbsEmployment','Official employment',nbs,['nbs_official_employment_10k_persons','nbs_employment_10k_persons'],'10,000 persons');
+    drawOptionalDots('nbsInvestment','Official fixed-asset investment',nbs,['nbs_official_fixed_asset_investment_100m_cny','nbs_fixed_asset_investment_100m_cny'],'100 million CNY');
+    drawOptionalDots('nbsGDPHistory','NBS historical GDP',annual,['nbs_official_gdp_current_100m_cny','nbs_yearbook_gdp_current_100m_cny'],'100 million CNY');
+    drawOptionalDots('nbsPopulationHistory','NBS historical population',annual,['nbs_official_population_10k_persons','nbs_yearbook_population_10k_persons'],'10,000 persons');
+    drawOptionalDots('nbsEmploymentHistory','NBS historical employment',annual,['nbs_official_employment_10k_persons'],'10,000 persons');
+    drawOptionalDots('nbsInvestmentHistory','NBS historical fixed-asset investment',annual,['nbs_official_fixed_asset_investment_100m_cny','nbs_yearbook_fixed_asset_investment_100m_cny'],'100 million CNY');
     const nbsCounts={
       GDP:nbs.filter(r=>toNumber(r.nbs_official_gdp_current_100m_cny)!==null).length,
       population:nbs.filter(r=>toNumber(r.nbs_official_population_10k_persons)!==null).length,
       employment:nbs.filter(r=>toNumber(r.nbs_official_employment_10k_persons)!==null).length,
       investment:nbs.filter(r=>toNumber(r.nbs_official_fixed_asset_investment_100m_cny)!==null).length
     };
-    const realGDPCount=nbs.filter(r=>toNumber(r.nbs_real_gdp_2020_100m_cny)!==null).length;
-    status.textContent='Data loaded successfully: '+annual.length.toLocaleString()+' annual panel rows; '+pwt.length+' PWT rows; NBS observations — real GDP '+realGDPCount+', nominal GDP '+nbsCounts.GDP+', population '+nbsCounts.population+', employment '+nbsCounts.employment+', fixed-asset investment '+nbsCounts.investment+'. All 18 charts rendered.';
+    const realGDPCount=annual.filter(r=>toNumber(r.nbs_real_gdp_2020_100m_cny)!==null).length;
+    status.textContent='Data loaded: '+annual.length.toLocaleString()+' annual panel rows; '+pwt.length+' PWT rows; NBS real-GDP observations '+realGDPCount+'; nominal GDP '+nbsCounts.GDP+', population '+nbsCounts.population+', employment '+nbsCounts.employment+', fixed-asset investment '+nbsCounts.investment+'.';
     status.style.color='#65d6c8';
   }catch(error){
     status.textContent='Data loading / chart error: '+error.message;

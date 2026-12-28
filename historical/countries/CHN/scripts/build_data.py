@@ -602,16 +602,83 @@ def build_nbs_real_gdp_growth_history():
     }
     return rows, metadata
 
+def build_nbs_fixed_asset_investment_series():
+    yearbook_url = "https://www.stats.gov.cn/sj/ndsj/2012/html/F0502e.htm"
+    yearbook_values = parse_nbs_html_series(
+        yearbook_url, value_index=2, target_year=2011, minimum_value=1000, year_index=1
+    )
+    # The Yearbook prints original-scope values in parentheses for 1996 and
+    # 2010, followed by the adjusted values on continuation rows.
+    yearbook_values[1996] = 22913.5
+    yearbook_values[2010] = 251683.8
+    rows_by_year = {}
+    for year, value in yearbook_values.items():
+        if year <= 1995:
+            continue
+        coverage = "yearbook_total_fixed_asset_investment_historical_scope"
+        break_flag = 0
+        note = ""
+        if year == 1997:
+            break_flag = 1
+            note = "Statistical project cut-off changed from 50,000 to 500,000 yuan."
+        if year >= 2010:
+            coverage = "fixed_asset_investment_excluding_rural_households_adjusted_scope"
+        if year == 2011:
+            break_flag = 1
+            note = "Coverage changed to fixed-asset investment excluding rural households; 2010 value is the adjusted comparison."
+        rows_by_year[year] = {
+            "year": year, "fixed_asset_investment_100m_cny": fmt(value),
+            "source": "NBS China Statistical Yearbook 2012",
+            "source_url": yearbook_url,
+            "data_class": "published_nbs_yearbook_observation",
+            "coverage_definition": coverage,
+            "series_break": break_flag, "notes": note,
+        }
+    for year, value, source_url in NBS_FAI_RELEASES:
+        rows_by_year[year] = {
+            "year": year, "fixed_asset_investment_100m_cny": fmt(value),
+            "source": "NBS annual statistical communiqué",
+            "source_url": source_url,
+            "data_class": "published_nbs_annual_communicate",
+            "coverage_definition": "fixed_asset_investment_excluding_rural_households",
+            "series_break": 0, "notes": "",
+        }
+    # Check the recent long-run series against the separately retained NBS
+    # total and excluding-rural observations.
+    for release in NBS_RELEASES:
+        year = release["year"]
+        if year >= 2023:
+            observed = number(rows_by_year[year]["fixed_asset_investment_100m_cny"])
+            expected = release.get("fixed_asset_investment_excluding_rural_100m_cny")
+            if expected is None or abs(observed - expected) / expected > 0.005:
+                raise RuntimeError(f"NBS fixed-asset-investment bridge mismatch for {year}: {observed} vs {expected}")
+    rows = [rows_by_year[y] for y in sorted(rows_by_year)]
+    path = DATA / "historical" / "nbs_fixed_asset_investment_long_run.csv"
+    write_csv(path, list(rows[0]), rows)
+    metadata = {
+        "yearbook_source_url": yearbook_url,
+        "annual_communique_count": len(NBS_FAI_RELEASES),
+        "rows": len(rows),
+        "year_min": rows[0]["year"],
+        "year_max": rows[-1]["year"],
+        "units": "100 million yuan, current prices",
+        "series_breaks": [1997, 2011],
+        "method": "NBS Yearbook 2012 table 5-2 for 1995-2011; annual NBS communiqués for 2012-2025. 1996 and 2010 use the adjusted non-parenthesized values. The 1997 and 2011 coverage changes are explicitly flagged; post-2011 values exclude rural households. This is not national-accounts GFCF.",
+    }
+    return rows, metadata
+
 def main():
     source_manifest = download_sources()
     nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
     nbs_gdp_rows, nbs_gdp_metadata = build_nbs_gdp_series(nbs_yearbook["gdp"])
     nbs_real_gdp_history_rows, nbs_real_gdp_history_metadata = build_nbs_real_gdp_growth_history()
     nbs_employment_rows, nbs_population_rows, nbs_population_employment_metadata = build_nbs_population_employment_series()
+    nbs_fai_rows, nbs_fai_metadata = build_nbs_fixed_asset_investment_series()
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
     source_manifest["nbs_gdp_long_run"] = nbs_gdp_metadata
     source_manifest["nbs_real_gdp_growth_history"] = nbs_real_gdp_history_metadata
     source_manifest["nbs_population_employment_long_run"] = nbs_population_employment_metadata
+    source_manifest["nbs_fixed_asset_investment_long_run"] = nbs_fai_metadata
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
     if not mpd_all:
@@ -725,7 +792,7 @@ def main():
     yearbook_gdp = {year: number(r.get("gdp_current_100m_cny")) for year, r in nbs_gdp_by_year.items()}
     nbs_employment_by_year = {int(r["year"]): r for r in nbs_employment_rows}
     nbs_population_by_year = {int(r["year"]): r for r in nbs_population_rows}
-    yearbook_investment = {}
+    nbs_fai_by_year = {int(r["year"]): r for r in nbs_fai_rows}
     nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
@@ -760,13 +827,14 @@ def main():
         employment_observation = nbs_employment_by_year.get(row["year"])
         row["nbs_official_employment_10k_persons"] = employment_observation.get("employment_10k_persons", "") if employment_observation else ""
         row["nbs_official_employment_source"] = employment_observation.get("source", "") if employment_observation else ""
-        row["nbs_yearbook_fixed_asset_investment_100m_cny"] = fmt(yearbook_investment.get(row["year"]))
+        fai_observation = nbs_fai_by_year.get(row["year"])
+        row["nbs_yearbook_fixed_asset_investment_100m_cny"] = fai_observation.get("fixed_asset_investment_100m_cny", "") if fai_observation else ""
         row["nbs_yearbook_gdp_class"] = gdp_observation.get("data_class", "") if gdp_observation else ""
         row["nbs_official_employment_class"] = "official_nbs_annual_communicate" if nbs and nbs.get("employment_10k") else (employment_observation.get("data_class", "") if employment_observation else "")
         if nbs and nbs.get("employment_10k"):
             row["nbs_official_employment_10k_persons"] = nbs.get("employment_10k")
             row["nbs_official_employment_source"] = "NBS annual communiqué"
-        row["nbs_yearbook_investment_class"] = "published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else ""
+        row["nbs_yearbook_investment_class"] = fai_observation.get("data_class", "") if fai_observation else ""
         row["nbs_official_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("gdp_current_100m_cny", "") if gdp_observation else "")
         row["nbs_official_gdp_source"] = "NBS official release" if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("source", "") if gdp_observation else "")
         row["nbs_official_gdp_class"] = nbs.get("classification", "") if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("data_class", "") if gdp_observation else "")
@@ -827,7 +895,7 @@ def main():
         "fixed_asset_investment": sum(bool(row.get("nbs_official_fixed_asset_investment_100m_cny")) for row in annual),
         "real_gdp_volume": sum(bool(row.get("nbs_real_gdp_2020_100m_cny")) for row in annual),
     }
-    minimum_coverage = {"gdp": 70, "population": 30, "employment": 30, "fixed_asset_investment": 2, "real_gdp_volume": 70}
+    minimum_coverage = {"gdp": 70, "population": 30, "employment": 30, "fixed_asset_investment": 25, "real_gdp_volume": 70}
     for series, minimum in minimum_coverage.items():
         if official_coverage[series] < minimum:
             raise RuntimeError(
@@ -862,6 +930,7 @@ def main():
             "population_employment": "Population: NBS 2012 Yearbook historical observations before 2005 and annual SDDS observations 2005-2025. Employment: NBS 2009 Yearbook historical anchors before 2005 and annual SDDS observations 2005-2025. Latest 2023-2025 values are overlaid from NBS annual communiqués.",
             "gdp_long_run": nbs_gdp_metadata,
             "population_employment_long_run": nbs_population_employment_metadata,
+            "fixed_asset_investment": nbs_fai_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
             "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated.",
         },
@@ -880,6 +949,7 @@ def main():
         DATA / "historical" / "nbs_gdp_long_run.csv",
         DATA / "historical" / "nbs_real_gdp_growth_1953_2015.csv",
         DATA / "historical" / "nbs_employment_long_run.csv",
+        DATA / "historical" / "nbs_fixed_asset_investment_long_run.csv",
         DATA / "historical" / "nbs_population_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "real_gdp_growth.txt",

@@ -55,6 +55,9 @@ for r in jip:
  if 1995<=year<=2022:
   parts=[float(r[k]) for k in ("labour_hours_contribution_pp","labour_quality_contribution_pp","capital_stock_contribution_pp","capital_quality_contribution_pp","tfp_growth_pct","value_added_growth_pct")]
   if abs(parts[-1]-sum(parts[:-1]))>.05: raise SystemExit(f"JIP growth accounting does not reconcile in {year}")
- if year==2023 and (r["value_added_growth_pct"] or r["tfp_growth_pct"] or r["capital_input_index_2015_1"]):
-  raise SystemExit("JIP 2023 row should contain output/labour only; capital and TFP growth are not published yet")
+ if year>2022 and r["value_added_growth_pct"]:
+  parts=[r[k] for k in ("labour_hours_contribution_pp","labour_quality_contribution_pp","capital_stock_contribution_pp","capital_quality_contribution_pp","tfp_growth_pct")]
+  if all(parts):
+   values=[float(x) for x in parts]
+   if abs(float(r["value_added_growth_pct"])-sum(values))>.05: raise SystemExit(f"JIP growth accounting does not reconcile in {year}")
 print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")

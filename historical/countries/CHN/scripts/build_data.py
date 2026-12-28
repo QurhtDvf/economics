@@ -359,9 +359,6 @@ def main():
             # They are separate source series and are never numerically spliced.
         annual.append(out)
 
-    annual_fields = list(annual[0].keys())
-    write_csv(DATA / "derived" / "china_long_run_annual.csv", annual_fields, annual)
-
     nbs_fields = [
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
         "population_10k", "employment_10k", "release_date",
@@ -404,6 +401,12 @@ def main():
         "annual_year_max": annual[-1]["year"],
         "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as the capital-services index.",
         "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
+        "official_statistics": {
+            "source": "National Bureau of Statistics of China",
+            "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
+            "population_employment": "Official year-end population and employment for 2024-2025; separately labelled in the annual panel.",
+            "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
+        },
         "source_files": source_manifest,
     }
     (DATA / "metadata").mkdir(parents=True, exist_ok=True)

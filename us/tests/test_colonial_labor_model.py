@@ -283,7 +283,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertIn("CT_1774_COLONIAL_CENSUS", by_id)
         self.assertIn("racialized Negro categories", by_id["CT_1774_COLONIAL_CENSUS"]["limitations"])
         self.assertIn("MA_1754_SLAVE_CENSUS", by_id)
-        self.assertIn("16 and over", by_id["MA_1754_SLAVE_CENSUS"]["limitations"])
+        self.assertIn("aged 16+", by_id["MA_1754_SLAVE_CENSUS"]["limitations"])
         self.assertIn("NY_1755_SLAVE_CENSUS", by_id)
         self.assertIn("Albany and New York counties are missing", by_id["NY_1755_SLAVE_CENSUS"]["limitations"])
         self.assertIn("RI_1774_CENSUS", by_id)

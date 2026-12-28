@@ -103,6 +103,7 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
     surv_f=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035]
     # Net migration allocation by five-year age group (sums to one), concentrated at working ages.
     mig_age=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002]
+    mig_sum=sum(mig_age)
     k=100.; inv=depreciation*k; tfp=100.
     def aggregates(m,f):
         total=sum(m)+sum(f)
@@ -128,8 +129,8 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
         aged_m[-1]+=nm[-1]; aged_f[-1]+=nf[-1]
         # Migration is split equally by sex and distributed over age groups.
         for i,w in enumerate(mig_age):
-            aged_m[i]+=migration*5*w*.5
-            aged_f[i]+=migration*5*w*.5
+            aged_m[i]+=migration*5*w/mig_sum*.5
+            aged_f[i]+=migration*5*w/mig_sum*.5
         male=[max(0,x) for x in aged_m]; female=[max(0,x) for x in aged_f]
         points.append((block*5,male[:],female[:]))
     # Annual interpolation of age-sex stocks between five-year cohort projections.

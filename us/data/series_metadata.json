@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T05:36:05.717776+00:00",
+  "generated_at_utc": "2026-12-28T05:38:21.664806+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -53,7 +53,9 @@
     "colony_population": 1621,
     "colony_legal_status": 4863,
     "national_gdp": 125,
-    "sectoral_gdp": 1125
+    "sectoral_gdp": 1125,
+    "colony_sector_accounts": 4875,
+    "national_sector_accounts": 375
   },
   "virginia_tithable_validation_rows": 13,
   "archival_microdata": {

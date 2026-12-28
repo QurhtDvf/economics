@@ -290,7 +290,7 @@ def main():
     )
     pwt_by_year = {int(float(r["year"])): r for r in pwt_rows if number(r.get("rgdpna")) is not None}
     mpd_by_year = {int(float(r["year"])): r for r in mpd_rows}
-    years = range(1, max([2023, *pwt_by_year.keys(), *mpd_by_year.keys()]) + 1)
+    years = range(1, max([max(r["year"] for r in NBS_RELEASES), *pwt_by_year.keys(), *mpd_by_year.keys()]) + 1)
     annual = []
     for year in years:
         out = {

@@ -32,7 +32,7 @@ function chart(series){
  const firstValue=series.points[0].value;const pts=series.points.map(p=>({year:p.year,plot:p.value/firstValue*100,lower:Number.isFinite(p.lower)?p.lower/firstValue*100:null,upper:Number.isFinite(p.upper)?p.upper/firstValue*100:null,status:p.status||''})).filter(p=>Number.isFinite(p.plot)&&p.plot>0);
  const W=760,H=280,L=66,R=18,T=18,B=34;
  const xmin=Math.min(...pts.map(p=>p.year)),xmax=Math.max(...pts.map(p=>p.year));
- const logs=pts.map(p=>Math.log10(p.plot));
+ const logs=pts.flatMap(p=>[p.plot,p.lower,p.upper].filter(Number.isFinite).map(Math.log10));
  let lo=Math.floor(Math.min(...logs)),hi=Math.ceil(Math.max(...logs));if(hi<=lo)hi=lo+1;
  const x=v=>L+(v-xmin)/(xmax-xmin||1)*(W-L-R),y=v=>T+(hi-Math.log10(v))/(hi-lo)*(H-T-B);
  const fmt=v=>v>=1000?(v/1000).toLocaleString(undefined,{maximumFractionDigits:0})+'k':String(v);

@@ -57,7 +57,7 @@ PWT_COLUMNS = [
 NBS_RELEASES = [
     {
         "year": 2023, "gdp_current_price_100m_cny": 1294272,
-        "real_gdp_growth_percent": 5.2, "population_10k": 140967,
+        "real_gdp_growth_percent": "", "population_10k": 140967,
         "employment_10k": 74041, "fixed_asset_investment_100m_cny": "", "release_date": "2024-12-27",
         "classification": "official_census_revised_gdp",
         "source_id": "NBS_2023_GDP_FIFTH_CENSUS_REVISION_2024-12-27",

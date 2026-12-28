@@ -64,14 +64,28 @@ def main():
             x["status_anchor_source_ids"]=x.get("status_anchor_source_ids","")+";"+r.get("status_anchor_source_ids","")
             x["legal_status_note"]="Maine/Plymouth populations are included in Massachusetts; separate legal-status observations are unavailable."
     reg={(int(r["year"]),r["region"],r["scenario"]):r for r in regional}
-    # Calibrate four regional-sector labor productivities to 1774 regional GDP and colony sector shares.
-    # Colony sector shares aggregate to regional target shares through colony 1774 labor weights.
+    # Calibrate regional-sector productivity to the published 1774 income benchmarks.
+    # The 1,430 2003-dollar national level remains an explicit scale normalization,
+    # while regional income-per-person differences come from Lindert-Williamson Table 1.
+    # This avoids imposing the same per-capita income on all three regions.
+    income_rows={r["region"]:r for r in read("colonial_labor_income_1774.csv")
+                 if r["region"] in ("New England","Middle Colonies","South Atlantic")}
+    benchmark_income=sum(float(r["gross_total_income_million_usd_1774"])*1_000_000
+                         for r in income_rows.values())
+    benchmark_population=sum(int(r["population_total_persons"]) for r in income_rows.values())
+    national_income_per_person=benchmark_income/benchmark_population
+    regional_income_per_person={
+        region: float(row["gross_total_income_million_usd_1774"])*1_000_000
+                / int(row["population_total_persons"])
+        for region,row in income_rows.items()
+    }
     reg_prod={}
     for region in ("New England","Middle Colonies","South Atlantic"):
         members=[c for c,a in ass.items() if a["region"]==region]
         anchor_rows=[st[(1774,c,"base")] for c in members]
         total_pop=sum(int(x["population_persons"]) for x in anchor_rows)
-        target_gdp=total_pop*1430.0
+        regional_relative_income=regional_income_per_person[region]/national_income_per_person
+        target_gdp=total_pop*1430.0*regional_relative_income
         for sector in SECTORS:
             va_share=sum(int(x["population_persons"])*float(ass[c][sector+"_va_share_1774"]) for c,x in zip(members,anchor_rows))/max(1,total_pop)
             workers=0.0
@@ -94,7 +108,10 @@ def main():
           if not pr or not x:
             blank={"year":year,"colony":colony,"region":region,"scenario":scenario,
                    "population_context_persons":"","enslaved_population_model_persons":"",
-                   "total_labor_input_model_persons":""}
+                   "total_labor_input_model_persons":"",
+                   "regional_income_benchmark_1774_usd_per_person":round(regional_income_per_person[region],4),
+                   "regional_income_relative_to_national_benchmark":round(regional_income_per_person[region]/national_income_per_person,6),
+                   "gdp_calibration_basis":"1774 Lindert-Williamson regional income ratios; national 1,430 2003-USD/person scale normalization"}
             for sec in SECTORS:
               for suffix in ("labor_input","gross_output_2003_usd","intermediate_consumption_2003_usd","value_added_2003_usd","va_share","productivity_2003_usd_per_worker"):
                 blank[sec+"_"+suffix]=""
@@ -122,7 +139,10 @@ def main():
           total_va=sum(vas.values()); total_output=sum(outputs.values()); total_inputs=sum(inputs.values())
           row={"year":year,"colony":colony,"region":region,"scenario":scenario,
                "population_context_persons":popn,"enslaved_population_model_persons":ens,
-               "total_labor_input_model_persons":round(labor)}
+               "total_labor_input_model_persons":round(labor),
+               "regional_income_benchmark_1774_usd_per_person":round(regional_income_per_person[region],4),
+               "regional_income_relative_to_national_benchmark":round(regional_income_per_person[region]/national_income_per_person,6),
+               "gdp_calibration_basis":"1774 Lindert-Williamson regional income ratios; national 1,430 2003-USD/person scale normalization"}
           for s in SECTORS:
             row[s+"_labor_input"]=round(sector_labor[s])
             row[s+"_gross_output_2003_usd"]=round(outputs[s])

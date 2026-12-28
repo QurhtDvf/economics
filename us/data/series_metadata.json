@@ -1,11 +1,46 @@
 {
-  "generated_at_utc": null,
+  "generated_at_utc": "2026-12-28T03:31:23.368411+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
-    "GDPC1": {"label": "Real Gross Domestic Product", "frequency": "quarterly", "unit": "Billions of Chained 2017 Dollars", "seasonal_adjustment": "Seasonally Adjusted Annual Rate", "role": "output"},
-    "CPIAUCSL": {"label": "Consumer Price Index for All Urban Consumers", "frequency": "monthly", "unit": "Index 1982-1984=100", "seasonal_adjustment": "Seasonally Adjusted", "role": "prices"},
-    "UNRATE": {"label": "Unemployment Rate", "frequency": "monthly", "unit": "Percent", "seasonal_adjustment": "Seasonally Adjusted", "role": "labor"},
-    "FEDFUNDS": {"label": "Federal Funds Effective Rate", "frequency": "monthly", "unit": "Percent", "seasonal_adjustment": "Not Seasonally Adjusted", "role": "monetary_policy"},
-    "POPTHM": {"label": "Civilian Noninstitutional Population", "frequency": "monthly", "unit": "Thousands of Persons", "seasonal_adjustment": "Not Seasonally Adjusted", "role": "population"}
-  }
+    "GDPC1": {
+      "label": "Real Gross Domestic Product",
+      "frequency": "quarterly",
+      "unit": "Billions of Chained 2017 Dollars",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "role": "output"
+    },
+    "CPIAUCSL": {
+      "label": "Consumer Price Index for All Urban Consumers",
+      "frequency": "monthly",
+      "unit": "Index 1982-1984=100",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "role": "prices"
+    },
+    "UNRATE": {
+      "label": "Unemployment Rate",
+      "frequency": "monthly",
+      "unit": "Percent",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "role": "labor"
+    },
+    "FEDFUNDS": {
+      "label": "Federal Funds Effective Rate",
+      "frequency": "monthly",
+      "unit": "Percent",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "monetary_policy"
+    },
+    "POPTHM": {
+      "label": "Civilian Noninstitutional Population",
+      "frequency": "monthly",
+      "unit": "Thousands of Persons",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "role": "population"
+    }
+  },
+  "observation_count": 3907,
+  "colonial_population_region_rows": 56,
+  "colonial_benchmark_rows": 28,
+  "colonial_labor_model_rows": 153,
+  "colonial_method": "Exact-year joins only; no annual interpolation; derived income is not GDP."
 }

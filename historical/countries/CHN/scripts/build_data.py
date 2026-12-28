@@ -714,8 +714,9 @@ def main():
 
     nbs_fields = [
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
-        "population_10k", "employment_10k", "fixed_asset_investment_100m_cny", "release_date",
-        "classification", "source_id", "source_url",
+        "population_10k", "employment_10k", "fixed_asset_investment_100m_cny",
+        "fixed_asset_investment_total_100m_cny", "fixed_asset_investment_excluding_rural_100m_cny",
+        "release_date", "classification", "source_id", "source_url",
     ]
     write_csv(DATA / "historical" / "nbs_official_annual.csv", nbs_fields, NBS_RELEASES)
 
@@ -769,13 +770,16 @@ def main():
         row["nbs_official_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("gdp_current_100m_cny", "") if gdp_observation else "")
         row["nbs_official_gdp_source"] = "NBS official release" if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("source", "") if gdp_observation else "")
         row["nbs_official_gdp_class"] = nbs.get("classification", "") if nbs and nbs.get("gdp_current_price_100m_cny") else (gdp_observation.get("data_class", "") if gdp_observation else "")
-        row["nbs_official_fixed_asset_investment_100m_cny"] = nbs.get("fixed_asset_investment_100m_cny", "") if nbs and nbs.get("fixed_asset_investment_100m_cny") else fmt(yearbook_investment.get(row["year"]))
-        row["nbs_official_fixed_asset_investment_class"] = "official_nbs_annual_communicate" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ("published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else "")
+        fai_total = (nbs.get("fixed_asset_investment_total_100m_cny") or nbs.get("fixed_asset_investment_100m_cny", "")) if nbs else ""
+        fai_excluding_rural = nbs.get("fixed_asset_investment_excluding_rural_100m_cny", "") if nbs else ""
+        row["nbs_official_fixed_asset_investment_100m_cny"] = fai_total if fai_total else fmt(yearbook_investment.get(row["year"]))
+        row["nbs_official_fixed_asset_investment_excluding_rural_100m_cny"] = fai_excluding_rural
+        row["nbs_official_fixed_asset_investment_class"] = "official_nbs_annual_communicate" if fai_total else ("published_nbs_yearbook_observation_ocr" if row["year"] in yearbook_investment else "")
         row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
         row["nbs_release_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
         row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""
         row["nbs_employment_10k_persons"] = nbs.get("employment_10k", "") if nbs else ""
-        row["nbs_fixed_asset_investment_100m_cny"] = nbs.get("fixed_asset_investment_100m_cny", "") if nbs else ""
+        row["nbs_fixed_asset_investment_100m_cny"] = fai_total
         row["nbs_observation_class"] = nbs.get("classification", "") if nbs else ""
         row["nbs_source_id"] = nbs.get("source_id", "") if nbs else ""
         row["nbs_source_url"] = nbs.get("source_url", "") if nbs else ""
@@ -784,7 +788,7 @@ def main():
         row["official_nominal_gdp_source"] = "NBS" if nbs and nbs.get("gdp_current_price_100m_cny") else ""
         row["official_population_source"] = "NBS" if nbs and nbs.get("population_10k") else ""
         row["official_employment_source"] = "NBS" if nbs and nbs.get("employment_10k") else ""
-        row["official_fixed_asset_investment_source"] = "NBS" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ""
+        row["official_fixed_asset_investment_source"] = "NBS" if fai_total else ""
     # Chain official NBS real-GDP volume indices to 2020=100. The NBS
     # yearbook publishes annual indices (preceding year=100) from 1978;
     # 2025 uses the final-verified annual growth rate. 2020 current-price

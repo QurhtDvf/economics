@@ -75,22 +75,60 @@ def growth_accounting(rows):
 
 def forecast(population_base, horizon=20, base_year=2026, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
-             population_growth_pct=-0.4, participation_hours_adjustment_pct=0.2):
-    pop=sum(population_base["groups"].values())
-    labour_growth_pct=population_growth_pct+participation_hours_adjustment_pct
-    k=100.0; inv=depreciation*k; tfp=100.0; labour=100.0; y=100.0
-    result=[]
-    for step in range(1, int(horizon)+1):
-        year=base_year+step
-        pop*=math.exp(population_growth_pct/100)
-        labour*=math.exp(labour_growth_pct/100)
-        inv*=1+investment_growth_pct/100
-        k=(1-depreciation)*k+inv
-        tfp*=math.exp(tfp_growth_pct/100)
-        y=100*(tfp/100)*(k/100)**alpha*(labour/100)**(1-alpha)
-        result.append({"year":year,"population_million":pop,
-            "labour_input_index":labour,"capital_index":k,"tfp_index":tfp,
-            "real_gdp_index_base_100":y,"scenario":"conditional"})
+             population_growth_pct=None, participation_hours_adjustment_pct=0.2):
+    """Cohort-consistent forecast: population is a state, not an imposed growth rate.
+
+    The three broad age groups are advanced annually using transparent transition
+    rates. This is a compact scenario engine, not an age-sex official projection.
+    """
+    groups = population_base.get("groups", {})
+    children = float(groups.get("children_0_14", 0.0))
+    working = float(groups.get("working_age_15_64", 0.0))
+    elderly = float(groups.get("elderly_65_plus", 0.0))
+    if min(children, working, elderly) < 0 or children + working + elderly <= 0:
+        raise ValueError("Population base must contain positive 0-14, 15-64 and 65+ groups")
+    assumptions = population_base.get("assumptions", {})
+    births = float(assumptions.get("annual_births_million", 0.67))
+    migration = float(assumptions.get("annual_net_migration_million", 0.30))
+    mort_c = float(assumptions.get("child_mortality_rate", 0.0005))
+    mort_w = float(assumptions.get("working_mortality_rate", 0.002))
+    mort_e = float(assumptions.get("elderly_mortality_rate", 0.045))
+    rates = (mort_c, mort_w, mort_e)
+    if births < 0 or any(x < 0 or x > 1 for x in rates):
+        raise ValueError("Invalid births or mortality assumption")
+    k = 100.0
+    inv = depreciation * k
+    tfp = 100.0
+    labour = 100.0
+    result = []
+    for step in range(1, int(horizon) + 1):
+        # Approximate one-year cohort transitions over the 15-year and 50-year bands.
+        c_to_w = children / 15.0
+        w_to_e = working / 50.0
+        children = children * (1.0 - mort_c) - c_to_w + births + migration * 0.10
+        working = working * (1.0 - mort_w) - w_to_e + c_to_w + migration * 0.75
+        elderly = elderly * (1.0 - mort_e) + w_to_e + migration * 0.15
+        children, working, elderly = max(0.0, children), max(0.0, working), max(0.0, elderly)
+        pop = children + working + elderly
+        labour *= math.exp(participation_hours_adjustment_pct / 100.0)
+        # Labour input follows working-age population and the participation/hours index.
+        labour_index = 100.0 * (working / float(groups["working_age_15_64"])) * labour / 100.0
+        inv *= 1.0 + investment_growth_pct / 100.0
+        k = (1.0 - depreciation) * k + inv
+        tfp *= math.exp(tfp_growth_pct / 100.0)
+        y = 100.0 * (tfp / 100.0) * (k / 100.0) ** alpha * (labour_index / 100.0) ** (1.0 - alpha)
+        result.append({
+            "year": base_year + step,
+            "population_million": pop,
+            "children_million": children,
+            "working_age_million": working,
+            "elderly_million": elderly,
+            "labour_input_index": labour_index,
+            "capital_index": k,
+            "tfp_index": tfp,
+            "real_gdp_index_base_100": y,
+            "scenario": "conditional"
+        })
     return result
 
 def run(horizon=20):

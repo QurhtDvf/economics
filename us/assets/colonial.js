@@ -71,7 +71,8 @@ async function loadColonialData(){
    year:"年",region:"地域",populationCol:"人口",laborForceFree:"自由労働力",laborForceTotal:"総労働力",laborForceEnslaved:"奴隷化された労働力",enslavedPopulation:"奴隷化された人口",grossIncome:"総所得（百万ドル）",
    incomeValue:"1人当たり所得",unit:"単位",className:"区分",populationRows:" 地域年レコード／所得 ",incomeRows:" ベンチマーク／労働力 ",laborRows:" 地域レコード。",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",low:"低位",base:"基準",high:"高位",freePop:"自由人口（モデル）",slavePop:"奴隷人口（モデル）",agriculture:"農業",craft:"手工業・製造業",trade:"商業・サービス"
   };
-  root.innerHTML='<div class="colonial-section"><h3>'+labels.gdp+'</h3><p class="muted">'+labels.gdpNote+'</p>'+table([labels.year,labels.populationCol,'Real GDP per capita (2003 USD)','Real GDP (2003 USD)','Class'],gdpRows)+'</div>'+\n   '<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
+  root.innerHTML='<div class="colonial-section"><h3>'+labels.gdp+'</h3><p class="muted">'+labels.gdpNote+'</p>'+table([labels.year,labels.populationCol,'Real GDP per capita (2003 USD)','Real GDP (2003 USD)','Class'],gdpRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,labels.region,labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.age+'</h3><p class="muted">'+labels.ageNote+'</p>'+table([labels.year,labels.geography,labels.region,labels.under16,labels.className],ageRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,labels.region,labels.populationCol,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+

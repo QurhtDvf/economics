@@ -1,43 +1,38 @@
-# Model Specification (English)
+# Colonial Data and Reconstruction Method
 
-## Historical statistical regimes
+## 1. Population
 
-- 1607 marks the beginning of the historical scope, not the start of observed GDP.
-- 1650–1774 contains research estimates of colonial incomes, population, and prices; each retains its own year coverage and geography.
-- 1774 is retained as a published benchmark for population and real GDP per capita.
-- 1775–1789 is treated as a period of revolution, war, and monetary disruption, not hidden by smooth interpolation.
-- From 1790 onward, census and historical national-income reconstructions are bridged to BEA/FRED series only after checking concept, geography, and price basis.
+`data/colonial_population_by_region.csv` transcribes colony-level estimates from *Historical Statistics of the United States: Colonial and Pre-Federal Statistics*, Series Z 1–19, and aggregates them into four regions at decennial benchmarks from 1650 to 1780. New England covers New Hampshire, Massachusetts, Rhode Island, and Connecticut, with Maine and Plymouth handled according to the source notes. Middle Colonies cover New York, New Jersey, Pennsylvania, and Delaware. Upper South covers Maryland and Virginia. Lower South covers North Carolina, South Carolina, and Georgia.
 
-## Core dynamic relationships
+Source blanks remain missing. A colony not yet established or a value not reported is not treated as zero population. Vermont, Kentucky, and Tennessee are excluded from the original-thirteen-colony aggregation. Indigenous populations are not represented in the underlying estimates.
 
-Household Euler condition:
-\[
-1 = \beta E_t\left[\frac{u'(c_{t+1})}{u'(c_t)}\frac{1+r_{t+1}}{1+\pi_{t+1}}\right]
-\]
+## 2. Income
 
-Production:
-\[
-Y_t=A_t K_t^{\alpha}L_t^{1-\alpha}
-\]
+`data/colonial_income_per_capita.csv` transcribes Table 7 of Lindert and Williamson (2014), NBER Working Paper 19861. Values are nominal income per capita in current pounds sterling, not GDP per capita. They are research benchmarks (including 1650, 1675, 1700, 1725, 1750, 1770, and 1774), not an annual time series.
 
-Capital accumulation:
-\[
-K_{t+1}=(1-\delta)K_t+I_t
-\]
+Following the source notes, the Lower South c1725 estimate actually refers to 1720 and c1750 refers to 1740. The c1700 estimates for the Middle Colonies, Lower South, and all thirteen colonies include backward extrapolation and are not treated as equally strong observations.
 
-Government budget:
-\[
-B_{t+1}=(1+r_t)B_t+G_t-T_t
-\]
+## 3. Labor force and the 1774 social table
 
-A full equilibrium solver must also impose labor, goods, and capital market clearing and a monetary policy rule. The currently displayed conditional baseline is a separate transparent trend/growth calculation, not a solved DSGE equilibrium.
+`data/colonial_labor_income_1774.csv` transcribes Table 1 of the same paper. The estimated total labor force in 1774 is 800,021 and the free labor force is 538,812. Regional total labor force is 188,230 in New England, 175,655 in the Middle Colonies, and 436,136 in the South Atlantic. South Atlantic combines the Upper and Lower South in the source table.
 
-## HANK, OLG, growth, and finance
+The total labor force includes enslaved workers; it is kept distinct from the free labor force. Slave retained earnings are stored as a separate income component. Indigenous populations are excluded. The paper distinguishes full-time-equivalent income using a 313-day labor year from its part-time assumptions; these income measures remain separate.
 
-HANK adds heterogeneous household assets, idiosyncratic income/employment risk, borrowing constraints, and heterogeneous marginal propensities to consume. OLG tracks cohorts, age-specific labor, saving, taxes, and transfers. Their integration requires solving the joint transition of household distributions and public debt.
+## 4. Derived regional panel
 
-R&D, human capital, and technology adoption are endogenous drivers of productivity. Credit spreads, collateral constraints, and financial intermediation affect investment. Colonial regimes separately represent land expansion, agriculture, terms of trade, coerced labor, migration, and regional market integration. Historical treatment of slavery must preserve the human and institutional context rather than reduce enslaved people to capital stock.
+`scripts/build_data.py` computes only exact-year and exact-region matches:
 
-## FLAIR-inspired forecasting
+[
+I_{r,t}=y_{r,t}^{pc}\times P_{r,t}
+]
 
-Level/Shape decomposition, SVD, low-rank representations, and Ridge forecasting can be evaluated independently on quarterly GDP and monthly prices/employment. Do not impose periodicity on annual or structurally discontinuous colonial data. Structural models and statistical forecasters require separate rolling-origin evaluation; forecast outputs are not inserted into equilibrium conditions without a coherent mapping.
+Here (I) is an approximate nominal personal-income total, (y^{pc}) is nominal income per capita, and (P) is population. Values are converted to millions of pounds. This is not GDP and inherits the conceptual and population-coverage limitations of the sources. No annual interpolation or cross-year population matching is performed.
+
+## 5. Next-stage labor-force reconstruction
+
+The 1774 labor-force ratio is not mechanically applied to 1650–1770 as if it were observed history. Additional evidence on age, sex, free/enslaved status, occupations, migration, and dependency/employment ratios will be assembled. Any reconstructed labor supply will be stored as a scenario/derived estimate with its assumptions and uncertainty.
+
+## 6. Sources
+
+- Lindert and Williamson, “American Colonial Incomes, 1650–1774,” NBER WP 19861, Tables 1 and 7.
+- *Historical Statistics of the United States: Colonial and Pre-Federal Statistics*, Series Z 1–19.

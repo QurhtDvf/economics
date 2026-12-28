@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "primary_historical": {
+    "id": "boe_millennium_v3_1",
+    "title": "A Millennium of Macroeconomic Data for the UK, Version 3.1",
+    "publisher": "Bank of England",
+    "mirror": "DataHub Economic History",
+    "license": "Open Government Licence v3.0",
+    "urls": {
+      "annual": "https://datahub.io/economic-history/millennium-macroeconomic-data-uk/_r/-/data/annual.csv",
+      "quarterly": "https://datahub.io/economic-history/millennium-macroeconomic-data-uk/_r/-/data/quarterly.csv",
+      "monthly": "https://datahub.io/economic-history/millennium-macroeconomic-data-uk/_r/-/data/monthly.csv"
+    },
+    "notes": "65 annual, 48 quarterly and 26 monthly headline variables; annual series include Domesday benchmark estimates. Preserve original variable IDs and units."
+  },
+  "research_workbooks": [
+    {
+      "id": "broadberry_1270_1870",
+      "title": "British Economic Growth Dataset 1270–1870",
+      "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094858/TABLES-British-Economic-Growth-1270-1870-corrected.xlsx",
+      "format": "xlsx",
+      "territory": "England to 1700; Great Britain 1700–1870",
+      "status": "reconstructed",
+      "publisher": "Broadberry, Campbell, Klein, Overton and van Leeuwen; hosted by ESCoE"
+    },
+    {
+      "id": "feinstein_1855_1965",
+      "title": "National Income, Expenditure and Output of the United Kingdom 1855–1965",
+      "url": "https://escoe-website.s3.amazonaws.com/wp-content/uploads/2019/02/14094858/Feinstein-1972-Tables.xls",
+      "format": "xls",
+      "territory": "United Kingdom; check source-specific coverage",
+      "status": "reconstructed",
+      "publisher": "Charles Feinstein; hosted by ESCoE"
+    },
+    {
+      "id": "feinstein_capital_1750_1920",
+      "title": "Studies in Capital Formation in the United Kingdom 1750–1920",
+      "url": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/12/14094858/Studies-in-Capital-Formation-in-the-United-Kingdom-1750-1920.xls",
+      "format": "xls",
+      "territory": "Great Britain / UK; workbook notes govern",
+      "status": "reconstructed",
+      "publisher": "Feinstein and Pollard; hosted by ESCoE"
+    }
+  ],
+  "ons_series": [
+    {
+      "id": "gdp_cvm_sa",
+      "cdid": "ABMI",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmi/pn2",
+      "description": "Real GDP at market prices"
+    },
+    {
+      "id": "gfcf_cvm_sa",
+      "cdid": "NPQT",
+      "frequency": "quarterly",
+      "unit": "£m, chained volume measure, seasonally adjusted",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/npqt/cxnv",
+      "description": "Gross fixed capital formation"
+    },
+    {
+      "id": "population_uk",
+      "cdid": "UKPOP",
+      "frequency": "annual",
+      "unit": "persons",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop/pop",
+      "description": "UK mid-year population estimate"
+    },
+    {
+      "id": "gva_agriculture_cvm",
+      "cdid": "KL8S",
+      "frequency": "annual",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl8s/bb",
+      "description": "Agriculture, forestry and fishing GVA"
+    },
+    {
+      "id": "gva_manufacturing_cvm",
+      "cdid": "KL8V",
+      "frequency": "annual",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl8v/bb",
+      "description": "Manufacturing GVA"
+    },
+    {
+      "id": "gva_construction_cvm",
+      "cdid": "KL9D",
+      "frequency": "annual",
+      "unit": "£m, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/kl9d/bb",
+      "description": "Construction GVA"
+    },
+    {
+      "id": "gross_capital_stock_cvm",
+      "cdid": "MLR2",
+      "frequency": "annual",
+      "unit": "£bn, chained volume measure",
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/mlr2/capstk",
+      "description": "Gross capital stock, total economy"
+    }
+  ],
+  "territorial_breaks": [
+    {
+      "from": 1086,
+      "to": 1086,
+      "territory": "England (Domesday benchmark)"
+    },
+    {
+      "from": 1270,
+      "to": 1699,
+      "territory": "England"
+    },
+    {
+      "from": 1700,
+      "to": 1800,
+      "territory": "Great Britain"
+    },
+    {
+      "from": 1801,
+      "to": 1920,
+      "territory": "United Kingdom of Great Britain and Ireland"
+    },
+    {
+      "from": 1921,
+      "to": 1921,
+      "territory": "United Kingdom; partition transition"
+    },
+    {
+      "from": 1922,
+      "to": 9999,
+      "territory": "United Kingdom (post-partition)"
+    }
+  ]
+}

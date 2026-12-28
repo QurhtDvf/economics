@@ -49,3 +49,13 @@ colonial_colony_legal_status_evidence.csvは数値アンカーと史料の性格
 この段階で13植民地すべての年次法的身分が一次史料から直接復元されたわけではない。法的身分の直接アンカーは主にMarylandであり、他の植民地の内訳は1774年地域ベンチマークと人種別人口ウェイトを用いた配分推計である。1750・1770年の黒人人口は奴隷人口ではない。Virginiaの郡税簿やSouth Carolinaの農園帳簿、New York港湾記録も全件転写・数量抽出は未完了である。したがって本モデルは地域一律の法的身分シナリオを植民地別のウェイト付き配分モデルへ置き換えた段階であり、一次史料からの完全復元ではない。今後は郡・農園・港単位の原簿転写と標本抽出率の推計が必要である。
 
 出典：U.S. Bureau of the Census, *Historical Statistics of the United States: Colonial Times to 1970*, Series Z 1–19 and Z 24–132; Lindert and Williamson, NBER Working Paper 19861 (2014); National Park Service, *African American Experience Before Emancipation: Historic Context Narrative* (2022); Library of Virginia archival finding aids; George Washington Papers, Financial Papers Project; College of Charleston Special Collections; Naval Office Shipping Lists catalog.
+
+## Virginia郡別tithablesの一次史料転写（追加）
+
+公開済みの一次史料転写からVirginiaのtithablesを数量データとして分離した。新規ファイル `data/virginia_tithable_observations.csv` には、George Washington Papersの1760年Fairfax County一覧、1769年・1770年のTruro ParishおよびFairfax Parish一覧、NPS刊行資料に収録されたRiver Farmの1761・1762・1764・1765・1766・1767・1772年の一覧を収録する。1770年Truro Parishは原資料の「In all 69 deduct 2–67」に従い、控除前69人と控除後67人を別レコードにした。
+
+これらは郡全体の完全な税簿ではなく、Washingtonの農園・雇用労働者・教区単位の標本である。49人、74人、67人等の数字をFairfax County全体のtithablesや奴隷人口に読み替えてはならない。雇用労働者と奴隷化された人々が混在し、個々のリストについて法的身分・年齢・性別の完全なクロス集計が得られないため、モデルへの適用区分は `validation_only` とする。
+
+`scripts/build_virginia_tithables.py` は転写行の一意性、数値、出典URL、モデル適用区分を検証し、`data/virginia_tithable_observation_summary.csv` を生成する。標本リストを郡人口へ外挿する処理は実装しない。Library of Virginia所蔵のNorfolk、Westmoreland、Prince Edward等の郡税簿は引き続き未転写原簿として扱う。King George Countyの1724年報告はtithables総数、タバコ従事者、作付株数等を記載する史料であるが、デジタルビューアが現在エラーを返すため、数値は転写していない。
+
+今回の更新はVirginia全体の奴隷人口・労働力配分を郡別税簿で再較正したものではない。直接転写できた標本をモデル検証層へ追加した段階である。郡全体の再較正には、郡裁判所の完全な課税名簿、各年の欠落状況、課税対象規則、白人・奴隷化された人々・先住民奉公人の区分を追加取得し、郡別の捕捉率を評価する必要がある。

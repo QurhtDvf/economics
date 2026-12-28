@@ -122,9 +122,9 @@ def main():
       },
       "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation}},
       "scenario_growth_inputs":{
-        "population_growth":mean_or_none(pop_growth.values()),
-        "labour_growth":mean_or_none(employment_growth.values()),
-        "tfp_growth":tfp_recent if tfp_recent is not None else tfp_long
+        "population_growth":(math.exp(mean_or_none(pop_growth.values()))-1) if pop_growth else None,
+        "labour_growth":(math.exp(mean_or_none(employment_growth.values()))-1) if employment_growth else None,
+        "tfp_growth":(math.exp(tfp_recent if tfp_recent is not None else tfp_long)-1) if (tfp_recent is not None or tfp_long is not None) else None
       },
       "source_selection":{
         "modern_anchor":"ONS annual series; annual observations selected separately from quarterly rows.",

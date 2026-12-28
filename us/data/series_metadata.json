@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T05:41:01.515308+00:00",
+  "generated_at_utc": "2026-12-28T05:44:16.248410+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -42,7 +42,7 @@
   "colonial_population_region_rows": 56,
   "colonial_benchmark_rows": 28,
   "colonial_labor_model_rows": 1125,
-  "colonial_method": "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed by summing agricultural, crafts/manufacturing, and trade-services value added. Sector shares and productivity growth remain explicit calibration assumptions pending archival output and price series.",
+  "colonial_method": "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed from annual 13-colony gross output less intermediate consumption in agriculture, manufacturing, trade, and other services. Population informs labor supply only. Colony-sector shares, productivity and input ratios remain explicit calibration assumptions pending archival production and price series.",
   "colonial_gdp_reconstruction_rows": 125,
   "colonial_gdp_labor_model_rows": 1125,
   "colonial_integrated_model": {

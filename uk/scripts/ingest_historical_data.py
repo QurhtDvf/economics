@@ -61,6 +61,31 @@ def territory_for(year: int) -> str:
         return "United Kingdom; partition transition"
     return "United Kingdom (post-partition)"
 
+def territory_for_series(year: int, variable: str) -> str:
+    label=(variable or "").lower()
+    if "geographically consistent" in label:
+        return "Geographically consistent England/UK composite (source-defined)"
+    if "england" in label:
+        return "England (source-defined)"
+    if "great britain" in label or "britain" in label:
+        return "Great Britain (source-defined)"
+    if "united kingdom" in label or "uk gdp" in label or "uk population" in label:
+        return "Great Britain (historical UK label)" if year < 1801 else territory_for(year)
+    return territory_for(year)
+
+def price_basis_for(variable: str, unit: str) -> str:
+    label=(variable or "").lower()
+    u=(unit or "").lower()
+    if "nominal" in label or "current prices" in u:
+        return "current prices"
+    if "2013 prices" in u or "2013=100" in u:
+        return "2013 prices / 2013 reference"
+    if "1990 prices" in u or "kp90" in u:
+        return "1990 prices"
+    if "chained volume" in u or "cvm" in u:
+        return "chained volume; reference basis as stated in unit"
+    return ""
+
 def write_rows(path: Path, rows, fields):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as f:
@@ -91,8 +116,8 @@ def fetch_millennium():
                 "variable_id":row.get("variable_id",""),
                 "variable":row.get("variable",""),
                 "value":value,"unit":row.get("unit",""),
-                "territory":territory_for(year),
-                "price_basis":"",
+                "territory":territory_for_series(year,row.get("variable","")),
+                "price_basis":price_basis_for(row.get("variable",""),row.get("unit","")),
                 "status":"reconstructed",
                 "source_id":source["id"],
                 "source_url":url,

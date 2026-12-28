@@ -39,7 +39,7 @@ def main():
     required=("V","L","H","LC","K","K_T","KC","Cv","V_G","VConH","VConLC","VConK_T","VConKC","TFPva")
     data={name:sheet_series(book,name) for name in required}
     years=sorted(data["V"])
-    if years!=list(range(1994,2024)):
+    if not years or years[0]!=1994 or years[-1]<2023 or years!=list(range(1994,years[-1]+1)):
         raise RuntimeError(f"Unexpected JIP annual coverage: {years[0]}-{years[-1]}")
     rows=[]
     for year in years:
@@ -73,7 +73,7 @@ def main():
             "source_id":SOURCE,
             "quality_flag":"published_macro_excluding_housing_unclassified",
         })
-    if len(rows)!=30 or rows[0]["year"]!=1994 or rows[-1]["year"]!=2023:
+    if len(rows)!=len(years) or rows[0]["year"]!=1994 or rows[-1]["year"]<2023:
         raise RuntimeError("JIP panel failed coverage validation")
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     with OUTPUT.open("w",encoding="utf-8",newline="") as f:

@@ -250,8 +250,7 @@ def main():
     for row in mpd_all:
         mpd_rows.append({k: row.get(k, "") for k in mpd_fields})
     mpd_rows.sort(key=lambda r: int(float(r["year"])))
-    write_csv(DATA / "historical" / "mpd2023_china.csv",
-        DATA / "historical" / "mpd2023_sources.csv", mpd_fields, mpd_rows)
+    write_csv(DATA / "historical" / "mpd2023_china.csv", mpd_fields, mpd_rows)
 
     pwt_headers, pwt_all = load_country_rows(RAW / "pwt110.xlsx", "Data")
     if not pwt_all:
@@ -378,6 +377,7 @@ def main():
 
     output_files = [
         DATA / "historical" / "mpd2023_china.csv",
+        DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
         DATA / "historical" / "nbs_latest_gdp.csv",
         DATA / "derived" / "china_long_run_annual.csv",

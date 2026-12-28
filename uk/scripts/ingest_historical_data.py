@@ -159,7 +159,7 @@ def parse_ons_csv(payload: bytes, series):
         except ValueError:
             continue
         out.append({
-            "period":period,"year":year,"frequency":series["frequency"],
+            "period":period,"year":year,"frequency":("quarterly" if re.search(r"Q[1-4]",period.upper()) else ("monthly" if re.search(r"-\d{2}$",period) and series["frequency"]=="monthly" else "annual")),
             "variable_id":series["id"],"variable":series["description"],
             "value":value,"unit":series["unit"],
             "territory":"United Kingdom (ONS statistical geography)",
@@ -211,7 +211,7 @@ def build_catalog(millennium, ons, workbooks):
     write_rows(DATA / "observations_long.csv", rows, fields)
     coverage = {}
     for row in rows:
-        key = row["variable_id"]
+        key = row["variable_id"] + "__" + row["frequency"]
         entry = coverage.setdefault(key,{"variable":row["variable"],"unit":row["unit"],"frequency":row["frequency"],"first_year":row["year"],"last_year":row["year"],"observations":0,"statuses":set(),"sources":set()})
         entry["first_year"] = min(entry["first_year"],row["year"])
         entry["last_year"] = max(entry["last_year"],row["year"])

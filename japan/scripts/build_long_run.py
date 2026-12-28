@@ -290,8 +290,8 @@ def run(horizon=20):
     wdi=read_csv(wdi_path)
     appendix_path=DATA/"factor_panel_1885_1940.csv"
     if not appendix_path.exists():
-        import inspect_ltes_table1
-        inspect_ltes_table1.main()
+        import refresh_ltes_appendix_table1
+        refresh_ltes_appendix_table1.main()
     wdi_by_year={int(r["year"]):r for r in wdi}
     benchmark_by_year={int(r["year"]):r for r in benchmarks}
     # For 1971-2010, preserve the published historical benchmark levels while

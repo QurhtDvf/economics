@@ -17,3 +17,13 @@ The automated build writes:
 - metadata/build_summary.json and manifest.json: row counts, source-file checksums and output checksums.
 
 MPD, PWT and NBS use different concepts and price bases and are deliberately kept in separate fields. NBS current-price GDP is assembled from the 2012 Yearbook HTML table (1978–2011), identifiable 2025 Yearbook observations, and latest official revisions; it is not spliced onto PWT constant-price GDP or MPD international-dollar GDP. NBS total fixed-asset investment currently has verified recent observations only and is not the same as national-accounts GFCF. In PWT, rnna is the capital stock (millions of 2021 USD), while rkna is the capital-services index (2021=1). See the country README for full definitions and citations.
+
+
+## Official NBS coverage
+
+- Current-price GDP: 1978–2024 historical Yearbook observations plus 2023–2025 revised/final releases.
+- Real GDP volume index: 1978–2025, chained from NBS annual growth indices to 2020=100.
+- Population: historical Yearbook observations from 1949 onward and annual SDDS observations 2005–2025.
+- Employment: historical Yearbook anchors from 1952 onward and annual SDDS observations 2005–2025.
+- Fixed-asset investment: 2024–2025 official observations only; not national-accounts GFCF.
+- No official NBS capital-stock series is included; PWT `rnna` is kept separately.

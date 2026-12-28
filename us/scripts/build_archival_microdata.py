@@ -11,7 +11,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parents[1] / "data"
 
 SCHEMA = {
-    "virginia_county_tithable_transcription.csv": [
+    "virginia_county_tithable_register.csv": [
         "record_id","county","year_start","year_end","record_title","record_unit",
         "repository","call_number_or_identifier","known_coverage","source_url",
         "scan_access","transcription_status","quantitative_rows_transcribed","notes"],

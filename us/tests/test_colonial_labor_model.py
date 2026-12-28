@@ -129,6 +129,8 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(ct["direct_colony_status_observation"], "false")
         self.assertEqual(ct["colony_census_population_anchor"], "true")
         self.assertEqual(int(ct["black_population_persons_weight"]), 5101)
+        self.assertIn("5,101", ct["method_note"])
+        self.assertIn("three-person difference", ct["method_note"])
         ct_race = next(r for r in read_rows("colonial_population_by_race.csv")
                        if r["year"] == "1774" and r["colony"] == "Connecticut")
         self.assertEqual(int(ct_race["black_population_persons"]), 5101)

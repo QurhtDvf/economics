@@ -19,6 +19,8 @@ class ColonialLaborModelTests(unittest.TestCase):
         cls.rows = read_rows("colonial_labor_force_reconstruction.csv")
         cls.status = read_rows("colonial_population_status_reconstruction.csv")
         cls.gdp = read_rows("colonial_gdp_labor_model.csv")
+        cls.colony_status = read_rows("colonial_colony_legal_status_reconstruction.csv")
+        cls.evidence = read_rows("colonial_colony_legal_status_evidence.csv")
 
     def test_integrated_panel_covers_three_regions_annually(self):
         self.assertEqual(self.counts["labor"], len(self.rows))
@@ -68,7 +70,7 @@ class ColonialLaborModelTests(unittest.TestCase):
                             {"published_1774_labor_force", "modeled_from_1774_rates_and_age"}
                             for r in self.rows))
         self.assertTrue(all(r["legal_status_data_class"] in
-                            {"published_1774_regional_status_anchor", "modeled_status_share_scenario"}
+                            {"colony_level_archival_and_published_estimates_aggregated", "colony_specific_backcast_from_1750_1770_estimates"}
                             for r in self.status))
 
     def test_scenario_order_is_monotonic_for_labor_supply(self):
@@ -95,6 +97,39 @@ class ColonialLaborModelTests(unittest.TestCase):
             self.assertEqual(float(r["real_gdp_per_capita_2003_usd_model"]), 1430.0)
             self.assertEqual(int(r["real_gdp_2003_usd_model"]),
                              int(r["population_persons"]) * 1430)
+
+
+    def test_colony_level_status_panel_is_complete_and_balanced(self):
+        self.assertEqual(self.counts["colony_legal_status"], len(self.colony_status))
+        self.assertEqual({int(r["year"]) for r in self.colony_status}, set(range(1650, 1775)))
+        self.assertEqual({r["scenario"] for r in self.colony_status}, {"low", "base", "high"})
+        for r in self.colony_status:
+            self.assertEqual(int(r["population_persons"]),
+                             int(r["enslaved_population_persons_model"])
+                             + int(r["nonenslaved_population_persons_model"]))
+            self.assertLessEqual(int(r["enslaved_population_persons_model"]),
+                                 int(r["population_persons"]))
+
+    def test_direct_maryland_anchor_and_published_colony_anchors_are_distinguished(self):
+        md = [r for r in self.colony_status if r["colony"] == "Maryland"
+              and r["year"] == "1755" and r["scenario"] == "base"]
+        self.assertEqual(len(md), 1)
+        self.assertEqual(int(md[0]["enslaved_population_persons_model"]), 43495)
+        self.assertEqual(md[0]["status_data_class"], "direct_colonial_census")
+        anchors = {(r["year"], r["colony"]): int(r["enslaved_population_persons_estimate"])
+                   for r in self.evidence if r["geography"] == "colony"
+                   and r["count_type"] == "enslaved_population"
+                   and r["enslaved_population_persons_estimate"] != ""}
+        self.assertEqual(anchors[("1750", "Virginia")], 107100)
+        self.assertEqual(anchors[("1770", "Virginia")], 187600)
+
+    def test_virginia_county_and_estate_records_are_not_misused_as_colony_totals(self):
+        local = [r for r in self.evidence if r["geography"] in {"county", "plantation"}]
+        self.assertTrue(local)
+        self.assertTrue(all(r["model_use"] != "colony_anchor_1750"
+                            and r["model_use"] != "colony_anchor_1770" for r in local))
+        washington = [r for r in local if r["source_id"].startswith("WASHINGTON_")]
+        self.assertTrue(all(r["count_type"] == "tithables_total" for r in washington))
 
     def test_free_black_population_is_not_created_as_a_residual(self):
         self.assertTrue(all(r["free_black_population_persons_observed"] == ""

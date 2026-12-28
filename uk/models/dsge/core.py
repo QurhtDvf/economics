@@ -8,14 +8,17 @@ def simulate(cal,sc,years=40):
     y=cal["normalization"]["real_gdp_index"]; pop=cal["normalization"]["population_index"]
     k=y*a/(1/hh["discount_factor"]-1+pr["depreciation"]); energy=.2*y
     debt=y*fi["debt_to_gdp"]; rate=mo["policy_rate"]; inflation=mo["inflation_target"]
-    tfp=pr["tfp"]; eff=pr["energy_efficiency"]; labour_trend=pop*hh["participation"]; base_wage=(1-a-nu)*y/labour_trend; labour=labour_trend
+    tfp=pr["tfp"]; eff=pr["energy_efficiency"]
+    labour_trend=pop*hh["participation"]; base_wage=b*y/labour_trend
     out=[]
     for t in range(years+1):
         if t:
-            pop*=1+sc["population_growth"]; labour*=1+sc["labour_growth"]
+            pop*=1+sc["population_growth"]
+            labour_trend*=1+sc["population_growth"]+sc["labour_growth"]
             tfp*=1+sc["tfp_growth"]; eff*=1+sc["energy_efficiency_growth"]
-        wage0=max(.05,b*y/max(1,labour))
-        labour=max(1,labour*clamp((wage0*(1-fi["tax_rate"])/.75)**hh["labour_elasticity"],.75,1.25))
+        wage0=max(.05,b*y/max(1,labour_trend))
+        # Wage response is measured against the initial wage, not compounded each year.
+        labour=max(1,labour_trend*clamp((wage0/base_wage)**hh["labour_elasticity"],.85,1.15))
         energy=max(1,energy*(1+sc["energy_efficiency_growth"]*.25))
         yprod=max(1,tfp*k**a*labour**b*(energy*eff)**nu)
         gshare=clamp(fi["government_share"]+sc["government_shock"],.05,.4)

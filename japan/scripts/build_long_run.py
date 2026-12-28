@@ -172,6 +172,17 @@ def run(horizon=20):
             "capital_input_index_2015_1":fnum(r["capital_input_index_2015_1"]),
             "labour_share":fnum(r["labour_share"]),"capital_share":fnum(r["capital_share"])})
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
+    jip2015_indices=read_csv(DATA/"factor_panel_jip2015_1970_2012.csv")
+    jip2015_periods=read_csv(DATA/"jip2015_growth_accounting_periods.csv")
+    jip2015_index_rows=[]
+    for r in jip2015_indices:
+        jip2015_index_rows.append({"year":int(r["year"]),"labour_input_index_2000_1":fnum(r["labour_input_index_2000_1"]),
+            "manhours_index_2000_1":fnum(r["manhours_index_2000_1"]),"labour_quality_index_2000_1":fnum(r["labour_quality_index_2000_1"]),
+            "capital_service_input_index_2000_1":fnum(r["capital_service_input_index_2000_1"]),"capital_stock_index_2000_1":fnum(r["capital_stock_index_2000_1"]),
+            "capital_quality_index_2000_1":fnum(r["capital_quality_index_2000_1"])})
+    jip2015_period_rows=[]
+    for r in jip2015_periods:
+        jip2015_period_rows.append({"period":r["period"],**{k:fnum(v) for k,v in r.items() if k not in ("period","source_id","quality_flag")}})
     forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
@@ -181,6 +192,7 @@ def run(horizon=20):
         "history":history,"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
         "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
+        "jip2015_factor_period":[int(jip2015_indices[0]["year"]),int(jip2015_indices[-1]["year"])],"jip2015_factor_indices":jip2015_index_rows,"jip2015_factor_index_rows":len(jip2015_index_rows),"jip2015_growth_accounting_periods":jip2015_period_rows,"jip2015_growth_accounting_period_rows":len(jip2015_period_rows),
         "jip_latest_partial":{"year":int(jip[-1]["year"]),"real_value_added_million_yen_2015":fnum(jip[-1]["real_value_added_million_yen_2015"]),"labour_input_index_2015_1":fnum(jip[-1]["labour_input_index_2015_1"]),"capital_input_available":bool(jip[-1].get("capital_input_index_2015_1")),"tfp_growth_available":bool(jip[-1].get("tfp_growth_pct"))},
         "forecast_base_year":forecast_base_year,"forecast_population_base_million":sum(popbase["groups"].values()),"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
@@ -203,6 +215,10 @@ def write_outputs(result):
         w.writeheader(); w.writerows(result["history"])
     with (OUT/"growth_accounting_1937_1970.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["factor_diagnostics"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    with (OUT/"jip2015_growth_accounting_periods.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["jip2015_growth_accounting_periods"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     with (OUT/"jip_growth_accounting.csv").open("w",encoding="utf-8",newline="") as f:

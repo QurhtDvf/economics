@@ -43,11 +43,22 @@ def main():
     for year in range(1650,1775):
       for colony in sorted(COLONIES):
         pr=p.get((year,colony))
-        if not pr: continue
         a=ass[colony]; region=a["region"]
         for scenario,mult in (("low",0.75),("base",1.0),("high",1.25)):
           x=st.get((year,colony,scenario))
-          if not x: continue
+          if not pr or not x:
+            blank={"year":year,"colony":colony,"region":region,"scenario":scenario,
+                   "population_context_persons":"","enslaved_population_model_persons":"",
+                   "total_labor_input_model_persons":""}
+            for sec in SECTORS:
+              for suffix in ("labor_input","gross_output_2003_usd","intermediate_consumption_2003_usd","value_added_2003_usd","va_share","productivity_2003_usd_per_worker"):
+                blank[sec+"_"+suffix]=""
+            blank.update({"total_gross_output_2003_usd":"","total_intermediate_consumption_2003_usd":"",
+              "gdp_value_added_2003_usd":"","gdp_identity_check":"","data_class":"not_separately_observed_or_not_yet_established",
+              "assumption_class":a["source_class"],"labor_input_class":"","population_role":"not allocated; historical boundary or population observation unavailable",
+              "source_ids":pr["population_source_id"] if pr else "","method_note":"Blank is not zero; output is not imputed."})
+            out.append(blank)
+            continue
           rr=reg[(year,region,scenario)]
           popn=int(x["population_persons"]); ens=int(x["enslaved_population_persons_model"]); free=popn-ens
           free_rate=int(rr["nonenslaved_labor_force_persons"])/max(1,int(rr["nonenslaved_population_persons_model"]))
@@ -85,10 +96,10 @@ def main():
     for year in range(1650,1775):
       for scenario in ("low","base","high"):
         rows=[r for r in out if r["year"]==year and r["scenario"]==scenario]
-        if len(rows)!=13: raise ValueError(f"{year} {scenario}: expected 13 colonies, found {len(rows)}")
-        rec={"year":year,"scenario":scenario,"colonies_count":len(rows)}
+        observed=[r for r in rows if r["gdp_value_added_2003_usd"]!=""]
+        rec={"year":year,"scenario":scenario,"colonies_listed":len(rows),"colonies_with_estimates":len(observed),"colonies_without_separate_estimates":len(rows)-len(observed)}
         for s in SECTORS:
-          rec[s+"_gross_output_2003_usd"]=sum(int(r[s+"_gross_output_2003_usd"]) for r in rows)
+          rec[s+"_gross_output_2003_usd"]=sum(int(r[s+"_gross_output_2003_usd"]) for r in observed)
           rec[s+"_intermediate_consumption_2003_usd"]=sum(int(r[s+"_intermediate_consumption_2003_usd"]) for r in rows)
           rec[s+"_value_added_2003_usd"]=sum(int(r[s+"_value_added_2003_usd"]) for r in rows)
         rec["total_gross_output_2003_usd"]=sum(int(r["total_gross_output_2003_usd"]) for r in rows)
@@ -96,7 +107,7 @@ def main():
         rec["gdp_2003_usd"]=sum(int(r["gdp_value_added_2003_usd"]) for r in rows)
         rec["accounting_residual_2003_usd"]=rec["total_gross_output_2003_usd"]-rec["total_intermediate_consumption_2003_usd"]-rec["gdp_2003_usd"]
         rec["data_class"]="13_colony_sectoral_model_estimate"
-        rec["method_note"]="GDP is the sum of four sector value-added accounts across the 13 colonies; population is not used as a GDP multiplier."
+        rec["method_note"]="GDP is the sum of four sector value-added accounts from observed colony estimates; early years omit colonies not separately established or without separate population allocation. Missing cells are blank, never zero."
         national.append(rec)
     write("colonial_13_colony_national_gdp.csv",national)
     return {"colony_sector_year_scenario_rows":len(out),"national_year_scenario_rows":len(national)}

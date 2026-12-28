@@ -275,7 +275,7 @@ def main() -> None:
     metadata["colonial_gdp_labor_model_rows"] = integrated_counts["gdp"]
     metadata["colonial_method"] = "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed from annual 13-colony gross output less intermediate consumption in agriculture, manufacturing, trade, and other services. 1774 regional income-per-person ratios use Lindert-Williamson Table 1; the national 1,430 2003-USD/person level is an explicit normalization. Colony-sector shares, productivity growth and input ratios remain assumptions pending archival production and price series."
     metadata["colonial_integrated_model"] = integrated_counts
-    metadata["colonial_13_colony_accounts"] = colony_accounts_counts
+    metadata["colonial_13_colony_accounts"] = {**colony_accounts_counts, "period": "1650-1774", "scenarios": ["low", "base", "high"], "regional_anchor_source": "Lindert-Williamson 2014 Table 1", "national_scale_normalization_2003_usd_per_person": 1430, "national_scale_is_direct_observation": False}
     metadata["virginia_tithable_validation_rows"] = virginia_tithable_count
     metadata["archival_microdata"] = archival_microdata_counts
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

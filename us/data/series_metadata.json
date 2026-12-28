@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T05:17:36.062740+00:00",
+  "generated_at_utc": "2026-12-28T05:36:05.717776+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -42,7 +42,7 @@
   "colonial_population_region_rows": 56,
   "colonial_benchmark_rows": 28,
   "colonial_labor_model_rows": 1125,
-  "colonial_method": "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs.",
+  "colonial_method": "Integrated 1650-1774 population and legal-status evidence feed labor supply; GDP is reconstructed by summing agricultural, crafts/manufacturing, and trade-services value added. Sector shares and productivity growth remain explicit calibration assumptions pending archival output and price series.",
   "colonial_gdp_reconstruction_rows": 125,
   "colonial_gdp_labor_model_rows": 1125,
   "colonial_integrated_model": {
@@ -52,7 +52,8 @@
     "gdp": 1125,
     "colony_population": 1621,
     "colony_legal_status": 4863,
-    "national_gdp": 125
+    "national_gdp": 125,
+    "sectoral_gdp": 1125
   },
   "virginia_tithable_validation_rows": 13,
   "archival_microdata": {

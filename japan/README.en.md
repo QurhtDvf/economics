@@ -34,7 +34,7 @@ python -m unittest discover -s tests -p "test_*.py"
 python scripts/build_long_run.py
 ```
 
-GitHub Actions refreshes World Bank GDP/population from 1970 onward, downloads and transcribes Appendix Table 1, imports the official RIETI JIP workbooks, validates the source panels, runs tests, rebuilds estimates and commits updated inputs and outputs to main.
+GitHub Actions refreshes World Bank GDP/population from 1970 onward, downloads and transcribes Appendix Table 1, imports the official RIETI JIP workbooks, validates the source panels, runs tests, rebuilds estimates and commits updated inputs and outputs to main. The quarterly SNA bridge is built from the curated `data/processed/gdp_growth.csv`; `scripts/refresh_gdp.py` downloads the raw Cabinet Office CSV for review but does not automatically parse it into the model.
 
 ## Population model
 The initial population is the 1 July 2026 final estimate in 21 five-year age bands by sex. A five-year cohort-component model applies explicit age-specific fertility, male/female survival and age-specific migration assumptions to produce annual population and working-age estimates. These scenario assumptions are not the official IPSS projection.

@@ -7,12 +7,12 @@ The automated build writes:
 - historical/mpd2023_china.csv: China rows from MPD 2023, retaining the source's sparse years and missing values.
 - historical/mpd2023_sources.csv: original MPD Sources sheet, retained for country-level attribution.
 - historical/pwt110_china.csv: China rows from PWT 11.0, retaining original selected variables.
-- raw/nbs_statistical_yearbook_2025/: original NBS Yearbook 2025 table images used for historical GDP, population and fixed-asset-investment transcription.
-- historical/nbs_yearbook_ocr/: OCR text retained for audit; OCR-derived points are explicitly classified and not interpolated.
+- raw/nbs_statistical_yearbook_2025/: original NBS Yearbook 2025 table images used for historical GDP and population transcription.
+- historical/nbs_yearbook_ocr/: OCR text for GDP and population retained for audit; OCR-derived points are explicitly classified and not interpolated.
 - historical/nbs_official_annual.csv: latest official NBS GDP, population, employment and fixed-asset-investment observations.
 - historical/nbs_population_long_run.csv: historical Yearbook population anchors and annual NBS SDDS observations (2005–2025).
 - historical/nbs_employment_long_run.csv: historical Yearbook employment anchors and annual NBS SDDS observations (2005–2025).
 - derived/china_long_run_annual.csv: annual bridge with distinct historical MPD and modern PWT columns, including separate published-anchor and interpolated classifications for GDP per capita and population.
 - metadata/build_summary.json and manifest.json: row counts, source-file checksums and output checksums.
 
-MPD, PWT and NBS use different concepts and price bases and are deliberately kept in separate fields. NBS current-price GDP is not spliced onto PWT constant-price GDP or MPD international-dollar GDP. NBS total fixed-asset investment is not the same as national-accounts GFCF. In PWT, rnna is the capital stock (millions of 2021 USD), while rkna is the capital-services index (2021=1). See the country README for full definitions and citations.
+MPD, PWT and NBS use different concepts and price bases and are deliberately kept in separate fields. NBS current-price GDP is not spliced onto PWT constant-price GDP or MPD international-dollar GDP. NBS total fixed-asset investment currently has verified recent observations only and is not the same as national-accounts GFCF. In PWT, rnna is the capital stock (millions of 2021 USD), while rkna is the capital-services index (2021=1). See the country README for full definitions and citations.

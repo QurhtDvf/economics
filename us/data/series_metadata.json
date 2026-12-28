@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T06:04:32.258344+00:00",
+  "generated_at_utc": "2026-12-28T06:07:17.897410+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -36,9 +36,25 @@
       "unit": "Thousands of Persons",
       "seasonal_adjustment": "Not Seasonally Adjusted",
       "role": "population"
+    },
+    "GDP": {
+      "label": "Gross Domestic Product",
+      "frequency": "quarterly",
+      "unit": "Billions of Dollars",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "role": "output"
+    },
+    "GDPHIST": {
+      "label": "Historical Nominal GDP, 1790-present",
+      "frequency": "annual",
+      "unit": "Billions of Current Dollars",
+      "seasonal_adjustment": "Annual historical estimates; post-2020 annual mean of quarterly SAAR",
+      "role": "long_run_output",
+      "sources": "MeasuringWorth / Johnston and Williamson / BEA; FRED GDP for complete years after 2020",
+      "caveat": "1790-1928 is a historical reconstruction with benchmark interpolation; 1929-2020 is the linked BEA series; post-2020 uses four-quarter annual means. Not level-comparable to the colonial model in 2003 dollars."
     }
   },
-  "observation_count": 3907,
+  "observation_count": 4462,
   "colonial_population_region_rows": 56,
   "colonial_benchmark_rows": 28,
   "colonial_labor_model_rows": 1125,
@@ -67,5 +83,6 @@
     },
     "gdp_value_added_bridge_rows": 0,
     "new_york_slave_trade_flow_observations": 42
-  }
+  },
+  "historical_nominal_gdp_rows": 236
 }

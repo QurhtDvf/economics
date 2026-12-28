@@ -21,6 +21,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         cls.gdp = read_rows("colonial_gdp_labor_model.csv")
         cls.colony_status = read_rows("colonial_colony_legal_status_reconstruction.csv")
         cls.evidence = read_rows("colonial_colony_legal_status_evidence.csv")
+        cls.reconciliation = read_rows("colonial_legal_status_reconciliation.csv")
 
     def test_integrated_panel_covers_three_regions_annually(self):
         self.assertEqual(self.counts["labor"], len(self.rows))
@@ -88,9 +89,19 @@ class ColonialLaborModelTests(unittest.TestCase):
             r = next(x for x in self.rows if x["year"] == "1774"
                      and x["region"] == anchor["region"] and x["scenario"] == "base")
             self.assertEqual(int(r["population_persons"]), int(anchor["population_total_persons"]))
-            self.assertEqual(int(r["nonenslaved_population_persons_model"]), int(anchor["population_free_persons"]))
-            self.assertEqual(int(r["enslaved_population_persons_model"]), int(anchor["enslaved_population_persons"]))
             self.assertEqual(int(r["total_labor_force_persons"]), int(anchor["total_labor_force_persons"]))
+
+    def test_1774_colony_status_is_not_forced_to_lw_regional_residual(self):
+        self.assertEqual(len(self.reconciliation), 3)
+        self.assertTrue(any(int(r["difference_persons"]) != 0 for r in self.reconciliation))
+        self.assertTrue(all("not imposed as a hard legal-status constraint" in r["method_note"]
+                            for r in self.reconciliation))
+
+    def test_maryland_1704_archival_synthesis_anchor_is_used(self):
+        r = next(x for x in self.colony_status if x["colony"] == "Maryland"
+                 and x["year"] == "1704" and x["scenario"] == "base")
+        self.assertEqual(int(r["enslaved_population_persons_model"]), 5659)
+        self.assertEqual(r["status_data_class"], "published_secondary_colony_estimate")
 
     def test_1774_gdp_is_exactly_calibrated_to_stated_benchmark(self):
         for r in [x for x in self.gdp if x["year"] == "1774"]:

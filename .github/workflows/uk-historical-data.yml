@@ -6,6 +6,10 @@ on:
       - 'uk/scripts/extract_research_workbooks.py'
       - 'uk/scripts/build_historical_model_panel.py'
       - 'uk/scripts/build_reconstructed_series.py'
+      - 'uk/scripts/calibrate_historical_model.py'
+      - 'uk/models/dsge/calibration.py'
+      - 'uk/scenarios/run.py'
+      - 'uk/scripts/run_model.py'
       - 'uk/requirements.txt'
       - 'uk/data/historical/sources.json'
       - '.github/workflows/uk-historical-data.yml'
@@ -33,15 +37,19 @@ jobs:
         run: python uk/scripts/extract_research_workbooks.py
       - name: Map historical research workbooks into model series
         run: python uk/scripts/build_reconstructed_series.py
+      - name: Estimate historical DSGE calibration
+        run: python uk/scripts/calibrate_historical_model.py
       - name: Build source-preserving model input panel
         run: python uk/scripts/build_historical_model_panel.py
+      - name: Run historical-calibrated DSGE baseline
+        run: python uk/scripts/run_model.py --scenario baseline --years 40 --calibration historical --output uk/data/derived/baseline_historical_calibrated.json
       - name: Validate data pipeline
         run: python -m unittest discover -s uk/tests -v
       - name: Commit refreshed source data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add uk/data/historical
+          git add uk/data/historical uk/data/derived/baseline_historical_calibrated.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh UK historical economic data"
             git pull --rebase origin main

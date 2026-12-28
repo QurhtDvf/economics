@@ -112,8 +112,108 @@ def interp(anchors,y):
  f=(y-y0)/(y1-y0)
  return math.exp(math.log(v0)+f*(math.log(v1)-math.log(v0))),"log_linear_interpolation"
 def fmt(v):return "" if v is None else f"{v:.10g}"
+class TableHTMLParser(__import__("html.parser").HTMLParser):
+ def __init__(self):
+  super().__init__(); self.tables=[]; self.table=None; self.row=None; self.cell=None
+ def handle_starttag(self,tag,attrs):
+  tag=tag.lower()
+  if tag=="table": self.table=[]
+  elif tag=="tr" and self.table is not None: self.row=[]
+  elif tag in ("td","th") and self.row is not None: self.cell=[]
+  elif tag=="br" and self.cell is not None: self.cell.append(" ")
+ def handle_data(self,data):
+  if self.cell is not None:self.cell.append(data)
+ def handle_endtag(self,tag):
+  tag=tag.lower()
+  if tag in ("td","th") and self.cell is not None:
+   value=" ".join("".join(self.cell).split()); self.row.append(value); self.cell=None
+  elif tag=="tr" and self.row is not None:
+   if self.table is not None and self.row:self.table.append(self.row)
+   self.row=None
+  elif tag=="table" and self.table is not None:
+   self.tables.append(self.table); self.table=None
+
+def fetch_text(url):
+ req=urllib.request.Request(url,headers={"User-Agent":UA})
+ with urllib.request.urlopen(req,timeout=90) as response:
+  return response.read().decode("utf-8","replace")
+
+def parse_euro_number(value):
+ value=value.replace("\\u00a0"," ").replace(" ","").replace(",","")
+ if value in ("","-","–","—","X"):return None
+ try:return float(value)
+ except ValueError:return None
+
+def parse_year_value_table(url):
+ parser=TableHTMLParser(); parser.feed(fetch_text(url))
+ out={}
+ for table in parser.tables:
+  for row in table:
+   if len(row)<2:continue
+   m=__import__("re").fullmatch(r"\\s*(19\\d{2}|20\\d{2})\\s*",row[0])
+   if not m:continue
+   value=parse_euro_number(row[1])
+   if value is not None:out[int(m.group(1))]=value
+ if not out:raise RuntimeError(f"Destatis table yielded no annual year/value rows: {url}")
+ return out
+
+def parse_year_columns_table(url):
+ parser=TableHTMLParser(); parser.feed(fetch_text(url))
+ result={}
+ for table in parser.tables:
+  year_row=None
+  for row in table:
+   years={i:int(v) for i,v in enumerate(row) if __import__("re").fullmatch(r"20\\d{2}",v.strip())}
+   if len(years)>=5:year_row=years;break
+  if not year_row:continue
+  for row in table:
+   if not row:continue
+   label=row[0].strip().lower()
+   if label not in ("population","economically active population","unemployed person","employed persons","employees","self-employed"):continue
+   for i,year in year_row.items():
+    if i<len(row):
+     value=parse_euro_number(row[i])
+     if value is not None:result.setdefault(year,{})[label]=value
+ if not result:raise RuntimeError(f"Destatis population/labour table yielded no annual data: {url}")
+ return result
+
+def build_destatis_long_run():
+ urls={
+  "gdp":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html",
+  "gfcf":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",
+  "population_labour":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
+ }
+ gdp=parse_year_value_table(urls["gdp"])
+ gfcf=parse_year_value_table(urls["gfcf"])
+ labour=parse_year_columns_table(urls["population_labour"])
+ years=sorted(set(gdp)|set(gfcf)|set(labour))
+ rows=[]
+ for year in years:
+  l=labour.get(year,{})
+  rows.append({
+   "year":year,
+   "gdp_current_eur_bn":fmt(gdp.get(year)),
+   "gfcf_current_eur_bn":fmt(gfcf.get(year)),
+   "population_thousand":fmt(l.get("population")),
+   "labour_force_thousand":fmt(l.get("economically active population")),
+   "unemployed_persons_thousand":fmt(l.get("unemployed person")),
+   "employed_persons_national_concept_thousand":fmt(l.get("employed persons")),
+   "employees_national_concept_thousand":fmt(l.get("employees")),
+   "self_employed_national_concept_thousand":fmt(l.get("self-employed")),
+   "territory_definition":"former_territory_federal_republic_1970_1990" if 1970<=year<=1990 else ("unified_germany_1991_onward" if year>=1991 else "not_specified"),
+   "gdp_source_url":urls["gdp"],
+   "gfcf_source_url":urls["gfcf"],
+   "population_labour_source_url":urls["population_labour"] if l else "",
+   "data_vintage":"Destatis public long-term tables; retrieved at build time",
+  })
+ path=DATA/"historical"/"destatis_long_run_annual.csv"
+ fields=list(rows[0])
+ write_csv(path,fields,rows)
+ return rows,urls
+
 def main():
  manifest=download_sources()
+ destatis_longrun, destatis_urls = build_destatis_long_run()
  mpd_n=export_sources(RAW/"mpd2023_web.xlsx")
  _,mpd=extract(RAW/"mpd2023_web.xlsx","Full data","DEU")
  if not mpd:raise RuntimeError("MPD 2023 contains no DEU rows")
@@ -124,7 +224,8 @@ def main():
  pwt_fields=[c for c in PWT_COLUMNS if c in pwt_headers]
  if not pwt:raise RuntimeError("PWT 11.0 contains no DEU rows")
  write_csv(DATA/"historical"/"pwt110_germany.csv",pwt_fields,pwt)
- write_csv(DATA/"historical"/"destatis_annual_indicators.csv",list(OFFICIAL[0]),OFFICIAL)
+ write_csv(DATA/"historical"/"destatis_annual_indicators.csv",
+  DATA/"historical"/"destatis_long_run_annual.csv",list(OFFICIAL[0]),OFFICIAL)
  with (DATA/"historical"/"destatis_source_metadata.json").open("w",encoding="utf-8") as f:json.dump(OFFICIAL_META,f,ensure_ascii=False,indent=2)
  ga=sorted((int(float(r["year"])),number(r.get("gdppc"))) for r in mpd if number(r.get("gdppc")) is not None)
  pa=sorted((int(float(r["year"])),number(r.get("pop"))) for r in mpd if number(r.get("pop")) is not None)
@@ -146,6 +247,13 @@ def main():
    "data_class":"no_observation","gdp_source":"","population_source":"","capital_source":""}
   if pc is not None or pop is not None:out["data_class"]="mpd_published_or_interpolated"
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
+  longrun=next((x for x in destatis_longrun if x["year"]==y),None)
+  if longrun:
+   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
+    out["destatis_longrun_"+key]=longrun.get(key,"")
+  else:
+   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
+    out["destatis_longrun_"+key]=""
   official=next((x for x in OFFICIAL if x["year"]==y),None)
   if official:
    for k,v in official.items():
@@ -160,7 +268,9 @@ def main():
   "capital_stock_source":"PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
   "interpolation":"Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
   "territorial_warning":"MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
-  "official_source":"Destatis annual indicators, 2026-09-30 vintage; 2023-2025 values."}
+  "official_source":"Destatis public long-term tables fetched at build time: GDP and GFCF 1970-2025; population and labour-force series 2016-2025; 2023-2025 high-precision annual indicator observations retained separately.",
+  "destatis_long_run_rows":len(destatis_longrun),"destatis_long_run_year_min":min(x["year"] for x in destatis_longrun),"destatis_long_run_year_max":max(x["year"] for x in destatis_longrun),
+  "destatis_long_run_sources":destatis_urls}
  (DATA/"metadata").mkdir(parents=True,exist_ok=True)
  with (DATA/"metadata"/"build_summary.json").open("w",encoding="utf-8") as f:json.dump(summary,f,ensure_ascii=False,indent=2)
  manifest_out={"country":"DEU","sources":manifest,"generated_files":{

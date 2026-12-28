@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 from colonial_labor_model import build_colonial_labor_model
+from colonial_integrated_model import main as build_integrated_colonial_model
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -112,6 +113,7 @@ def main() -> None:
     labor_model_count = build_colonial_labor_model()
     from build_historical_evidence import build_colonial_gdp
     colonial_gdp_count = build_colonial_gdp()
+    integrated_counts = build_integrated_colonial_model()
     all_rows = []
     failures = []
     for series in SERIES:
@@ -132,7 +134,7 @@ def main() -> None:
     metadata["colonial_benchmark_rows"] = colonial_count
     metadata["colonial_labor_model_rows"] = labor_model_count
     metadata["colonial_gdp_reconstruction_rows"] = colonial_gdp_count
-    metadata["colonial_method"] = "Exact-year joins only; no annual interpolation; derived income is not GDP."
+    metadata["colonial_method"] = "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs."\n    metadata["colonial_integrated_model"] = integrated_counts
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, {labor_model_count} labor model rows, {colonial_gdp_count} colonial GDP reconstruction rows, and {len(all_rows)} FRED observations.")
 

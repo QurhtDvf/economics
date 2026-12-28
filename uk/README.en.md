@@ -8,6 +8,7 @@ An executable annual dynamic-equilibrium framework linking UK demographics, labo
 - A deterministic nonlinear DSGE/RBC transition-path core connecting households, firms, government, monetary policy and the external sector.
 - Scenario runs for ageing, productivity, fiscal expansion, trade disruption and energy transition.
 - Python execution that writes model output to JSON, plus bilingual dashboards that read the generated output.
+- Historical calibration of gross investment share, net capital-output ratio and depreciation from observed ONS GDP, GFCF, net capital stock and consumption of fixed capital.
 - A provenance-aware historical-data schema separating observed, reconstructed, calibrated and scenario values.
 - An independent FLAIR-inspired Level/Shape and Ridge forecasting experiment. It is not an official port of Mellon-Inc/FLAIR.
 

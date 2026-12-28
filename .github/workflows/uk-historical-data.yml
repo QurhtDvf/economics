@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'uk/scripts/ingest_historical_data.py'
+      - 'uk/scripts/extract_research_workbooks.py'
+      - 'uk/requirements.txt'
       - 'uk/data/historical/sources.json'
       - '.github/workflows/uk-historical-data.yml'
   workflow_dispatch:
@@ -18,8 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install workbook readers
+        run: python -m pip install -r uk/requirements.txt
       - name: Download and normalize source data
         run: python uk/scripts/ingest_historical_data.py
+      - name: Extract historical workbook tables
+        run: python uk/scripts/extract_research_workbooks.py
       - name: Validate data pipeline
         run: python -m unittest discover -s uk/tests -v
       - name: Commit refreshed source data

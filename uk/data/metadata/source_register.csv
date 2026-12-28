@@ -14,3 +14,5 @@ ONS_BLUEBOOK,Pre-ESA95 Blue Book reconstruction,1948-1997,annual/quarterly,"nati
 DOMESDAY,Domesday Book,1086,benchmark,"land,taxable resources,population proxies",https://opendomesday.org/,"Archival benchmark, not annual GDP"
 MADDISON,Maddison Project Database,historical-present,benchmark/annual,"GDP per capita,population",https://www.rug.nl/ggdc/historicaldevelopment/maddison/,"Independent cross-country benchmark; PPP bases and vintages must be recorded"
 FLAIR,Mellon-Inc FLAIR,method,software,"time-series forecasts",https://github.com/Mellon-Inc/FLAIR,"Method reference only; not a historical data source"
+
+ONS_LABOUR,ONS Labour Force Survey and employment statistics,1971-present,annual/quarterly/monthly,"Employment MGRZ; employment rate LF24; total actual weekly hours YBUS; average actual weekly hours YBUV",https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes,"Preserve annual, quarterly, monthly and rolling three-month frequencies; total hours are used as labour input where available"

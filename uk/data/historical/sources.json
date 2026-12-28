@@ -113,30 +113,6 @@
       "description": "UK mid-year population estimate"
     },
     {
-      "id": "gva_agriculture_index",
-      "cdid": "L2KL",
-      "frequency": "annual",
-      "unit": "chained volume index, 2023=100",
-      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2kl/bb",
-      "description": "Agriculture, forestry and fishing GVA volume index"
-    },
-    {
-      "id": "gva_manufacturing_index",
-      "cdid": "L2KX",
-      "frequency": "annual",
-      "unit": "chained volume index, 2023=100",
-      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2kx/bb",
-      "description": "Manufacturing GVA volume index"
-    },
-    {
-      "id": "gva_construction_index",
-      "cdid": "L2N8",
-      "frequency": "annual",
-      "unit": "chained volume index, 2023=100",
-      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/l2n8/bb",
-      "description": "Construction GVA volume index"
-    },
-    {
       "id": "gva_services_index",
       "cdid": "L2NC",
       "frequency": "annual",

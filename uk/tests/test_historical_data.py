@@ -19,7 +19,7 @@ class HistoricalDataTests(unittest.TestCase):
         self.assertEqual(territory_for(1921),"United Kingdom; partition transition")
 
     def test_ons_parser_preserves_quarter(self):
-        payload = b"Title,Test series\\nCDID,ABMI\\nYear,Quarter,Value\\n2024,1,100.5\\n2024,2,101.0\\n"
+        payload = b"Title,Test series\nCDID,ABMI\nYear,Quarter,Value\n2024,1,100.5\n2024,2,101.0\n"
         series = {"cdid":"ABMI","id":"gdp","frequency":"quarterly","unit":"index","description":"GDP","url":"https://www.ons.gov.uk/test"}
         rows = parse_ons_csv(payload,series)
         self.assertEqual([r["period"] for r in rows],["2024-Q1","2024-Q2"])

@@ -6,7 +6,7 @@ async function loadColonialData(){
  const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(en?"en-US":"ja-JP",{maximumFractionDigits:2});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
-  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation,race,statusEvidence,colonyStatus,colonyEvidence,archiveInventory,tradeFlows,statusReconciliation]=await Promise.all([
+  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation,race,statusEvidence,colonyStatus,colonyEvidence,archiveInventory,tradeFlows,statusReconciliation,tithables,estateDistribution]=await Promise.all([
    fetchRows("colonial_population_by_region.csv"),fetchRows("colonial_income_per_capita.csv"),
    fetchRows("colonial_labor_income_1774.csv"),fetchRows("colonial_regional_panel.csv"),
    fetchRows("colonial_age_structure.csv"),fetchRows("colonial_labor_force_reconstruction.csv"),
@@ -14,7 +14,8 @@ async function loadColonialData(){
    fetchRows("colonial_occupation_mix_1774.csv"),fetchRows("colonial_population_by_race.csv"),
    fetchRows("colonial_legal_status_observations.csv"),fetchRows("colonial_colony_legal_status_reconstruction.csv"),
    fetchRows("colonial_colony_legal_status_evidence.csv"),fetchRows("colonial_archival_record_inventory.csv"),
-   fetchRows("colonial_chesapeake_slave_trade_flows.csv"),fetchRows("colonial_legal_status_reconciliation.csv")
+   fetchRows("colonial_chesapeake_slave_trade_flows.csv"),fetchRows("colonial_legal_status_reconciliation.csv"),
+   fetchRows("colonial_tithable_observations.csv"),fetchRows("colonial_enslaved_estate_distribution.csv")
   ]);
   const regions=["New England","Middle Colonies","South Atlantic"],years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const pmap=new Map(pop.map(r=>[r[0]+"|"+r[1],r[2]]));
@@ -33,6 +34,8 @@ async function loadColonialData(){
   const archiveRows=archiveInventory.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[10]]);
   const tradeRows=tradeFlows.map(r=>[r[0]+"–"+r[1],r[2],r[3],fmt(r[4]),fmt(r[5]),r[8],r[9]]);
   const reconciliationRows=statusReconciliation.map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),r[5]+"%",r[6]+"%"]);
+  const tithableRows=tithables.map(r=>[r[0],r[1],r[2],r[3],fmt(r[4]),fmt(r[5]),r[6],r[9],r[10]]);
+  const estateRows=estateDistribution.map(r=>[r[0],r[1],r[2],r[3],fmt(r[4]),fmt(r[5]),r[9],r[10]]);
   const groups=new Map();laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!groups.has(k))groups.set(k,{});groups.get(k)[r[2]]=r;});
   const laborRows=[...groups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[12]),fmt(b[12]),fmt(h[12]),fmt(b[9]),fmt(b[8]),fmt(b[10]),fmt(b[11]),fmt(b[22]),fmt(b[23]),fmt(b[18]),fmt(b[19]),fmt(b[20])];});
   const L=en?{
@@ -74,6 +77,8 @@ async function loadColonialData(){
    '<div class="colonial-section"><h3>'+(en?"1774 legal-status reconciliation":"1774年法的身分推計の照合")+'</h3><p class="muted">'+(en?"Lindert–Williamson's regional enslaved-population residual is shown as a comparison, not imposed as a hard constraint.":"Lindert–Williamsonの地域別奴隷人口残差は比較値として表示し、強制的な較正条件にはしていない。")+'</p>'+table([L.year,L.region,"Colony model","LW implied","Difference","Colony model %","LW implied %"],reconciliationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+(en?"Archival record inventory":"税簿・農園会計・港湾記録の史料台帳")+'</h3>'+table(["Record ID","Colony/port","Record type","Coverage","Archive","Collection","Variables","Model use","Access status","Limitations"],archiveRows)+'</div>'+
    '<div class="colonial-section"><h3>'+(en?"Chesapeake port and slave-trade flow evidence":"Chesapeakeの港湾・奴隷貿易フロー史料")+'</h3>'+table(["Period","Geography","Flow type","Voyages","Disembarked","Model use","Notes"],tradeRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Tithable and tax-list observations":"tithables・税簿の観測値")+'</h3><p class="muted">'+(en?"Taxable units are not total population or enslaved-only counts; rules vary by jurisdiction and date.":"課税対象者数は総人口でも奴隷人口のみでもない。対象年齢・性別・身分の規則は地域・時期により異なる。")+'</p>'+table(["Year","Geography","Locality","Colony","Taxables/tithables","Population estimate","Record type","Definition/coverage","Use"],tithableRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Estate-size distribution of enslaved holdings":"奴隷保有農園の規模別分布")+'</h3><p class="muted">'+(en?"County-level evidence is used to validate plantation scale and concentration, not to infer colony-wide totals.":"郡単位の史料を農園規模・集中度の検証に用いる。植民地全体の人口推計には外挿しない。")+'</p>'+table(["Year","Geography","Colony","Estate size","Estates","Enslaved persons","Use","Notes"],estateRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.occupation+'</h3><p class="muted">'+L.occupationNote+'</p>'+table([L.year,L.region,'Occupation group','Share'],occupationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.derived+'</h3><p class="muted">'+L.derivedNote+'</p>'+table([L.year,L.region,L.population,L.incomePerPerson,L.derivedIncome],panelRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.laborModel+'</h3><p class="muted">'+L.laborModelNote+'</p>'+table([L.year,L.region,L.low+" LF",L.base+" LF",L.high+" LF",L.free,L.enslaved,L.freeLF,L.ensLF,L.maleLF,L.femaleLF,L.ag,L.craft,L.trade],laborRows)+'</div>'+

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Annual colony-by-colony sectoral output and value-added model, 1650-1774.
+
+All 13 colonies are explicit. Population is used only to distribute regional
+labor supply and legal-status estimates; it is not multiplied by GDP per capita
+to generate annual GDP. 1774 benchmark levels calibrate sector productivity.
+"""
+import csv
+from pathlib import Path
+DATA=Path(__file__).resolve().parents[1]/"data"
+COLONIES={"Connecticut","Delaware","Georgia","Maryland","Massachusetts","New Hampshire","New Jersey","New York","North Carolina","Pennsylvania","Rhode Island","South Carolina","Virginia"}
+SECTORS=("agriculture","manufacturing","trade","other_services")
+def read(n):
+    with (DATA/n).open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+def write(n,rows):
+    with (DATA/n).open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+def main():
+    pop=read("colonial_annual_population_by_colony.csv")
+    status=read("colonial_colony_legal_status_reconstruction.csv")
+    regional=read("colonial_labor_force_reconstruction.csv")
+    ass={r["colony"]:r for r in read("colonial_colony_sector_assumptions.csv")}
+    p={(int(r["year"]),r["colony_or_historical_unit"]):r for r in pop if r["colony_or_historical_unit"] in COLONIES}
+    st={(int(r["year"]),r["colony"],r["scenario"]):r for r in status if r["colony"] in COLONIES}
+    reg={(int(r["year"]),r["region"],r["scenario"]):r for r in regional}
+    # Calibrate four regional-sector labor productivities to 1774 regional GDP and colony sector shares.
+    # Colony sector shares aggregate to regional target shares through colony 1774 labor weights.
+    reg_prod={}
+    for region in ("New England","Middle Colonies","South Atlantic"):
+        members=[c for c,a in ass.items() if a["region"]==region]
+        anchor_rows=[st[(1774,c,"base")] for c in members]
+        total_pop=sum(int(x["population_persons"]) for x in anchor_rows)
+        target_gdp=total_pop*1430.0
+        for sector in SECTORS:
+            va_share=sum(int(x["population_persons"])*float(ass[c][sector+"_va_share_1774"]) for c,x in zip(members,anchor_rows))/max(1,total_pop)
+            workers=0.0
+            for c,x in zip(members,anchor_rows):
+                a=ass[c]; regional_anchor=reg[(1774,region,"base")]
+                lf=int(regional_anchor["total_labor_force_persons"])*int(x["population_persons"])/max(1,int(regional_anchor["population_persons"]))
+                workers += lf*float(a[sector+"_labor_share"])
+            reg_prod[(region,sector)]=target_gdp*va_share/max(1,workers)
+    out=[]
+    for year in range(1650,1775):
+      for colony in sorted(COLONIES):
+        pr=p.get((year,colony))
+        if not pr: continue
+        a=ass[colony]; region=a["region"]
+        for scenario,mult in (("low",0.75),("base",1.0),("high",1.25)):
+          x=st.get((year,colony,scenario))
+          if not x: continue
+          rr=reg[(year,region,scenario)]
+          popn=int(x["population_persons"]); ens=int(x["enslaved_population_persons_model"]); free=popn-ens
+          free_rate=int(rr["nonenslaved_labor_force_persons"])/max(1,int(rr["nonenslaved_population_persons_model"]))
+          ens_rate=int(rr["enslaved_labor_force_persons"])/max(1,int(rr["enslaved_population_persons_model"]))
+          labor=free*free_rate+ens*ens_rate
+          sector_labor={s:labor*float(a[s+"_labor_share"]) for s in SECTORS}
+          vas={}; outputs={}; inputs={}
+          for s in SECTORS:
+            growth=float(a[s+"_productivity_growth_pct"])/100*mult
+            prod=reg_prod[(region,s)]*(1+growth)**(year-1774)
+            va=sector_labor[s]*prod
+            ir=float(a[s+"_intermediate_input_ratio"])
+            vas[s]=va; outputs[s]=va/max(0.01,1-ir); inputs[s]=outputs[s]-va
+          total_va=sum(vas.values()); total_output=sum(outputs.values()); total_inputs=sum(inputs.values())
+          row={"year":year,"colony":colony,"region":region,"scenario":scenario,
+               "population_context_persons":popn,"enslaved_population_model_persons":ens,
+               "total_labor_input_model_persons":round(labor)}
+          for s in SECTORS:
+            row[s+"_labor_input"]=round(sector_labor[s])
+            row[s+"_gross_output_2003_usd"]=round(outputs[s])
+            row[s+"_intermediate_consumption_2003_usd"]=round(inputs[s])
+            row[s+"_value_added_2003_usd"]=round(vas[s])
+            row[s+"_va_share"]=round(vas[s]/total_va,6) if total_va else 0
+            row[s+"_productivity_2003_usd_per_worker"]=round(vas[s]/max(1,sector_labor[s]),4)
+          row.update({"total_gross_output_2003_usd":round(total_output),"total_intermediate_consumption_2003_usd":round(total_inputs),
+             "gdp_value_added_2003_usd":round(total_va),"gdp_identity_check":round(total_output-total_inputs),
+             "data_class":"colony_sectoral_model_estimate","assumption_class":a["source_class"],
+             "labor_input_class":rr["labor_input_class"],
+             "population_role":"labor supply and colony allocation only; not a GDP multiplier",
+             "source_ids":pr["population_source_id"]+";"+x["status_anchor_source_ids"],
+             "method_note":"Gross output less intermediate consumption; sectoral productivity and colony structure are provisional calibration assumptions. No export value is directly added to GDP."})
+          out.append(row)
+    write("colonial_13_colony_sectoral_accounts.csv",out)
+    national=[]
+    for year in range(1650,1775):
+      for scenario in ("low","base","high"):
+        rows=[r for r in out if r["year"]==year and r["scenario"]==scenario]
+        if len(rows)!=13: raise ValueError(f"{year} {scenario}: expected 13 colonies, found {len(rows)}")
+        rec={"year":year,"scenario":scenario,"colonies_count":len(rows)}
+        for s in SECTORS:
+          rec[s+"_gross_output_2003_usd"]=sum(int(r[s+"_gross_output_2003_usd"]) for r in rows)
+          rec[s+"_intermediate_consumption_2003_usd"]=sum(int(r[s+"_intermediate_consumption_2003_usd"]) for r in rows)
+          rec[s+"_value_added_2003_usd"]=sum(int(r[s+"_value_added_2003_usd"]) for r in rows)
+        rec["total_gross_output_2003_usd"]=sum(int(r["total_gross_output_2003_usd"]) for r in rows)
+        rec["total_intermediate_consumption_2003_usd"]=sum(int(r["total_intermediate_consumption_2003_usd"]) for r in rows)
+        rec["gdp_2003_usd"]=sum(int(r["gdp_value_added_2003_usd"]) for r in rows)
+        rec["accounting_residual_2003_usd"]=rec["total_gross_output_2003_usd"]-rec["total_intermediate_consumption_2003_usd"]-rec["gdp_2003_usd"]
+        rec["data_class"]="13_colony_sectoral_model_estimate"
+        rec["method_note"]="GDP is the sum of four sector value-added accounts across the 13 colonies; population is not used as a GDP multiplier."
+        national.append(rec)
+    write("colonial_13_colony_national_gdp.csv",national)
+    return {"colony_sector_year_scenario_rows":len(out),"national_year_scenario_rows":len(national)}
+if __name__=="__main__": print(main())

@@ -10,7 +10,16 @@ The model expands the benchmark series to annual frequency using log-linear inte
 
 `factor_panel_1937_1970.csv` transcribes the annual observations in Appendix Table 2 of Fukao, Makino and Settsu (2019): real GDP (chain-linked, 1970 prices), population, working-age population where available, gainfully occupied persons, capital stock (1970 prices), arable land, factor income shares and TFP indices. The model calculates annual growth contributions using average adjacent-year factor shares and log changes in capital, labour, land and published TFP. The residual is retained rather than forced to zero.
 
-The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full row-level extraction is not yet part of the machine-readable panel; this repository does not claim that every 1874–1940 factor series has been imported. The 1937–1970 panel above is the fully transcribed factor panel currently used for annual growth-accounting diagnostics.
+The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full row-level extraction is not yet part of the machine-readable panel; this repository does not claim that every 1874–1940 factor series has been imported. The 1937–1970 panel is one of two historical factor panels now used for annual growth-accounting diagnostics.
+
+## JIP 2026 factor panel, 1994–2023
+
+`factor_panel_jip.csv` is extracted from the official RIETI JIP 2026 workbook. It contains macro aggregate code 201 (excluding housing and unclassified industries), with real value added in 2015 chained prices, labour input, man-hours, labour quality, capital input, capital stock, capital quality and labour share. The full capital/TFP set covers 1994–2022; the 2023 row contains value added and labour input but no capital or TFP growth data.
+
+Annual growth accounting for 1995–2022 uses the published value-added growth rate and the source's contribution series for man-hours, labour quality, capital stock, capital quality and TFP. The accounting residual is retained and validated. Output is `data/estimated/jip_growth_accounting.csv`.
+
+Source workbook: https://www.rieti.go.jp/jp/database/JIP2026/data/jip2026_4.xlsx
+Database description: https://www.rieti.go.jp/jp/database/JIP2026/
 
 ## Population series
 
@@ -26,7 +35,7 @@ The 1874–1940 Appendix Table 1 is a distinct historical source table. Its full
 
 ## Units and breaks
 
-The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. Annual SNA after 1970 and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.
+The 1721–2010 benchmark GDP series is in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen for chain-linked GDP and capital. These are separate measurement systems and must not be joined by a direct level splice. The 1937–1970 factor panel uses 1970-price yen; JIP 2026 uses 2015 chained-price yen. The 1971–1993 factor panel is not yet complete. Annual SNA and the modern quarterly GDP series remain separate until an explicit bridge table documents the price basis, territory, accounting concept and benchmark revisions.
 
 ## 2011 onward World Bank growth-linked extension
 
@@ -40,4 +49,4 @@ World Bank sources:
 
 ## Automatic source refresh
 
-The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API, checks for a continuous year range and refuses a rollback, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
+The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes the RIETI JIP 2026 workbook. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.

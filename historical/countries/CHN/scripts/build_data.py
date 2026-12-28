@@ -297,7 +297,7 @@ def download_nbs_yearbook_ocr():
         (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
         rows = {}
         for line in ocr_text.splitlines():
-            tokens = re.findall(r"\d[\d,]*", line)
+            tokens = re.findall(r"\d[\d,]*(?:\.\d+)?", line)
             if len(tokens) < 2:
                 continue
             year_index = next((i for i, token in enumerate(tokens)

@@ -11,12 +11,12 @@
 植民地別の奴隷人口アンカーは次の階層で構成する。
 
 - Maryland 1704年：5,659人。National Park Serviceの歴史資料報告がMenardのMaryland国勢調査研究を再掲する値であり、原簿そのものの新規転写ではなく、二次史料に基づく植民地全体の推計である。
-- 1750年・1770年：13植民地別の公表歴史推計。教材・研究書の植民地別集計を用いる。原始的な税簿の直接集計ではないため、信頼度を中位とする。1770年Georgiaの公表人口分母と奴隷人口数は同資料間で整合しないため、注意フラグを保持する。
+- 1750年・1770年：13植民地別の公表値は黒人人口（Black population）であり、自由黒人を含み得るため法的身分のアンカーには使わない。MarylandとVirginiaの合計はNPS報告の同年の黒人人口推計とほぼ一致する。1770年Georgiaは公表値の45%という比率とHSUS分母が整合しないため、分母注意フラグを保持する。これらは奴隷人口ではなく、人種別人口の分布ウェイト・上限情報としてのみ使用する。
 - Maryland 1755年：153,505人の人口中、Mulatto enslaved 2,148人とNegro/African enslaved 41,347人、合計43,495人。自由・奉公・奴隷の区分がある直接の植民地人口表であり、高信頼度の法的身分アンカーである。
 - Virginia 1749年Fairfax CountyはNPS報告本文が奴隷化された人々906人／総人口2,013人と記す一方、同報告のTable 3.10は189 estateに1,812人と記す。内部矛盾を解消できないため両方を保存し、モデル較正には使わない。1760年Loudoun Countyは992人／132 estateである。いずれも郡単位の検証値であり、Virginia植民地全体へ外挿しない。
 - Virginiaのtithables、Washington estateの課税対象者リスト、South Carolinaのestate book・plantation ledger、New YorkのNaval Office shipping returnsは史料台帳に登録する。個人名・職業・資産・貨物を確認できる資料でも、原簿・転写の全数抽出が済んでいないものは植民地全体の人口数に変換しない。
 
-年次の植民地別奴隷人口は、観測アンカー間を対数補間し、最初のアンカー以前は植民地固有の増加率でバックキャスト、最後のアンカー以後は外挿する。低位・基準・高位は基準値の±15%である。これは年次の直接観測ではなく、植民地別アンカーに条件づけたモデル推計である。自由黒人人口は残差で作らず、直接観測がない場合は欠測とする。
+Marylandは1704年の奴隷人口5,659人（NPS報告がMenardの国勢調査研究を再掲）と1755年の直接観測43,495人を法的身分アンカーとして使う。その他の植民地では、黒人人口を奴隷人口と同一視せず、1774年Lindert–Williamson地域別奴隷人口ベンチマークを、1774年推計黒人人口の植民地別構成比で配分する。地域別の奴隷／黒人人口比率を各植民地の年次黒人人口系列に適用し、植民地別の年次法的身分推計を作る。Marylandは1704・1755年の法的身分アンカーを経由して1774年配分値へ接続する。低位・基準・高位は1774年以前の基準推計に対する±15%で、1774年は地域ベンチマークに収束する。その他の植民地の法的身分は直接観測ではなく、黒人人口をウェイトとする配分モデルである。自由黒人人口を残差で作らず、直接観測がない場合は欠測とする。
 
 ## 3. 税簿・tithables・農園会計・港湾記録
 
@@ -28,7 +28,7 @@ Maryland・Virginiaの人口・農園記録については、NPSの歴史資料�
 
 ## 4. 1774年ベンチマークの照合
 
-Lindert–Williamson Table 1の1774年地域別総人口と労働力は、モデルのマクロベンチマークとして維持する。一方、同表の自由人口と総人口の差額は、植民地別法的身分の直接集計ではないため、奴隷人口の強制較正値としては使わない。植民地別アンカーから外挿した1774年奴隷人口と同表の残差をcolonial_legal_status_reconciliation.csvに並べ、地域別の差を隠さず表示する。1774年の労働力総数は同表に一致させるが、自由・奴隷人口の内訳と参加率は植民地別法的身分推計に応じて再計算する。
+Lindert–Williamson Table 1の1774年地域別総人口・自由人口・奴隷人口・労働力を地域ベンチマークとして使う。地域別奴隷人口は植民地別の直接集計ではないため、各植民地への配分は1774年黒人人口ウェイトによるモデル推計である。colonial_legal_status_reconciliation.csvには、地域ベンチマーク、推計黒人人口、奴隷／黒人人口比率、配分結果を記録する。1774年の地域別奴隷人口合計はベンチマークに一致するが、植民地別内訳は直接観測ではない。
 
 ## 5. 労働力とGDP
 
@@ -46,6 +46,6 @@ Y_{r,t}=A_{r,t}K_{r,t}^{0.30}(L^{eff}_{r,t})^{0.70}
 
 colonial_colony_legal_status_evidence.csvは数値アンカーと史料の性格、colonial_colony_legal_status_reconstruction.csvは年次・植民地別の低位／基準／高位推計、colonial_archival_record_inventory.csvは税簿・農園会計・港湾記録の所蔵・利用可能性、colonial_chesapeake_slave_trade_flows.csvは到着フロー、colonial_legal_status_reconciliation.csvは1774年ベンチマークとの差を記録する。
 
-この段階で13植民地すべての年次法的身分が一次史料から直接復元されたわけではない。1750・1770年の植民地別数値の多くは二次推計であり、Virginiaの郡税簿やSouth Carolinaの農園帳簿、New York港湾記録も全件転写・数量抽出は未完了である。したがって本モデルは従来の地域一律シナリオを植民地別の史料アンカーと地域差のある推計へ置き換えた段階であり、今後は郡・農園・港単位の原簿転写と標本抽出率の推計が必要である。
+この段階で13植民地すべての年次法的身分が一次史料から直接復元されたわけではない。法的身分の直接アンカーは主にMarylandであり、他の植民地の内訳は1774年地域ベンチマークと人種別人口ウェイトを用いた配分推計である。1750・1770年の黒人人口は奴隷人口ではない。Virginiaの郡税簿やSouth Carolinaの農園帳簿、New York港湾記録も全件転写・数量抽出は未完了である。したがって本モデルは地域一律の法的身分シナリオを植民地別のウェイト付き配分モデルへ置き換えた段階であり、一次史料からの完全復元ではない。今後は郡・農園・港単位の原簿転写と標本抽出率の推計が必要である。
 
 出典：U.S. Bureau of the Census, *Historical Statistics of the United States: Colonial Times to 1970*, Series Z 1–19 and Z 24–132; Lindert and Williamson, NBER Working Paper 19861 (2014); National Park Service, *African American Experience Before Emancipation: Historic Context Narrative* (2022); Library of Virginia archival finding aids; George Washington Papers, Financial Papers Project; College of Charleston Special Collections; Naval Office Shipping Lists catalog.

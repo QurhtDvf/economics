@@ -321,7 +321,8 @@ def download_nbs_yearbook_ocr():
         expected_2024 = NBS_YEARBOOK_2024_CHECKS[key]
         observed_2024 = rows.get(2024)
         if observed_2024 is None or abs(observed_2024 - expected_2024) / expected_2024 > 0.015:
-            raise RuntimeError(f"NBS yearbook OCR 2024 cross-check failed for {key}: observed={observed_2024}, expected={expected_2024}; OCR 2024 lines: {[line for line in ocr_text.splitlines() if \"2024\" in line][:8]}")
+            debug_lines = [line for line in ocr_text.splitlines() if "2024" in line][:8]
+            raise RuntimeError(f"NBS yearbook OCR 2024 cross-check failed for {key}: observed={observed_2024}, expected={expected_2024}; OCR lines: {debug_lines}")
         if len(rows) < spec["min_rows"]:
             raise RuntimeError(
                 f"NBS yearbook OCR parsed only {len(rows)} {key} rows; "

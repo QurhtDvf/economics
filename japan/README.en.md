@@ -10,7 +10,7 @@
 
 ## Model components
 - **Quarterly business-cycle model:** quarterly GDP growth, trend, output gap and conditional forecasts.
-- **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to 2025. Values between benchmarks through 2010 are log-linear interpolations; 2011–2025 are linked using World Bank real GDP growth rates.
+- **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to 2025. Values between benchmarks through 2010 are log-linear interpolations; 2011 onward through the latest common year are linked using World Bank real GDP growth rates.
 - **Historical growth accounting:** GDP, labour, capital, land and TFP data for 1937–1970 from Appendix Table 2 of Fukao, Makino and Settsu (2019), with annual contributions and residuals recalculated.
 - **Conditional forecast:** GDP index scenarios from a normalized 2026 base, driven by demographic, labour, capital and TFP assumptions.
 

@@ -28,6 +28,7 @@ cd uk
 python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
+python scripts/build_reconstructed_series.py
 python scripts/build_historical_model_panel.py
 python -m unittest discover -s tests -v
 ```
@@ -38,6 +39,9 @@ Outputs:
 - `ons_series.csv` and `ons_download_status.json`: ONS data and per-series download status
 - `research_workbook_inventory.json`: workbook download inventory
 - `research_tables/`: cell-preserving CSV extraction by worksheet
+- `reconstructed_observations.csv`: explicitly mapped Broadberry, Feinstein, Sefton-Weale, legacy ONS Blue Book and ONS population series
+- `historical_observations_long.csv`: merged ledger retaining source-level provenance
+- `input_output_1841.csv` and `industry_accounts_1841.csv`: 1841 inter-industry matrix and industry accounts
 - `historical_model_panel.csv` and `.json`: source-separated candidate model-input panel
 - `research_table_inventory.json`: worksheet names, dimensions and extraction status
 - `observations_long.csv` and `summary.json`: provenance-aware observation ledger and coverage

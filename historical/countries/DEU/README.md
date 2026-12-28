@@ -38,7 +38,8 @@ The GitHub Actions workflow `.github/workflows/germany-historical-data.yml` rebu
 - `data/historical/mpd2023_sources.csv`: MPD source register.
 - `data/historical/pwt110_germany.csv`: PWT extract.
 - `data/historical/destatis_annual_indicators.csv`: high-precision recent Destatis annual indicators.
-- `data/historical/destatis_real_gdp_annual.csv`: official Destatis price-adjusted GDP chain index (1970–2025), with separate source-vintage and territorial segments.\n- `data/historical/destatis_long_run_annual.csv`: Destatis long-run GDP and GFCF (1970–2025), year-end population (1950–2025), employment (1991–2025), and population/labour series (2016–2025).
+- `data/historical/destatis_real_gdp_annual.csv`: official Destatis price-adjusted GDP chain index (1970–2025), with separate source-vintage and territorial segments.
+- `data/historical/destatis_long_run_annual.csv`: Destatis long-run GDP and GFCF (1970–2025), year-end population (1950–2025), employment (1991–2025), and population/labour series (2016–2025).
 - `data/historical/destatis_population_year_end.csv`: official year-end population with territorial and census-basis labels.
 - `data/historical/destatis_employment_long_run.csv`: official employment by national and domestic concepts.
 - `data/derived/germany_long_run_annual.csv`: annual panel; source price bases remain separate.
@@ -49,7 +50,9 @@ The GitHub Actions workflow `.github/workflows/germany-historical-data.yml` rebu
 
 - Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution of the world economy: A new 2023 update,” *Journal of Economic Surveys*. https://doi.org/10.1111/joes.12618
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182.
-- German Federal Statistical Office (Destatis), GDP and use of GDP long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html\n- German Federal Statistical Office (Destatis), long-term national accounts, 2022 edition, tables 1.4 and 1.6 (historical real-GDP index and methodology): https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Publikationen/Downloads-Inlandsprodukt/inlandsprodukt-lange-reihen-pdf-2180150.pdf?__blob=publicationFile&v=25\n- German Federal Statistical Office (Destatis), GENESIS table 81000-0001, current chain-linked GDP index (2020=100), status 20 November 2026: https://genesis.destatis.de/datenbank/online/url/4a7c8e20
+- German Federal Statistical Office (Destatis), GDP and use of GDP long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html
+- German Federal Statistical Office (Destatis), long-term national accounts, 2022 edition, tables 1.4 and 1.6 (historical real-GDP index and methodology): https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/Publikationen/Downloads-Inlandsprodukt/inlandsprodukt-lange-reihen-pdf-2180150.pdf?__blob=publicationFile&v=25
+- German Federal Statistical Office (Destatis), GENESIS table 81000-0001, current chain-linked GDP index (2020=100), status 20 November 2026: https://genesis.destatis.de/datenbank/online/url/4a7c8e20
 - German Federal Statistical Office (Destatis), gross fixed capital formation long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html
 - German Federal Statistical Office (Destatis), GENESIS table 12411-0001, year-end population 1950–2025: https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001
 - German Federal Statistical Office (Destatis), persons engaged in economic activity, national and domestic concepts: https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html

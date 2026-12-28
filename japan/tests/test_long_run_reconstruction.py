@@ -39,6 +39,11 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(result["jip_factor_diagnostics"][0]["year"],1995)
         self.assertEqual(result["jip_factor_diagnostics"][-1]["year"],2022)
         self.assertLess(max(abs(r["accounting_residual_pp"]) for r in result["jip_factor_diagnostics"]),0.05)
+        partial=result["jip_latest_partial"]
+        self.assertEqual(partial["year"],2023)
+        self.assertGreater(partial["real_value_added_million_yen_2015"],500000000)
+        self.assertFalse(partial["capital_input_available"])
+        self.assertFalse(partial["tfp_growth_available"])
 
     def test_forecast_is_conditional_and_extends(self):
         result=run(horizon=5)

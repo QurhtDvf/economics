@@ -6,7 +6,7 @@ def simulate(cal,sc,years=40):
     a,nu=pr["capital_share"],pr["energy_share"]; b=1-a-nu
     if min(a,nu,b)<=0: raise ValueError("Invalid production shares")
     y=cal["normalization"]["real_gdp_index"]; pop=cal["normalization"]["population_index"]
-    k=y*a/(1/hh["discount_factor"]-1+pr["depreciation"]); energy=.2*y
+    k=y*pr.get("capital_output_ratio",a/(1/hh["discount_factor"]-1+pr["depreciation"])) if pr.get("capital_output_ratio") else y*a/(1/hh["discount_factor"]-1+pr["depreciation"]); energy=.2*y
     debt=y*fi["debt_to_gdp"]; rate=mo["policy_rate"]; inflation=mo["inflation_target"]
     tfp=pr["tfp"]; eff=pr["energy_efficiency"]
     labour_trend=pop*hh["participation"]; base_wage=b*y/labour_trend
@@ -24,7 +24,7 @@ def simulate(cal,sc,years=40):
         gshare=clamp(fi["government_share"]+sc["government_shock"],.05,.4)
         g=yprod*gshare
         nx=y*(ex["net_exports_share"]+sc["trade_shock"]*(1+ex["trade_elasticity"]))
-        inv=max(0,pr["depreciation"]*k+.18*yprod+sc["investment_shock"]*yprod)
+        inv=max(0,pr["depreciation"]*k+pr.get("net_investment_share",.18)*yprod+sc["investment_shock"]*yprod)
         c=max(0,yprod-inv-g-nx)
         gap=yprod/max(1,y)-1
         inflation=clamp(mo["inflation_target"]+.12*gap,-.02,.15)

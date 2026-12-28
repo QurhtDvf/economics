@@ -258,3 +258,9 @@ if __name__ == "__main__":
         for r in national:
             self.assertLessEqual(abs(int(r["accounting_residual_2003_usd"])), 10)
             self.assertEqual(int(r["colonies_listed"]), 13)
+
+        sc_rice = next(r for r in colonies if r["year"] == "1774" and r["colony"] == "South Carolina" and r["scenario"] == "base")
+        self.assertEqual(int(sc_rice["rice_exports_regional_carolinas_georgia_lb"]), 76265700)
+        self.assertEqual(sc_rice["commodity_export_use"], "validation_only_not_added_to_GDP")
+        va_tobacco = next(r for r in colonies if r["year"] == "1750" and r["colony"] == "Virginia" and r["scenario"] == "base")
+        self.assertEqual(int(va_tobacco["tobacco_exports_virginia_lb"]), 43710300)

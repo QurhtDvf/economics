@@ -46,8 +46,13 @@ def main():
       "construction":annual_series(rows,"ons_kl9d","gva_construction_cvm")
     }
     base_year=2025
+    common_capital_years=sorted(set(capital_stock)&set(gdp))
+    capital_ratio_year=common_capital_years[-1] if common_capital_years else None
+    capital_output_ratio=(capital_stock[capital_ratio_year]*1000/gdp[capital_ratio_year]) if capital_ratio_year and gdp[capital_ratio_year]>0 else None
     anchors={
       "year":base_year,
+      "capital_output_ratio_year":capital_ratio_year,
+      "capital_output_ratio":capital_output_ratio,
       "real_gdp_cvm_million_gbp":latest(gdp,base_year),
       "gross_fixed_capital_formation_cvm_million_gbp":latest(gfcf,base_year),
       "gross_value_added_cvm_million_gbp":latest(gva,base_year),
@@ -104,6 +109,11 @@ def main():
     pop_growth=growth_rates(population,2000,2025)
     employment_growth=growth_rates(labour,1990,2016)
     real_gdp_growth=growth_rates(gdp,1995,2025)
+    employment_2016=labour.get(2016)
+    population_2016=population.get(2016)
+    employment_population_ratio=(employment_2016*1000/population_2016) if employment_2016 and population_2016 else None
+    gross_investment_share=anchors["gfcf_to_gdp_ratio"]
+    net_investment_share=(gross_investment_share-depreciation*capital_output_ratio) if gross_investment_share is not None and capital_output_ratio is not None else None
     report={
       "status":"historical_data_calibration_estimate",
       "base_year":base_year,
@@ -118,9 +128,12 @@ def main():
         "tfp_growth_since_1990":{"value":tfp_recent,"method":"Same residual restricted to 1990 onward."},
         "population_growth_2000_2025":{"value":mean_or_none(pop_growth.values()),"method":"Mean annual log growth in ONS mid-year UK population estimates.","observations":len(pop_growth)},
         "employment_growth_1990_2016":{"value":mean_or_none(employment_growth.values()),"method":"Mean annual log growth in Bank of England long-run employment series.","observations":len(employment_growth)},
-        "real_gdp_growth_1995_2025":{"value":mean_or_none(real_gdp_growth.values()),"method":"Mean annual log growth in ONS annual GDP CVM series.","observations":len(real_gdp_growth)}
+        "real_gdp_growth_1995_2025":{"value":mean_or_none(real_gdp_growth.values()),"method":"Mean annual log growth in ONS annual GDP CVM series.","observations":len(real_gdp_growth)},
+        "employment_to_population_ratio_2016":{"value":employment_population_ratio,"method":"Bank of England employment (thousand persons) divided by ONS UK population (persons), 2016."},
+        "gross_investment_share_2025":{"value":gross_investment_share,"method":"ONS gross fixed capital formation CVM divided by real GDP CVM, 2025."},
+        "net_investment_share_2025":{"value":net_investment_share,"method":"Gross investment share less estimated depreciation times observed capital-output ratio."}
       },
-      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation}},
+      "calibration_parameters":{"production":{"capital_share":alpha,"depreciation":depreciation,"capital_output_ratio":capital_output_ratio,"net_investment_share":net_investment_share},"households":{"participation":employment_population_ratio}},
       "scenario_growth_inputs":{
         "population_growth":(math.exp(mean_or_none(pop_growth.values()))-1) if pop_growth else None,
         "labour_growth":(math.exp(mean_or_none(employment_growth.values()))-1) if employment_growth else None,
@@ -133,7 +146,8 @@ def main():
         "tfp":"Bank of England Millennium annual geographically consistent real GDP, capital services and employment."
       },
       "limitations":[
-        "CVM industry components are not additive; sector GVA values are retained as separate observed series and are not normalized into shares.",
+        "CVM industry components are not additive; sector GVA values are retained as separate observed series and are not normalized into shares. Sector weights remain baseline priors until a consistent current-price industry breakdown is mapped.",
+        "The 1841 input-output matrix is retained as a separate structural benchmark; it is not mechanically imposed on modern production coefficients.",
         "Energy share remains an explicit prior, not an identified historical estimate.",
         "Capital share depends on the 50/50 allocation of mixed self-employment income; the full empirical range is reported.",
         "Historical source series retain their own territorial, price and accounting definitions; no automatic level splicing is performed.",

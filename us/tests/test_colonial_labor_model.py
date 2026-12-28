@@ -71,7 +71,7 @@ class ColonialLaborModelTests(unittest.TestCase):
                             {"published_1774_labor_force", "modeled_from_1774_rates_and_age"}
                             for r in self.rows))
         self.assertTrue(all(r["legal_status_data_class"] in
-                            {"colony_level_archival_and_published_estimates_aggregated", "colony_specific_backcast_from_1750_1770_estimates"}
+                            {"colony_level_estimates_aggregated", "colony_specific_backcast_from_available_colony_anchors"}
                             for r in self.status))
 
     def test_scenario_order_is_monotonic_for_labor_supply(self):

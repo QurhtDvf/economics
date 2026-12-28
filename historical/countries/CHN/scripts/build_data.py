@@ -385,12 +385,11 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "fixed_asset_investment": (None, None)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 5, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
-    "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 10, "min_year": 1981, "max_year": 2024, "value_min": 1000, "check_year": 2024},
 }
 
 def parse_nbs_ocr_rows(ocr_text, spec):
@@ -607,7 +606,7 @@ def main():
     yearbook_population = nbs_yearbook["population"]
     nbs_employment_by_year = {int(r["year"]): r for r in nbs_employment_rows}
     nbs_population_by_year = {int(r["year"]): r for r in nbs_population_rows}
-    yearbook_investment = nbs_yearbook["fixed_asset_investment"]
+    yearbook_investment = {}
     nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
@@ -691,7 +690,7 @@ def main():
             "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-            "coverage_warning": "NBS GDP historical values are published yearbook anchors rather than a complete annual series; population and employment before 2005 are sparse historical anchors; OCR-derived fixed-investment rows are retained only where year labels are legible. No missing NBS years are interpolated or replaced by international estimates.",
+            "coverage_warning": "NBS GDP historical values are published yearbook anchors rather than a complete annual series; population and employment before 2005 are sparse historical anchors; fixed-asset investment currently contains only recent official releases. No missing NBS years are interpolated or replaced by international estimates.",
         },
         "source_files": source_manifest,
     }
@@ -709,10 +708,8 @@ def main():
         DATA / "historical" / "nbs_population_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
-        DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",
         RAW / "nbs_statistical_yearbook_2025" / "E03-01.jpg",
         RAW / "nbs_statistical_yearbook_2025" / "E02-01.jpg",
-        RAW / "nbs_statistical_yearbook_2025" / "E10-01.jpg",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

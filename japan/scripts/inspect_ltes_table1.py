@@ -1,5 +1,6 @@
 from io import BytesIO
 from urllib.request import Request,urlopen
+# Temporary extraction diagnostic for the LTES appendix table.
 import pdfplumber
 URL="https://hermes-ir.lib.hit-u.ac.jp/hermes/ir/re/30392/DP19-001.pdf"
 req=Request(URL,headers={"User-Agent":"QurhtDvf-economics-model/1.0"})

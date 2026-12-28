@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T03:37:57.187488+00:00",
+  "generated_at_utc": "2026-12-28T04:09:03.264344+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -41,6 +41,16 @@
   "observation_count": 3907,
   "colonial_population_region_rows": 56,
   "colonial_benchmark_rows": 28,
-  "colonial_labor_model_rows": 153,
-  "colonial_method": "Exact-year joins only; no annual interpolation; derived income is not GDP."
+  "colonial_labor_model_rows": 1125,
+  "colonial_method": "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs.",
+  "colonial_gdp_reconstruction_rows": 125,
+  "colonial_gdp_labor_model_rows": 1125,
+  "colonial_integrated_model": {
+    "population": 375,
+    "status": 1125,
+    "labor": 1125,
+    "gdp": 1125,
+    "colony_population": 1565,
+    "national_gdp": 125
+  }
 }

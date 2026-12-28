@@ -29,6 +29,21 @@ def clamp(x: float, lo: float, hi: float) -> float:
 def build_colonial_labor_model() -> int:
     populations = read_rows(DATA / "colonial_population_by_region.csv")
     assumptions = {r["region"]: r for r in read_rows(DATA / "colonial_labor_model_assumptions.csv")}
+    age_evidence = sorted(
+        [(int(r["year"]), float(r["share_pct"])/100) for r in read_rows(DATA / "colonial_age_structure.csv")
+         if r["geography"] == "colony" and r["region"] == "New York"],
+        key=lambda x: x[0]
+    )
+    def ny_age_proxy(target_year: int) -> float:
+        if target_year <= age_evidence[0][0]:
+            return age_evidence[0][1]
+        if target_year >= age_evidence[-1][0]:
+            return age_evidence[-1][1]
+        for (y0, v0), (y1, v1) in zip(age_evidence, age_evidence[1:]):
+            if y0 <= target_year <= y1:
+                weight = (target_year-y0)/(y1-y0)
+                return v0+(v1-v0)*weight
+        return age_evidence[-1][1]
     output = []
     for p in populations:
         year = int(p["year"])
@@ -48,6 +63,11 @@ def build_colonial_labor_model() -> int:
         cr0, cr1 = float(a["craft_share_1650_prior"]), float(a["craft_share_1770_prior"])
         tr0, tr1 = float(a["trade_services_share_1650_prior"]), float(a["trade_services_share_1770_prior"])
         age_base = age_prior + (age_anchor-age_prior)*t
+        age_source = "regional_prior_interpolation"
+        if region == "Middle Colonies":
+            # New York is a colony-level proxy, blended with the regional prior rather than mislabeled as a regional observation.
+            age_base = 0.5*age_base + 0.5*ny_age_proxy(year)
+            age_source = "50pct_New_York_colony_proxy_50pct_regional_prior"
         ens_base = ens_prior + (ens_anchor-ens_prior)*t
         ag_base, cr_base, tr_base = ag0+(ag1-ag0)*((year-1650)/120), cr0+(cr1-cr0)*((year-1650)/120), tr0+(tr1-tr0)*((year-1650)/120)
         for scenario, s in SCENARIOS.items():
@@ -74,6 +94,8 @@ def build_colonial_labor_model() -> int:
             output.append({
                 "year": year, "region": region, "scenario": scenario,
                 "population_persons": pop, "under16_share": round(under16,4),
+                "age_structure_input_class": "modeled_proxy" if region == "Middle Colonies" else "modeled_prior",
+                "age_structure_source": age_source,
                 "age65plus_share_assumed": age65, "working_age_share_modeled": round(working_age_share,4),
                 "enslaved_population_share_modeled": round(enslaved_share,4),
                 "free_population_persons_modeled": free_pop, "enslaved_population_persons_modeled": enslaved_pop,
@@ -90,7 +112,7 @@ def build_colonial_labor_model() -> int:
                 "trade_services_workers_modeled": total_workers-round(total_workers*ag)-round(total_workers*cr),
                 "data_class": "scenario_model_estimate",
                 "confidence": "low",
-                "method_note": "Decennial population is source estimate; age, enslaved share, 65+ share, participation, and occupation shares are modeled priors/interpolations. 1774 South Atlantic participation rates are applied to both southern regions; this is not a measured split."
+                "method_note": "Decennial population is source estimate; age, enslaved share, 65+ share, participation, and occupation shares are modeled priors/interpolations. New York colony age observations are blended with a regional prior for Middle Colonies, not treated as regional data. 1774 South Atlantic participation rates are applied to both southern regions; this is not a measured split."
             })
     write_rows(DATA / "colonial_labor_force_reconstruction.csv", output)
     return len(output)

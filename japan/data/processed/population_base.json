@@ -206,5 +206,5 @@
       0.002
     ]
   },
-  "method": "Five-year age-group, sex-specific cohort-component scenario. Five-year survival, age-specific fertility schedule and age/sex-distributed net migration are explicit model assumptions; not an official IPSS projection."
+  "method": "Five-year age-group, sex-specific cohort-component scenario. The 2026-07-01 base stocks are official Statistics Bureau final estimates; age-specific fertility rates are calibrated approximately to the latest observed annual births (2025), while five-year survival probabilities and age-specific migration shares are transparent model assumptions, not official IPSS projection schedules."
 }

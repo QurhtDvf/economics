@@ -447,8 +447,16 @@ def download_nbs_yearbook_ocr():
             image_path.write_bytes(payload)
         if image_path.stat().st_size < 10_000:
             raise RuntimeError(f"NBS yearbook image {spec['file']} is unexpectedly small")
+        # The NBS yearbook scans use small table type. Upscale and sharpen
+        # before OCR so four-digit year labels and decimal points survive.
+        processed_path = image_path.with_name(image_path.stem + "_ocr.png")
+        subprocess.run(
+            ["convert", str(image_path), "-resize", "350%", "-colorspace", "Gray",
+             "-contrast-stretch", "1%x1%", "-sharpen", "0x1", str(processed_path)],
+            check=True, capture_output=True, text=True, timeout=180,
+        )
         result = subprocess.run(
-            ["tesseract", str(image_path), "stdout", "--psm", "6", "-l", "eng"],
+            ["tesseract", str(processed_path), "stdout", "--psm", "6", "-l", "eng"],
             check=True, capture_output=True, text=True, timeout=180,
         )
         ocr_text = result.stdout
@@ -460,7 +468,7 @@ def download_nbs_yearbook_ocr():
                 candidate_text = ocr_text
             else:
                 alt = subprocess.run(
-                    ["tesseract", str(image_path), "stdout", "--psm", psm, "-l", "eng"],
+                    ["tesseract", str(processed_path), "stdout", "--psm", psm, "-l", "eng"],
                     check=True, capture_output=True, text=True, timeout=180,
                 )
                 candidate_text = alt.stdout

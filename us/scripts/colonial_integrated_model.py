@@ -166,7 +166,7 @@ def main():
    "lw_implied_share_pct":round(lw_residual/int(anchor["population_total_persons"])*100,3),
    "method_note":"The Lindert-Williamson value is the residual total population minus free population in their regional social table, not a direct colony-level slave census. It is shown as a comparison, not imposed as a hard legal-status constraint. Colony estimate extrapolates 1750/1770 published estimates; Maryland 1755 direct census is an intermediate anchor."})
  write("colonial_legal_status_reconciliation.csv",legal_reconciliation)
- pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out
+ pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out=[]
  for region,spec in REGIONS.items():
   anchor=next(x for x in labor_anchor if x["region"]==region)
   pop1774=int(anchor["population_total_persons"]); non1774=int(anchor["population_free_persons"])

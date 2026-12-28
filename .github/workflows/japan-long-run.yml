@@ -37,7 +37,7 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/refresh_wdi_data.py
       - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/inspect_jip2015.py
-      # Inspect macro aggregate rows in the archived JIP 2015 XLS [inspect-jip2015].
+      # Inspect full annual JIP 2015 contribution rows [inspect-jip2015].
       - name: Inspect JIP 2015 archive
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[inspect-jip2015]')
         run: python scripts/inspect_jip2015.py

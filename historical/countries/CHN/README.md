@@ -6,7 +6,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 
 - **Maddison Project Database 2023 (MPD 2023):** historical GDP per capita and population estimates. The original workbook is retained in data/raw; the China-only extract is data/historical/mpd2023_china.csv. The workbook's complete Sources sheet is preserved as data/historical/mpd2023_sources.csv.
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
-- **National Bureau of Statistics of China (NBS):** historical GDP, population and fixed-asset-investment tables from the China Statistical Yearbook 2025; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
+- **National Bureau of Statistics of China (NBS):** historical GDP and population tables from the China Statistical Yearbook 2025; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
 
 ## Interpretation and limits
 
@@ -17,7 +17,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 5. NBS GDP at current prices is retained as a separate official nominal series from the China Statistical Yearbook 2025 (historical observations beginning in 1952) and the latest revised/final-verified releases through 2025. The annual panel field `nbs_official_gdp_current_100m_cny` prefers the published Yearbook observation for each year and the revised/final-verified NBS release where available. These nominal values are not mechanically chained to PWT constant-price GDP or MPD international-dollar GDP. The NBS real-GDP growth / volume-index series is a distinct measure and must be used for real-output chaining rather than treating nominal levels as real GDP.
 6. NBS population and employment are separate official series. The annual panel carries historical Yearbook anchors before 2005 and annual NBS SDDS observations for 2005–2025, with latest NBS releases taking precedence where present. Before 2005, only identifiable historical Yearbook observations are retained; no missing years are interpolated. The 2011–2019 population and employment observations in the SDDS table are marked as revised after the Seventh National Population Census.
 7. NBS total fixed-asset investment is retained from historical Yearbook observations (from 1981 where published) and the latest official releases through 2025. It is kept separate from national-accounts gross fixed capital formation (GFCF); the two concepts are not interchangeable.
-8. Original Yearbook table images and their OCR text are preserved under `data/raw/nbs_statistical_yearbook_2025/` and `data/historical/nbs_yearbook_ocr/`. OCR-derived observations carry an explicit `published_nbs_yearbook_observation_ocr` class; they are not silently treated as exact machine-readable source values.
+8. Original Yearbook GDP and population table images and their OCR text are preserved under `data/raw/nbs_statistical_yearbook_2025/` and `data/historical/nbs_yearbook_ocr/`. OCR-derived observations carry an explicit `published_nbs_yearbook_observation_ocr` class; they are not silently treated as exact machine-readable source values.
 9. The archive is not a complete annual NBS macroeconomic panel for every indicator back to 1949. The annual panel exposes each official NBS series in its own columns; missing observations remain blank and are never represented as zero or silently filled from PWT/MPD. PWT remains the separate real-output and capital-stock benchmark for 1952–2023.
 
 ## Official NBS extracts
@@ -26,7 +26,7 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 - `data/derived/china_long_run_annual.csv`: annual master panel with historical NBS GDP, population, employment and fixed-asset-investment observations alongside separately labelled MPD and PWT series.
 - `data/historical/nbs_population_long_run.csv`: historical Yearbook population anchors and annual SDDS observations for 2005–2025.
 - `data/historical/nbs_employment_long_run.csv`: historical Yearbook employment anchors and annual SDDS observations for 2005–2025.
-- `data/historical/nbs_yearbook_ocr/`: retained OCR text for the GDP, population and fixed-asset-investment Yearbook tables.
+- `data/historical/nbs_yearbook_ocr/`: retained OCR text for the GDP and population Yearbook tables.
 - `data/raw/nbs_statistical_yearbook_2025/`: original NBS Yearbook table images.
 
 ## Reproducibility

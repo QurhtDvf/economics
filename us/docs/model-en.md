@@ -59,13 +59,17 @@ Low and high scenarios vary age composition, enslaved-population share, and stat
 This stage establishes a reproducible framework that makes missing evidence and assumptions explicit. The next improvement is to incorporate region- and colony-specific white/Black population estimates, enslaved-population composition, sex/age distributions, tithables, and occupational records, replacing the current priors with source-constrained estimates.
 
 
-## 5. Age, sex, and occupational evidence
+## 5. Race-specific population evidence
+
+`data/colonial_population_by_race.csv` reconciles the combined White-and-Negro totals and separate colony-level Negro rows in HSUS 1975 Series Z 1–19, providing 49 cells for 1680, 1720, 1740, and 1750. White population is derived as the combined total less the Negro count. The source's Negro category is racial, not legal status: free Black people and enslaved people are not distinguished. For these four years, colony-level Negro rows sum to the published Negro total. Other decades are withheld until the colony rows are reconciled.
+
+## 6. Age, sex, and occupational evidence
 
 `data/colonial_age_sex_observations.csv` transcribes age/sex/race cells for New York, Rhode Island, and Vermont from HSUS Series Z 24–132. Census years, age bands, and coverage are preserved as printed. Categories such as children and under 16 are not treated as equivalent. Race totals that do not specify legal status are not direct observations of enslaved population.
 
 `data/colonial_occupation_mix_1774.csv` records the 1774 occupational composition of free household heads reported by Lindert and Williamson for New England, Middle Colonies, and Southern Colonies. It preserves four published groups. These are household-head shares, not total labor-force shares. The detailed taxonomy includes professionals, urban/rural commerce, manufacturing artisans, building trades, farm operators, and male/female menial laborers. Unrecorded workers and non-household-head workers require separate modeling.
 
-## 6. Colonial GDP benchmark and backcast
+## 7. Colonial GDP benchmark and backcast
 
 `data/colonial_gdp_reconstruction.csv` implements the method described in HSUS Cambridge Edition, Chapter Eg, Tables Eg217–222. The chapter reports c.1774 real GDP per capita of about $1,430 in 2003 dollars for the thirteen continental colonies and says the estimates are projected backward at a 0.6% annual compound rate. The model reproduces that published trend and multiplies the backcast per-capita values by the decennial population benchmarks.
 
@@ -75,6 +79,6 @@ y^{pc}_{t}=1430(1.006)^{t-1774}, qquad GDP_t=y^{pc}_t P_t
 
 This is a source-constrained historical backcast, not an independent annual GDP observation. The source also describes short-run colonial business cycles, so 0.6% must not be interpreted as the realized growth rate in every decade. The 1774 benchmark population of 2,376,399 multiplied by approximately $1,430 per capita implies aggregate GDP of about $3.40 billion in 2003 dollars. Geography, price basis, and GDP concepts must be checked again when bridging to post-independence series.
 
-## 7. Next-stage archival extraction
+## 8. Next-stage archival extraction
 
 `data/colonial_source_coverage.csv` records the source coverage and limitations. Cambridge HSUS Table Eg1–59 reports Total / White / Black population by colony. HSUS Series Z 24–132 provides colony-specific census cells for age, sex, race, and, in some sources, enslaved/free status, but census years differ by colony. Only transcribed source cells should be labeled historical observations; intervening years belong to a separate cohort/demographic model. Black population is not synonymous with enslaved population because free Black people may be included. Occupational composition should be reconstructed from tax lists, probate inventories, wage records, and agricultural records, then reconciled with the 1774 social table's free/enslaved labor and income accounts.

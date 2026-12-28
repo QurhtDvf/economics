@@ -35,6 +35,22 @@ for r in factors:
  shares=[float(r[k]) for k in ("labour_share","capital_share","land_share")]
  if any(x<0 or x>1 for x in shares) or abs(sum(shares)-1)>.003: raise SystemExit(f"Factor shares do not sum to one in {r['year']}")
  if any(float(r[k])<=0 for k in ("real_gdp_chain_million_yen_1970","employed_thousand","capital_stock_million_yen_1970","arable_land_thousand_ha","tfp_index")): raise SystemExit(f"Non-positive factor value in {r['year']}")
+appendix_path=ROOT/"data/historical/ltes_appendix_table1_1874_1940.csv"
+with appendix_path.open(encoding="utf-8-sig",newline="") as f: appendix=list(csv.DictReader(f))
+appendix_years=[int(r["year"]) for r in appendix]
+if appendix_years!=list(range(1874,1941)): raise SystemExit("Fukao et al. Appendix Table 1 must contain all 67 years from 1874 through 1940")
+if len(appendix[0])!=38: raise SystemExit("Appendix Table 1 must retain all 37 source columns plus year")
+appendix_factor_path=ROOT/"data/historical/factor_panel_1885_1940.csv"
+with appendix_factor_path.open(encoding="utf-8-sig",newline="") as f: appendix_factors=list(csv.DictReader(f))
+appendix_factor_years=[int(r["year"]) for r in appendix_factors]
+if appendix_factor_years!=sorted(set(appendix_factor_years)) or appendix_factor_years[0]<1885 or appendix_factor_years[-1]>1940:
+ raise SystemExit("Appendix Table 1 derived factor years must be unique and within 1885-1940")
+for r in appendix_factors:
+ shares=[float(r[k]) for k in ("labour_share","capital_share","land_share")]
+ if any(x<0 or x>1 for x in shares) or abs(sum(shares)-1)>.003:
+  raise SystemExit(f"Appendix Table 1 factor shares do not sum to one in {r['year']}")
+ for key in ("real_gdp_chain_million_yen_1934_36","employed_thousand","capital_stock_million_yen_1934_36","arable_land_thousand_ha","tfp_index"):
+  if float(r[key])<=0: raise SystemExit(f"Invalid Appendix Table 1 factor {key} in {r['year']}")
 wdi_path=ROOT/"data/historical/gdp_wdi_link.csv"
 with wdi_path.open(encoding="utf-8-sig",newline="") as f: wdi=list(csv.DictReader(f))
 wdi_years=[int(r["year"]) for r in wdi]
@@ -76,4 +92,4 @@ with period_path.open(encoding="utf-8-sig",newline="") as f: jip15_periods=list(
 if len(jip15_periods)!=8 or jip15_periods[0]["period"]!="1970-75" or jip15_periods[4]["period"]!="1990-95": raise SystemExit("JIP 2015 growth accounting periods are incomplete")
 for r in jip15_periods:
  if abs(float(r["accounting_residual_pp"]))>.05: raise SystemExit(f"JIP 2015 accounting identity does not reconcile in {r['period']}")
-print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")
+print(f"Validated Appendix Table 1 {len(appendix)} source rows and {len(appendix_factors)} complete factor rows; {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")

@@ -1,0 +1,34 @@
+name: UK economic model
+on:
+  push:
+    paths:
+      - "uk/**"
+      - ".github/workflows/uk-model.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        working-directory: uk
+        run: python -m unittest discover -s tests -v
+      - name: Generate model outputs
+        working-directory: uk
+        run: |
+          python scripts/run_model.py --scenario baseline --years 100
+          for scenario in productivity ageing fiscal_expansion trade_disruption energy_transition; do
+            python scripts/run_model.py --scenario "$scenario" --years 100
+          done
+      - name: Commit generated outputs
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add uk/data/derived
+          git diff --cached --quiet || git commit -m "Build UK model scenario outputs"
+          git push

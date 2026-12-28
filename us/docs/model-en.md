@@ -61,7 +61,7 @@ This stage establishes a reproducible framework that makes missing evidence and 
 
 ## 5. Race-specific population evidence
 
-`data/colonial_population_by_race.csv` reconciles the combined White-and-Negro totals and separate colony-level Negro rows in HSUS 1975 Series Z 1–19, providing 49 cells for 1680, 1720, 1740, and 1750. White population is derived as the combined total less the Negro count. The source's Negro category is racial, not legal status: free Black people and enslaved people are not distinguished. For these four years, colony-level Negro rows sum to the published Negro total. Other decades are withheld until the colony rows are reconciled.
+`data/colonial_population_by_race.csv` reconciles the combined White-and-Negro totals and separate colony-level Negro rows in HSUS 1975 Series Z 1–19, providing 49 cells for 1680, 1720, 1740, and 1750. White population is derived as the combined total less the Negro count. The source's Negro category is racial, not legal status: free Black people and enslaved people are not distinguished. For these four years, colony-level Negro rows sum to the published Negro total. The source cautions that seventeenth-century Negro population estimates are likely too low, so the 1680 benchmark has especially low confidence. Other decades are withheld until the colony rows are reconciled.
 
 ## 6. Age, sex, and occupational evidence
 

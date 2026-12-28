@@ -20,6 +20,7 @@ import hashlib
 import json
 import math
 import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -256,6 +257,79 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
+NBS_YEARBOOK_TABLES = {
+    "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 50, "min_year": 1952, "max_year": 2024},
+    "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024},
+    "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024},
+    "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024},
+}
+
+def download_nbs_yearbook_ocr():
+    """Archive NBS Statistical Yearbook 2025 table images and OCR their annual rows."""
+    raw_dir = RAW / "nbs_statistical_yearbook_2025"
+    ocr_dir = DATA / "historical" / "nbs_yearbook_ocr"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    ocr_dir.mkdir(parents=True, exist_ok=True)
+    extracted = {}
+    metadata = {}
+    for key, spec in NBS_YEARBOOK_TABLES.items():
+        image_path = raw_dir / spec["file"]
+        if not image_path.exists():
+            req = urllib.request.Request(spec["url"], headers={
+                "User-Agent": "Mozilla/5.0 (compatible; economics-historical-data/1.0)",
+                "Referer": "https://www.stats.gov.cn/sj/ndsj/2025/left_.htm",
+            })
+            with urllib.request.urlopen(req, timeout=120) as response:
+                payload = response.read()
+            if not payload.startswith(b"\\xff\\xd8"):
+                raise RuntimeError(f"NBS yearbook table {spec['file']} is not a JPEG image")
+            image_path.write_bytes(payload)
+        if image_path.stat().st_size < 10_000:
+            raise RuntimeError(f"NBS yearbook image {spec['file']} is unexpectedly small")
+        result = subprocess.run(
+            ["tesseract", str(image_path), "stdout", "--psm", "6", "-l", "eng"],
+            check=True, capture_output=True, text=True, timeout=180,
+        )
+        ocr_text = result.stdout
+        (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
+        rows = {}
+        for line in ocr_text.splitlines():
+            tokens = re.findall(r"\\d[\\d,]*", line)
+            if len(tokens) < 2:
+                continue
+            year_token = tokens[0].replace(",", "")
+            if not year_token.isdigit() or len(year_token) != 4:
+                continue
+            year = int(year_token)
+            if not (spec["min_year"] <= year <= spec["max_year"]):
+                continue
+            value_token = tokens[1].replace(",", "")
+            try:
+                value = float(value_token)
+            except ValueError:
+                continue
+            if value > 0:
+                rows[year] = value
+        if len(rows) < spec["min_rows"]:
+            raise RuntimeError(
+                f"NBS yearbook OCR parsed only {len(rows)} {key} rows; "
+                f"expected at least {spec['min_rows']}. OCR text retained at {ocr_dir / (key + '.txt')}"
+            )
+        extracted[key] = rows
+        metadata[key] = {
+            "source": "National Bureau of Statistics of China, China Statistical Yearbook 2025",
+            "table_image": spec["url"],
+            "local_image": str(image_path.relative_to(ROOT)),
+            "ocr_text": str((ocr_dir / f"{key}.txt").relative_to(ROOT)),
+            "rows": len(rows),
+            "year_min": min(rows),
+            "year_max": max(rows),
+            "image_bytes": image_path.stat().st_size,
+            "image_sha256": sha256(image_path),
+            "extraction": "Tesseract OCR; first numeric value after year; raw image and OCR text retained for audit.",
+        }
+    return extracted, metadata
+
 def main():
     source_manifest = download_sources()
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
@@ -365,10 +439,19 @@ def main():
     ]
     write_csv(DATA / "historical" / "nbs_official_annual.csv", nbs_fields, NBS_RELEASES)
 
-    # Attach NBS observations to the annual panel without overwriting PWT or MPD.
+    # Attach NBS yearbook historical observations without overwriting PWT or MPD.
+    yearbook_gdp = nbs_yearbook["gdp"]
+    yearbook_population = nbs_yearbook["population"]
+    yearbook_employment = nbs_yearbook["employment"]
+    yearbook_investment = nbs_yearbook["fixed_asset_investment"]
     nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
+        row["nbs_yearbook_gdp_current_100m_cny"] = fmt(yearbook_gdp.get(row["year"]))
+        row["nbs_yearbook_population_10k_persons"] = fmt(yearbook_population.get(row["year"]))
+        row["nbs_yearbook_employment_10k_persons"] = fmt(yearbook_employment.get(row["year"]))
+        row["nbs_yearbook_fixed_asset_investment_100m_cny"] = fmt(yearbook_investment.get(row["year"]))
+        row["nbs_yearbook_data_class"] = "nbs_statistical_yearbook_2025_ocr" if any(row["year"] in x for x in (yearbook_gdp, yearbook_population, yearbook_employment, yearbook_investment)) else ""
         row["nbs_gdp_current_100m_cny"] = nbs.get("gdp_current_price_100m_cny", "") if nbs else ""
         row["nbs_real_gdp_growth_percent"] = nbs.get("real_gdp_growth_percent", "") if nbs else ""
         row["nbs_population_10k_persons"] = nbs.get("population_10k", "") if nbs else ""
@@ -404,6 +487,7 @@ def main():
         "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
+            "yearbook_tables": nbs_yearbook_metadata,
             "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
             "population_employment": "Official year-end population and employment for 2023-2025; separately labelled in the annual panel.",
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
@@ -421,6 +505,10 @@ def main():
         DATA / "historical" / "mpd2023_sources.csv",
         DATA / "historical" / "pwt110_china.csv",
         DATA / "historical" / "nbs_official_annual.csv",
+        DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
+        DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
+        DATA / "historical" / "nbs_yearbook_ocr" / "employment.txt",
+        DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",
         DATA / "derived" / "china_long_run_annual.csv",
         DATA / "metadata" / "build_summary.json",
     ]

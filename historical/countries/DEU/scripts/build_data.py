@@ -275,6 +275,7 @@ def main():
   longrun_keys=("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_year_end_thousand","population_territory_definition","population_census_basis","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition")
   for key in longrun_keys:
    out["destatis_longrun_"+key]=longrun.get(key,"") if longrun else ""
+  out["destatis_longrun_data_class"]="destatis_published_observation" if longrun and any(longrun.get(k) not in (None,"") for k in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_year_end_thousand","employed_persons_national_concept_thousand")) else ""
   official=next((x for x in OFFICIAL if x["year"]==y),None)
   if official:
    for k,v in official.items():

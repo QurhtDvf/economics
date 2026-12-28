@@ -1,17 +1,31 @@
 async function loadHistoricalData(){
- const root=new URL("../data/historical/summary.json",document.currentScript.src);
+ const base=new URL("../data/historical/",document.currentScript.src);
  const status=document.querySelector("#historical-data-status");
  const body=document.querySelector("#historical-series");
+ const panelStatus=document.querySelector("#historical-model-panel-status");
  if(!status||!body)return;
  try{
-  const response=await fetch(root);
-  if(!response.ok)throw new Error("not generated");
+  const response=await fetch(new URL("summary.json",base));
+  if(!response.ok)throw new Error("summary unavailable");
   const summary=await response.json();
   const entries=Object.entries(summary.series||{});
-  status.textContent=`Loaded ${summary.row_count.toLocaleString()} source observations across ${summary.series_count} series. Generated ${summary.generated_at_utc}.`;
-  body.innerHTML=entries.map(([id,s])=>`<tr><td>${escapeHtml(id)}</td><td>${escapeHtml(s.variable)}</td><td>${s.first_year}–${s.last_year}</td><td>${s.observations.toLocaleString()}</td><td>${escapeHtml(s.unit)}</td><td>${escapeHtml(s.statuses.join(", "))}</td></tr>`).join("");
+  status.textContent=\`Loaded \${summary.row_count.toLocaleString()} observations across \${summary.series_count} source series. Generated \${summary.generated_at_utc}.\`;
+  body.innerHTML=entries.map(([id,s])=>\`<tr><td>\${escapeHtml(id)}</td><td>\${escapeHtml(s.variable)}</td><td>\${s.first_year}–\${s.last_year}</td><td>\${s.observations.toLocaleString()}</td><td>\${escapeHtml(s.unit)}</td><td>\${escapeHtml(s.statuses.join(", "))}</td></tr>\`).join("");
+  if(panelStatus){
+   const [workbookResponse,panelResponse]=await Promise.all([
+    fetch(new URL("research_table_inventory.json",base)),
+    fetch(new URL("historical_model_panel.json",base))
+   ]);
+   const workbookData=workbookResponse.ok?await workbookResponse.json():[];
+   const panelData=panelResponse.ok?await panelResponse.json():null;
+   const extracted=workbookData.filter(x=>x.extraction_status==="extracted").length;
+   panelStatus.textContent=panelData
+    ? \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Source-preserving model-panel rows: \${panelData.rows.toLocaleString()}. Candidate series are not automatically spliced or calibrated.\`
+    : \`Research workbooks extracted: \${extracted}/\${workbookData.length}. Model panel has not yet been generated.\`;
+  }
  }catch(error){
   status.textContent="Historical source data have not yet been generated in this deployment. Run the ingestion workflow or the Python command in the documentation.";
+  if(panelStatus)panelStatus.textContent="Workbook extraction and historical model panel are awaiting the data refresh.";
  }
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}

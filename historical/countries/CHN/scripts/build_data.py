@@ -59,7 +59,7 @@ NBS_RELEASES = [
     {
         "year": 2023, "gdp_current_price_100m_cny": 1294272,
         "real_gdp_growth_percent": "", "population_10k": 140967,
-        "employment_10k": 74041, "fixed_asset_investment_100m_cny": "", "release_date": "2024-12-27",
+        "employment_10k": 74041, "fixed_asset_investment_total_100m_cny": 509708, "fixed_asset_investment_excluding_rural_100m_cny": 503036, "release_date": "2024-12-27",
         "classification": "official_census_revised_gdp",
         "source_id": "NBS_2023_GDP_FIFTH_CENSUS_REVISION_2024-12-27",
         "source_url": "https://www.stats.gov.cn/english/PressRelease/202412/t20241231_1958128.html; https://www.stats.gov.cn/english/PressRelease/202402/t20240228_1947918.html",
@@ -67,7 +67,7 @@ NBS_RELEASES = [
     {
         "year": 2024, "gdp_current_price_100m_cny": 1348066,
         "real_gdp_growth_percent": 5.0, "population_10k": 140828,
-        "employment_10k": 73439, "fixed_asset_investment_100m_cny": 520916, "release_date": "2025-12-26",
+        "employment_10k": 73439, "fixed_asset_investment_total_100m_cny": 520916, "fixed_asset_investment_excluding_rural_100m_cny": 514374, "release_date": "2025-12-26",
         "classification": "official_final_verification",
         "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
         "source_url": "https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html; https://www.stats.gov.cn/english/PressRelease/202502/t20250228_1958822.html",
@@ -75,11 +75,28 @@ NBS_RELEASES = [
     {
         "year": 2025, "gdp_current_price_100m_cny": 1400573,
         "real_gdp_growth_percent": 5.0, "population_10k": 140489,
-        "employment_10k": 72504, "fixed_asset_investment_100m_cny": 491109, "release_date": "2026-12-28",
+        "employment_10k": 72504, "fixed_asset_investment_total_100m_cny": 491109, "fixed_asset_investment_excluding_rural_100m_cny": 485186, "release_date": "2026-12-28",
         "classification": "official_final_verification",
         "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
         "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html; https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
     },
+]
+
+NBS_FAI_RELEASES = [
+    (2012, 364835, "https://www.stats.gov.cn/english/NewsEvents/201302/t20130222_26962.html"),
+    (2013, 436528, "https://www.stats.gov.cn/english/PressRelease/201402/t20140224_515103.html"),
+    (2014, 502005, "https://www.stats.gov.cn/english/PressRelease/201502/t20150228_687439.html"),
+    (2015, 551590, "https://www.stats.gov.cn/english/PressRelease/201602/t20160229_1324019.html"),
+    (2016, 596501, "https://www.stats.gov.cn/english/PressRelease/201702/t20170228_1467503.html"),
+    (2017, 631684, "https://www.stats.gov.cn/english/PressRelease/201802/t20180228_1585666.html"),
+    (2018, 635636, "https://www.stats.gov.cn/english/PressRelease/201901/t20190121_1645832.html"),
+    (2019, 551478, "https://www.stats.gov.cn/english/PressRelease/202001/t20200117_1723398.html"),
+    (2020, 518907, "https://www.stats.gov.cn/english/PressRelease/202102/t20210228_1814177.html"),
+    (2021, 544547, "https://www.stats.gov.cn/english/PressRelease/202202/t20220227_1827963.html"),
+    (2022, 572138, "https://www.stats.gov.cn/english/PressRelease/202302/t20230227_1918979.html"),
+    (2023, 503036, "https://www.stats.gov.cn/english/PressRelease/202402/t20240228_1947918.html"),
+    (2024, 514374, "https://www.stats.gov.cn/english/PressRelease/202502/t20250228_1958822.html"),
+    (2025, 485186, "https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html"),
 ]
 
 class NBSHTMLTableParser(HTMLParser):

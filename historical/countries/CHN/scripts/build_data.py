@@ -258,6 +258,8 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
+NBS_YEARBOOK_2024_CHECKS = {"gdp": 1348066, "population": 140828, "employment": 73439, "fixed_asset_investment": 520916}
+
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 50, "min_year": 1952, "max_year": 2024},
     "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024},
@@ -311,6 +313,10 @@ def download_nbs_yearbook_ocr():
                 continue
             if value > 0:
                 rows[year] = value
+        expected_2024 = NBS_YEARBOOK_2024_CHECKS[key]
+        observed_2024 = rows.get(2024)
+        if observed_2024 is None or abs(observed_2024 - expected_2024) / expected_2024 > 0.015:
+            raise RuntimeError(f"NBS yearbook OCR 2024 cross-check failed for {key}: observed={observed_2024}, expected={expected_2024}")
         if len(rows) < spec["min_rows"]:
             raise RuntimeError(
                 f"NBS yearbook OCR parsed only {len(rows)} {key} rows; "

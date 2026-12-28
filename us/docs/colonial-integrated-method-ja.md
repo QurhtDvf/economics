@@ -13,14 +13,14 @@
 - Maryland 1704年：5,659人。National Park Serviceの歴史資料報告がMenardのMaryland国勢調査研究を再掲する値であり、原簿そのものの新規転写ではなく、二次史料に基づく植民地全体の推計である。
 - 1750年・1770年：13植民地別の公表歴史推計。教材・研究書の植民地別集計を用いる。原始的な税簿の直接集計ではないため、信頼度を中位とする。1770年Georgiaの公表人口分母と奴隷人口数は同資料間で整合しないため、注意フラグを保持する。
 - Maryland 1755年：153,505人の人口中、Mulatto enslaved 2,148人とNegro/African enslaved 41,347人、合計43,495人。自由・奉公・奴隷の区分がある直接の植民地人口表であり、高信頼度の法的身分アンカーである。
-- Virginia 1749年Fairfax County：1,812人が189 estateに記録される。1760年Loudoun County：992人が132 estateに記録される。郡単位の検証値であり、Virginia植民地全体へ外挿しない。
+- Virginia 1749年Fairfax CountyはNPS報告本文が奴隷化された人々906人／総人口2,013人と記す一方、同報告のTable 3.10は189 estateに1,812人と記す。内部矛盾を解消できないため両方を保存し、モデル較正には使わない。1760年Loudoun Countyは992人／132 estateである。いずれも郡単位の検証値であり、Virginia植民地全体へ外挿しない。
 - Virginiaのtithables、Washington estateの課税対象者リスト、South Carolinaのestate book・plantation ledger、New YorkのNaval Office shipping returnsは史料台帳に登録する。個人名・職業・資産・貨物を確認できる資料でも、原簿・転写の全数抽出が済んでいないものは植民地全体の人口数に変換しない。
 
 年次の植民地別奴隷人口は、観測アンカー間を対数補間し、最初のアンカー以前は植民地固有の増加率でバックキャスト、最後のアンカー以後は外挿する。低位・基準・高位は基準値の±15%である。これは年次の直接観測ではなく、植民地別アンカーに条件づけたモデル推計である。自由黒人人口は残差で作らず、直接観測がない場合は欠測とする。
 
 ## 3. 税簿・tithables・農園会計・港湾記録
 
-Virginiaのtithableは、16歳以上の白人男性、奴隷化された人々、先住民の奉公人などを対象とする人頭課税記録であり、対象者の法的・性別・年齢範囲は時期によって変わった。したがってtithablesは総人口ではなく、年齢・性別・身分別の課税対象労働力を検証する観測として扱う。Library of VirginiaのNorfolk、Westmoreland、Prince Edward、Chesterfield、Orange、Lunenburg等の郡記録を台帳化した。WashingtonのFairfax County 1760年リストは49 taxable、1770年Truro Parishリストは控除後67 tithablesであるが、奴隷化された労働者と雇用労働者等が混在するため、奴隷人口総数には使わない。
+Virginiaのtithableは、16歳以上の白人男性、奴隷化された人々、先住民の奉公人などを対象とする人頭課税記録であり、対象者の法的・性別・年齢範囲は時期によって変わった。したがってtithablesは総人口ではなく、年齢・性別・身分別の課税対象労働力を検証する観測として扱う。Library of VirginiaのNorfolk、Westmoreland、Prince Edward、Chesterfield、Orange、Lunenburg等の郡記録を台帳化した。Maryland州全体の1700年taxables 13,149人、VirginiaのStafford County 1724年tithables 1,554人、Dettingen Parish 1745年tithables 977人、WashingtonのFairfax County 1760年リスト49 taxable、1770年Truro Parishリストは控除後67 tithablesを追加した。ただし、奴隷化された労働者と雇用労働者等が混在するため、奴隷人口総数には使わない。
 
 Maryland・Virginiaの人口・農園記録については、NPSの歴史資料報告が再掲する1700～1712年のMaryland census、1749年Fairfax Countyと1760年Loudoun Countyのestate分布を追加した。South CarolinaではJohn Cordes estate book（1764年目録）とWeston family papers（1764～1769年会計）を登録し、奴隷化された人々の名簿・評価額、米・藍・家畜・資材・販売・費用の抽出候補とした。Philip Porcher account bookは1776年開始のため、1650～1774年モデルの直接較正には使わず、期間外の検証資料とする。
 

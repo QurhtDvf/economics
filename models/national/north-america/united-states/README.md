@@ -1,4 +1,5 @@
 # 米国経済モデル
+- [長期統計ダッシュボード（GDP・人口・資本）](data.html)
 
 [English](README.en.md) | [モデル画面](index.html)
 

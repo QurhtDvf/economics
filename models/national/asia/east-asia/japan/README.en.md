@@ -1,4 +1,5 @@
 # Japan Economic Model
+- [Historical data dashboard (GDP, population and capital)](data.html)
 
 [日本語](README.md) | [English](README.en.md)
 

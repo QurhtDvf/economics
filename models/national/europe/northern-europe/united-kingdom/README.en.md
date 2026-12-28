@@ -1,4 +1,5 @@
 # UK Long-Run Economic Model
+- [Historical data dashboard (GDP, population and capital)](data.html)
 
 [Japanese model](https://qurhtdvf.github.io/economics/uk/) | [English dashboard](https://qurhtdvf.github.io/economics/uk/en/)
 

@@ -1,4 +1,5 @@
 # 英国長期経済モデル
+- [長期統計ダッシュボード（GDP・人口・資本）](data.html)
 
 [モデル画面](https://qurhtdvf.github.io/economics/uk/) | [English](README.en.md)
 

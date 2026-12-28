@@ -1,4 +1,5 @@
 # Japan Economic Model
+- [長期統計ダッシュボード（GDP・人口・資本）](data.html)
 
 [日本語](README.md) | [English](README.en.md)
 

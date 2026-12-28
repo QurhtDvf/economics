@@ -1,4 +1,5 @@
 # United States Economic Model
+- [Historical data dashboard (GDP, population and capital)](data.html)
 
 [日本語](README.md) | [Model interface](index.html)
 

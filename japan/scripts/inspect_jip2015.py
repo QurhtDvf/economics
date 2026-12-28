@@ -16,3 +16,7 @@ with ZipFile(BytesIO(payload)) as z:
         for rowno in (0,1,2,3,4,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117):
             if rowno<sheet.nrows:
                 print("ROW",rowno+1,repr(sheet.row_values(rowno)[:20]),"LAST",repr(sheet.row_values(rowno)[-8:]))
+        if sheet_name=="Contribution (value added)":
+            for rowno in range(109,117): print("FULL CONTRIBUTION ROW",rowno+1,repr(sheet.row_values(rowno)))
+        if sheet_name=="Growth accounting (value added)":
+            for rowno in range(sheet.nrows): print("FULL GROWTH ROW",rowno+1,repr(sheet.row_values(rowno)))

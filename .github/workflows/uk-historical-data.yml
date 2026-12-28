@@ -15,6 +15,7 @@ on:
       - 'uk/requirements.txt'
       - 'uk/tests/**'
       - 'uk/data/historical/sources.json'
+      - 'uk/data/historical/raw/ons_bluebook_current_price_sector_gva_1990_2025.csv'
       - '.github/workflows/uk-historical-data.yml'
   workflow_dispatch:
   schedule:

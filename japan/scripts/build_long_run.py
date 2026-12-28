@@ -97,12 +97,11 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
     migration=float(net_migration_million if net_migration_million is not None else assumptions.get("annual_net_migration_million",.30))
     if fertility<0 or abs(migration)>5: raise ValueError("Invalid fertility or migration assumption")
     # Approximate annual age-specific fertility rates, applied to female population.
-    asfr=[0,0,.0025,.021,.063,.078,.045,.0098,.0008,0,0,0,0,0,0,0,0,0,0,0,0]
-    # Five-year survival probabilities by age band; separate male/female schedules.
-    surv_m=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015]
-    surv_f=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035]
-    # Net migration allocation by five-year age group (sums to one), concentrated at working ages.
-    mig_age=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002]
+    asfr=assumptions["age_specific_fertility_rates_per_woman_year"]
+    # Survival and migration schedules are explicit, inspectable scenario parameters.
+    surv_m=assumptions["male_five_year_survival"]
+    surv_f=assumptions["female_five_year_survival"]
+    mig_age=assumptions["net_migration_age_shares"]
     mig_sum=sum(mig_age)
     k=100.; inv=depreciation*k; tfp=100.
     def aggregates(m,f):

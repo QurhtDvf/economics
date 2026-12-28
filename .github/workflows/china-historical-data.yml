@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install build dependency
-        run: python -m pip install -r historical/countries/CHN/scripts/requirements.txt
+      - name: Install OCR and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+          python -m pip install -r historical/countries/CHN/scripts/requirements.txt
       - name: Download, extract and validate China series
         run: python historical/countries/CHN/scripts/build_data.py
       - name: Commit generated source extracts and annual panel

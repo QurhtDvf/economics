@@ -11,45 +11,52 @@ async function loadColonialData(){
   }return rows;
  };
  const fetchRows=async path=>{const r=await fetch(path);if(!r.ok)throw Error("Missing "+path);return parse(await r.text());};
- const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+ const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(undefined,{maximumFractionDigits:3});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
-  const [pop,inc,lab]=await Promise.all([
+  const [pop,inc,lab,panel]=await Promise.all([
    fetchRows("./data/colonial_population_by_region.csv"),
    fetchRows("./data/colonial_income_per_capita.csv"),
-   fetchRows("./data/colonial_labor_income_1774.csv")
+   fetchRows("./data/colonial_labor_income_1774.csv"),
+   fetchRows("./data/colonial_regional_panel.csv")
   ]);
   const years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const regions=["New England","Middle Colonies","Upper South","Lower South"];
   const pmap=new Map(pop.map(r=>[r[0]+"|"+r[1],r[2]]));
   const popRows=years.map(y=>[y,...regions.map(reg=>fmt(pmap.get(y+"|"+reg)))]);
   const incRows=inc.map(r=>[r[0],r[1],fmt(r[3]),"£ sterling/person",en?"Published benchmark":"歴史的ベンチマーク"]);
+  const panelRows=panel.filter(r=>r[4]!=="").map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4])]);
   const labRows=lab.map(r=>[r[1],fmt(r[2]),fmt(r[3]),fmt(r[8]),fmt(r[10])]);
   const labels=en?{
    population:"Regional colonial population estimates",
-   populationNote:"Aggregated from colony-level estimates in Historical Statistics of the United States Series Z 1–19. These are decennial historical estimates, not annual observations. Blank cells mean unavailable source values, not zero.",
+   populationNote:"Aggregated from colony-level estimates in Historical Statistics of the United States Series Z 1–19. Decennial estimates, not annual observations. Blank cells mean unavailable source values, not zero.",
    income:"Regional income-per-capita benchmarks",
    incomeNote:"Lindert–Williamson Table 7. Nominal current pounds sterling per person; period benchmarks, not annual GDP or a real-income series.",
+   derived:"Matched-year approximate nominal personal income",
+   derivedNote:"Computed only where regional population and per-capita income share the same benchmark year. This is personal income, not GDP; no annual interpolation.",
    labor:"1774 labor-force and income benchmark",
    laborNote:"Lindert–Williamson Table 1. Free and total labor force are distinguished. Slave retained earnings are a separate item and are not treated as free-labor wages.",
    year:"Year",laborForceFree:"Free labor force",laborForceTotal:"Total labor force",grossIncome:"Gross income (USD millions)",population:"Population",
-   incomeValue:"Income per person",unit:"Unit",className:"Class",loaded:"Colonial data loaded: ",populationRows:" regional-year population records / ",incomeRows:" income benchmarks / ",laborRows:" labor-force region records.",
-   error:"Could not load colonial data: "
+   incomeValue:"Income per person",unit:"Unit",className:"Class",populationRows:" regional-year population records / ",incomeRows:" income benchmarks / ",laborRows:" labor-force region records.",
+   derivedIncome:"Derived income (million GBP)"
   }:{
    population:"植民地期の地域別人口推計",
    populationNote:"Historical Statistics of the United States Series Z 1–19の植民地別推計を地域集計。年次データではなく10年刻みの歴史的推計値である。空欄は資料上の未掲載でありゼロではない。",
    income:"地域別1人当たり所得ベンチマーク",
    incomeNote:"Lindert–Williamson Table 7。名目ポンド建ての1人当たり所得であり、期間ベンチマークであって年次GDPや実質所得系列ではない。",
+   derived:"一致年データから算出した名目個人所得の近似値",
+   derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではなく、年次補間も行っていない。",
    labor:"1774年の労働力・所得ベンチマーク",
    laborNote:"Lindert–Williamson Table 1。自由労働力と総労働力を区別。奴隷のretained earningsは別項目であり、自由労働者の賃金と同一視しない。",
    year:"年",laborForceFree:"自由労働力",laborForceTotal:"総労働力",grossIncome:"総所得（百万ドル）",population:"人口",
-   incomeValue:"1人当たり所得",unit:"単位",className:"区分",loaded:"植民地データを読み込みました： ",populationRows:" 地域年レコード／所得 ",incomeRows:" ベンチマーク／労働力 ",laborRows:" 地域レコード。",
-   error:"植民地データを読み込めませんでした: "
+   incomeValue:"1人当たり所得",unit:"単位",className:"区分",populationRows:" 地域年レコード／所得 ",incomeRows:" ベンチマーク／労働力 ",laborRows:" 地域レコード。",
+   derivedIncome:"推計所得（百万ポンド）"
   };
   root.innerHTML='<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,"Region",labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,"Region",labels.population,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.labor+'</h3><p class="muted">'+labels.laborNote+'</p>'+table(["Region",labels.laborForceFree,labels.laborForceTotal,labels.grossIncome,labels.population],labRows)+'</div>'+
-   '<p class="status">'+labels.loaded+pop.length+labels.populationRows+inc.length+labels.incomeRows+lab.length+labels.laborRows+'</p>';
+   '<p class="status">'+(en?"Colonial data loaded: ":"植民地データを読み込みました： ")+pop.length+labels.populationRows+inc.length+labels.incomeRows+lab.length+labels.laborRows+'</p>';
  }catch(e){root.innerHTML='<p class="status">'+(en?"Could not load colonial data: ":"植民地データを読み込めませんでした: ")+e.message+'</p>';}
 }
 loadColonialData();

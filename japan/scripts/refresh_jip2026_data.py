@@ -52,6 +52,9 @@ def main():
         tfp=val("TFPva")
         components=[h,lq,kt,kq,tfp]
         residual=None if g is None or any(x is None for x in components) else (g-sum(components))*100
+        # Normalize the workbook share orientation to labour share > 0.5 for the macro aggregate.
+        cv_raw=val("Cv")
+        labour_share=cv_raw if cv_raw is not None and cv_raw >= 0.5 else (None if cv_raw is None else 1-cv_raw)
         rows.append({
             "year":year,
             "real_value_added_million_yen_2015":val("V"),
@@ -61,8 +64,8 @@ def main():
             "capital_input_index_2015_1":val("K"),
             "capital_stock_index_2015_1":val("K_T"),
             "capital_quality_index_2015_1":val("KC"),
-            "labour_share":val("Cv"),
-            "capital_share":None if val("Cv") is None else 1-val("Cv"),
+            "labour_share":labour_share,
+            "capital_share":None if labour_share is None else 1-labour_share,
             "value_added_growth_pct":None if g is None else g*100,
             "labour_hours_contribution_pp":None if h is None else h*100,
             "labour_quality_contribution_pp":None if lq is None else lq*100,

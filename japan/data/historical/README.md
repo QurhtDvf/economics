@@ -4,7 +4,7 @@
 
 `gdp_per_capita_benchmarks.csv` contains 17 published benchmark observations for 1721–2010 from Saito and Settsu (2024), Table 1. GDP per capita is expressed in 1990 international dollars and is multiplied by the table's corresponding population (million persons) to derive aggregate GDP in million 1990 international dollars. The benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
 
-The model expands the benchmark series to annual frequency using log-linear interpolation between adjacent benchmark years. The 290-row annual output is a model interpolation series, not 290 independently observed GDP values. Benchmark and interpolated years are explicitly distinguished in `data_class`.
+The model expands the series to 1721–2025 annual frequency. For non-benchmark years in 1885–1940 it uses the annual GDP-per-capita and population estimates in Appendix Table 1; Saito and Settsu (2024) published benchmark observations take precedence at their benchmark years. Remaining gaps through 1970 use log-linear interpolation. The 1971–2010 path uses WDI annual growth constrained to the historical benchmark endpoints, and 2011 onward is chained directly by WDI growth. The 305-row output distinguishes published benchmarks, annual Appendix Table 1 estimates, interpolations and growth-linked estimates through `data_class`.
 
 ## Factor and growth-accounting observations
 

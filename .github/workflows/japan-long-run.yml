@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - run: python scripts/validate_historical_data.py
+      - run: python -m unittest discover -s tests -p "test_*.py"
+      - run: python scripts/build_long_run.py
       - run: python scripts/run_long_run.py 10
       - uses: actions/setup-node@v4
         with:
@@ -35,4 +37,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: japan-long-run-estimates
-          path: japan/data/estimated/long_run_model.json
+          path: |
+            japan/data/estimated/long_run_model.json
+            japan/data/estimated/long_run_annual.csv
+            japan/data/estimated/growth_accounting_1937_1970.csv

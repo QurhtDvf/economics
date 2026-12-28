@@ -179,7 +179,7 @@ def main():
     }
     (DATA/"historical_calibration.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     with (DATA/"tfp_residual_history.csv").open("w",encoding="utf-8-sig",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=["year","tfp_growth"]);w.writeheader();w.writerows(tfp_residual)
+        w=csv.DictWriter(f,fieldnames=["year","tfp_growth"]);w.writeheader();w.writerows({"year":x["year"],"tfp_growth":x["growth"]} for x in tfp_residual)
     print("Historical calibration anchors:",json.dumps(anchors,ensure_ascii=False))
     print("Estimated parameters:",json.dumps(report["estimated_parameters"],ensure_ascii=False))
     if anchors["real_gdp_cvm_million_gbp"] is None or anchors["population_persons"] is None:

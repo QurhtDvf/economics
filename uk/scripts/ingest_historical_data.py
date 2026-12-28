@@ -95,24 +95,30 @@ def parse_ons_csv(payload: bytes, series):
     if header_index is None:
         # ONS generator files commonly contain six metadata lines followed by Year, CODE, ...
         header_index = next((i for i,r in enumerate(rows[:30]) if r and r[0].strip().lower() in ("year","quarter","month")), None)
-    if header_index is None:
-        raise ValueError(f"Could not locate ONS data header for {series['cdid']}")
-    header = [x.strip().lower() for x in rows[header_index]]
-    period_col = next((i for i,x in enumerate(header) if x in ("year","quarter","month","time")), 0)
-    value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
+    # ONS generator CSVs may contain metadata rows followed by period,value
+    # records without a formal header. Support both forms.
+    if header_index is not None:
+        header = [x.strip().lower() for x in rows[header_index]]
+        period_col = next((i for i,x in enumerate(header) if x in ("year","quarter","month","time","period")), 0)
+        value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
+        data_rows = rows[header_index+1:]
+    else:
+        period_col, value_col, data_rows = 0, 1, rows
     out = []
-    for row in rows[header_index+1:]:
+    for row in data_rows:
         if len(row) <= max(period_col,value_col):
             continue
         period = row[period_col].strip()
         raw = row[value_col].strip().replace(",","")
-        if not period or not raw or raw in (":","..","-"):
+        if not re.match(r"^(18|19|20)\\d{2}", period):
+            continue
+        if not raw or raw in (":","..","-"):
             continue
         try:
             value = float(raw)
         except ValueError:
             continue
-        m = re.search(r"(18|19|20)\d{2}", period)
+        m = re.search(r"(18|19|20)\\d{2}", period)
         if not m:
             continue
         year = int(m.group(0))

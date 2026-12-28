@@ -22,7 +22,7 @@ header,main{max-width:1280px;margin:auto;padding:24px}header small{letter-spacin
 <div class="grid">
 <section class="panel"><h2>Historical GDP per capita</h2><p class="status">MPD 2023 · 2011 international dollars · annual interpolation identified</p><div class="chartbox"><canvas id="gdppc"></canvas></div></section>
 <section class="panel"><h2>Historical population</h2><p class="status">MPD 2023 · thousands of persons · annual interpolation identified</p><div class="chartbox"><canvas id="population"></canvas></div></section>
-<section class="panel"><h2>Official real GDP · NBS</h2><p class="status" id="nbsRealGDPStatus">NBS annual volume index · chained to 2020 prices · 100 million CNY · 1978–2025</p><div class="chartbox"><canvas id="nbsRealGDP"></canvas></div></section>
+<section class="panel"><h2>Official real GDP · NBS</h2><p class="status" id="nbsRealGDPStatus">NBS annual volume index · chained to 2020 prices · 100 million CNY · 1952–2025</p><div class="chartbox"><canvas id="nbsRealGDP"></canvas></div></section>
 <section class="panel"><h2>Real GDP · international benchmark</h2><p class="status">PWT 11.0 · million 2021 USD · independent comparison series</p><div class="chartbox"><canvas id="gdp"></canvas></div></section>
 <section class="panel"><h2>Real GDP index comparison</h2><p class="status">NBS and PWT independently rebased to 2020=100 · overlap through 2023 · compares growth paths, not currency levels</p><div class="chartbox"><canvas id="realGDPIndexCompare"></canvas></div></section>
 <section class="panel"><h2>Capital stock</h2><p class="status">PWT 11.0 rnna · million 2021 USD</p><div class="chartbox"><canvas id="capital"></canvas></div></section>
@@ -146,7 +146,7 @@ function setText(id,value){document.getElementById(id).textContent=value;}
       drawLine('nbsRealGDP','NBS real GDP at constant 2020 prices',realGDPRows,'nbs_real_gdp_2020_100m_cny','100 million 2020 CNY');
       setText('nbsRealGDPStatus','NBS chained volume series · '+realGDPRows[0].year+'–'+realGDPRows[realGDPRows.length-1].year+' · 2020 prices · 100 million CNY');
     }else{
-      setText('nbsRealGDPStatus','NBS official real-GDP volume series is being regenerated from Statistical Yearbook table 3-4; chart will populate when the build completes.');
+      setText('nbsRealGDPStatus','NBS official real-GDP volume series is being regenerated from NBS historical growth rates and Statistical Yearbook 2025; chart will populate when the build completes.');
     }
     drawLine('gdp','PWT real GDP',pwtGDP,'rgdpna','million 2021 USD');
     if(annual.some(r=>toNumber(r.nbs_real_gdp_index_2020_100)!==null))drawNbsPwtIndexComparison(annual,pwt);

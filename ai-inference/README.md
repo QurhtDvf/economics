@@ -22,4 +22,4 @@ This project analyzes AI inference demand, constraints on GPUs and other compute
 | v0 | Initial dynamic input-output simulator | [Application](v0/ai-inference-economy-sim.html) | [App](v0/ai-inference-economy-sim-en.html) |
 | v1 | Expanded demand, token workload, GPU capacity formation, and 12-segment value chain | [App](v1/ja/) | [App](v1/) |
 
-See the [v0 README](v0/README.md), [v1 Japanese specification](v1/readme.md), and [v1 Japanese specification](v1/ja/readme.md).
+See the [v0 README](v0/README.md), [v1 English specification](v1/readme.md), and [v1 Japanese specification](v1/ja/readme.md).

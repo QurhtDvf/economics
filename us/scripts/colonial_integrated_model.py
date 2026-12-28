@@ -74,11 +74,22 @@ def main():
   ens1774=int(anchor["enslaved_population_persons"]); free_lf1774=int(anchor["free_labor_force_persons"])
   ens_lf1774=int(anchor["enslaved_labor_force_persons"]); total_lf1774=int(anchor["total_labor_force_persons"])
   free_rate=free_lf1774/non1774; enslaved_rate=ens_lf1774/ens1774
-  ny_age=[(int(r["year"]),float(r["share_pct"])/100) for r in age_rows if r["geography"]=="colony" and r["region"]=="New York"]
-  ny_all=[r for r in sex_rows if r["colony"]=="New York" and r["year"]=="1703" and r["age_category"]=="all_ages" and r["sex"] in ("male","female")]
-  ny_m=sum(int(r["persons"]) for r in ny_all if r["sex"]=="male"); ny_f=sum(int(r["persons"]) for r in ny_all if r["sex"]=="female")
-  ri_all=[r for r in sex_rows if r["colony"]=="Rhode Island" and r["year"]=="1755" and r["age_category"] in ("children","adults") and r["sex"] in ("male","female")]
+  ny_age=[(int(r["year"]),float(r["share_pct"])/100) for r in age_rows if r["geography"]=="colony" and r["region"]=="New York" and r["age_group"]=="under_16"]
+  md_age=[(int(r["year"]),float(r["share_pct"])/100) for r in age_rows if r["geography"]=="colony" and r["region"]=="Maryland" and r["age_group"]=="under_16"]
+  ny_sex_points=[]
+  for sy in ("1703","1746","1749","1756","1771"):
+   nr=[r for r in sex_rows if r["colony"]=="New York" and r["year"]==sy and r["age_category"]=="all_ages" and r["race_category"] in ("White","Black_historical_category")]
+   nm=sum(int(r["persons"]) for r in nr if r["sex"]=="male"); nf=sum(int(r["persons"]) for r in nr if r["sex"]=="female")
+   if nm+nf: ny_sex_points.append((int(sy),nm/(nm+nf)))
+  ny_sex_points.append((1774,.5))
+  ri_all=[r for r in sex_rows if r["colony"]=="Rhode Island" and r["year"]=="1755" and r["age_category"] in ("children","adults") and r["race_category"] in ("White","Black_historical_category")]
   ri_m=sum(int(r["persons"]) for r in ri_all if r["sex"]=="male"); ri_f=sum(int(r["persons"]) for r in ri_all if r["sex"]=="female")
+  ma_all=[r for r in sex_rows if r["colony"]=="Massachusetts" and r["year"]=="1764-65" and r["age_category"]=="all_ages" and r["race_category"] in ("White","Negro_and_mulatto")]
+  ma_m=sum(int(r["persons"]) for r in ma_all if r["sex"]=="male"); ma_f=sum(int(r["persons"]) for r in ma_all if r["sex"]=="female")
+  ne_sex_points=[]
+  if ri_m+ri_f: ne_sex_points.append((1755,ri_m/(ri_m+ri_f)))
+  if ma_m+ma_f: ne_sex_points.append((1764,ma_m/(ma_m+ma_f)))
+  ne_sex_points.append((1774,.5))
   occ_region="Southern Colonies" if region=="South Atlantic" else region
   occ=[r for r in occupation_rows if r["region"]==occ_region]
   get=lambda key: next(float(r["share_of_free_household_heads_pct"])/100 for r in occ if r["occupation_group"]==key)
@@ -103,15 +114,25 @@ def main():
     if ny_share is not None:
      under_base=.5*under_base+.5*ny_share
      age_class="50pct_New_York_colony_age_observation_50pct_regional_prior"
+   if region=="South Atlantic" and md_age:
+    md_share=md_age[0][1]
+    under_base=interpolate([(1650,spec["age0"]),(1755,md_share),(1774,spec["age1774"])],year)
+    age_class="Maryland_1755_colony_under16_share_proxy_for_South_Atlantic"
    if year==1774: under_base=spec["age1774"]
-   if region=="Middle Colonies" and ny_m+ny_f:
-    observed_male=ny_m/(ny_m+ny_f); weight=max(0,1-abs(year-1703)/71)
-    male_share=.5+(observed_male-.5)*.5*weight
-    sex_class="New_York_1703_all_age_sex_ratio_blended_with_regional_prior"
-   elif region=="New England" and ri_m+ri_f:
-    observed_male=ri_m/(ri_m+ri_f); weight=max(0,1-abs(year-1755)/105)
-    male_share=.5+(observed_male-.5)*weight
-    sex_class="Rhode_Island_1755_children_and_adults_sex_ratio_proxy"
+   if region=="Middle Colonies":
+    observed_male=interpolate(ny_sex_points,year)
+    if observed_male is not None:
+     male_share=.5+(observed_male-.5)*.5
+     sex_class="New_York_multi_year_sex_ratio_proxy_blended_with_regional_prior"
+    else:
+     male_share=.5; sex_class="assumed_equal_sex_ratio_no_complete_regional_observation"
+   elif region=="New England":
+    observed_male=interpolate(ne_sex_points,year)
+    if observed_male is not None:
+     male_share=.5+(observed_male-.5)*.5
+     sex_class="Rhode_Island_and_Massachusetts_local_sex_ratio_proxy"
+    else:
+     male_share=.5; sex_class="assumed_equal_sex_ratio_no_complete_regional_observation"
    else:
     male_share=.5; sex_class="assumed_equal_sex_ratio_no_complete_regional_observation"
    for scenario,sign,tfp_growth in (("low",-1,.001),("base",0,.0025),("high",1,.004)):

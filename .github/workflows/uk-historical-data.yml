@@ -20,7 +20,7 @@ on:
   schedule:
     - cron: "20 5 1 * *"
 concurrency:
-  group: uk-historical-data-refresh-fast
+  group: uk-historical-data-refresh
   cancel-in-progress: true
 permissions:
   contents: write

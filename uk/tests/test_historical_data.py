@@ -2,7 +2,7 @@ import csv, tempfile, unittest, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from scripts.ingest_historical_data import territory_for, territory_for_series, price_basis_for, parse_ons_csv
-from scripts.build_reconstructed_series import year_value
+from scripts.build_reconstructed_series import year_value, build_ons_current_price_sector_gva
 
 class HistoricalDataTests(unittest.TestCase):
     def test_territorial_breaks(self):
@@ -28,6 +28,19 @@ class HistoricalDataTests(unittest.TestCase):
         self.assertEqual(year_value("1270"),1270)
         self.assertEqual(year_value("1761-1770"),1761)
         self.assertEqual(year_value("2025"),2025)
+
+
+    def test_ons_current_price_sector_gva_panel(self):
+        rows=[]
+        build_ons_current_price_sector_gva(rows)
+        self.assertEqual(len(rows),255)
+        values={(r["variable_id"],r["year"]):float(r["value"]) for r in rows}
+        self.assertEqual(values[("ons_gva_current_price_kkd5",2025)],20035.0)
+        self.assertEqual(values[("ons_gva_current_price_kkj7",2025)],2250848.0)
+        sector_total=sum(values[(f"ons_gva_current_price_{code}",2025)] for code in ("kkd5","kkd7","kke3","kkh7","kkh9","kki3","kkj7"))
+        aggregate=values[("ons_gva_current_price_abml",2025)]
+        self.assertGreater(sector_total/aggregate,0.99)
+        self.assertLess(sector_total/aggregate,1.01)
 
     def test_union_and_partition_breaks(self):
         self.assertEqual(territory_for(1706),"England")

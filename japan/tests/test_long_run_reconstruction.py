@@ -50,7 +50,7 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(sum(r["comparison"]=="JIP2015_period_vs_WDI" for r in rows),8)
         self.assertEqual(sum(r["comparison"]=="JIP2026_annual_vs_WDI" for r in rows),28)
         self.assertEqual(sum(r["comparison"]=="SNA_annual_vs_WDI" for r in rows),10)
-        last_period=next(r for r in rows if r["comparison"]=="JIP2015_period_vs_WDI" and r["period"]=="2005-2012")
+        last_period=next(r for r in rows if r["comparison"]=="JIP2015_period_vs_WDI" and r["period"]=="2005-12")
         self.assertEqual(last_period["period_end"],2012)
         for row in rows:
             self.assertAlmostEqual(row["difference_pp"],row["reference_growth_pct"]-row["wdi_growth_pct"],places=10)

@@ -229,7 +229,7 @@
       "cdid": "CIHA",
       "frequency": "annual",
       "unit": "£m, chained volume measure",
-      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/ciha/ukea",
+      "url": "https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/timeseries/ciha/capstk",
       "description": "Consumption of fixed capital, total economy"
     }
   ],

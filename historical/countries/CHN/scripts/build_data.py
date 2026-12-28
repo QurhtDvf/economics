@@ -202,6 +202,8 @@ def build_nbs_population_employment_series(yearbook_population):
         "population_sdds_annual_count": sum(r["data_class"] == "published_annual_observation" for r in population_rows),
         "units": "10,000 persons",
         "method": "Employment: NBS Yearbook 2009 historical anchors before 2005 plus NBS SDDS annual observations 2005-2025. Population: NBS Yearbook 2025 historical OCR anchors before 2005 plus NBS SDDS annual observations 2005-2025. No interpolation.",
+        "source_break_years": [2005],
+        "census_revision_note": "NBS SDDS employment and population observations for 2011-2019 are revised after the Seventh National Population Census.",
     }
     return employment_rows, population_rows, metadata
 
@@ -673,7 +675,7 @@ def main():
             "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
-            "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
+            "coverage_warning": "NBS GDP historical values are published yearbook anchors rather than a complete annual series; population and employment before 2005 are sparse historical anchors; OCR-derived fixed-investment rows are retained only where year labels are legible. No missing NBS years are interpolated or replaced by international estimates.",
         },
         "source_files": source_manifest,
     }

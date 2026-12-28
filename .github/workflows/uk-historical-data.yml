@@ -20,7 +20,7 @@ on:
   schedule:
     - cron: "20 5 1 * *"
 concurrency:
-  group: uk-historical-data-refresh
+  group: uk-historical-data-refresh-fast
   cancel-in-progress: true
 permissions:
   contents: write
@@ -35,6 +35,8 @@ jobs:
       - name: Install workbook readers
         run: python -m pip install -r uk/requirements.txt
       - name: Download and normalize source data
+        env:
+          UK_FAST_INGEST: '1'
         run: python uk/scripts/ingest_historical_data.py
       - name: Extract historical workbook tables
         run: python uk/scripts/extract_research_workbooks.py

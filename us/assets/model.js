@@ -1,5 +1,5 @@
 const fmt = (x, d=2) => Number.isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:d}) : "—";
-const state = {data:[], series:"GDPC1", growth:2, shock:0, horizon:10};
+const state = {data:[], series:"GDPC1", growth:2, shock:0, horizon:10, range:"all"};
 async function loadData(){
   const status=document.querySelector("#status");
   try{
@@ -24,7 +24,7 @@ function drawChart(){
   const annual=new Map();
   for(const x of rows){const a=annual.get(x.year)||[];a.push(x.value);annual.set(x.year,a);}
   const points=[...annual].map(([year,v])=>({year,value:v.reduce((a,b)=>a+b,0)/v.length})).sort((a,b)=>a.year-b.year);
-  const recent=points.slice(-45),base=recent.at(-1);
+  const recent=state.range==="recent"?points.slice(-45):points,base=recent.at(-1);
   if(!base)return;
   const forecast=Array.from({length:state.horizon+1},(_,i)=>({year:base.year+i,value:base.value*Math.pow(1+(state.growth+state.shock)/100,i)}));
   const all=[...recent,...forecast.slice(1)],min=Math.min(...all.map(x=>x.value))*0.94,max=Math.max(...all.map(x=>x.value))*1.04;

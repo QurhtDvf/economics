@@ -128,7 +128,7 @@ def main():
     effective_anchor=total_lf1774*(sector_end[0]+1.20*sector_end[1]+1.35*sector_end[2])
     capital_proxy=(population/pop1774)**.85; alpha=.30
     tfp=(1+tfp_growth)**(year-1774)
-    gdp=pop1774*1430*tfp*(capital_proxy**alpha)*(max(.0001,effective_labor/effective_anchor)**(1-alpha))
+    gdp=pop1774*1430 if year==1774 else pop1774*1430*tfp*(capital_proxy**alpha)*(max(.0001,effective_labor/effective_anchor)**(1-alpha))
     gdp_out.append({"year":year,"region":region,"scenario":scenario,"population_persons":round(population),
      "labor_force_persons_model_or_benchmark":total_lf,"effective_labor_index":round(effective_labor,2),
      "capital_land_capacity_proxy_index":round(capital_proxy,6),"tfp_index":round(tfp,6),"capital_exponent_alpha":alpha,

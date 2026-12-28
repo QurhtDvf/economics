@@ -146,23 +146,21 @@ def parse_euro_number(value):
  try:return float(value)
  except ValueError:return None
 
-def parse_year_value_table(url):
+def parse_year_value_table(url, value_index=1, minimum_2025=100):
  parser=TableHTMLParser(); parser.feed(fetch_text(url))
  candidates=[]
  for table in parser.tables:
   out={}
   for row in table:
-   if len(row)<2:continue
+   if len(row)<=value_index:continue
    m=re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*",row[0])
    if not m:continue
-   value=parse_euro_number(row[1])
+   value=parse_euro_number(row[value_index])
    if value is not None:out[int(m.group(1))]=value
   if out:candidates.append(out)
- # Destatis long-run pages expose both level tables and percentage-change
- # tables. Select the level table by its 2025 nominal value, not the last
- # matching table (which is the growth-rate table).
- levels=[x for x in candidates if x.get(2025,0)>100]
- if not levels:raise RuntimeError(f"Destatis current-price level table not found: {url}")
+ # Destatis pages may contain both level tables and percentage-change tables.
+ levels=[x for x in candidates if x.get(2025,0)>minimum_2025]
+ if not levels:raise RuntimeError(f"Destatis annual level table not found: {url}")
  return max(levels,key=lambda x:x[2025])
 
 def parse_year_columns_table(url):
@@ -190,11 +188,16 @@ def build_destatis_long_run():
   "gdp":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html",
   "gfcf":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",
   "population_labour":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
+  "population_year_end":"https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/-tables-population-by-age-groups.html?nn=23752",
+  "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html",
  }
- gdp=parse_year_value_table(urls["gdp"])
- gfcf=parse_year_value_table(urls["gfcf"])
+ gdp=parse_year_value_table(urls["gdp"],minimum_2025=1000)
+ gfcf=parse_year_value_table(urls["gfcf"],minimum_2025=100)
  labour=parse_year_columns_table(urls["population_labour"])
- years=sorted(set(gdp)|set(gfcf)|set(labour))
+ population_year_end=parse_year_value_table(urls["population_year_end"],minimum_2025=10000000)
+ employment_national=parse_year_value_table(urls["employment_long_run"],value_index=1,minimum_2025=10000)
+ employment_domestic=parse_year_value_table(urls["employment_long_run"],value_index=2,minimum_2025=10000)
+ years=sorted(set(gdp)|set(gfcf)|set(labour)|set(population_year_end)|set(employment_national)|set(employment_domestic))
  rows=[]
  for year in years:
   l=labour.get(year,{})
@@ -202,10 +205,12 @@ def build_destatis_long_run():
    "year":year,
    "gdp_current_eur_bn":fmt(gdp.get(year)),
    "gfcf_current_eur_bn":fmt(gfcf.get(year)),
-   "population_thousand":fmt(l.get("population")),
+   "population_average_thousand":fmt(l.get("population")),
+   "population_year_end_thousand":fmt(population_year_end.get(year)/1000 if population_year_end.get(year) is not None else None),
    "labour_force_thousand":fmt(l.get("economically active population")),
    "unemployed_persons_thousand":fmt(l.get("unemployed person")),
-   "employed_persons_national_concept_thousand":fmt(l.get("employed persons")),
+   "employed_persons_national_concept_thousand":fmt(employment_national.get(year)),
+   "employed_persons_domestic_concept_thousand":fmt(employment_domestic.get(year)),
    "employees_national_concept_thousand":fmt(l.get("employees")),
    "self_employed_national_concept_thousand":fmt(l.get("self-employed")),
    "territory_definition":"former_territory_federal_republic_1970_1990" if 1970<=year<=1990 else ("unified_germany_1991_onward" if year>=1991 else "not_specified"),
@@ -256,7 +261,7 @@ def main():
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
   longrun=next((x for x in destatis_longrun if x["year"]==y),None)
   if longrun:
-   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
+   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_year_end_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
     out["destatis_longrun_"+key]=longrun.get(key,"")
   else:
    for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
@@ -275,7 +280,7 @@ def main():
   "capital_stock_source":"PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
   "interpolation":"Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
   "territorial_warning":"MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
-  "official_source":"Destatis public long-term tables fetched at build time: GDP and GFCF 1970-2025; population and labour-force series 2016-2025; 2023-2025 high-precision annual indicator observations retained separately.",
+  "official_source":"Destatis public long-term tables fetched at build time: GDP and GFCF 1970-2025; year-end population 1950-2025; employment national/domestic concept 1991-2025; population/labour participation 2016-2025; recent high-precision annual indicators retained separately.",
   "destatis_long_run_rows":len(destatis_longrun),"destatis_long_run_year_min":min(x["year"] for x in destatis_longrun),"destatis_long_run_year_max":max(x["year"] for x in destatis_longrun),
   "destatis_long_run_sources":destatis_urls}
  (DATA/"metadata").mkdir(parents=True,exist_ok=True)

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T04:23:04.348170+00:00",
+  "generated_at_utc": "2026-12-28T04:33:56.127356+00:00",
   "source": "Federal Reserve Bank of St. Louis FRED graph CSV",
   "series": {
     "GDPC1": {
@@ -50,7 +50,8 @@
     "status": 1125,
     "labor": 1125,
     "gdp": 1125,
-    "colony_population": 1565,
+    "colony_population": 1621,
+    "colony_legal_status": 4863,
     "national_gdp": 125
   }
 }

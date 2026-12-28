@@ -1,3 +1,5 @@
+[Historical Data Explorer](historical-dashboard.html)
+
 # Japan Economic Model
 - [長期統計ダッシュボード（GDP・人口・資本）](data.html)
 

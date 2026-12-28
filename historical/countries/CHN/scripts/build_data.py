@@ -781,8 +781,7 @@ def main():
 
     nbs_fields = [
         "year", "gdp_current_price_100m_cny", "real_gdp_growth_percent",
-        "population_10k", "employment_10k", "fixed_asset_investment_100m_cny",
-        "fixed_asset_investment_total_100m_cny", "fixed_asset_investment_excluding_rural_100m_cny",
+        "population_10k", "employment_10k", "fixed_asset_investment_total_100m_cny", "fixed_asset_investment_excluding_rural_100m_cny",
         "release_date", "classification", "source_id", "source_url",
     ]
     write_csv(DATA / "historical" / "nbs_official_annual.csv", nbs_fields, NBS_RELEASES)

@@ -11,5 +11,5 @@ year,source_table_total_persons,out_of_scope_VT_KY_TN_persons,original_13_region
 1740,905563,0,905569,-6,HSUS_Z1_19,Six-person residual between printed total and sum of colony rows
 1750,1170760,0,1170810,-50,HSUS_Z1_19,Fifty-person residual between printed total and sum of colony rows
 1760,1593625,0,1593625,0,HSUS_Z1_19,Source total equals original thirteen-colony regional sum
-1770,2148076,26700,2121376,0,HSUS_Z1_19,Subtract Vermont Kentucky and Tennessee because they are outside original thirteen colonies
+1770,2148076,26700,2121373,3,HSUS_Z1_19,Subtract Vermont Kentucky and Tennessee; retain 3-person residual between printed total and colony rows
 1780,2780369,102620,2677749,0,HSUS_Z1_19,Subtract Vermont Kentucky and Tennessee because they are outside original thirteen colonies

@@ -107,8 +107,8 @@ class ColonialLaborModelTests(unittest.TestCase):
                      and x["year"] == year)
             self.assertEqual(int(r["population_persons"]), population)
             self.assertEqual(r["population_data_class"],
-                             "published_colony_population_observation"
-                             if year != "1755" else "published_colony_population_observation")
+                             "direct_colonial_census" if year == "1755"
+                             else "published_census_reconstruction")
 
     def test_maryland_1704_archival_synthesis_anchor_is_used(self):
         r = next(x for x in self.colony_status if x["colony"] == "Maryland"

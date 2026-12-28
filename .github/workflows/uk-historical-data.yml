@@ -11,6 +11,7 @@ on:
       - 'uk/scenarios/run.py'
       - 'uk/scripts/run_model.py'
       - 'uk/requirements.txt'
+      - 'uk/tests/**'
       - 'uk/data/historical/sources.json'
       - '.github/workflows/uk-historical-data.yml'
   workflow_dispatch:

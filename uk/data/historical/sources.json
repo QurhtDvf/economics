@@ -141,7 +141,7 @@
       "cdid": "MGRZ",
       "frequency": "monthly",
       "unit": "thousand persons, seasonally adjusted",
-      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/mgrz/lms",
       "description": "Number of people in employment aged 16 and over"
     },
     {
@@ -149,7 +149,7 @@
       "cdid": "YBUS",
       "frequency": "monthly",
       "unit": "million hours per week, seasonally adjusted",
-      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybus",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybus/lms",
       "description": "Total actual weekly hours worked"
     },
     {
@@ -157,7 +157,7 @@
       "cdid": "YBUV",
       "frequency": "monthly",
       "unit": "hours per worker per week, seasonally adjusted",
-      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybuv",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ybuv/lms",
       "description": "Average actual weekly hours worked per worker"
     },
     {
@@ -205,7 +205,7 @@
       "cdid": "LF24",
       "frequency": "monthly",
       "unit": "percent, seasonally adjusted",
-      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24",
+      "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms",
       "description": "Employment rate aged 16 to 64"
     },
     {

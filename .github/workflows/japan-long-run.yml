@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   estimate:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[auto-wdi-refresh]')
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[auto-wdi-refresh]') && !contains(github.event.head_commit.message, '[auto-jip-refresh]')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -36,8 +36,10 @@ jobs:
       - name: Refresh World Bank annual GDP and population data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/refresh_wdi_data.py
-      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/inspect_jip2026.py
-      - run: python scripts/inspect_jip2026.py
+      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py
+      - name: Refresh JIP 2026 factor panel
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
+        run: python scripts/refresh_jip2026_data.py
       - run: python scripts/validate_historical_data.py
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python scripts/build_long_run.py
@@ -46,15 +48,15 @@ jobs:
           node-version: '22'
       - run: node --check app.js && node --check long-run/app.js && node --check en/long-run/app.js
       - name: Commit refreshed source data and estimates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/historical/gdp_wdi_link.csv data/estimated/long_run_model.json data/estimated/long_run_annual.csv data/estimated/growth_accounting_1937_1970.csv
+          git add data/historical/gdp_wdi_link.csv data/historical/factor_panel_jip_1994_2022.csv data/estimated/long_run_model.json data/estimated/long_run_annual.csv data/estimated/growth_accounting_1937_1970.csv data/estimated/jip_growth_accounting_1994_2022.csv
           if git diff --cached --quiet; then
             echo "No WDI revisions or estimate changes to commit."
           else
-            git commit -m "chore(data): automated WDI refresh [auto-wdi-refresh]"
+            git commit -m "chore(data): automated source refresh [auto-jip-refresh]"
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
@@ -64,3 +66,4 @@ jobs:
             japan/data/estimated/long_run_model.json
             japan/data/estimated/long_run_annual.csv
             japan/data/estimated/growth_accounting_1937_1970.csv
+            japan/data/estimated/jip_growth_accounting_1994_2022.csv

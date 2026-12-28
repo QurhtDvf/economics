@@ -181,7 +181,7 @@ def main():
         rec["gdp_2003_usd"]=sum(int(r["gdp_value_added_2003_usd"]) for r in observed)
         rec["accounting_residual_2003_usd"]=rec["total_gross_output_2003_usd"]-rec["total_intermediate_consumption_2003_usd"]-rec["gdp_2003_usd"]
         rec["data_class"]="13_colony_sectoral_model_estimate"
-        rec["method_note"]="GDP is the sum of four sector value-added accounts from observed colony estimates; early years omit colonies not separately established or without separate population allocation. Missing cells are blank, never zero."
+        rec["method_note"]="GDP is the sum of four sector value-added accounts. Regional 1774 productivity levels use Lindert-Williamson published regional gross-income-per-person ratios, normalized to the explicitly assumed national 1,430 2003-USD/person scale; colony-sector shares, productivity growth and intermediate-input ratios remain assumptions. Early years omit unsupported colony allocations; blanks are not zero."
         national.append(rec)
     write("colonial_13_colony_national_gdp.csv",national)
     return {"colony_sector_year_scenario_rows":len(out),"national_year_scenario_rows":len(national)}

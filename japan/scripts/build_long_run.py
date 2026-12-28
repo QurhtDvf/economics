@@ -96,14 +96,28 @@ def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
 def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
     history=interpolate_benchmarks(benchmarks,1721,2010)
+    wdi=read_csv(DATA/"gdp_wdi_link_2010_2025.csv")
+    wdi_base=next(r for r in wdi if int(r["year"])==2010)
+    gdp_base=history[-1]["real_gdp_million_1990_intl_usd"]
+    for r in wdi:
+        year=int(r["year"])
+        if year<=2010: continue
+        linked_gdp=gdp_base*float(r["gdp_constant_2015_usd"])/float(wdi_base["gdp_constant_2015_usd"])
+        population=float(r["population_million"])
+        history.append({"year":year,
+            "gdp_per_capita_1990_intl_usd":linked_gdp/population,
+            "population_million":population,
+            "real_gdp_million_1990_intl_usd":linked_gdp,
+            "data_class":"wdi_growth_linked",
+            "source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
     forecast_rows=forecast(popbase,horizon=horizon)
-    return {"status":"ok","historical_period":[1721,2010],
-        "historical_method":"Published GDP-per-capita benchmarks; log-linear interpolation between benchmark years.",
+    return {"status":"ok","historical_period":[1721,2025],
+        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; 2011-2025 linked by World Bank real GDP growth rates with annual population observations.",
         "historical_unit":"million 1990 international dollars",
-        "benchmark_count":len(benchmarks),"annual_history_rows":len(history),
+        "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
         "forecast_base_year":2026,"forecast":forecast_rows,
@@ -114,9 +128,9 @@ def run(horizon=20):
             "initial_tfp_index":100,"initial_labour_index":100,
             "population_base_source":popbase["source"]},
         "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",
-            "Historical GDP benchmarks use 1990 international dollars and are not directly comparable to yen-denominated SNA.",
+            Historical GDP benchmarks use 1990 international dollars. 2011-2025 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
             "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
-            "The 2026 onward path is a conditional normalized scenario, not an official forecast."]}
+            "The 2026 onward path is a conditional normalized scenario, not an official forecast.",\n            "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."]}
 
 def write_outputs(result):
     OUT.mkdir(parents=True,exist_ok=True)

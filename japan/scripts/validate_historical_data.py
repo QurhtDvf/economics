@@ -41,10 +41,10 @@ wdi_years=[int(r["year"]) for r in wdi]
 if not wdi_years or wdi_years[0]!=2010 or wdi_years[-1]<2025 or wdi_years!=list(range(2010,wdi_years[-1]+1)): raise SystemExit("WDI bridge must cover 2010 through its latest common year without gaps")
 for r in wdi:
  if float(r["gdp_constant_2015_usd"])<=0 or float(r["population_million"])<=0: raise SystemExit(f"Invalid WDI bridge value in {r['year']}")
-jip_path=ROOT/"data/historical/factor_panel_jip_1994_2022.csv"
+jip_path=ROOT/"data/historical/factor_panel_jip.csv"
 with jip_path.open(encoding="utf-8-sig",newline="") as f: jip=list(csv.DictReader(f))
 jip_years=[int(r["year"]) for r in jip]
-if jip_years!=list(range(1994,2023)): raise SystemExit("JIP factor panel must cover 1994-2022 exactly once")
+if jip_years!=list(range(1994,2024)): raise SystemExit("JIP factor panel must cover 1994-2022 exactly once")
 for r in jip:
  for key in ("real_value_added_million_yen_2015","labour_input_index_2015_1","capital_input_index_2015_1","capital_stock_index_2015_1"):
   if float(r[key])<=0: raise SystemExit(f"Non-positive JIP input {key} in {r['year']}")

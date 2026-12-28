@@ -97,7 +97,7 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
     migration=float(net_migration_million if net_migration_million is not None else assumptions.get("annual_net_migration_million",.30))
     if fertility<0 or abs(migration)>5: raise ValueError("Invalid fertility or migration assumption")
     # Approximate annual age-specific fertility rates, applied to female population.
-    asfr=[0,0,.003,.025,.075,.095,.055,.012,.001,0,0,0,0,0,0,0,0,0,0,0,0]
+    asfr=[0,0,.0025,.021,.063,.078,.045,.0098,.0008,0,0,0,0,0,0,0,0,0,0,0,0]
     # Five-year survival probabilities by age band; separate male/female schedules.
     surv_m=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015]
     surv_f=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035]

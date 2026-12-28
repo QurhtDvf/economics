@@ -1844,7 +1844,7 @@
     },
     {
       "year": 1950,
-      "gdp_per_capita_1990_intl_usd": 2076,
+      "gdp_per_capita_1990_intl_usd": 2076.0,
       "population_million": 83.19999999999999,
       "real_gdp_million_1990_intl_usd": 172723.19999999998,
       "data_class": "benchmark",
@@ -2244,7 +2244,7 @@
     },
     {
       "year": 2000,
-      "gdp_per_capita_1990_intl_usd": 20497,
+      "gdp_per_capita_1990_intl_usd": 20497.0,
       "population_million": 126.89999999999996,
       "real_gdp_million_1990_intl_usd": 2601069.2999999993,
       "data_class": "benchmark",
@@ -2324,9 +2324,9 @@
     },
     {
       "year": 2010,
-      "gdp_per_capita_1990_intl_usd": 21990,
+      "gdp_per_capita_1990_intl_usd": 21990.0,
       "population_million": 128.1,
-      "real_gdp_million_1990_intl_usd": 2816919,
+      "real_gdp_million_1990_intl_usd": 2816919.0,
       "data_class": "benchmark",
       "source_id": "saito_settsu_2024_table1"
     },
@@ -2618,8 +2618,8 @@
       "capital_contribution_pp": 1.0851964628774133,
       "labour_contribution_pp": -1.0459024208431282,
       "land_contribution_pp": 0.004260399488979723,
-      "published_tfp_growth_pct": 9.063727410493232,
-      "accounting_gap_pp": -0.019896534351664386,
+      "published_tfp_growth_pct": 9.063727410493234,
+      "accounting_gap_pp": -0.019896534351666162,
       "capital_share": 0.2495,
       "labour_share": 0.738,
       "land_share": 0.0125
@@ -2725,7 +2725,7 @@
       "gdp_growth_log_pct": 11.747207303791264,
       "capital_contribution_pp": 3.010588204517574,
       "labour_contribution_pp": 1.7121647497328352,
-      "land_contribution_pp": 0,
+      "land_contribution_pp": 0.0,
       "published_tfp_growth_pct": 6.947237281476718,
       "accounting_gap_pp": 0.07721706806413575,
       "capital_share": 0.273,
@@ -2854,7 +2854,463 @@
     }
   ],
   "factor_diagnostic_rows": 33,
+  "jip_factor_period": [
+    1994,
+    2023
+  ],
+  "jip_factor_diagnostics": [
+    {
+      "year": 1995,
+      "value_added_growth_pct": 2.574735857148851,
+      "labour_hours_contribution_pp": 0.6671642118012101,
+      "labour_quality_contribution_pp": 0.9319054840652011,
+      "labour_total_contribution_pp": 1.5990696958664112,
+      "capital_stock_contribution_pp": 0.9196843625878611,
+      "capital_quality_contribution_pp": 0.41653038213534854,
+      "capital_total_contribution_pp": 1.3362147447232098,
+      "tfp_growth_pct": -0.36054858344076995,
+      "accounting_residual_pp": 1.6653345369377348e-16,
+      "labour_input_index_2015_1": 0.9948880238632307,
+      "capital_input_index_2015_1": 0.7808262378034346,
+      "labour_share": 0.313836938563669,
+      "capital_share": 0.686163061436331
+    },
+    {
+      "year": 1996,
+      "value_added_growth_pct": 3.2463950613265506,
+      "labour_hours_contribution_pp": 0.026871785839804558,
+      "labour_quality_contribution_pp": -0.025024458124412573,
+      "labour_total_contribution_pp": 0.0018473277153919845,
+      "capital_stock_contribution_pp": 0.9658539593203489,
+      "capital_quality_contribution_pp": 0.4970849098764242,
+      "capital_total_contribution_pp": 1.462938869196773,
+      "tfp_growth_pct": 1.7816088644143853,
+      "accounting_residual_pp": 4.440892098500626e-16,
+      "labour_input_index_2015_1": 0.9928692425190742,
+      "capital_input_index_2015_1": 0.8179325098921512,
+      "labour_share": 0.3163708818585386,
+      "capital_share": 0.6836291181414613
+    },
+    {
+      "year": 1997,
+      "value_added_growth_pct": 1.4355768939117668,
+      "labour_hours_contribution_pp": -0.8157671842216921,
+      "labour_quality_contribution_pp": 0.09501581847925841,
+      "labour_total_contribution_pp": -0.7207513657424337,
+      "capital_stock_contribution_pp": 0.8424555315247455,
+      "capital_quality_contribution_pp": 0.37986217512873643,
+      "capital_total_contribution_pp": 1.2223177066534818,
+      "tfp_growth_pct": 0.9340105530007187,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 0.9887288114406784,
+      "capital_input_index_2015_1": 0.8505654187391777,
+      "labour_share": 0.30851196250013485,
+      "capital_share": 0.6914880374998651
+    },
+    {
+      "year": 1998,
+      "value_added_growth_pct": -1.2836394002905225,
+      "labour_hours_contribution_pp": -1.086817955921816,
+      "labour_quality_contribution_pp": 0.8146148508525828,
+      "labour_total_contribution_pp": -0.2722031050692333,
+      "capital_stock_contribution_pp": 0.7222141184871494,
+      "capital_quality_contribution_pp": 0.026430570676074135,
+      "capital_total_contribution_pp": 0.7486446891632236,
+      "tfp_growth_pct": -1.7600809843845129,
+      "accounting_residual_pp": 2.220446049250313e-16,
+      "labour_input_index_2015_1": 0.9877645676235025,
+      "capital_input_index_2015_1": 0.8714520275962979,
+      "labour_share": 0.30868540181487847,
+      "capital_share": 0.6913145981851215
+    },
+    {
+      "year": 1999,
+      "value_added_growth_pct": -0.1042438666679169,
+      "labour_hours_contribution_pp": -0.7423572745400844,
+      "labour_quality_contribution_pp": 0.3264656233272649,
+      "labour_total_contribution_pp": -0.41589165121281946,
+      "capital_stock_contribution_pp": 0.6187491602457879,
+      "capital_quality_contribution_pp": -0.03701114533822251,
+      "capital_total_contribution_pp": 0.5817380149075654,
+      "tfp_growth_pct": -0.2700902303626628,
+      "accounting_residual_pp": 5.551115123125783e-17,
+      "labour_input_index_2015_1": 0.9813673333719021,
+      "capital_input_index_2015_1": 0.8880124471146006,
+      "labour_share": 0.3093648497690238,
+      "capital_share": 0.6906351502309762
+    },
+    {
+      "year": 2000,
+      "value_added_growth_pct": 2.2423770444724016,
+      "labour_hours_contribution_pp": 0.5942137471310381,
+      "labour_quality_contribution_pp": 0.7927380917426868,
+      "labour_total_contribution_pp": 1.386951838873725,
+      "capital_stock_contribution_pp": 0.577739887257979,
+      "capital_quality_contribution_pp": -0.009215056587759424,
+      "capital_total_contribution_pp": 0.5685248306702195,
+      "tfp_growth_pct": 0.2869003749284573,
+      "accounting_residual_pp": -3.3306690738754696e-16,
+      "labour_input_index_2015_1": 0.9952739953770009,
+      "capital_input_index_2015_1": 0.9045429477820109,
+      "labour_share": 0.30712183960890777,
+      "capital_share": 0.6928781603910923
+    },
+    {
+      "year": 2001,
+      "value_added_growth_pct": -0.47571442879088416,
+      "labour_hours_contribution_pp": -1.789399417327717,
+      "labour_quality_contribution_pp": 0.007529737797043954,
+      "labour_total_contribution_pp": -1.781869679530673,
+      "capital_stock_contribution_pp": 0.49488588334744044,
+      "capital_quality_contribution_pp": 0.014257145108797364,
+      "capital_total_contribution_pp": 0.5091430284562378,
+      "tfp_growth_pct": 0.7970122222835512,
+      "accounting_residual_pp": -1.1102230246251565e-16,
+      "labour_input_index_2015_1": 0.9695344606363064,
+      "capital_input_index_2015_1": 0.9195107264676434,
+      "labour_share": 0.31333319664294207,
+      "capital_share": 0.686666803357058
+    },
+    {
+      "year": 2002,
+      "value_added_growth_pct": 0.2869930015914496,
+      "labour_hours_contribution_pp": -1.458372022672563,
+      "labour_quality_contribution_pp": 0.47360216624676243,
+      "labour_total_contribution_pp": -0.9847698564258005,
+      "capital_stock_contribution_pp": 0.3236267381092489,
+      "capital_quality_contribution_pp": -0.11433729549979756,
+      "capital_total_contribution_pp": 0.20928944260945137,
+      "tfp_growth_pct": 1.0624734154077986,
+      "accounting_residual_pp": 2.220446049250313e-16,
+      "labour_input_index_2015_1": 0.9592561905664388,
+      "capital_input_index_2015_1": 0.9256428508020461,
+      "labour_share": 0.3164155183666493,
+      "capital_share": 0.6835844816333507
+    },
+    {
+      "year": 2003,
+      "value_added_growth_pct": 1.5636041471190472,
+      "labour_hours_contribution_pp": 0.12486211865125778,
+      "labour_quality_contribution_pp": 0.3568908014038469,
+      "labour_total_contribution_pp": 0.48175292005510467,
+      "capital_stock_contribution_pp": 0.26841300635396476,
+      "capital_quality_contribution_pp": -0.022115058951575256,
+      "capital_total_contribution_pp": 0.2462979474023895,
+      "tfp_growth_pct": 0.8355532796615529,
+      "accounting_residual_pp": 3.3306690738754696e-16,
+      "labour_input_index_2015_1": 0.969790448930264,
+      "capital_input_index_2015_1": 0.9329391295355759,
+      "labour_share": 0.3109763233650928,
+      "capital_share": 0.6890236766349072
+    },
+    {
+      "year": 2004,
+      "value_added_growth_pct": 2.214642726210107,
+      "labour_hours_contribution_pp": 0.9684076783135307,
+      "labour_quality_contribution_pp": 0.6067991523907914,
+      "labour_total_contribution_pp": 1.575206830704322,
+      "capital_stock_contribution_pp": 0.22210794965352873,
+      "capital_quality_contribution_pp": 0.09084584270559157,
+      "capital_total_contribution_pp": 0.3129537923591203,
+      "tfp_growth_pct": 0.32648210314666465,
+      "accounting_residual_pp": 5.551115123125783e-17,
+      "labour_input_index_2015_1": 0.9933134179135851,
+      "capital_input_index_2015_1": 0.9424594453938612,
+      "labour_share": 0.30550328016296857,
+      "capital_share": 0.6944967198370314
+    },
+    {
+      "year": 2005,
+      "value_added_growth_pct": 2.327401422304505,
+      "labour_hours_contribution_pp": -0.3826301709171112,
+      "labour_quality_contribution_pp": 0.5535973418315359,
+      "labour_total_contribution_pp": 0.17096717091442465,
+      "capital_stock_contribution_pp": 0.27306800831723427,
+      "capital_quality_contribution_pp": 0.19835187683172237,
+      "capital_total_contribution_pp": 0.4714198851489566,
+      "tfp_growth_pct": 1.6850143662411239,
+      "accounting_residual_pp": 2.220446049250313e-16,
+      "labour_input_index_2015_1": 0.9986211992021066,
+      "capital_input_index_2015_1": 0.9571017978693106,
+      "labour_share": 0.3060604753048533,
+      "capital_share": 0.6939395246951467
+    },
+    {
+      "year": 2006,
+      "value_added_growth_pct": 1.383535343180433,
+      "labour_hours_contribution_pp": 1.2014285767592239,
+      "labour_quality_contribution_pp": 0.7765842522620856,
+      "labour_total_contribution_pp": 1.9780128290213095,
+      "capital_stock_contribution_pp": 0.24962807074436402,
+      "capital_quality_contribution_pp": 0.19073650454316957,
+      "capital_total_contribution_pp": 0.4403645752875336,
+      "tfp_growth_pct": -1.0348420611284104,
+      "accounting_residual_pp": 2.220446049250313e-16,
+      "labour_input_index_2015_1": 1.033136627084304,
+      "capital_input_index_2015_1": 0.9709681821396309,
+      "labour_share": 0.3062397917855911,
+      "capital_share": 0.693760208214409
+    },
+    {
+      "year": 2007,
+      "value_added_growth_pct": 1.5977807578916445,
+      "labour_hours_contribution_pp": -0.5804059195109305,
+      "labour_quality_contribution_pp": -0.35868195635526184,
+      "labour_total_contribution_pp": -0.9390878758661922,
+      "capital_stock_contribution_pp": 0.19747112748911824,
+      "capital_quality_contribution_pp": 0.25728672240279876,
+      "capital_total_contribution_pp": 0.45475784989191703,
+      "tfp_growth_pct": 2.08211078386592,
+      "accounting_residual_pp": 4.440892098500626e-16,
+      "labour_input_index_2015_1": 1.0208973800030485,
+      "capital_input_index_2015_1": 0.9854019307335458,
+      "labour_share": 0.3101340613203402,
+      "capital_share": 0.6898659386796597
+    },
+    {
+      "year": 2008,
+      "value_added_growth_pct": -1.3534354684768168,
+      "labour_hours_contribution_pp": -1.1710305735988455,
+      "labour_quality_contribution_pp": -0.17256361312755578,
+      "labour_total_contribution_pp": -1.3435941867264014,
+      "capital_stock_contribution_pp": 0.08659251538011813,
+      "capital_quality_contribution_pp": 0.19529115399531552,
+      "capital_total_contribution_pp": 0.28188366937543363,
+      "tfp_growth_pct": -0.29172495112584934,
+      "accounting_residual_pp": 1.6653345369377348e-16,
+      "labour_input_index_2015_1": 1.0053326454299814,
+      "capital_input_index_2015_1": 0.9943264089383141,
+      "labour_share": 0.3151678283601686,
+      "capital_share": 0.6848321716398313
+    },
+    {
+      "year": 2009,
+      "value_added_growth_pct": -7.57198562606467,
+      "labour_hours_contribution_pp": -2.8833801832482973,
+      "labour_quality_contribution_pp": 0.6203283864647213,
+      "labour_total_contribution_pp": -2.263051796783576,
+      "capital_stock_contribution_pp": -0.12656662855033388,
+      "capital_quality_contribution_pp": -0.1278974333831939,
+      "capital_total_contribution_pp": -0.2544640619335278,
+      "tfp_growth_pct": -5.054469767347566,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 0.9745691748749729,
+      "capital_input_index_2015_1": 0.9863591486362022,
+      "labour_share": 0.31743428943900703,
+      "capital_share": 0.682565710560993
+    },
+    {
+      "year": 2010,
+      "value_added_growth_pct": 4.00413589310314,
+      "labour_hours_contribution_pp": 0.7021372701032883,
+      "labour_quality_contribution_pp": 0.2792298894551458,
+      "labour_total_contribution_pp": 0.9813671595584341,
+      "capital_stock_contribution_pp": -0.136695164352157,
+      "capital_quality_contribution_pp": -0.06178296088283231,
+      "capital_total_contribution_pp": -0.1984781252349893,
+      "tfp_growth_pct": 3.2212468587796943,
+      "accounting_residual_pp": 4.440892098500626e-16,
+      "labour_input_index_2015_1": 0.9934205394729454,
+      "capital_input_index_2015_1": 0.9801336499789759,
+      "labour_share": 0.3095106695669535,
+      "capital_share": 0.6904893304330465
+    },
+    {
+      "year": 2011,
+      "value_added_growth_pct": -0.2585226355028562,
+      "labour_hours_contribution_pp": -0.3737854032033468,
+      "labour_quality_contribution_pp": -0.03292963758522841,
+      "labour_total_contribution_pp": -0.40671504078857523,
+      "capital_stock_contribution_pp": -0.09052506320072526,
+      "capital_quality_contribution_pp": -0.07106246913625562,
+      "capital_total_contribution_pp": -0.16158753233698087,
+      "tfp_growth_pct": 0.3097799376226999,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 0.9908270449366167,
+      "capital_input_index_2015_1": 0.9749319967494074,
+      "labour_share": 0.2978221802709305,
+      "capital_share": 0.7021778197290696
+    },
+    {
+      "year": 2012,
+      "value_added_growth_pct": 1.313671777117759,
+      "labour_hours_contribution_pp": 0.6607845198295407,
+      "labour_quality_contribution_pp": 0.5345378184457735,
+      "labour_total_contribution_pp": 1.1953223382753142,
+      "capital_stock_contribution_pp": -0.010557302297346695,
+      "capital_quality_contribution_pp": 0.04442427729438363,
+      "capital_total_contribution_pp": 0.03386697499703693,
+      "tfp_growth_pct": 0.08448246384540799,
+      "accounting_residual_pp": -5.551115123125783e-17,
+      "labour_input_index_2015_1": 1.008194091479763,
+      "capital_input_index_2015_1": 0.9760540893845638,
+      "labour_share": 0.29102394208126026,
+      "capital_share": 0.7089760579187397
+    },
+    {
+      "year": 2013,
+      "value_added_growth_pct": 2.247151489369843,
+      "labour_hours_contribution_pp": -0.966446497464785,
+      "labour_quality_contribution_pp": -0.6056912356221806,
+      "labour_total_contribution_pp": -1.5721377330869655,
+      "capital_stock_contribution_pp": 0.053050501114262225,
+      "capital_quality_contribution_pp": 0.060245047194070735,
+      "capital_total_contribution_pp": 0.11329554830833297,
+      "tfp_growth_pct": 3.7059936741484756,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 0.9856166910272142,
+      "capital_input_index_2015_1": 0.9798868976059059,
+      "labour_share": 0.28713992665592686,
+      "capital_share": 0.7128600733440731
+    },
+    {
+      "year": 2014,
+      "value_added_growth_pct": 0.4243056282709934,
+      "labour_hours_contribution_pp": 0.059891170851183485,
+      "labour_quality_contribution_pp": -0.2994164136408189,
+      "labour_total_contribution_pp": -0.2395252427896354,
+      "capital_stock_contribution_pp": 0.10281644704361634,
+      "capital_quality_contribution_pp": 0.1354427902225197,
+      "capital_total_contribution_pp": 0.23825923726613604,
+      "tfp_growth_pct": 0.4255716337944927,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 0.9837132636818434,
+      "capital_input_index_2015_1": 0.9881582838210966,
+      "labour_share": 0.2797568071249928,
+      "capital_share": 0.7202431928750073
+    },
+    {
+      "year": 2015,
+      "value_added_growth_pct": 1.83423268062553,
+      "labour_hours_contribution_pp": 0.15918343014000244,
+      "labour_quality_contribution_pp": 0.8584584711006964,
+      "labour_total_contribution_pp": 1.0176419012406988,
+      "capital_stock_contribution_pp": 0.14019756140236903,
+      "capital_quality_contribution_pp": 0.18899676874932647,
+      "capital_total_contribution_pp": 0.3291943301516955,
+      "tfp_growth_pct": 0.48739644923313585,
+      "accounting_residual_pp": -1.1102230246251565e-16,
+      "labour_input_index_2015_1": 1.0,
+      "capital_input_index_2015_1": 1.0,
+      "labour_share": 0.2729356278893871,
+      "capital_share": 0.7270643721106129
+    },
+    {
+      "year": 2016,
+      "value_added_growth_pct": 0.7443655752901438,
+      "labour_hours_contribution_pp": 0.5215051851698757,
+      "labour_quality_contribution_pp": -0.07313696676945736,
+      "labour_total_contribution_pp": 0.4483682184004183,
+      "capital_stock_contribution_pp": 0.12217552055635109,
+      "capital_quality_contribution_pp": 0.07172553457157961,
+      "capital_total_contribution_pp": 0.1939010551279307,
+      "tfp_growth_pct": 0.10209630176179477,
+      "accounting_residual_pp": 4.163336342344337e-17,
+      "labour_input_index_2015_1": 1.0087780953033918,
+      "capital_input_index_2015_1": 1.0071815329205898,
+      "labour_share": 0.269000140707098,
+      "capital_share": 0.730999859292902
+    },
+    {
+      "year": 2017,
+      "value_added_growth_pct": 2.283100273288688,
+      "labour_hours_contribution_pp": 1.1149035738235977,
+      "labour_quality_contribution_pp": 0.5803535497984065,
+      "labour_total_contribution_pp": 1.6952571236220042,
+      "capital_stock_contribution_pp": 0.1503581298552685,
+      "capital_quality_contribution_pp": 0.11146563956649955,
+      "capital_total_contribution_pp": 0.26182376942176805,
+      "tfp_growth_pct": 0.32601938024491567,
+      "accounting_residual_pp": -1.6653345369377348e-16,
+      "labour_input_index_2015_1": 1.0353563495882034,
+      "capital_input_index_2015_1": 1.0171667781263516,
+      "labour_share": 0.26180125268917676,
+      "capital_share": 0.7381987473108232
+    },
+    {
+      "year": 2018,
+      "value_added_growth_pct": 0.7783106117321551,
+      "labour_hours_contribution_pp": 0.07961942049703821,
+      "labour_quality_contribution_pp": -0.798051173141217,
+      "labour_total_contribution_pp": -0.7184317526441788,
+      "capital_stock_contribution_pp": 0.16571619743076305,
+      "capital_quality_contribution_pp": 0.11026545459154768,
+      "capital_total_contribution_pp": 0.27598165202231073,
+      "tfp_growth_pct": 1.2207607123540232,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 1.0263046998370429,
+      "capital_input_index_2015_1": 1.0280769310475215,
+      "labour_share": 0.25555573370531054,
+      "capital_share": 0.7444442662946895
+    },
+    {
+      "year": 2019,
+      "value_added_growth_pct": -0.5802104492693888,
+      "labour_hours_contribution_pp": -0.5024803201203215,
+      "labour_quality_contribution_pp": 0.29744455834962125,
+      "labour_total_contribution_pp": -0.20503576177070026,
+      "capital_stock_contribution_pp": 0.14587879774393522,
+      "capital_quality_contribution_pp": 0.10220050332738653,
+      "capital_total_contribution_pp": 0.24807930107132176,
+      "tfp_growth_pct": -0.6232539885700102,
+      "accounting_residual_pp": 0.0,
+      "labour_input_index_2015_1": 1.0243358010013766,
+      "capital_input_index_2015_1": 1.0381499026152368,
+      "labour_share": 0.2533150047118942,
+      "capital_share": 0.7466849952881058
+    },
+    {
+      "year": 2020,
+      "value_added_growth_pct": -4.953783204038119,
+      "labour_hours_contribution_pp": -3.4456888782154875,
+      "labour_quality_contribution_pp": -0.6857464206323801,
+      "labour_total_contribution_pp": -4.131435298847868,
+      "capital_stock_contribution_pp": 0.0651552355833695,
+      "capital_quality_contribution_pp": -0.03173414258308554,
+      "capital_total_contribution_pp": 0.03342109300028396,
+      "tfp_growth_pct": -0.855768998190536,
+      "accounting_residual_pp": 3.3306690738754696e-16,
+      "labour_input_index_2015_1": 0.9789199580164556,
+      "capital_input_index_2015_1": 1.0395206915377029,
+      "labour_share": 0.2532400960601621,
+      "capital_share": 0.7467599039398378
+    },
+    {
+      "year": 2021,
+      "value_added_growth_pct": 3.4808606581234955,
+      "labour_hours_contribution_pp": 1.3099006411687417,
+      "labour_quality_contribution_pp": 0.6129911434799387,
+      "labour_total_contribution_pp": 1.9228917846486804,
+      "capital_stock_contribution_pp": 0.0775507806578093,
+      "capital_quality_contribution_pp": -0.0069450697686064145,
+      "capital_total_contribution_pp": 0.0706057108892029,
+      "tfp_growth_pct": 1.4873631625856123,
+      "accounting_residual_pp": 2.220446049250313e-16,
+      "labour_input_index_2015_1": 1.0063924852655237,
+      "capital_input_index_2015_1": 1.0424579378423098,
+      "labour_share": 0.2472269006173262,
+      "capital_share": 0.7527730993826738
+    },
+    {
+      "year": 2022,
+      "value_added_growth_pct": 2.189960927514268,
+      "labour_hours_contribution_pp": 2.854301315077279,
+      "labour_quality_contribution_pp": 1.0026820598433175,
+      "labour_total_contribution_pp": 3.8569833749205964,
+      "capital_stock_contribution_pp": 0.07586729715189575,
+      "capital_quality_contribution_pp": 0.024716044679077332,
+      "capital_total_contribution_pp": 0.10058334183097307,
+      "tfp_growth_pct": -1.7676057892373018,
+      "accounting_residual_pp": 6.661338147750939e-16,
+      "labour_input_index_2015_1": 1.0605550337571557,
+      "capital_input_index_2015_1": 1.0467919999698996,
+      "labour_share": 0.23763795142204266,
+      "capital_share": 0.7623620485779573
+    }
+  ],
+  "jip_factor_diagnostic_rows": 28,
   "forecast_base_year": 2026,
+  "forecast_population_base_million": 122.595,
   "forecast": [
     {
       "year": 2027,
@@ -2862,8 +3318,8 @@
       "labour_input_index": 99.80019986673331,
       "capital_index": 100.1,
       "tfp_index": 101.00501670841679,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 100.90908985929946
+      "real_gdp_index_base_100": 100.90908985929946,
+      "scenario": "conditional"
     },
     {
       "year": 2028,
@@ -2871,8 +3327,8 @@
       "labour_input_index": 99.60079893439915,
       "capital_index": 100.29699999999998,
       "tfp_index": 102.02013400267555,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 101.86089880884198
+      "real_gdp_index_base_100": 101.86089880884198,
+      "scenario": "conditional"
     },
     {
       "year": 2029,
@@ -2880,8 +3336,8 @@
       "labour_input_index": 99.40179640539353,
       "capital_index": 100.58818999999997,
       "tfp_index": 103.04545339535164,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 102.85526647601138
+      "real_gdp_index_base_100": 102.85526647601138,
+      "scenario": "conditional"
     },
     {
       "year": 2030,
@@ -2889,8 +3345,8 @@
       "labour_input_index": 99.20319148370606,
       "capital_index": 100.97094129999996,
       "tfp_index": 104.08107741923877,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 103.89201982305862
+      "real_gdp_index_base_100": 103.89201982305862,
+      "scenario": "conditional"
     },
     {
       "year": 2031,
@@ -2898,8 +3354,8 @@
       "labour_input_index": 99.0049833749168,
       "capital_index": 101.44279825099996,
       "tfp_index": 105.12710963760233,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 104.97097646709743
+      "real_gdp_index_base_100": 104.97097646709743,
+      "scenario": "conditional"
     },
     {
       "year": 2032,
@@ -2907,8 +3363,8 @@
       "labour_input_index": 98.80717128619305,
       "capital_index": 102.00147043476996,
       "tfp_index": 106.18365465453587,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 106.09194789857344
+      "real_gdp_index_base_100": 106.09194789857344,
+      "scenario": "conditional"
     },
     {
       "year": 2033,
@@ -2916,8 +3372,8 @@
       "labour_input_index": 98.60975442628619,
       "capital_index": 102.64482525127785,
       "tfp_index": 107.25081812542155,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 107.25474257104682
+      "real_gdp_index_base_100": 107.25474257104682,
+      "scenario": "conditional"
     },
     {
       "year": 2034,
@@ -2925,8 +3381,8 @@
       "labour_input_index": 98.41273200552851,
       "capital_index": 103.37088089372529,
       "tfp_index": 108.32870676749575,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 108.45916883990117
+      "real_gdp_index_base_100": 108.45916883990117,
+      "scenario": "conditional"
     },
     {
       "year": 2035,
@@ -2934,8 +3390,8 @@
       "labour_input_index": 98.21610323583008,
       "capital_index": 104.17779969215057,
       "tfp_index": 109.41742837052091,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 109.70503773228006
+      "real_gdp_index_base_100": 109.70503773228006,
+      "scenario": "conditional"
     },
     {
       "year": 2036,
@@ -2943,8 +3399,8 @@
       "labour_input_index": 98.01986733067554,
       "capital_index": 105.06388180751682,
       "tfp_index": 110.51709180756463,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 110.9921655350505
+      "real_gdp_index_base_100": 110.9921655350505,
+      "scenario": "conditional"
     },
     {
       "year": 2037,
@@ -2952,8 +3408,8 @@
       "labour_input_index": 97.82402350512102,
       "capital_index": 106.02755925911424,
       "tfp_index": 111.62780704588698,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 112.32037619179842
+      "real_gdp_index_base_100": 112.32037619179842,
+      "scenario": "conditional"
     },
     {
       "year": 2038,
@@ -2961,8 +3417,8 @@
       "labour_input_index": 97.62857097579095,
       "capital_index": 107.06739026897125,
       "tfp_index": 112.7496851579374,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 113.68950350371715
+      "real_gdp_index_base_100": 113.68950350371715,
+      "scenario": "conditional"
     },
     {
       "year": 2039,
@@ -2970,8 +3426,8 @@
       "labour_input_index": 97.43350896087495,
       "capital_index": 108.18205390779167,
       "tfp_index": 113.88283833246201,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 115.0993931327025
+      "real_gdp_index_base_100": 115.0993931327025,
+      "scenario": "conditional"
     },
     {
       "year": 2040,
@@ -2979,8 +3435,8 @@
       "labour_input_index": 97.2388366801247,
       "capital_index": 109.37034502771644,
       "tfp_index": 115.02737988572254,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 116.549904407992
+      "real_gdp_index_base_100": 116.549904407992,
+      "scenario": "conditional"
     },
     {
       "year": 2041,
@@ -2988,8 +3444,8 @@
       "labour_input_index": 97.04455335485083,
       "capital_index": 110.63116946795125,
       "tfp_index": 116.1834242728281,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 118.04091194027833
+      "real_gdp_index_base_100": 118.04091194027833,
+      "scenario": "conditional"
     },
     {
       "year": 2042,
@@ -2997,8 +3453,8 @@
       "labour_input_index": 96.85065820791978,
       "capital_index": 111.96353952000675,
       "tfp_index": 117.3510870991808,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 119.5723070493834
+      "real_gdp_index_base_100": 119.5723070493834,
+      "scenario": "conditional"
     },
     {
       "year": 2043,
@@ -3006,8 +3462,8 @@
       "labour_input_index": 96.65715046375068,
       "capital_index": 113.36656963996853,
       "tfp_index": 118.53048513203632,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 121.14399901332686
+      "real_gdp_index_base_100": 121.14399901332686,
+      "scenario": "conditional"
     },
     {
       "year": 2044,
@@ -3015,8 +3471,8 @@
       "labour_input_index": 96.46402934831232,
       "capital_index": 114.83947239585147,
       "tfp_index": 119.72173631218077,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 122.75591614798175
+      "real_gdp_index_base_100": 122.75591614798175,
+      "scenario": "conditional"
     },
     {
       "year": 2045,
@@ -3024,8 +3480,8 @@
       "labour_input_index": 96.27129408911998,
       "capital_index": 116.38155463869789,
       "tfp_index": 120.92495976572488,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 124.40800672751288
+      "real_gdp_index_base_100": 124.40800672751288,
+      "scenario": "conditional"
     },
     {
       "year": 2046,
@@ -3033,15 +3489,15 @@
       "labour_input_index": 96.07894391523234,
       "capital_index": 117.99221388665477,
       "tfp_index": 122.1402758160167,
-      "scenario": "conditional",
-      "real_gdp_index_base_100": 126.10023975647964
+      "real_gdp_index_base_100": 126.10023975647964,
+      "scenario": "conditional"
     }
   ],
   "forecast_assumptions": {
     "capital_share": 0.35,
     "depreciation": 0.05,
-    "investment_growth_pct": 2,
-    "tfp_growth_pct": 1,
+    "investment_growth_pct": 2.0,
+    "tfp_growth_pct": 1.0,
     "population_growth_pct": -0.4,
     "participation_hours_adjustment_pct": 0.2,
     "labour_growth_pct": -0.2,
@@ -3052,10 +3508,9 @@
   },
   "limitations": [
     "Annual values between historical benchmarks are interpolations, not observed annual GDP.",
-    "Historical GDP benchmarks use 1990 international dollars. 2011-2025 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
+    "Historical GDP benchmarks use 1990 international dollars. Post-2010 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
     "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
     "The 2026 onward path is a conditional normalized scenario, not an official forecast.",
-    "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."
-  ],
-  "forecast_population_base_million": 122.595
+    "Quarterly GDP observations are maintained in the separate quarterly model and are not yet reconciled with the annual WDI series."
+  ]
 }

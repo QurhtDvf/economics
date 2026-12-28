@@ -26,7 +26,19 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(final["data_class"],"wdi_growth_linked")
         self.assertGreater(final["population_million"],100)
 
-    def test_appendix1_historical_growth_accounting_panel(self):\n        result=run(horizon=5)\n        self.assertEqual(result["appendix1_factor_period"][0],1885)\n        self.assertEqual(result["appendix1_factor_period"][1],1940)\n        self.assertGreaterEqual(result["appendix1_factor_diagnostic_rows"],50)\n        self.assertEqual(result["appendix1_factor_diagnostics"][0]["year"],1886)\n        self.assertEqual(result["appendix1_factor_diagnostics"][-1]["year"],1940)\n\n    def test_growth_accounting_panel(self):
+    def test_appendix1_historical_growth_accounting_panel(self):\n        result=run(horizon=5)\n        self.assertEqual(result["appendix1_factor_period"][0],1885)\n        self.assertEqual(result["appendix1_factor_period"][1],1940)\n        self.assertGreaterEqual(result["appendix1_factor_diagnostic_rows"],50)\n        self.assertEqual(result["appendix1_factor_diagnostics"][0]["year"],1886)\n        self.assertEqual(result["appendix1_factor_diagnostics"][-1]["year"],1940)\n\n    def test_quarterly_sna_bridge_is_anchored_to_2025_annual_index(self):
+        result=run(horizon=5)
+        rows=result["quarterly_sna_bridge"]
+        self.assertEqual(len(rows),47)
+        self.assertEqual(rows[0]["quarter"],"2015-Q1")
+        self.assertEqual(rows[-1]["quarter"],"2026-Q3")
+        annual_2025=next(r["real_gdp_million_1990_intl_usd"] for r in result["history"] if r["year"]==2025)
+        q2025=[r["real_gdp_index_million_1990_intl_usd_equivalent"] for r in rows if r["year"]==2025]
+        self.assertAlmostEqual(sum(q2025)/4,annual_2025,places=6)
+        self.assertEqual(rows[-1]["qoq_growth_pct"],-0.2)
+        self.assertEqual(rows[-1]["data_class"],"sna_quarterly_growth_linked")
+
+    def test_growth_accounting_panel(self):
         result=run(horizon=5)
         self.assertEqual(result["factor_diagnostic_rows"],33)
         self.assertEqual(result["factor_diagnostics"][0]["year"],1938)

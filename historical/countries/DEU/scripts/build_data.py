@@ -44,17 +44,17 @@ def download_sources():
     shutil.copy2(shared,p)
    else:
     opener=urllib.request.build_opener(NoRedirect)
-   req=urllib.request.Request(spec["url"],method="HEAD",headers={"User-Agent":UA})
-   try:
-    with opener.open(req,timeout=90) as r: url=r.headers.get("Location") or spec["url"]
-   except urllib.error.HTTPError as e:
-    url=e.headers.get("Location")
-    if not url: raise
-   req=urllib.request.Request(url,headers={"User-Agent":UA})
-   tmp=p.with_suffix(p.suffix+".part")
-   with urllib.request.urlopen(req,timeout=600) as r,tmp.open("wb") as out: shutil.copyfileobj(r,out)
-   if tmp.stat().st_size<100000: tmp.unlink(missing_ok=True); raise RuntimeError(f"{name}: suspiciously small download")
-   tmp.replace(p)
+    req=urllib.request.Request(spec["url"],method="HEAD",headers={"User-Agent":UA})
+    try:
+     with opener.open(req,timeout=90) as r: url=r.headers.get("Location") or spec["url"]
+    except urllib.error.HTTPError as e:
+     url=e.headers.get("Location")
+     if not url: raise
+    req=urllib.request.Request(url,headers={"User-Agent":UA})
+    tmp=p.with_suffix(p.suffix+".part")
+    with urllib.request.urlopen(req,timeout=600) as r,tmp.open("wb") as out: shutil.copyfileobj(r,out)
+    if tmp.stat().st_size<100000: tmp.unlink(missing_ok=True); raise RuntimeError(f"{name}: suspiciously small download")
+    tmp.replace(p)
   if p.read_bytes()[:2]!=b"PK": raise RuntimeError(f"{name}: not an XLSX workbook")
   sha1=digest(p,"sha1")
   if spec["sha1"] and sha1.lower()!=spec["sha1"].lower(): raise RuntimeError(f"{name}: SHA1 mismatch {sha1}")

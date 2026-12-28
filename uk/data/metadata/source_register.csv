@@ -1,0 +1,7 @@
+source_id,source_name,coverage,frequency,variables,url,method_note
+ONS,Office for National Statistics National Accounts,1948-present,annual/quarterly,"GDP,GVA,consumption,investment,government,trade,prices",https://www.ons.gov.uk/economy/nationalaccounts,"Modern national accounts; retain vintage and chain-volume conventions"
+BOE,Bank of England long-run macroeconomic datasets,1700-present,annual,"GDP,prices,wages,interest,money,public finance",https://www.bankofengland.co.uk/statistics/research-datasets,"Inspect series-specific metadata and original sources"
+BROADBERRY,Broadberry et al British Economic Growth 1270-1870,1270-1870,benchmark/annual,"GDP,population,sectoral output",https://www.cambridge.org/core/books/british-economic-growth-12701870/,"Historical reconstruction; verify territorial and price definitions"
+MADDISON,Maddison Project Database,historical-present,benchmark/annual,"GDP per capita,population",https://www.rug.nl/ggdc/historicaldevelopment/maddison/,"Record database vintage and PPP base"
+DOMESDAY,Domesday Book,1086,benchmark,"land,taxable resources,population proxies",https://opendomesday.org/,"Archival benchmark, not annual GDP"
+FLAIR,Mellon-Inc FLAIR,method,software,"time-series forecasts",https://github.com/Mellon-Inc/FLAIR,"Method reference only; not a historical data source"

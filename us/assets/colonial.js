@@ -15,7 +15,7 @@ async function loadColonialData(){
  const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(undefined,{maximumFractionDigits:3});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
-  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation]=await Promise.all([
+  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation,race]=await Promise.all([
    fetchRows("colonial_population_by_region.csv"),
    fetchRows("colonial_income_per_capita.csv"),
    fetchRows("colonial_labor_income_1774.csv"),
@@ -24,7 +24,8 @@ async function loadColonialData(){
    fetchRows("colonial_labor_force_reconstruction.csv"),
    fetchRows("colonial_gdp_reconstruction.csv"),
    fetchRows("colonial_age_sex_observations.csv"),
-   fetchRows("colonial_occupation_mix_1774.csv")
+   fetchRows("colonial_occupation_mix_1774.csv"),
+   fetchRows("colonial_population_by_race.csv")
   ]);
   const years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const regions=["New England","Middle Colonies","Upper South","Lower South"];
@@ -37,6 +38,7 @@ async function loadColonialData(){
   const gdpRows=gdp.map(r=>[r[0],fmt(r[1]),"$"+fmt(r[2]),"$"+fmt(r[3]),r[5]]);
   const ageSexRows=ageSex.map(r=>[r[0],r[1],r[2],r[3],r[4],fmt(r[5])]);
   const occupationRows=occupation.map(r=>[r[0],r[1],r[2],fmt(r[3])+"%"]);
+  const raceRows=race.map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),fmt(r[5])+"%"]);
   const laborGroups=new Map();
   laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!laborGroups.has(k))laborGroups.set(k,{});laborGroups.get(k)[r[2]]=r;});
   const laborRows=[...laborGroups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[14]),fmt(b[14]),fmt(h[14]),fmt(b[10]),fmt(b[11]),(Number(b[17])*100).toFixed(1)+"%",(Number(b[18])*100).toFixed(1)+"%",(Number(b[19])*100).toFixed(1)+"%"];});
@@ -46,6 +48,8 @@ async function loadColonialData(){
    income:"Regional income-per-capita benchmarks",
    incomeNote:"Lindert–Williamson Table 7. Nominal current pounds sterling per person; period benchmarks, not annual GDP or a real-income series.",
    age:"Age-structure benchmarks for labor reconstruction",
+   race:"Colony-level race population benchmarks",
+   raceNote:"HSUS Series Z 1–19; 1680, 1720, 1740, and 1750 only. White is derived from the combined White-and-Negro total less the Negro count. Race categories do not identify enslaved status.",
    ageSex:"Direct age/sex/race census cells",
    ageSexNote:"Selected original census cells from HSUS Series Z 24–132. Census years and age categories vary by colony; categories are preserved as printed, not harmonized.",
    occupation:"1774 occupational mix among free household heads",
@@ -67,6 +71,8 @@ async function loadColonialData(){
    income:"地域別1人当たり所得ベンチマーク",
    incomeNote:"Lindert–Williamson Table 7。名目ポンド建ての1人当たり所得であり、期間ベンチマークであって年次GDPや実質所得系列ではない。",
    age:"労働力再構成に用いる年齢構成ベンチマーク",
+   race:"植民地別の人種人口ベンチマーク",
+   raceNote:"HSUS Series Z 1–19。1680・1720・1740・1750年のみ。White人口はWhite-and-Negro合計からNegro人口を差し引いた導出値である。人種区分は奴隷／自由の法的身分を示さない。",
    ageSex:"植民地国勢調査の年齢・性別・人種別セル",
    ageSexNote:"HSUS Series Z 24–132から選択した原表の国勢調査セル。調査年・年齢区分は植民地ごとに異なるため、原表の区分を保持する。",
    occupation:"1774年の自由世帯主の職業構成",
@@ -87,6 +93,7 @@ async function loadColonialData(){
    '<div class="colonial-section"><h3>'+labels.population+'</h3><p class="muted">'+labels.populationNote+'</p>'+table([labels.year,...regions],popRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.income+'</h3><p class="muted">'+labels.incomeNote+'</p>'+table([labels.year,labels.region,labels.incomeValue,labels.unit,labels.className],incRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.age+'</h3><p class="muted">'+labels.ageNote+'</p>'+table([labels.year,labels.geography,labels.region,labels.under16,labels.className],ageRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+labels.race+'</h3><p class="muted">'+labels.raceNote+'</p>'+table([labels.year,labels.region,'White (derived)','Negro (source)','Combined total','Negro share'],raceRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.ageSex+'</h3><p class="muted">'+labels.ageSexNote+'</p>'+table([labels.year,labels.region,'Race/status category','Original age category','Sex',labels.populationCol],ageSexRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.occupation+'</h3><p class="muted">'+labels.occupationNote+'</p>'+table([labels.year,labels.region,'Occupation group','Share'],occupationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+labels.derived+'</h3><p class="muted">'+labels.derivedNote+'</p>'+table([labels.year,labels.region,labels.populationCol,labels.incomeValue,labels.derivedIncome],panelRows)+'</div>'+

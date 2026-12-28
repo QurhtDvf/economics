@@ -1,0 +1,17 @@
+year,gdp_constant_2015_usd,population_million,source_id,quality_flag
+2010,4266176556594.72,128.070,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,anchor
+2011,4257628936826.67,127.833,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2012,4327834450517.28,127.629,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2013,4414273272427.52,127.445,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2014,4454262857599.70,127.276,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2015,4534438580494.94,127.141,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2016,4566405760116.54,127.076,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2017,4640539102852.95,126.972,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2018,4679247874199.03,126.811,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2019,4664812538574.46,126.633,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2020,4465005582812.98,126.261,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2021,4624147102598.69,125.681593,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2022,4685724442189.07,125.124989,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2023,4719498455389.44,124.516650,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2024,4708167683577.82,123.975371,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed
+2025,4764341438831.90,123.366734,world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl,observed

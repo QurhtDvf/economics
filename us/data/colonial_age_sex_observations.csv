@@ -90,3 +90,68 @@ year,colony,race_category,legal_status,age_category,sex,persons,data_class,sourc
 1755,Maryland,Mulatto,enslaved,age_16_plus_taxable,female,392,published_historical_census,HSUS_Z24_132,Direct Maryland census cross-tab; source's white female taxable count is incomplete.
 1755,Maryland,Negro/African,free,age_16_plus_taxable,female,69,published_historical_census,HSUS_Z24_132,Direct Maryland census cross-tab; source's white female taxable count is incomplete.
 1755,Maryland,Negro/African,enslaved,age_16_plus_taxable,female,7938,published_historical_census,HSUS_Z24_132,Direct Maryland census cross-tab; source's white female taxable count is incomplete.
+1746,New York,White,not_reported,all_ages,male,26860,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1746,New York,White,not_reported,all_ages,female,25622,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1746,New York,White,not_reported,under_16,male,12938,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1746,New York,White,not_reported,under_16,female,12806,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1746,New York,Black_historical_category,not_reported,all_ages,male,4857,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1746,New York,Black_historical_category,not_reported,all_ages,female,4250,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1746,New York,Black_historical_category,not_reported,under_16,male,1964,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1746,New York,Black_historical_category,not_reported,under_16,female,2216,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1749,New York,White,not_reported,all_ages,male,32355,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1749,New York,White,not_reported,all_ages,female,30401,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1749,New York,White,not_reported,under_16,male,15457,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1749,New York,White,not_reported,under_16,female,14612,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1749,New York,Black_historical_category,not_reported,all_ages,male,5696,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1749,New York,Black_historical_category,not_reported,all_ages,female,4896,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1749,New York,Black_historical_category,not_reported,under_16,male,2379,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1749,New York,Black_historical_category,not_reported,under_16,female,2240,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1756,New York,White,not_reported,all_ages,male,43261,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1756,New York,White,not_reported,all_ages,female,39981,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1756,New York,White,not_reported,under_16,male,20669,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1756,New York,White,not_reported,under_16,female,18984,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1756,New York,Black_historical_category,not_reported,all_ages,male,7570,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1756,New York,Black_historical_category,not_reported,all_ages,female,5978,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1756,New York,Black_historical_category,not_reported,under_16,male,3280,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1756,New York,Black_historical_category,not_reported,under_16,female,2780,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1771,New York,White,not_reported,all_ages,male,73990,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1771,New York,White,not_reported,all_ages,female,69484,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1771,New York,White,not_reported,under_16,male,33628,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1771,New York,White,not_reported,under_16,female,32358,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1771,New York,Black_historical_category,not_reported,all_ages,male,10623,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1771,New York,Black_historical_category,not_reported,all_ages,female,9251,published_historical_census,HSUS_Z24_132,Direct New York census count; all-age race/sex cell.
+1771,New York,Black_historical_category,not_reported,under_16,male,4414,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1771,New York,Black_historical_category,not_reported,under_16,female,4056,published_historical_census,HSUS_Z24_132,Direct New York census count; original under-16 age band.
+1745,New Jersey,White,not_reported,all_ages,male,29839,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1745,New Jersey,White,not_reported,all_ages,female,27458,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1745,New Jersey,White,not_reported,under_16,male,14253,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1745,New Jersey,White,not_reported,under_16,female,13754,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1745,New Jersey,Black_historical_category,not_reported,all_ages,male,2588,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1745,New Jersey,Black_historical_category,not_reported,all_ages,female,2018,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1726,New Jersey,White,not_reported,all_ages,male,15737,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1726,New Jersey,White,not_reported,all_ages,female,14124,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1726,New Jersey,White,not_reported,under_16,male,7558,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1726,New Jersey,White,not_reported,under_16,female,6948,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1726,New Jersey,Black_historical_category,not_reported,all_ages,male,1435,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1726,New Jersey,Black_historical_category,not_reported,all_ages,female,1146,published_historical_census,HSUS_Z24_132,"Direct New Jersey census cell. 1745 white male/female totals in the source sum to 57,297 versus reported white total 56,797; preserve as transcribed, not used for calibration."
+1726,New Jersey,Black_historical_category,not_reported,under_16,male,563,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1726,New Jersey,Black_historical_category,not_reported,under_16,female,516,published_historical_census,HSUS_Z24_132,Direct New Jersey census under-16 cell.
+1764-65,Massachusetts,White,not_reported,all_ages,male,106611,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,White,not_reported,all_ages,female,110089,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,Negro_and_mulatto,not_reported,all_ages,male,2824,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,Negro_and_mulatto,not_reported,all_ages,female,2067,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,Indian,not_reported,all_ages,male,728,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,Indian,not_reported,all_ages,female,953,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,all_ages,male,274,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,all_ages,female,295,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,White,not_reported,under_16,male,52859,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,White,not_reported,under_16,female,50588,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,under_16,male,133,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,under_16,female,128,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,White,not_reported,age_16_plus,male,53752,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,White,not_reported,age_16_plus,female,59501,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,age_16_plus,male,141,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1764-65,Massachusetts,French_neutral,not_reported,age_16_plus,female,167,published_historical_census,HSUS_Z24_132,Massachusetts census 1764-65; race and sex as printed. Native and French-neutral categories retained separately.
+1775,New Hampshire,White,free,all_ages,male,41016,published_historical_census,HSUS_Z24_132,Free white male count from New Hampshire 1775 census; outside model period.
+1775,New Hampshire,White,free,all_ages,female,39628,published_historical_census,HSUS_Z24_132,Free white female count from New Hampshire 1775 census; outside model period.
+1775,New Hampshire,Not separately reported,enslaved,all_ages,all,656,published_historical_census,HSUS_Z24_132,Slave count from New Hampshire 1775 census; race/sex not separately reported in the summarized row; outside model period.

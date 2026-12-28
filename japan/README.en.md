@@ -2,32 +2,31 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-Japan's macroeconomic model, extended from the modern quarterly GDP cycle to a long-run historical supply-side framework.
-
 ## Interactive pages
-- [Japanese model](index.html)
-- [English model](en/index.html)
+- [Japanese quarterly model](index.html)
+- [English quarterly model](en/index.html)
+- [Japanese long-run GDP and growth accounting](long-run/index.html)
+- [English long-run GDP and growth accounting](en/long-run/index.html)
 
-## Model generations
-- **Quarterly cycle model:** real GDP, potential trend, output gap and conditional forecasts from Cabinet Office quarterly data.
-- **Long-run historical model:** population benchmarks from 1721; annual GDP, labour, capital and TFP target series from 1874 onward, subject to source coverage and definition breaks.
-- **Supply-side accounting:** production function, capital accumulation and labour input; see [Japanese design](docs/long-run-model-ja.md) and [English design](docs/long-run-model-en.md).
+## Model components
+- **Quarterly business-cycle model:** quarterly GDP growth, trend, output gap and conditional forecasts.
+- **Historical GDP reconstruction:** 17 benchmarks from Saito and Settsu (2024), expanded to annual frequency from 1721 to 2010. Values between benchmarks are log-linear interpolations, not observed annual GDP.
+- **Historical growth accounting:** GDP, labour, capital, land and TFP data for 1937–1970 from Appendix Table 2 of Fukao, Makino and Settsu (2019), with annual contributions and residuals recalculated.
+- **Conditional forecast:** GDP index scenarios from a normalized 2026 base, driven by demographic, labour, capital and TFP assumptions.
 
-## Historical data
-Population benchmarks are in `data/historical/population_benchmarks.csv`. The annual factor panel is `data/historical/annual_factor_panel.csv`; blanks are missing, not zero. See `data/historical/README.md` and `config/historical_sources.json` for source coverage.
-
-The population series reaches back to the Edo period. Historical GDP/factor accounting is targeted from 1874 using Hitotsubashi LTES and published growth-accounting research. This does not mean all factors are observed in every year. Price bases, geography, factor definitions and SNA revisions require explicit bridges.
+## Data and outputs
+Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `factor_panel_1937_1970.csv` and the separate population series `population_benchmarks.csv`. Model outputs are written to `data/estimated/`. Units, sources and statistical breaks are documented in `data/historical/README.md` and the model design document.
 
 ## Run
 ```bash
 cd japan
 python -m pip install -r requirements.txt
 python scripts/validate_historical_data.py
-python scripts/run_long_run.py 10
+python -m unittest discover -s tests -p "test_*.py"
+python scripts/build_long_run.py
 ```
-The model writes `data/estimated/long_run_model.json`. If fewer than two complete factor observations exist, it returns an explicit insufficient-history status instead of inventing a GDP series.
 
-## Automation status
-GitHub Actions validates the committed historical panel and re-estimates the conditional forecast on pushes, pull requests, monthly schedule and manual dispatch. It uploads the result as an artifact.
+GitHub Actions validates, tests and rebuilds estimates on pushes, pull requests, monthly schedule and manual dispatch. The current workflow recalculates committed data; it does not automatically ingest every LTES/JIP/SNA source file.
 
-**Important:** fully automatic ingestion and harmonization of LTES/JIP workbooks and historical SNA vintages is not yet enabled. Their workbook layouts and statistical definitions must be verified before adapters can safely update the canonical panel. The scheduled workflow currently re-estimates from the validated panel; it does not claim to refresh every source.
+## Remaining statistical work
+The full row/column transcription of Appendix Table 1 (1874–1940), price-base/geography/definition bridges to JIP and SNA from 1971 onward, and a link to the modern quarterly GDP series remain incomplete. Missing periods are not represented as observed values.

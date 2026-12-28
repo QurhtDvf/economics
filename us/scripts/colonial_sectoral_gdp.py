@@ -25,7 +25,7 @@ def main():
             shares=[float(a[k]) for k in ("agriculture_va_share_1774","crafts_va_share_1774","trade_services_va_share_1774")]
             growth=[float(a[k])/100 for k in ("agriculture_productivity_growth_pct","crafts_productivity_growth_pct","trade_services_productivity_growth_pct")]
             anchor_l=[float(anchor[k]) for k in ("agriculture_workers_model","craft_manufacturing_workers_model","trade_services_workers_model")]
-            anchor_gdp=float(anchor["total_population_persons"])*1430.0
+            anchor_gdp=float(anchor["population_persons"])*1430.0
             anchor_va=[anchor_gdp*x for x in shares]
             anchor_prod=[anchor_va[i]/max(1,anchor_l[i]) for i in range(3)]
             for r in rr:

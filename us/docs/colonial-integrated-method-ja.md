@@ -59,3 +59,15 @@ colonial_colony_legal_status_evidence.csvは数値アンカーと史料の性格
 `scripts/build_virginia_tithables.py` は転写行の一意性、数値、出典URL、モデル適用区分を検証し、`data/virginia_tithable_observation_summary.csv` を生成する。標本リストを郡人口へ外挿する処理は実装しない。Library of Virginia所蔵のNorfolk、Westmoreland、Prince Edward等の郡税簿は引き続き未転写原簿として扱う。King George Countyの1724年報告はtithables総数、タバコ従事者、作付株数等を記載する史料であるが、デジタルビューアが現在エラーを返すため、数値は転写していない。
 
 今回の更新はVirginia全体の奴隷人口・労働力配分を郡別税簿で再較正したものではない。直接転写できた標本をモデル検証層へ追加した段階である。郡全体の再較正には、郡裁判所の完全な課税名簿、各年の欠落状況、課税対象規則、白人・奴隷化された人々・先住民奉公人の区分を追加取得し、郡別の捕捉率を評価する必要がある。
+
+## 7. Virginia・South Carolina・New Yorkの原簿転写パイプラインとGDP接続
+
+Virginiaについては、Library of Virginiaの案内が、1782年以前のtithablesについて約36郡の完全または部分的な記録を所蔵すると説明している。一方、同館は税簿画像をデジタル化していない。Norfolk（1732～1781年）、Westmoreland（1729年）、Prince Edward（1750～1787年）、Chesterfield（1747～1821年）、Orange（1736～1755年）、Lunenburg（1748～1752年）の所蔵範囲を `virginia_county_tithable_register.csv` に整理した。現時点でこのファイルは所蔵範囲の登録であり、郡別数量の新規転写ではない。既存の `colonial_tithable_observations.csv` のStafford County 1724年1,554人、Dettingen Parish 1745年977人等はNPS報告に掲載された二次転写値として保持し、原簿直接転写と区別する。
+
+South CarolinaではJohn Cordes Estate Book（Mss 0034-017）の1764年遺産目録と会計、Weston Family Papers（Mss 0055）の1764～1769年事業帳簿を対象とする。College of Charlestonの所蔵目録はCordes資料に奴隷化された人々の氏名・評価額、米・藍・家畜、監督者賃金、医療費、税、農園収入が含まれることを確認している。Weston資料は2冊の事業帳簿と農園日誌を含む。ただし、公開された所蔵目録だけでは個別人数・生産量・金額は得られないため、数値を創作せず `south_carolina_plantation_ledger_entries.csv` を転写用の空テンプレートとして追加した。Cordesの奴隷化された人々の評価額や遺産資産の移転はGDPではなく資産ストックの評価として扱い、農産物の生産・販売額から中間投入を控除した付加価値のみをGDP接続候補とする。
+
+New YorkではNaval Office Shipping Lists（1713～1765年）の記録項目と残存状況を整理した。1713～1743年は比較的連続して残るが、1743～1765年は短期間・欠落を含む。船舶のトン数・乗組員・貨物・奴隷化された人々・年季奉公人を転写する `new_york_naval_office_entries.csv` を追加した。船舶貨物の輸入額・再輸出額は国内生産GDPへ直接加算しない。国内の運送・荷役・保管・仲介サービスの付加価値が別途観測できる場合に限り、サービス生産として計上する。
+
+GDPへの接続は `scripts/build_archival_microdata.py` に実装した。農園会計の生産物売上・サービス産出から中間投入を控除して粗付加価値を計算し、資産評価・奴隷化された人々の売買／評価・土地売却・輸入貨物・再輸出を除外する。労働日数と奴隷化された労働日数は別フィールドで保持する。出力 `colonial_archival_gdp_value_added_bridge.csv` は農園標本の検証値であり、標本の代表性・価格年・通貨換算・中間投入の完全性・地域カバレッジを確認するまでは植民地GDPへ単純外挿しない。
+
+`build_data.py` はこの検証処理を通常の構築工程から呼び出す。ただし、現在のオンライン所蔵目録だけではCordes・Westonの個別ページ、Virginiaの郡税簿原簿、New Yorkの個別船舶返却簿の数値を完全転写できない。従って今回完成したのは、史料所在の郡別登録、転写用スキーマ、GDPの二重計上を防ぐ会計接続、検証パイプラインである。原簿数量の全面転写と植民地別再較正は、原簿画像またはWPAタイプスクリプトのページ単位データ取得後に行う。

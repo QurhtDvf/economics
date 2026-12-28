@@ -8,7 +8,7 @@
 
 ## 現在の実装範囲
 
-- 植民地期：Lindert–Williamsonの1650–1774年研究、Historical Statistics of the United Statesの植民地統計を出典レジストリに登録。年次観測値が存在しない期間を補間済みの実績値として表示しない。
+- 植民地期：Lindert–Williamsonの1650–1774年研究に基づくChesapeake（1675年まで遡及）・New England（1650年まで遡及）の原Excel、1774年・1800年の社会表を取得し、未加工ファイルとして保存する。Historical Statistics of the United Statesの植民地統計も出典レジストリに登録。年次観測値が存在しない期間を補間済みの実績値として表示しない。
 - 近代：FRED公開CSVから実質GDP、CPI、失業率、政策金利、人口を取得するデータ更新スクリプトを用意。
 - 推計：実質GDPの対数トレンド、循環成分、条件付きシナリオを計算する透明なベースラインを実装。
 - 理論：DSGE/HANK/OLG、内生的成長、金融摩擦を拡張可能な理論仕様として定義。現段階で完全なHANK-DSGEを実装済みとは扱わない。
@@ -27,7 +27,7 @@ python scripts/build_data.py
 python -m unittest discover -s tests -v
 ```
 
-FREDの公開グラフCSVを使用するため、通常の系列取得にAPIキーは不要である。ネットワーク接続が必要。取得不能時に古いデータを最新実績として偽装せず、更新日時と欠損を明示する。
+FREDの公開グラフCSVとGPIHの公開研究ワークブックを取得する。通常の取得にAPIキーは不要である。ネットワーク接続が必要。植民地期のExcel原資料は `data/raw/colonial/` に保存し、原表の構造を確認せず自動的に年次GDPへ変換しない。取得不能時に古いデータを最新実績として偽装せず、更新日時と欠損を明示する。
 
 ## データの階層
 

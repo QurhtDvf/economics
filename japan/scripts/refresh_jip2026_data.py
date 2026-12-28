@@ -55,7 +55,6 @@ def main():
         # Normalize the workbook share orientation to labour share > 0.5 for the macro aggregate.
         cv_raw=val("Cv")
         labour_share=cv_raw if cv_raw is not None and cv_raw >= 0.5 else (None if cv_raw is None else 1-cv_raw)
-        if year in (1994,2022,2023): print("JIP_SHARE_CHECK",year,cv_raw,labour_share,1-labour_share if labour_share is not None else None)
         rows.append({
             "year":year,
             "real_value_added_million_yen_2015":val("V"),

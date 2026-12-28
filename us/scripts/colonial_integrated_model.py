@@ -41,8 +41,10 @@ def main():
  # Annual colony population and race panel. Race is only filled within actual benchmark coverage.
  colony_out=[]
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
-  points=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
-  points.extend((int(r["year"]),int(r["population_persons"])) for r in colony_population_observations if r["colony"]==colony and int(r["year"])<=1770)
+  point_map={int(r["year"]):int(r["population_estimate_persons"]) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770}
+  for obs in colony_population_observations:
+   if obs["colony"]==colony and int(obs["year"])<=1770: point_map[int(obs["year"])]=int(obs["population_persons"])
+  points=sorted(point_map.items())
   race_points=[(int(r["year"]),int(r["black_population_persons"])/int(r["total_population_persons"])) for r in race_rows if r["colony"]==colony]
   for year in range(1650,1771):
    pop=interpolate(points,year,True)
@@ -77,8 +79,10 @@ def main():
    evidence_by_colony.setdefault(r["colony"],[]).append((int(r["year"]),int(r["enslaved_persons_estimate"]),r["estimate_type"],r["source_id"]))
  colony_pop_points={}
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
-  colony_pop_points[colony]=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
-  colony_pop_points[colony].extend((int(r["year"]),int(r["population_persons"])) for r in colony_population_observations if r["colony"]==colony)
+  colony_point_map={int(r["year"]):int(r["population_estimate_persons"]) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770}
+  for obs in colony_population_observations:
+   if obs["colony"]==colony: colony_point_map[int(obs["year"])]=int(obs["population_persons"])
+  colony_pop_points[colony]=sorted(colony_point_map.items())
  colony_legal_out=[]
  colony_status_index={}
  # 1774 colony populations are allocated within each region using the last available colony population weights.

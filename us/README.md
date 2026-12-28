@@ -102,3 +102,6 @@ python -m unittest discover -s tests -v
 - `colonial_annual_population_by_colony.csv`：New Yorkについて輸入・輸出フロー列を追加。港湾到着数を奴隷人口ストックへ加算せず、人口・GDPへの直接加算も行わない。
 
 今回の数値更新はNew Yorkの公表年次集計フローに限定される。Virginiaの原簿画像、South CarolinaのWPAタイプスクリプト／帳簿ページ、New Yorkの船舶別Naval Officeマニフェストは公開ウェブ上で閲覧できず、数量転写は未完了である。
+
+### GDP推計の改訂
+GDPの主系列は人口×一人当たりGDP方式ではなく、農業・工芸製造・交易サービスの部門別付加価値を積み上げる方式へ変更した。詳細は `data/colonial_sectoral_gdp_model.csv`、較正仮定は `data/colonial_sectoral_gdp_assumptions.csv`、計算コードは `scripts/colonial_sectoral_gdp.py` を参照。人口・法的身分・tithables・奴隷貿易フロー等の既存データは労働投入・検証・交易活動の補助系列として保持する。

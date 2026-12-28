@@ -2,7 +2,7 @@
 
 ## 1. Historical GDP reconstruction
 
-The historical GDP path covers 1721–2010 and uses the 17 benchmark observations in Table 1 of Saito and Settsu (2024). GDP per capita is measured in 1990 international dollars and population in millions. Aggregate real GDP in million 1990 international dollars is calculated as GDP per capita multiplied by population. Benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
+The historical GDP path covers 1721–2025 and uses the 17 benchmark observations in Table 1 of Saito and Settsu (2024). GDP per capita is measured in 1990 international dollars and population in millions. Aggregate real GDP in million 1990 international dollars is calculated as GDP per capita multiplied by population. Benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
 
 GDP per capita and population are separately log-linearly interpolated between adjacent benchmarks. The resulting 290 annual rows contain 17 published benchmark years and 273 interpolated years. Interpolated values are not observed annual GDP. The output's `data_class` field distinguishes `benchmark` from `log_interpolated`.
 
@@ -38,7 +38,7 @@ The conditional forecast uses 2026 as its base year and normalizes GDP, capital,
 
 ## 4. Price bases, geography and statistical breaks
 
-The 1721–2010 benchmark GDP series is expressed in 1990 international dollars. The 1937–1970 factor panel uses 1970-price yen. Historical sources also differ in territorial coverage, population reference dates, treatment of Okinawa, employment definitions and GDP concepts across prewar and postwar periods. These panels are retained separately; no direct level splice is performed. They are also not directly spliced to modern SNA chain-volume GDP.
+The 1721–2010 GDP benchmarks are expressed in 1990 international dollars; 2011–2025 levels are chained by World Bank real GDP growth rates to the 2010 anchor. The 1937–1970 factor panel uses 1970-price yen. Historical sources also differ in territorial coverage, population reference dates, treatment of Okinawa, employment definitions and GDP concepts across prewar and postwar periods. These panels are retained separately; no direct level splice is performed. They are also not directly spliced to modern SNA chain-volume GDP.
 
 ## 5. Automation and outputs
 

@@ -42,7 +42,11 @@ class ColonialReconstructionTests(unittest.TestCase):
         regions = [r for r in data if r["region"] != "All 13 Colonies"]
         self.assertEqual(int(total["free_labor_force_persons"]), 538812)
         self.assertEqual(int(total["total_labor_force_persons"]), 800021)
+        self.assertEqual(int(total["enslaved_labor_force_persons"]), 261209)
+        self.assertEqual(int(total["enslaved_population_persons"]), 416822)
         self.assertEqual(sum(int(r["total_labor_force_persons"]) for r in regions), 800021)
+        self.assertEqual(sum(int(r["enslaved_labor_force_persons"]) for r in regions), 261209)
+        self.assertEqual(sum(int(r["enslaved_population_persons"]) for r in regions), 416822)
         self.assertEqual(sum(int(r["population_total_persons"]) for r in regions), 2376399)
         self.assertAlmostEqual(sum(float(r["gross_total_income_million_usd_1774"]) for r in regions), 173.15, delta=0.02)
 

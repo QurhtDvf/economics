@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "23 8 * * 1"
+concurrency:
+  group: us-economic-data-refresh
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -27,5 +30,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add us/data/fred_observations.csv us/data/series_metadata.json us/data/colonial_regional_panel.csv
             git commit -m "Update US macroeconomic and colonial benchmark data"
+            git pull --rebase origin main
             git push
           fi

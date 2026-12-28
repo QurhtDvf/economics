@@ -107,7 +107,7 @@ python -m unittest discover -s tests -v
 GDPの主系列は人口×一人当たりGDP方式ではなく、農業・工芸製造・交易サービスの部門別付加価値を積み上げる方式へ変更した。詳細は `data/colonial_sectoral_gdp_model.csv`、較正仮定は `data/colonial_sectoral_gdp_assumptions.csv`、計算コードは `scripts/colonial_sectoral_gdp.py` を参照。人口・法的身分・tithables・奴隷貿易フロー等の既存データは労働投入・検証・交易活動の補助系列として保持する。
 
 - `colonial_colony_sector_assumptions.csv`：13植民地別の部門労働配分、1774年付加価値構成、生産性成長率、中間投入率の較正仮定。一次史料からの実測構成ではない。
-- `colonial_13_colony_sectoral_accounts.csv`：13植民地×年×シナリオの農業・製造業・交易・その他サービス別の労働投入、総産出、中間投入、付加価値。未成立・未分離・個別配分未確認の植民地年は空欄。
+- `colonial_13_colony_sectoral_accounts.csv`：13植民地×年×シナリオの農業・製造業・交易・その他サービス別の労働投入、総産出、中間投入、付加価値。1774年の地域別生産性水準はLindert–Williamson Table 1の地域別総所得／人口比で相対較正し、全国の絶対水準は1人当たり1,430ドル（2003年価格）という明示的な正規化仮定で固定する。したがって地域間の所得差は史料ベンチマークを反映するが、全国絶対水準は直接観測値ではない。未成立・未分離・個別配分未確認の植民地年は空欄。
 - `colonial_13_colony_national_gdp.csv`：上記植民地別勘定を合計した1650～1774年の年次GDPシナリオ。初期年は推計対象植民地数を併記し、未配分の前身植民地を含まない。
 - `colonial_sectoral_gdp_model.csv`：地域別の3部門較正系列。13植民地別勘定とは別の比較・較正系列であり、主系列として混同しない。
 - `colonial_commodity_export_observations.csv`：HSUS米輸出、South Carolina・Georgia藍輸出、Virginiaタバコ輸出の掲載年数量。農業生産の検証用であり、輸出量をGDPに直接加算しない。

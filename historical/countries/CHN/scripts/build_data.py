@@ -288,7 +288,7 @@ def fetch_nbs_annual_series(indicator_code: str) -> list[dict]:
         time_node = next((w for w in node.get("wds", []) if w.get("wdcode") == "sj"), None)
         if not time_node:
             continue
-        match = __import__("re").search(r"(?:19|20)\\d{2}", str(time_node.get("valuecode", "")))
+        match = __import__("re").search(r"(?:19|20)\d{2}", str(time_node.get("valuecode", "")))
         value = number(data.get("data"))
         if match and value is not None:
             rows.append({

@@ -10,6 +10,7 @@ Do not treat 1086–present as one homogeneous observed-GDP series. Preserve arc
 |---|---|---|
 | 1086 | Domesday-derived benchmark (BoE Millennium / James Walker) | Population and taxable-resource benchmark; not annual GDP |
 | 1270–1870 | Broadberry, Campbell, Klein, Overton and van Leeuwen | GDP, population, agriculture, industry, services and labour productivity |
+| 1838–2025 | ONS historical population estimates | Long-run total and regional population tables; inspect age/sex detail in the workbook |
 | 1841 | Horrell, Humphries and Weale | Historical input-output structure |
 | 1842–1920 | Solomou and Thomas | Revised income-side GDP estimates |
 | 1855–1965 | Feinstein (1972) | National income, expenditure, output, population and labour force |
@@ -50,6 +51,8 @@ The registered modern series include real GDP (ABMI), real gross fixed capital f
 ## Territory and statistical bridges
 
 The 1086 Domesday observation is an England benchmark. Medieval reconstructions from 1270 primarily cover England; after the 1707 Union the relevant territory is Great Britain; after the 1801 Union it is the United Kingdom of Great Britain and Ireland. Some sources provide two alternative definitions for 1920, one including all Ireland and another aligned with the later Northern Ireland definition. Do not mechanically splice these to post-1922 UK data.
+
+The 1841 Horrell, Humphries and Weale input-output table is included as a single-year benchmark for inter-industry structure, not as a continuous annual input-output series. ONS population estimates from 1838 to 2025 provide an official benchmark to cross-check the long-run Bank of England population series.
 
 Feinstein explicitly provides two definitions for 1920 and documents the statistical consequences of the Irish Free State transition. Preserve both definitions as a bridge rather than collapsing them into a single value.
 

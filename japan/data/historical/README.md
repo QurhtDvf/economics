@@ -37,7 +37,8 @@ Database description: https://www.rieti.go.jp/jp/database/JIP2026/
 ## Comparability and source links
 
 - Saito and Settsu (2024), *Changing occupational structure and sectoral labour productivity differentials in Japan's economic growth, 1874–2010*, Table 1: https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A757.pdf
-- Fukao, Makino and Settsu (2019), *Structural Change, Capital Deepening, and TFP Growth in Japan: 1885–1970*, Appendix Table 2: https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf
+- Fukao, Makino and Settsu (2019), *Structural Change, Capital Deepening, and TFP Growth in Japan: 1885–1970*, Appendix Table 1 (1874–1940): https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A692.pdf
+- Fukao, Makino and Settsu (2019), *Structural Change, Capital Deepening, and TFP Growth in Japan: 1885–1970*, Appendix Table 2 (1937–1970): https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf
 - IPSS, Population Statistics of Japan 2003, Tables 1.5–1.6: https://www.ipss.go.jp/p-info/e/psj2003/psj2003.pdf
 - Statistics Bureau, 2015 Population Census, historical series: https://www.stat.go.jp/english/data/kokusei/2015/poj/pdf/2015poj.pdf
 - Hitotsubashi University LTES: https://d-infra.ier.hit-u.ac.jp/English/ltes/a000.html

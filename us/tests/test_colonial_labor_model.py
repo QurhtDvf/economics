@@ -98,6 +98,16 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertTrue(all("not imposed as a hard legal-status constraint" in r["method_note"]
                             for r in self.reconciliation))
 
+    def test_colony_population_allocations_reconcile_to_regional_totals(self):
+        regional = read_rows("colonial_population_by_region_annual.csv")
+        sums = {}
+        for r in self.colony_population:
+            k = (r["year"], r["region"])
+            sums[k] = sums.get(k, 0) + int(r["population_persons"])
+        for r in regional:
+            k = (r["year"], r["region"])
+            self.assertEqual(sums[k], int(r["total_population_persons"]))
+
     def test_maryland_census_population_anchors_enter_colony_population_panel(self):
         for year, population in [("1700", 34172), ("1704", 36128),
                                  ("1710", 43683), ("1712", 45784),

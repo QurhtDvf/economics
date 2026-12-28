@@ -1,41 +1,71 @@
 # 英国歴史経済データ：実データ取込・接続仕様
 
-## 取込対象
+## データ構築の考え方
 
-実データを再取得し、原系列を保持したうえで長形式の観測台帳へ変換する。取得元・系列ID・単位・頻度・領域・状態・価格基準・取得時点を各観測に付与する。
+1086年から現代までを単一の「実績GDP」系列とみなさない。史料ベンチマーク、研究者による歴史復元、当時の公式統計、現代ONS統計を別の観測状態として保持し、地理的範囲・価格基準・産業分類・会計体系・統計ヴィンテージを記録する。
 
-| 期間 | 中核資料 | 収録対象 |
+## 主要な原資料と対象期間
+
+| 期間 | 原資料 | 主な変数・用途 |
 |---|---|---|
-| 1086 | Bank of England Millennium of Macroeconomic Data | Domesday Book由来のベンチマーク推計。GDPの年次実績ではない |
-| 1270–1870 | Broadberry et al. British Economic Growth 1270–1870 | GDP、人口、農業・工業・サービス生産、実質賃金等の研究推計 |
-| 1750–1920 | Feinstein / Pollard, Studies in Capital Formation | 資本形成、資本ストック等 |
-| 1855–1965 | Feinstein (1972) | 国民所得・支出・産出の歴史国民勘定 |
-| 近現代 | ONS / Bank of England | GDP、GFCF、人口、産業別GVA、資本ストック等 |
+| 1086 | Domesday Book由来のベンチマーク（BoE Millennium / James Walker） | 人口・課税対象資源等の基準点。年次GDPではない |
+| 1270–1870 | Broadberry, Campbell, Klein, Overton and van Leeuwen | GDP、人口、農業・工業・サービス生産、労働生産性 |
+| 1841 | Horrell, Humphries and Weale | 産業連関表による産業間投入構造の歴史的基準点 |
+| 1842–1920 | Solomou and Thomas | 所得面からのGDP再推計 |
+| 1855–1965 | Feinstein (1972) | 国民所得・支出・産出、人口・労働力 |
+| 1750–1920 | Feinstein and Pollard | 資本形成、粗・純資本ストック、純貿易 |
+| 1920–1990 | Sefton and Weale | バランス済み国民勘定 |
+| 1948–1997 | ONS旧体系Blue Book再構成 | 公式国民勘定のESA95以前の接続 |
+| 1990年代以降 | ONS Blue Book / UK Economic Accounts | GDP、GVA、投資、雇用、資本ストック |
 
-Bank of England Millennium v3.1の年次・四半期・月次CSVを取得する。ONSから実質GDP（ABMI）、実質総固定資本形成（NPQT）、人口（UKPOP）、農林水産業GVA（KL8S）、製造業GVA（KL8V）、建設業GVA（KL9D）、総資本ストック（MLR2）を取得する。
+Bank of England Millennium v3.1は1086年のDomesday由来ベンチマークを含む長期統計コンパイルであり、年次65系列、四半期48系列、月次26系列を収録する。これは複数の研究・公式資料を接続した二次的コンパイルであるため、個別原資料と区別して保持する。
 
-## 実行
+## 自動取得と表抽出
 
 ```bash
 cd uk
+python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
+python scripts/extract_research_workbooks.py
 python -m unittest discover -s tests -v
 ```
 
-出力は `data/historical/` に保存される。原CSVと研究用Excelブックは `raw/`、正規化した長形式データは `observations_long.csv`、系列範囲・件数は `summary.json` に保存する。
+- `data/historical/raw/`：取得した原CSV・原Excel
+- `millennium_annual.csv` 等：BoE系列の頻度別正規化データ
+- `ons_series.csv`：取得に成功したONS系列
+- `ons_download_status.json`：ONS系列ごとの成功・失敗記録
+- `research_workbook_inventory.json`：研究ブックの取得状況
+- `research_tables/`：ワークシート単位のセル値抽出CSV
+- `research_table_inventory.json`：シート名・行列数・抽出状況
+- `observations_long.csv` と `summary.json`：出典情報付き観測台帳・カバレッジ
 
-Broadberry、Feinstein、資本形成資料は原ファイルを改変せず保存する。シート・列・単位・分類を照合する前に、自動推定で値をDSGE較正へ投入しない。原表の対応付けと単位変換を検証した後、産業別付加価値・労働投入・資本形成をモデル変数へ接続する。
+Excel抽出はセル位置と値を保持する段階であり、列の意味を推測してGDP・雇用・投資の変数へ自動割当てしない。表題、脚注、単位、地域、価格基準を照合した後にモデル変数へマッピングする。
 
-## 領域・接続上の扱い
+## ONS系列
 
-1086年はイングランドのDomesdayベンチマーク、1270–1699年はイングランド、1700–1800年はグレートブリテン、1801–1920年はグレートブリテン及びアイルランド連合王国、1921年は分割移行期、1922年以降は分割後の英国として初期ラベルを付ける。これは各出典の地理的定義を置き換えるものではなく、原注記の照合が必要である。
+現行登録系列には実質GDP（ABMI）、実質総固定資本形成（NPQT）、人口（UKPOP）、産業別GVA数量指数（L2KL、L2KX、L2N8、L2NC）、総資本ストック（MLR2）を含む。L2KL等は指数系列であり、ポンド建ての産業別付加価値額と混同しない。資本ストックMLR2は1995年以降であり、1750年以降の資本系列の代替ではない。ONSのアクセス制限や一時障害がある場合、失敗系列を記録して他の原資料の取込を続ける。
 
-歴史推計とONS観測は `reconstructed` と `observed` を分離する。価格基準、季節調整、頻度、産業分類が異なる系列は単純結合しない。欠損をゼロ補完せず、内挿値を史料観測と称さない。Domesdayの1086年ベンチマークを毎年のGDP観測へ展開しない。
+## 領域・統計接続
+
+1086年のDomesdayはイングランドの史料ベンチマークである。1270年以降の中世推計は主にイングランド、1707年の合同後はグレートブリテン、1801年の合同後はグレートブリテン及びアイルランド連合王国を対象とする。1920年にはアイルランドを含む旧定義と北アイルランドを対象とする新定義の二つの推計が存在する資料がある。1922年以降の英国系列と機械的に接続せず、原資料の領域定義を保存する。
+
+Feinsteinの原資料は1920年に二つの定義を掲げ、1922年のアイルランド自由国成立をめぐる統計範囲の変更を明記している。したがって1920年を単一値に潰さず、接続用ブリッジとして扱う。
+
+## モデルへの接続ルール
+
+1. 実質GDPは価格基準・市場価格/要素費用・連鎖方式・基準年を分離する。
+2. 産業別付加価値はSIC分類変更を対応表で接続し、指数系列と金額系列を混ぜない。
+3. 労働投入は就業者数、労働力人口、労働時間、職業構成を区別する。
+4. 資本形成はフロー、資本ストックは期末ストック、減耗は別変数とする。
+5. 1086年はベンチマーク観測として保存し、年次系列を補間して作らない。
+6. 欠損をゼロ補完しない。推計・補間を行う場合は元観測と別系列にし、方法・不確実性を記録する。
+7. 観測値は `observed`、史料復元値は `reconstructed`、較正値は `calibrated`、シナリオは `scenario` とする。
 
 ## 出典
 
-- [Bank of England: A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets)
-- [ESCoE: National Accounts historical datasets](https://www.escoe.ac.uk/research/historical-data/national-accounts-2/)
+- [Bank of England: Research datasets](https://www.bankofengland.co.uk/statistics/research-datasets)
+- [ESCoE: National Accounts](https://www.escoe.ac.uk/research/historical-data/national-accounts-2/)
 - [ESCoE: Capital and Productivity](https://www.escoe.ac.uk/research/historical-data/capital-and-productivity/)
+- [ESCoE: Population, employment and unemployment](https://www.escoe.ac.uk/research/historical-data/costs-prices-and-the-labour-market/)
+- [ESCoE: Industry and the Supply Side](https://www.escoe.ac.uk/research/historical-data/industry-and-the-supply-side/)
 - [ONS: UK Economic Accounts](https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/datasets/unitedkingdomeconomicaccountsmainaggregates/current)
-- [ONS: Population estimates](https://www.ons.gov.uk/peoplepopulationandcommunity/populationestimates)

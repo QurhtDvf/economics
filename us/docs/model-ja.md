@@ -1,47 +1,38 @@
-# モデル仕様（日本語）
+# 植民地期データと推計方法
 
-## 1. 統計上の時間軸
+## 1. 人口
 
-- 1607年：ジェームズタウン建設。歴史対象期間の開始点であり、GDP観測値ではない。
-- 1650〜1774年：植民地所得・人口・価格の研究推計が存在する。系列ごとに推計年と地理的範囲を保持する。
-- 1774年：13植民地の人口・1人当たりGDPの公表推計をベンチマークとして保持。
-- 1775〜1789年：独立革命・戦争・通貨混乱を構造変化として扱い、滑らかな補間で隠さない。
-- 1790年以降：国勢調査・歴史的国民所得推計を取り込み、20世紀以降のBEA/FRED系列へ定義別に接続する。
+入力データ `data/colonial_population_by_region.csv` は *Historical Statistics of the United States: Colonial and Pre-Federal Statistics* Series Z 1–19の植民地別人口推計を転記し、4地域へ再集計したものである。対象年は1650年から1780年までの10年刻み。New EnglandはNew Hampshire、Massachusetts、Rhode Island、Connecticutを中心に、MaineとPlymouthを原表の注記に従って加減する。Middle ColoniesはNew York、New Jersey、Pennsylvania、Delaware。Upper SouthはMarylandとVirginia。Lower SouthはNorth Carolina、South Carolina、Georgiaである。
 
-## 2. 基本的な動学モデル
+原表の空欄は欠測として保持する。植民地が未成立または推計値が掲載されていない地域をゼロ人口とみなさない。Vermont、Kentucky、Tennesseeは13植民地の集計対象から除外する。先住民人口は基礎統計に含まれない。
 
-最小の需要・供給側ブロックは次の関係を持つ。
+## 2. 所得
 
-家計のEuler条件：
-\[
-1 = \beta E_t\left[\frac{u'(c_{t+1})}{u'(c_t)}\frac{1+r_{t+1}}{1+\pi_{t+1}}\right]
-\]
+`data/colonial_income_per_capita.csv` はLindert and Williamson (2014) NBER Working Paper 19861 Table 7から転記した。値は現在ポンド sterlingで表した1人当たり名目所得であり、GDP per capitaではない。1650、1675、1700、1725、1750、1770、1774などの研究ベンチマークであり、年次時系列ではない。
 
-企業の生産関数：
-\[
-Y_t=A_t K_t^{\alpha}L_t^{1-\alpha}
-\]
+同表の注記に従い、Lower Southのc1725値は実際には1720年、c1750値は1740年の推計である。c1700のMiddle Colonies、Lower South、13植民地全体は後方外挿を含む。これらを同品質の観測値として扱わない。
 
-資本蓄積：
-\[
-K_{t+1}=(1-\delta)K_t+I_t
-\]
+## 3. 労働力と1774年社会表
 
-政府予算制約：
-\[
-B_{t+1}=(1+r_t)B_t+G_t-T_t
-\]
+`data/colonial_labor_income_1774.csv` は同論文Table 1から抽出した。1774年の総労働力は800,021人、自由労働力は538,812人。New Englandは総労働力188,230人、Middle Coloniesは175,655人、South Atlanticは436,136人である。South AtlanticはUpper SouthとLower Southをまとめた原表の区分である。
 
-労働市場、財市場、資本市場の清算条件と金融政策ルールを追加し、均衡経路を解く。画面上の条件付きシナリオはこの完全DSGE解ではなく、別の簡易トレンド・成長率計算として明示する。
+総労働力には奴隷化された人々の労働力が含まれる。自由労働力と混同せず、奴隷のretained earningsも独立した所得項目として保存する。原資料は先住民人口を除外する。労働年の換算にはフルタイム313日仮定とパートタイム仮定があり、両者の所得額を区別する。
 
-## 3. HANK・OLG
+## 4. 地域所得パネルの導出
 
-HANKでは家計状態を資産・所得・雇用状態で表し、借入制約と異質な限界消費性向を組み込む。OLGでは年齢・世代別の人口、労働供給、消費、貯蓄、税・移転を追跡する。両者を統合する際には家計分布の遷移と政府債務の持続可能性を同時に解く必要がある。
+`scripts/build_data.py` は人口と1人当たり所得が同じ年・同じ地域で一致する場合のみ、
 
-## 4. 成長・金融・歴史ブロック
+[
+I_{r,t}=y_{r,t}^{pc}\times P_{r,t}
+]
 
-R&D・人的資本・技術採用をTFPの内生要因とし、信用スプレッド・担保制約・金融仲介を投資へ接続する。植民地期は土地開拓、農業生産、交易条件、強制労働、移民、地域別市場統合を別レジームとして表す。奴隷制度の経済分析では、被奴隷者を単なる資本ストックとして扱わず、労働・所得・人口・制度の記録と人権侵害の歴史的文脈を明示する。
+を計算する。ここで (I) は名目個人所得の近似、(y^{pc}) は名目1人当たり所得、(P) は人口である。単位は百万ポンドに変換する。この値はGDPではなく、所得概念と人口カバレッジの制約を持つ派生推計である。年次補間や異なる年の人口との接続は行わない。
 
-## 5. FLAIR型予測器
+## 5. 次段階の労働力再構成
 
-周期系列をLevelとShapeへ分解し、SVD・低ランク表現・Ridge等で予測する方法は、四半期GDPや月次物価・雇用で独立に検証する。年次・構造変化の大きい植民地期系列に周期性を仮定しない。構造モデルと予測器は別々にバックテストし、予測値を均衡条件へ無条件に代入しない。
+1650〜1770年の労働力は、1774年の比率をそのまま過去へ適用して観測値のように表示しない。人口を年齢・性別・自由／奴隷身分へ分解できる史料、職業別構成、移民、就業・従属比率を追加収集し、シナリオ別の労働供給推計として別区分で作成する。推計値には使用した比率・仮定・不確実性を保存する。
+
+## 6. 出典
+
+- Lindert and Williamson, “American Colonial Incomes, 1650–1774,” NBER WP 19861, Tables 1 and 7.
+- *Historical Statistics of the United States: Colonial and Pre-Federal Statistics*, Series Z 1–19.

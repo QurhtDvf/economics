@@ -42,6 +42,7 @@ def main():
  colony_out=[]
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
   points=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
+  points.extend((int(r["year"]),int(r["population_persons"])) for r in colony_population_observations if r["colony"]==colony and int(r["year"])<=1770)
   race_points=[(int(r["year"]),int(r["black_population_persons"])/int(r["total_population_persons"])) for r in race_rows if r["colony"]==colony]
   for year in range(1650,1771):
    pop=interpolate(points,year,True)
@@ -50,7 +51,7 @@ def main():
    colony_out.append({"year":year,"colony_or_historical_unit":colony,"region":region_of(colony),"population_persons":round(pop),
     "black_population_persons_if_supported":round(pop*share) if share is not None else "",
     "black_share_pct_if_supported":round(share*100,4) if share is not None else "",
-    "population_data_class":"historical_decennial_colony_estimate" if any(y==year for y,_ in points) else "annual_log_interpolation",
+    "population_data_class":"published_colony_population_observation" if any(int(r["year"])==year and r["colony"]==colony for r in colony_population_observations) else "historical_decennial_colony_estimate" if any(y==year for y,_ in [(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip()]) else "annual_log_interpolation",
     "race_data_class":"published_or_interpolated_race_benchmark" if share is not None else "not_available_outside_race_benchmark",
     "method_note":"No legal status inferred from race. Historical colony mergers follow HSUS Z 1-19."})
  write("colonial_annual_population_by_colony.csv",colony_out)

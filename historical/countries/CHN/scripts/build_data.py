@@ -649,6 +649,22 @@ def main():
         row["official_population_source"] = "NBS" if nbs and nbs.get("population_10k") else ""
         row["official_employment_source"] = "NBS" if nbs and nbs.get("employment_10k") else ""
         row["official_fixed_asset_investment_source"] = "NBS" if nbs and nbs.get("fixed_asset_investment_100m_cny") else ""
+    # Fail the build rather than publish a dashboard panel that silently
+    # lacks the official NBS historical overlays.
+    official_coverage = {
+        "gdp": sum(bool(row.get("nbs_official_gdp_current_100m_cny")) for row in annual),
+        "population": sum(bool(row.get("nbs_official_population_10k_persons")) for row in annual),
+        "employment": sum(bool(row.get("nbs_official_employment_10k_persons")) for row in annual),
+        "fixed_asset_investment": sum(bool(row.get("nbs_official_fixed_asset_investment_100m_cny")) for row in annual),
+    }
+    minimum_coverage = {"gdp": 40, "population": 40, "employment": 40, "fixed_asset_investment": 10}
+    for series, minimum in minimum_coverage.items():
+        if official_coverage[series] < minimum:
+            raise RuntimeError(
+                f"NBS {series} overlay has only {official_coverage[series]} observations; "
+                f"expected at least {minimum}. Refusing to publish an incomplete annual panel."
+            )
+
     annual_fields = list(annual[0].keys())
     write_csv(DATA / "derived" / "china_long_run_annual.csv", annual_fields, annual)
 

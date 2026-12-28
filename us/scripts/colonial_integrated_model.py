@@ -267,14 +267,14 @@ def main():
   for year in range(1650,1775):
    population=interpolate(pop_points[region],year,True)
    if population is None: continue
-   race_share=interpolate(race_points[region],year) if 1680<=year<=1750 else None
+   race_share=interpolate(race_points[region],year) if 1680<=year<=1770 else None
    pop_out.append({"year":year,"region":region,"total_population_persons":round(population),
     "black_population_persons_if_supported":round(population*race_share) if race_share is not None else "",
     "black_share_pct_if_supported":round(race_share*100,4) if race_share is not None else "",
     "population_source_class":"LINDERT_WILLIAMSON_2014_TABLE1" if year==1774 else "HSUS_Z1_19_annual_interpolation",
-    "race_source_class":"published_or_interpolated_1680_1750" if race_share is not None else "not_available"})
+    "race_source_class":"published_or_interpolated_1680_1770" if race_share is not None else "not_available"})
    t=(year-1650)/124
-   # Legal status is aggregated from colony-level evidence and colony-specific backcasts, not a regional share path.
+   # Regional legal status is the sum of colony-specific direct anchors and race-weighted proxy allocations.
    ens_base=sum(colony_status_index[(year,c,"base")]["enslaved_population_persons_model"] for c in colony_pop_points if c in spec["colonies"] and (year,c,"base") in colony_status_index)
    ens_base=ens_base/max(1,population)
    under_base=spec["age0"]+(spec["age1774"]-spec["age0"])*t
@@ -308,7 +308,6 @@ def main():
    for scenario,sign,tfp_growth in (("low",-1,.001),("base",0,.0025),("high",1,.004)):
     distance=(1774-year)/124
     under=max(.35,min(.62,under_base-sign*.02*distance))
-    enslaved_share=max(0,min(.75,ens_base+sign*.03*distance))
     colony_ens=sum(colony_status_index[(year,c,scenario)]["enslaved_population_persons_model"] for c in colony_pop_points if c in spec["colonies"] and (year,c,scenario) in colony_status_index)
     enslaved=min(round(population),colony_ens); nonenslaved=round(population)-enslaved
     enslaved_share=enslaved/max(1,round(population))

@@ -35,4 +35,10 @@ for r in factors:
  shares=[float(r[k]) for k in ("labour_share","capital_share","land_share")]
  if any(x<0 or x>1 for x in shares) or abs(sum(shares)-1)>.003: raise SystemExit(f"Factor shares do not sum to one in {r['year']}")
  if any(float(r[k])<=0 for k in ("real_gdp_chain_million_yen_1970","employed_thousand","capital_stock_million_yen_1970","arable_land_thousand_ha","tfp_index")): raise SystemExit(f"Non-positive factor value in {r['year']}")
+wdi_path=ROOT/"data/historical/gdp_wdi_link_2010_2025.csv"
+with wdi_path.open(encoding="utf-8-sig",newline="") as f: wdi=list(csv.DictReader(f))
+wdi_years=[int(r["year"]) for r in wdi]
+if wdi_years!=list(range(2010,2026)): raise SystemExit("WDI bridge must cover 2010-2025 exactly once")
+for r in wdi:
+ if float(r["gdp_constant_2015_usd"])<=0 or float(r["population_million"])<=0: raise SystemExit(f"Invalid WDI bridge value in {r['year']}")
 print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks and {len(factors)} published factor rows; missing values preserved.")

@@ -100,11 +100,11 @@ def main():
         rec={"year":year,"scenario":scenario,"colonies_listed":len(rows),"colonies_with_estimates":len(observed),"colonies_without_separate_estimates":len(rows)-len(observed)}
         for s in SECTORS:
           rec[s+"_gross_output_2003_usd"]=sum(int(r[s+"_gross_output_2003_usd"]) for r in observed)
-          rec[s+"_intermediate_consumption_2003_usd"]=sum(int(r[s+"_intermediate_consumption_2003_usd"]) for r in rows)
-          rec[s+"_value_added_2003_usd"]=sum(int(r[s+"_value_added_2003_usd"]) for r in rows)
-        rec["total_gross_output_2003_usd"]=sum(int(r["total_gross_output_2003_usd"]) for r in rows)
-        rec["total_intermediate_consumption_2003_usd"]=sum(int(r["total_intermediate_consumption_2003_usd"]) for r in rows)
-        rec["gdp_2003_usd"]=sum(int(r["gdp_value_added_2003_usd"]) for r in rows)
+          rec[s+"_intermediate_consumption_2003_usd"]=sum(int(r[s+"_intermediate_consumption_2003_usd"]) for r in observed)
+          rec[s+"_value_added_2003_usd"]=sum(int(r[s+"_value_added_2003_usd"]) for r in observed)
+        rec["total_gross_output_2003_usd"]=sum(int(r["total_gross_output_2003_usd"]) for r in observed)
+        rec["total_intermediate_consumption_2003_usd"]=sum(int(r["total_intermediate_consumption_2003_usd"]) for r in observed)
+        rec["gdp_2003_usd"]=sum(int(r["gdp_value_added_2003_usd"]) for r in observed)
         rec["accounting_residual_2003_usd"]=rec["total_gross_output_2003_usd"]-rec["total_intermediate_consumption_2003_usd"]-rec["gdp_2003_usd"]
         rec["data_class"]="13_colony_sectoral_model_estimate"
         rec["method_note"]="GDP is the sum of four sector value-added accounts from observed colony estimates; early years omit colonies not separately established or without separate population allocation. Missing cells are blank, never zero."

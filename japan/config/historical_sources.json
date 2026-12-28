@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "historical_population": [
+    {
+      "id": "ipss_2003_table_1_5",
+      "url": "https://www.ipss.go.jp/p-info/e/psj2003/psj2003.pdf",
+      "coverage": "1721,1786,1792,1846",
+      "method": "published historical estimates",
+      "status": "transcribed"
+    },
+    {
+      "id": "ipss_2003_table_1_6",
+      "url": "https://www.ipss.go.jp/p-info/e/psj2003/psj2003.pdf",
+      "coverage": "1847-1870",
+      "method": "Morita (1944) estimates reproduced by IPSS",
+      "status": "transcribed"
+    },
+    {
+      "id": "stat_census_2015_table_1_1",
+      "url": "https://www.stat.go.jp/english/data/kokusei/2015/poj/pdf/2015poj.pdf",
+      "coverage": "1875-1930 benchmark values",
+      "method": "Statistics Bureau historical population series",
+      "status": "partial_transcription"
+    },
+    {
+      "id": "stat_yearbook_2027",
+      "url": "https://www.stat.go.jp/english/data/nenkan/76nenkan/pdf/02e.pdf",
+      "coverage": "1872 onward",
+      "method": "Statistics Bureau annual historical estimates",
+      "status": "source_registered"
+    }
+  ],
+  "historical_economy": [
+    {
+      "id": "hit_u_ltes",
+      "url": "https://d-infra.ier.hit-u.ac.jp/Japanese/ltes/a000.html",
+      "coverage": "late 19th century onward; table-specific",
+      "method": "Long-Term Economic Statistics database",
+      "status": "source_registered"
+    },
+    {
+      "id": "hit_u_fukao_makino_settsu_2019",
+      "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf",
+      "coverage": "1874-1940 and 1937-1970 appendix series",
+      "method": "historical GDP, population, gainful employment, capital stock, factor shares and TFP estimates",
+      "status": "schema_registered"
+    },
+    {
+      "id": "cabinet_office_sna",
+      "url": "https://www.esri.cao.go.jp/jp/sna/menu.html",
+      "coverage": "modern SNA period",
+      "method": "official annual and quarterly national accounts",
+      "status": "source_registered"
+    },
+    {
+      "id": "r_jip_jip",
+      "url": "https://www.ier.hit-u.ac.jp/Japanese/database/JIP.html",
+      "coverage": "postwar productivity and capital services period",
+      "method": "Japan Industrial Productivity database",
+      "status": "source_registered"
+    }
+  ],
+  "panel_schema": {
+    "year": "calendar year",
+    "real_gdp_million_yen_1934_36": "historical constant-price GDP; do not splice directly to modern chain-volume yen",
+    "nominal_gdp_million_yen": "nominal GDP in million yen",
+    "population_thousand": "population in thousand persons",
+    "employed_thousand": "gainfully occupied/employed persons in thousand; definition break metadata required",
+    "capital_stock_million_yen_1934_36": "net capital stock in historical constant prices",
+    "gross_fixed_capital_formation_million_yen_1934_36": "real investment flow in historical constant prices",
+    "capital_share": "factor income share",
+    "labour_share": "factor income share",
+    "land_share": "factor income share",
+    "tfp_index": "published or reconstructed TFP index",
+    "source_id": "source identifier",
+    "quality_flag": "observed, benchmark, interpolated, backcast, or partial_anchor_only"
+  }
+}

@@ -134,7 +134,9 @@ def main() -> None:
     metadata["colonial_benchmark_rows"] = colonial_count
     metadata["colonial_labor_model_rows"] = labor_model_count
     metadata["colonial_gdp_reconstruction_rows"] = colonial_gdp_count
-    metadata["colonial_method"] = "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs."\n    metadata["colonial_integrated_model"] = integrated_counts
+    metadata["colonial_gdp_labor_model_rows"] = integrated_counts["gdp"]
+    metadata["colonial_method"] = "Integrated 1650-1774 regional population, status scenarios, labor force, and Cobb-Douglas GDP; annual estimates are model outputs."
+    metadata["colonial_integrated_model"] = integrated_counts
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, {labor_model_count} labor model rows, {colonial_gdp_count} colonial GDP reconstruction rows, and {len(all_rows)} FRED observations.")
 

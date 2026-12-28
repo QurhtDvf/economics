@@ -18,6 +18,7 @@ Bank of England Millennium v3.1、Broadberry・Feinsteinの歴史研究資料、
 ```bash
 cd uk
 python scripts/ingest_historical_data.py
+python scripts/extract_research_workbooks.py
 python -m unittest discover -s tests -v
 ```
 
@@ -36,7 +37,7 @@ python -m unittest discover -s tests -v
 FLAIR連携コードは公式FLAIRの移植ではなく、Level/ShapeとRidgeを用いる独立実験器である。公式実装との数値一致を主張しない。
 
 ## 歴史系列の領域区分
-1086年はイングランドのDomesday史料ベンチマークでGDP年次値ではない。1270–1699年はイングランド、1700–1800年はグレートブリテン、1801–1920年はグレートブリテン及びアイルランド連合王国、1921年以降はアイルランド自由国成立による領域断絶を明示する。近現代はONS等の国民経済計算を用いる。領域・価格基準・分類の異なる系列を無条件に接続しない。
+1086年はイングランドのDomesday史料ベンチマークでGDP年次値ではない。1270–1699年はイングランド、1707–1800年はグレートブリテン、1801–1920年はグレートブリテン及びアイルランド連合王国、1920年の二重定義を保持し、1922年以降はアイルランド自由国成立による領域断絶を明示する。近現代はONS等の国民経済計算を用いる。領域・価格基準・分類の異なる系列を無条件に接続しない。
 
 データ状態は `observed`（観測）、`reconstructed`（史料復元）、`calibrated`（モデル較正）、`scenario`（仮定）に区別する。空欄は欠損でありゼロではない。初期較正値を歴史実績と誤認しない。
 

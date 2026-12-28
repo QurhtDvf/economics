@@ -107,9 +107,14 @@ def main():
    pop1774_by_colony[c]=int(int(anchor["population_total_persons"])*w/total) if total else 0
  # Legal-status evidence and race-only population weights are kept separate.
  legal_status_anchors={}
+ adult_enslaved_lower_bounds={}
  for r in evidence_rows:
-  if r["geography"]=="colony" and r["count_type"]=="enslaved_population" and r["count_estimate_persons"]!="":
+  if r["geography"]!="colony" or not r["count_estimate_persons"].strip():
+   continue
+  if r["count_type"]=="enslaved_population":
    legal_status_anchors.setdefault(r["colony"],[]).append((int(r["year"]),int(r["count_estimate_persons"]),r["estimate_type"],r["source_id"]))
+  elif r["count_type"]=="enslaved_adults_16_plus":
+   adult_enslaved_lower_bounds.setdefault(r["colony"],[]).append((int(r["year"]),int(r["count_estimate_persons"]),r["estimate_type"],r["source_id"]))
  black_points_by_colony={}
  for colony in colony_pop_points:
   black_points_by_colony[colony]=sorted((int(r["year"]),int(r["black_population_persons"])) for r in race_rows if r["colony"]==colony and r["black_population_persons"].strip() and int(r["black_population_persons"])>0)
@@ -137,7 +142,28 @@ def main():
    allocated+=count
    black1774_by_colony[c]=black_weights[c]
    enslaved1774_by_colony[c]=count
- # Build annual colony status estimates. Maryland has two colony-level legal-status anchors; elsewhere Black population is only a weighting proxy.
+ # Direct colony observations override a conflicting regional allocation.
+ direct_1774={}
+ for colony,anchors in legal_status_anchors.items():
+  direct=[a for a in anchors if a[0]==1774 and a[2] in ("direct_colonial_census","direct_colonial_census_transcription")]
+  if direct:
+   direct_1774[colony]=direct[-1]
+   enslaved1774_by_colony[colony]=direct[-1][1]
+ # The Massachusetts 1754 return counts only enslaved adults aged 16+ and is incomplete.
+ # Treat it as a conservative lower bound, not as a complete population total.
+ adult_floor_1754={}
+ for colony,anchors in adult_enslaved_lower_bounds.items():
+  eligible=[a for a in anchors if a[0]==1754]
+  if eligible:
+   adult_floor_1754[colony]=eligible[-1]
+   if colony in enslaved1774_by_colony:
+    enslaved1774_by_colony[colony]=max(enslaved1774_by_colony[colony],eligible[-1][1])
+ colony_status_ratio_1774={
+  c:(enslaved1774_by_colony[c]/black1774_by_colony[c])
+  for c in enslaved1774_by_colony if black1774_by_colony.get(c,0)>0
+ }
+ # Build annual colony status estimates. Direct colony census counts supersede regional allocations;
+ # adult-only returns are carried as explicit minimum bounds, not mislabeled as complete censuses.
  for colony,points in colony_pop_points.items():
   region=region_of(colony)
   if not region: continue
@@ -152,7 +178,18 @@ def main():
    blackpop=trend_value(black_points,year)
    if colony=="Georgia" and year>=1770: blackpop=cpop*.45
    if blackpop is not None and colony!="Maryland": blackpop=min(blackpop,cpop)
-   if colony=="Maryland" and legal_anchors:
+   if colony in direct_1774 and colony!="Maryland":
+    direct_year,direct_count,direct_kind,direct_source=direct_1774[colony]
+    direct_black=black1774_by_colony.get(colony,0)
+    if year==direct_year:
+     ens_base=float(direct_count); status_class="direct_colonial_census"
+    elif blackpop is not None and direct_black>0:
+     ens_base=blackpop*direct_count/direct_black
+     status_class="colony_specific_black_population_backcast_from_direct_census"
+    else:
+     ens_base=float(direct_count); status_class="direct_census_anchor_carried_without_backcast"
+    source_ids=direct_source+";"+ ";".join(sorted({r["black_source_id"] for r in race_rows if r["colony"]==colony and r["black_source_id"]}))
+   elif colony=="Maryland" and legal_anchors:
     md_points=[(y,n) for y,n,kind,sid in legal_anchors]
     md_points.append((1774,enslaved1774_by_colony.get(colony,0)))
     md_points=sorted({y:n for y,n in md_points}.items())
@@ -173,18 +210,27 @@ def main():
    else:
     ens_base=0.0; status_class="no_colony_black_population_anchor"
     source_ids=""
+   adult_floor=adult_floor_1754.get(colony)
+   adult_floor_applied=bool(adult_floor and year>=adult_floor[0])
+   if adult_floor_applied and colony!="Maryland":
+    ens_base=max(float(ens_base or 0),float(adult_floor[1]))
+    status_class="direct_adult_enslaved_lower_bound_carried_forward"
+    source_ids=(source_ids+";" if source_ids else "")+adult_floor[3]
    ens_base=max(0,min(cpop*.95,ens_base or 0))
    for scenario,mult in (("low",.85),("base",1.0),("high",1.15)):
-    if year==1774: mult=1.0
+    if year==1774 and colony in direct_1774: mult=1.0
+    elif adult_floor_applied: mult=1.0 if scenario in ("low","base") else 1.15
+    elif year==1774: mult=1.0
     ens=round(min(cpop*.95,ens_base*mult)); totalpop=round(cpop)
     row={"year":year,"colony":colony,"region":region,"scenario":scenario,"population_persons":totalpop,
      "enslaved_population_persons_model":ens,"nonenslaved_population_persons_model":totalpop-ens,
      "enslaved_share_model":round(ens/totalpop,6),"status_data_class":status_class,
      "status_anchor_source_ids":source_ids,
      "direct_colony_status_observation":"true" if status_class=="direct_colonial_census" else "false",
+     "observed_enslaved_adults_16_plus_lower_bound":adult_floor[1] if adult_floor_applied else "",
      "black_population_persons_weight":round(blackpop) if blackpop is not None else "",
-     "regional_enslaved_to_black_ratio_1774":round(regional_status_ratio.get(region,0),6),
-     "method_note":("No colony Black-population series is available for this historical unit. Zero is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_black_population_anchor" else "Maryland uses the 1704 published census reconstruction and 1755 direct legal-status cross-tab, then interpolates to its 1774 regional allocation." if colony=="Maryland" else "Black population is a race-only weighting proxy, not legal status. Colony estimate allocates the Lindert-Williamson 1774 regional enslaved-population benchmark by colony Black-population weights; it is not a direct colony legal-status count. Low/base/high are ±15% before 1774 and converge at the 1774 regional benchmark.")}
+     "regional_enslaved_to_black_ratio_1774":round(colony_status_ratio_1774.get(colony,regional_status_ratio.get(region,0)),6),
+     "method_note":("No colony Black-population series is available for this historical unit. Zero is a calculation placeholder, not evidence that no enslaved people lived there." if status_class=="no_colony_black_population_anchor" else "Massachusetts 1754 official returns enumerate enslaved males and females aged 16+ in reporting towns only (4,489); this is an incomplete adult-only lower bound. It is carried forward from 1754 as a conservative floor, not a complete annual population count." if status_class=="direct_adult_enslaved_lower_bound_carried_forward" else "Connecticut's 1774 colonial census provides a colony-specific enslaved-population count (5,098). Earlier years are backcast using Connecticut's own Black-population trajectory, not a regional allocation." if colony in direct_1774 and status_class!="direct_colonial_census" else "Maryland uses the 1704 published census reconstruction and 1755 direct legal-status cross-tab, then interpolates to its 1774 regional allocation." if colony=="Maryland" else "Black population is a race-only weighting proxy, not legal status. Where no colony-specific legal-status count is available, estimates allocate the regional benchmark by colony Black-population weights. These remain proxy estimates, not direct legal-status counts.")}
     colony_legal_out.append(row); colony_status_index[(year,colony,scenario)]=row
  # Reconcile colony population allocations to regional totals. Preserve Maryland's direct 1755 census denominator.
  for region,spec in REGIONS.items():
@@ -245,7 +291,8 @@ def main():
    "regional_black_population_1774":black_total,"enslaved_to_black_population_ratio":round(status_ratio,6),
    "colony_estimate_share_pct":round(model_ens/int(anchor["population_total_persons"])*100,3),
    "lw_implied_share_pct":round(lw_residual/int(anchor["population_total_persons"])*100,3),
-   "method_note":"The Lindert-Williamson regional enslaved-population residual is imposed as an aggregate 1774 benchmark; colony totals are allocated by estimated 1774 Black-population weights. Black population is a race category, not legal status. This is a transparent allocation proxy, not independent colony-level legal-status observation."})
+   "regional_benchmark_conflict":"true" if model_ens!=lw_residual else "false",
+   "method_note":"The Lindert-Williamson regional figure is retained as a comparison benchmark, not imposed over direct colony evidence. Connecticut's 1774 census count and Massachusetts's 1754 adult-only slave return override lower proxy allocations; the resulting regional residual is a documented source conflict. Other colony estimates remain Black-population-weighted proxies where direct legal-status counts are absent."})
  write("colonial_legal_status_reconciliation.csv",legal_reconciliation)
  pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out=[]
  for region,spec in REGIONS.items():

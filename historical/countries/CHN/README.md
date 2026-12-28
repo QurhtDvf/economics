@@ -8,6 +8,17 @@ This archive preserves China's long-run GDP, population, capital-stock and labou
 - **Penn World Table 11.0 (PWT 11.0):** modern national-accounts output, capital stock, population, employment, hours, human capital and factor shares, 1952–2023. The original workbook is retained in data/raw; the China-only extract is data/historical/pwt110_china.csv.
 - **National Bureau of Statistics of China (NBS):** historical GDP and population tables from the China Statistical Yearbook 2025; historical employment anchors from the 2009 Statistical Yearbook; and annual population/employment observations from the NBS SDDS table for 2005–2025. Latest GDP, population, employment and investment values are separately recorded from NBS releases in `data/historical/nbs_official_annual.csv`.
 
+## Official real-GDP bridge
+
+The official real-GDP series is constructed separately from nominal GDP and from the international comparison series:
+
+- Source: NBS China Statistical Yearbook 2025, National Accounts table 3-4, **Indices of Gross Domestic Product (preceding year = 100)**. The published annual index table covers 1978–2024.
+- The annual volume index is chained multiplicatively and rebased to 2020 = 100. The 2020 NBS current-price GDP level is used as the 2020-price CNY scale anchor; because the reference year is 2020, current-price and 2020-price values coincide for that anchor year.
+- The NBS final-verified 2025 constant-price growth rate extends the series through 2025. The 2024 table index is cross-checked against the final-verified 5.0% growth rate.
+- The derived fields are `nbs_real_gdp_growth_index_previous_year_100`, `nbs_real_gdp_growth_percent`, `nbs_real_gdp_index_2020_100`, and `nbs_real_gdp_2020_100m_cny`.
+- This official real-GDP level series begins in 1978 because that is the coverage of the current published annual index table. Pre-1978 MPD reconstructions are retained as a distinct historical estimate series; no unsupported official growth rates are invented to force a splice.
+- PWT 11.0 real GDP remains a separate international benchmark in its own price basis. It is used for comparison and model calibration, not mechanically concatenated with NBS constant-2020-price GDP.
+
 ## Interpretation and limits
 
 1. MPD values are historical reconstructions, not direct annual statistical observations. The derived annual panel uses log-linear interpolation only between published MPD anchors, never extrapolates beyond the first or last anchor, and marks GDP-per-capita and population classifications separately.

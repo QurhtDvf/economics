@@ -15,7 +15,7 @@ from build_archival_microdata import main as build_archival_microdata
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-SERIES = ["GDPC1", "GDP", "CPIAUCSL", "UNRATE", "FEDFUNDS", "POPTHM"]
+SERIES = ["GDPC1", "GDP", "GDPCA", "B230RC0A052NBEA", "CPIAUCSL", "UNRATE", "FEDFUNDS", "POPTHM"]
 MEASURINGWORTH_NOMINAL_GDP_URL = "https://www.measuringworth.com/datasets/usgdp/result.php?use%5B%5D=NOMINALGDP&year_result=2020&year_source=1790"
 BASE = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}"
 
@@ -176,6 +176,37 @@ def build_historical_nominal_gdp(fred_rows):
     return len(rows)
 
 
+def build_annual_real_gdp_per_capita(fred_rows):
+    """Join BEA annual real GDP to BEA's matching annual population denominator."""
+    real_gdp = {}
+    population = {}
+    for row in fred_rows:
+        year = int(row["date"][:4])
+        if row["series"] == "GDPCA":
+            real_gdp[year] = float(row["value"])
+        elif row["series"] == "B230RC0A052NBEA":
+            population[year] = float(row["value"])
+    years = sorted(set(real_gdp) & set(population))
+    if not years or years[0] > 1929 or years[-1] < 2024:
+        raise RuntimeError("BEA annual real GDP and population do not have expected 1929-present overlap.")
+    rows = []
+    for year in years:
+        # GDPCA is billions of chained 2017 dollars; BEA population is thousands.
+        # Their ratio multiplied by 1,000 is thousands of chained dollars per person.
+        per_capita = real_gdp[year] / population[year] * 1000
+        rows.append({
+            "year": year,
+            "real_gdp_billions_chained_2017_usd": round(real_gdp[year], 3),
+            "population_thousands_persons": round(population[year], 3),
+            "real_gdp_per_capita_thousand_chained_2017_usd": round(per_capita, 6),
+            "source": "BEA NIPA via FRED: GDPCA and B230RC0A052NBEA",
+            "data_class": "official_annual_bea_series_derived_per_capita",
+            "method_note": "Real GDP divided by BEA annual population (resident population plus armed forces overseas). GDP is billions of chained 2017 dollars; population is thousands; derived per-capita unit is thousands of chained 2017 dollars per person."
+        })
+    write_csv(DATA / "historical_real_gdp_per_capita_1929_present.csv", rows, list(rows[0].keys()))
+    return rows
+
+
 def fetch_series(series: str) -> list[dict[str, str]]:
     response = requests.get(BASE.format(series=series), timeout=45)
     response.raise_for_status()
@@ -219,6 +250,9 @@ def main() -> None:
     historical_rows = read_csv(DATA / "historical_gdp_nominal_1790_present.csv")
     all_rows.extend({"date": str(r["year"]) + "-01-01", "series": "GDPHIST",
                      "value": str(r["gdp_nominal_billion_usd"])} for r in historical_rows)
+    real_pc_rows = build_annual_real_gdp_per_capita(all_rows)
+    all_rows.extend({"date": str(r["year"]) + "-01-01", "series": "GDPPC_REAL",
+                     "value": str(r["real_gdp_per_capita_thousand_chained_2017_usd"])} for r in real_pc_rows)
     all_rows.sort(key=lambda x: (x["date"], x["series"]))
     write_csv(DATA / "fred_observations.csv", all_rows, ["date", "series", "value"])
     metadata_path = DATA / "series_metadata.json"
@@ -226,7 +260,11 @@ def main() -> None:
     metadata["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["observation_count"] = len(all_rows)
     metadata["historical_nominal_gdp_rows"] = historical_gdp_rows
+    metadata["historical_real_gdp_per_capita_rows"] = len(real_pc_rows)
     metadata["series"]["GDP"] = {"label": "Gross Domestic Product", "frequency": "quarterly", "unit": "Billions of Dollars", "seasonal_adjustment": "Seasonally Adjusted Annual Rate", "role": "output"}
+    metadata["series"]["GDPCA"] = {"label": "Real Gross Domestic Product", "frequency": "annual", "unit": "Billions of Chained 2017 Dollars", "seasonal_adjustment": "Not Seasonally Adjusted", "role": "real_output", "source": "BEA via FRED", "coverage": "1929-present"}
+    metadata["series"]["B230RC0A052NBEA"] = {"label": "BEA Population", "frequency": "annual", "unit": "Thousands of Persons", "seasonal_adjustment": "Not Seasonally Adjusted", "role": "population", "source": "BEA via FRED", "definition": "Resident population plus armed forces overseas; annual average."}
+    metadata["series"]["GDPPC_REAL"] = {"label": "Real GDP per Capita", "frequency": "annual", "unit": "Thousands of Chained 2017 Dollars per Person", "seasonal_adjustment": "Not Seasonally Adjusted", "role": "real_output_per_capita", "source": "Derived from BEA GDPCA and B230RC0A052NBEA", "coverage": "1929-present"}
     metadata["series"]["GDPHIST"] = {"label": "Historical Nominal GDP, 1790-present", "frequency": "annual", "unit": "Billions of Current Dollars", "seasonal_adjustment": "Annual historical estimates; post-2020 annual mean of quarterly SAAR", "role": "long_run_output", "sources": "MeasuringWorth / Johnston and Williamson / BEA; FRED GDP for complete years after 2020", "caveat": "1790-1928 is a historical reconstruction with benchmark interpolation; 1929-2020 is the linked BEA series; post-2020 uses four-quarter annual means. Not level-comparable to the colonial model in 2003 dollars."}
     metadata["colonial_population_region_rows"] = population_region_count
     metadata["colonial_benchmark_rows"] = colonial_count

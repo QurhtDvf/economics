@@ -24,11 +24,11 @@
       "bytes": 1076
     },
     "derived/germany_long_run_annual.csv": {
-      "sha256": "22661205d104fbb4903161decf2c9090205c2e79c687be9b0bfce61b68fe7e0d",
-      "bytes": 236929
+      "sha256": "e2539f5ef3f9c29b7e457b2f0341f68ded5e9e6c78db0706c75781c3b38ee752",
+      "bytes": 237059
     },
     "metadata/build_summary.json": {
-      "sha256": "d6d63a9e59deeb9496f537ff5ab3c657db7b95ac0a8d4492459cd721e80961fe",
+      "sha256": "a77af9fce49cbca83bd633bd799b4ef535dc6397add33b62d769f571146ff3d4",
       "bytes": 1527
     },
     "raw/pwt110.xlsx": {
@@ -52,8 +52,8 @@
       "bytes": 233
     },
     "historical/destatis_long_run_annual.csv": {
-      "sha256": "a563704fea3c3267f8c302155f9b156e87b06ad26fcf72462ec604ac946196da",
-      "bytes": 18822
+      "sha256": "384314f11b9efb916f9e8a45e276748f246d44b3638d5386e94f486cb4725c0a",
+      "bytes": 18952
     },
     "historical/pwt110_germany.csv": {
       "sha256": "fccad5ba1019e55b5ceaa68fa1de9329beb306e2219e48e4eae13bae38db1322",
@@ -67,7 +67,7 @@
   "build_summary": {
     "country": "DEU",
     "country_name": "Germany",
-    "built_at": "2026-12-28T11:36:13Z",
+    "built_at": "2026-12-28T11:37:23Z",
     "mpd_rows": 776,
     "mpd_gdppc_anchors": 523,
     "mpd_population_anchors": 208,

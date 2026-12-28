@@ -1,27 +1,71 @@
-# UK Historical Economic Data: Ingestion and Integration
+# UK Historical Economic Data: Ingestion and Integration Protocol
 
-The pipeline downloads source observations, preserves raw files and produces a provenance-aware long-format observation ledger.
+## Data architecture
 
-| Period | Core source | Coverage |
+Do not treat 1086–present as one homogeneous observed-GDP series. Preserve archival benchmarks, scholarly reconstructions, contemporary official statistics and modern ONS observations as distinct statuses. Record territory, price basis, industrial classification, accounting system and statistical vintage.
+
+## Principal source material
+
+| Period | Source | Main variables and use |
 |---|---|---|
-| 1086 | Bank of England Millennium of Macroeconomic Data | Domesday-derived benchmark; not an annual GDP observation |
-| 1270–1870 | Broadberry et al., British Economic Growth 1270–1870 | Research estimates for GDP, population, agriculture, industry, services and real wages |
-| 1750–1920 | Feinstein / Pollard, Studies in Capital Formation | Capital formation and capital stocks |
-| 1855–1965 | Feinstein (1972) | Historical national income, expenditure and output accounts |
-| Modern period | ONS / Bank of England | GDP, GFCF, population, industry GVA and capital stocks |
+| 1086 | Domesday-derived benchmark (BoE Millennium / James Walker) | Population and taxable-resource benchmark; not annual GDP |
+| 1270–1870 | Broadberry, Campbell, Klein, Overton and van Leeuwen | GDP, population, agriculture, industry, services and labour productivity |
+| 1841 | Horrell, Humphries and Weale | Historical input-output structure |
+| 1842–1920 | Solomou and Thomas | Revised income-side GDP estimates |
+| 1855–1965 | Feinstein (1972) | National income, expenditure, output, population and labour force |
+| 1750–1920 | Feinstein and Pollard | Capital formation, gross/net capital stocks and net trade |
+| 1920–1990 | Sefton and Weale | Balanced national accounts |
+| 1948–1997 | Reconstructed pre-ESA95 Blue Book | Official historical national accounts |
+| 1990s onward | ONS Blue Book / UK Economic Accounts | GDP, GVA, investment, employment and capital stocks |
 
-The Bank of England Millennium v3.1 annual, quarterly and monthly CSVs form the historical macro backbone. ONS downloads are included for real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), agriculture GVA (KL8S), manufacturing GVA (KL8V), construction GVA (KL9D) and total gross capital stock (MLR2).
+The Bank of England Millennium v3.1 is a long-run compilation containing a Domesday-derived benchmark. The DataHub mirror provides 65 annual, 48 quarterly and 26 monthly headline series. It combines estimates from different sources and must not be mistaken for a single primary statistical series.
 
-Run:
+## Download and extraction
 
 ```bash
 cd uk
+python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
+python scripts/extract_research_workbooks.py
 python -m unittest discover -s tests -v
 ```
 
-Outputs are stored under `data/historical/`: raw downloads, normalized frequency files, `observations_long.csv` and `summary.json`. Research workbooks are preserved byte-for-byte. Their tables must be mapped to model variables only after inspecting sheet labels, units, territorial coverage, price bases and classification notes. The ingestion process deliberately does not guess spreadsheet mappings or inject unverified values into DSGE calibration.
+Outputs:
+- `data/historical/raw/`: downloaded source CSV and workbooks
+- `millennium_annual.csv` and related frequency files: normalized BoE observations
+- `ons_series.csv` and `ons_download_status.json`: ONS data and per-series download status
+- `research_workbook_inventory.json`: workbook download inventory
+- `research_tables/`: cell-preserving CSV extraction by worksheet
+- `research_table_inventory.json`: worksheet names, dimensions and extraction status
+- `observations_long.csv` and `summary.json`: provenance-aware observation ledger and coverage
 
-Territorial labels initially distinguish England, Great Britain, the United Kingdom of Great Britain and Ireland, the 1921 partition transition and post-partition UK. These labels do not replace source-specific geographical definitions. Historical estimates remain `reconstructed`; ONS series remain `observed`. Do not splice across price bases, seasonal adjustment, frequencies, industrial classifications or territorial definitions without explicit reconciliation. Missing values are not zero. Do not expand the 1086 Domesday benchmark into annual GDP values.
+Workbook extraction preserves cell values and positions. It does not infer column meanings or silently map arbitrary cells into GDP, employment or investment variables. Titles, notes, units, territory and price basis must be reviewed before mapping to model variables.
 
-Sources: [Bank of England](https://www.bankofengland.co.uk/statistics/research-datasets), [ESCoE National Accounts](https://www.escoe.ac.uk/research/historical-data/national-accounts-2/), [ESCoE Capital and Productivity](https://www.escoe.ac.uk/research/historical-data/capital-and-productivity/), [ONS](https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/datasets/unitedkingdomeconomicaccountsmainaggregates/current).
+## ONS series
+
+The registered modern series include real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), industry GVA volume indices (L2KL, L2KX, L2N8, L2NC) and gross capital stock (MLR2). The industry series are volume indices, not pound-denominated GVA levels. MLR2 begins in 1995 and cannot replace historical capital estimates from 1750. If ONS rate limits or temporary failures occur, record the affected series and continue ingesting other source material.
+
+## Territory and statistical bridges
+
+The 1086 Domesday observation is an England benchmark. Medieval reconstructions from 1270 primarily cover England; after the 1707 Union the relevant territory is Great Britain; after the 1801 Union it is the United Kingdom of Great Britain and Ireland. Some sources provide two alternative definitions for 1920, one including all Ireland and another aligned with the later Northern Ireland definition. Do not mechanically splice these to post-1922 UK data.
+
+Feinstein explicitly provides two definitions for 1920 and documents the statistical consequences of the Irish Free State transition. Preserve both definitions as a bridge rather than collapsing them into a single value.
+
+## Model integration rules
+
+1. Keep real-GDP price bases, market-price/factor-cost concepts, chain-volume methods and reference years distinct.
+2. Map industrial GVA across SIC revisions using an explicit concordance; never mix index and monetary-level series.
+3. Distinguish employment, labour force, hours worked and occupational composition.
+4. Treat gross fixed capital formation as a flow, capital stock as a stock, and depreciation separately.
+5. Preserve 1086 as a benchmark; do not interpolate it into an annual time series.
+6. Missing values are not zero. Any interpolation or imputation must be a separate derived series with method and uncertainty documented.
+7. Label data as `observed`, `reconstructed`, `calibrated` or `scenario`.
+
+## Sources
+
+- [Bank of England research datasets](https://www.bankofengland.co.uk/statistics/research-datasets)
+- [ESCoE National Accounts](https://www.escoe.ac.uk/research/historical-data/national-accounts-2/)
+- [ESCoE Capital and Productivity](https://www.escoe.ac.uk/research/historical-data/capital-and-productivity/)
+- [ESCoE Population, Employment and Unemployment](https://www.escoe.ac.uk/research/historical-data/costs-prices-and-the-labour-market/)
+- [ESCoE Industry and the Supply Side](https://www.escoe.ac.uk/research/historical-data/industry-and-the-supply-side/)
+- [ONS UK Economic Accounts](https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/datasets/unitedkingdomeconomicaccountsmainaggregates/current)

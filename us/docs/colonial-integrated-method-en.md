@@ -81,3 +81,19 @@ This is a secondary transcription of a published aggregate series, not a vessel-
 For Virginia, a specific 1766 Norfolk list by Joseph Hutchings (East Division, Box 1, Folder 24) has been identified, but ARVAS exposes no manuscript images for the collection. For South Carolina, the Cordes WPA typescript (1935–1937) and Weston 1764–1769 ledgers/microfilm are confirmed by the finding aids, but the public pages do not expose folio text or numeric entries. The New York Naval Office originals are identified as PRO CO 5/1222–1229 microfilm, while the consulted public guide contains no page images. These access blockers and next acquisition steps are recorded in `colonial_archival_page_access_status.csv`.
 
 Thus, the New York published annual flow series is the only new numeric series that can currently be defensibly joined to the annual model panel. No numbers have been guessed from inaccessible Virginia, Cordes/Weston, or vessel-manifest pages. Folio-level primary-source integration into colony population, labor input, and GDP still requires copies or accessible images from the holding repositories.
+
+## 9. GDP reconstruction from sectoral value added
+
+The former regional Cobb–Douglas path relied heavily on population as a proxy for capital and land capacity and extrapolated annual GDP from a 1774 per-capita GDP anchor. It therefore behaved too much like a population-to-GDP conversion. It has been removed from the main GDP series. Existing population, age, legal-status and labor estimates are retained as inputs to labor supply and sectoral employment, not as a direct GDP multiplier.
+
+The new primary output, `colonial_sectoral_gdp_model.csv`, sums value added in agriculture, crafts/manufacturing, and trade services:
+
+`GDP(r,t) = VA_agriculture(r,t) + VA_crafts(r,t) + VA_trade_services(r,t)`
+
+Sector value added is sectoral labor input multiplied by sectoral labor productivity. Regional 1774 totals are level-calibrated to the Lindert–Williamson benchmark (approximately $1,430 in 2003 dollars per person). This is an endpoint calibration only: annual GDP for 1650–1773 is not calculated by multiplying population by per-capita GDP. Annual movements are generated from sectoral labor inputs and sector-specific productivity assumptions.
+
+`colonial_sectoral_gdp_assumptions.csv` exposes the assumed 1774 value-added shares and sectoral productivity growth rates. These are calibration assumptions, not direct archival observations. Current outputs must therefore be read as sectoral model estimates, not measured GDP. Low/base/high scenarios vary sectoral productivity growth.
+
+Trade services represent domestic transport, handling, storage and merchant services, estimated from trade-sector labor. Imports, exports and re-exports are not added directly to GDP. New York slave-trade flows remain a supporting port-activity series and are not added to population stocks or GDP. Rice and indigo export quantities will enter agricultural value added only after production, prices, re-exports, inventory changes and intermediate inputs can be reconciled.
+
+The next calibration stage is to use Virginia tithables to validate agricultural and craft labor; South Carolina rice/indigo exports and plantation accounts to estimate agricultural output and intermediate inputs; and New York cargo, freight and handling records to reconstruct trade-service output. Observed archival values will replace assumptions sector by sector and year by year.

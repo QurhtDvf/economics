@@ -30,7 +30,7 @@ function drawChart(){
   const all=[...recent,...forecast.slice(1)],min=Math.min(...all.map(x=>x.value))*0.94,max=Math.max(...all.map(x=>x.value))*1.04;
   const X=i=>p.l+i*(W-p.l-p.r)/(all.length-1),Y=v=>p.t+(max-v)*(H-p.t-p.b)/(max-min||1);
   ctx.strokeStyle="#8885";ctx.fillStyle="currentColor";ctx.font="11px system-ui";
-  for(let i=0;i<5;i++){const y=p.t+i*(H-p.t-p.b)/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();ctx.fillText(fmt(max-i*(max-min)/4,1),4,y+4);}
+  for(let i=0;i<5;i++){const y=p.t+i*(H-p.t-p.b)/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();const tick=max-i*(max-min)/4;ctx.fillText(fmt(logScale?Math.exp(tick):tick,logScale?0:1),4,y+4);}
   ctx.beginPath();recent.forEach((d,i)=>i?ctx.lineTo(X(i),Y(d.value)):ctx.moveTo(X(i),Y(d.value)));ctx.strokeStyle="#3478c8";ctx.lineWidth=2;ctx.stroke();
   ctx.setLineDash([5,4]);ctx.beginPath();forecast.forEach((d,i)=>i?ctx.lineTo(X(recent.length-1+i),Y(d.value)):ctx.moveTo(X(recent.length-1),Y(d.value)));ctx.strokeStyle="#d18b35";ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle="currentColor";ctx.fillText(String(recent[0].year),p.l,H-8);ctx.fillText(String(base.year),X(recent.length-1)-12,H-8);ctx.fillText(String(forecast.at(-1).year),W-p.r-32,H-8);

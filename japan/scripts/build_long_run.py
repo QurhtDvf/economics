@@ -235,7 +235,7 @@ def run(horizon=20):
     for year in sorted(y for y in wdi_by_year if y>2010):
         r=wdi_by_year[year]
         linked_gdp=gdp_base*float(r["gdp_constant_2015_usd"])/float(wdi_base["gdp_constant_2015_usd"])
-        population=float(r["population_million"])
+        population=float(history_by_year[2010]["population_million"])*float(r["population_million"])/float(wdi_base["population_million"])
         history.append({"year":year,"gdp_per_capita_1990_intl_usd":linked_gdp/population,
             "population_million":population,"real_gdp_million_1990_intl_usd":linked_gdp,
             "data_class":"wdi_growth_linked","source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})

@@ -7,7 +7,7 @@
   "historical_method": "Published GDP-per-capita benchmarks; log-linear interpolation between benchmark years.",
   "historical_unit": "million 1990 international dollars",
   "benchmark_count": 17,
-  "annual_history_rows": 305,
+  "annual_history_rows": 290,
   "history": [
     {
       "year": 1721,
@@ -682,14 +682,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1804,
-      "gdp_per_capita_1990_intl_usd": 827.9999999999999,
-      "population_million": 30.699999999999996,
-      "real_gdp_million_1990_intl_usd": 25419.59999999999,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1805,
       "gdp_per_capita_1990_intl_usd": 829.7330449231297,
       "population_million": 30.734889014500123,
@@ -1026,14 +1018,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1846,
-      "gdp_per_capita_1990_intl_usd": 903.9999999999997,
-      "population_million": 32.2,
-      "real_gdp_million_1990_intl_usd": 29108.799999999992,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1847,
       "gdp_per_capita_1990_intl_usd": 907.6829569230343,
       "population_million": 32.28942251243922,
@@ -1258,14 +1242,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1874,
-      "gdp_per_capita_1990_intl_usd": 1012.9999999999999,
-      "population_million": 34.8,
-      "real_gdp_million_1990_intl_usd": 35252.399999999994,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1875,
       "gdp_per_capita_1990_intl_usd": 1021.9449794553242,
       "population_million": 35.09872553786712,
@@ -1384,14 +1360,6 @@
       "real_gdp_million_1990_intl_usd": 45723.69022892884,
       "data_class": "log_interpolated",
       "source_id": "interpolation_between_published_benchmarks"
-    },
-    {
-      "year": 1890,
-      "gdp_per_capita_1990_intl_usd": 1165.9999999999998,
-      "population_million": 39.9,
-      "real_gdp_million_1990_intl_usd": 46523.39999999999,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
     },
     {
       "year": 1890,
@@ -1554,14 +1522,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1909,
-      "gdp_per_capita_1990_intl_usd": 1466.9999999999995,
-      "population_million": 48.900000000000006,
-      "real_gdp_million_1990_intl_usd": 71736.29999999999,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1910,
       "gdp_per_capita_1990_intl_usd": 1499.7296470871934,
       "population_million": 49.51444896247423,
@@ -1640,14 +1600,6 @@
       "real_gdp_million_1990_intl_usd": 101344.11014877699,
       "data_class": "log_interpolated",
       "source_id": "interpolation_between_published_benchmarks"
-    },
-    {
-      "year": 1920,
-      "gdp_per_capita_1990_intl_usd": 1870.000000000001,
-      "population_million": 56.100000000000016,
-      "real_gdp_million_1990_intl_usd": 104907.00000000009,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
     },
     {
       "year": 1920,
@@ -1738,14 +1690,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1930,
-      "gdp_per_capita_1990_intl_usd": 2097.0000000000005,
-      "population_million": 64.7,
-      "real_gdp_million_1990_intl_usd": 135675.90000000002,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1931,
       "gdp_per_capita_1990_intl_usd": 2178.54517013716,
       "population_million": 65.38629682432261,
@@ -1826,14 +1770,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1940,
-      "gdp_per_capita_1990_intl_usd": 3070.9999999999995,
-      "population_million": 71.9,
-      "real_gdp_million_1990_intl_usd": 220804.9,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1941,
       "gdp_per_capita_1990_intl_usd": 2823.396665248677,
       "population_million": 72.75462811607483,
@@ -1890,14 +1826,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1947,
-      "gdp_per_capita_1990_intl_usd": 1705.0000000000005,
-      "population_million": 78.1,
-      "real_gdp_million_1990_intl_usd": 133160.50000000003,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1948,
       "gdp_per_capita_1990_intl_usd": 1820.6454157414037,
       "population_million": 79.76428281642214,
@@ -1912,14 +1840,6 @@
       "real_gdp_million_1990_intl_usd": 158377.05244343015,
       "data_class": "log_interpolated",
       "source_id": "interpolation_between_published_benchmarks"
-    },
-    {
-      "year": 1950,
-      "gdp_per_capita_1990_intl_usd": 2076,
-      "population_million": 83.19999999999999,
-      "real_gdp_million_1990_intl_usd": 172723.19999999998,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
     },
     {
       "year": 1950,
@@ -2010,14 +1930,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1960,
-      "gdp_per_capita_1990_intl_usd": 3986.0000000000005,
-      "population_million": 93.4,
-      "real_gdp_million_1990_intl_usd": 372292.4000000001,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1961,
       "gdp_per_capita_1990_intl_usd": 4357.359322962373,
       "population_million": 94.3821930331771,
@@ -2088,14 +2000,6 @@
       "real_gdp_million_1990_intl_usd": 911900.7796803516,
       "data_class": "log_interpolated",
       "source_id": "interpolation_between_published_benchmarks"
-    },
-    {
-      "year": 1970,
-      "gdp_per_capita_1990_intl_usd": 9713.999999999998,
-      "population_million": 103.7,
-      "real_gdp_million_1990_intl_usd": 1007341.7999999998,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
     },
     {
       "year": 1970,
@@ -2186,14 +2090,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 1980,
-      "gdp_per_capita_1990_intl_usd": 13428.000000000004,
-      "population_million": 117.09999999999995,
-      "real_gdp_million_1990_intl_usd": 1572418.7999999998,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 1981,
       "gdp_per_capita_1990_intl_usd": 13886.748365811294,
       "population_million": 117.73431264138539,
@@ -2264,14 +2160,6 @@
       "real_gdp_million_1990_intl_usd": 2233504.0598175474,
       "data_class": "log_interpolated",
       "source_id": "interpolation_between_published_benchmarks"
-    },
-    {
-      "year": 1990,
-      "gdp_per_capita_1990_intl_usd": 18788.99999999999,
-      "population_million": 123.60000000000005,
-      "real_gdp_million_1990_intl_usd": 2322320.3999999994,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
     },
     {
       "year": 1990,
@@ -2362,14 +2250,6 @@
       "source_id": "saito_settsu_2024_table1"
     },
     {
-      "year": 2000,
-      "gdp_per_capita_1990_intl_usd": 20497,
-      "population_million": 126.89999999999996,
-      "real_gdp_million_1990_intl_usd": 2601069.2999999993,
-      "data_class": "benchmark",
-      "source_id": "saito_settsu_2024_table1"
-    },
-    {
       "year": 2001,
       "gdp_per_capita_1990_intl_usd": 20641.62072505869,
       "population_million": 127.01949239908544,
@@ -2443,9 +2323,9 @@
     },
     {
       "year": 2010,
-      "gdp_per_capita_1990_intl_usd": 21990.000000000007,
-      "population_million": 128.10000000000005,
-      "real_gdp_million_1990_intl_usd": 2816919.000000002,
+      "gdp_per_capita_1990_intl_usd": 21990,
+      "population_million": 128.1,
+      "real_gdp_million_1990_intl_usd": 2816919,
       "data_class": "benchmark",
       "source_id": "saito_settsu_2024_table1"
     }
@@ -2858,6 +2738,7 @@
     {
       "year": 2027,
       "population_million": 122.10559945362664,
+      "working_age_population_million": 73.18348656227553,
       "working_age_labour_index": 99.80019986673331,
       "capital_index": 100.1,
       "tfp_index": 101.00501670841679,
@@ -2867,6 +2748,7 @@
     {
       "year": 2028,
       "population_million": 121.61815259944946,
+      "working_age_population_million": 73.03726585859489,
       "working_age_labour_index": 99.60079893439915,
       "capital_index": 100.29699999999998,
       "tfp_index": 102.02013400267555,
@@ -2876,6 +2758,7 @@
     {
       "year": 2029,
       "population_million": 121.13265163830839,
+      "working_age_population_million": 72.89133730407507,
       "working_age_labour_index": 99.40179640539353,
       "capital_index": 100.58818999999997,
       "tfp_index": 103.04545339535164,
@@ -2885,6 +2768,7 @@
     {
       "year": 2030,
       "population_million": 120.6490888021777,
+      "working_age_population_million": 72.74570031500166,
       "working_age_labour_index": 99.20319148370606,
       "capital_index": 100.97094129999996,
       "tfp_index": 104.08107741923877,
@@ -2894,6 +2778,7 @@
     {
       "year": 2031,
       "population_million": 120.16745635404169,
+      "working_age_population_million": 72.6003543088265,
       "working_age_labour_index": 99.0049833749168,
       "capital_index": 101.44279825099996,
       "tfp_index": 105.12710963760233,
@@ -2903,6 +2788,7 @@
     {
       "year": 2032,
       "population_million": 119.68774658777092,
+      "working_age_population_million": 72.45529870416536,
       "working_age_labour_index": 98.80717128619305,
       "capital_index": 102.00147043476996,
       "tfp_index": 106.18365465453587,
@@ -2912,6 +2798,7 @@
     {
       "year": 2033,
       "population_million": 119.20995182799889,
+      "working_age_population_million": 72.31053292079565,
       "working_age_labour_index": 98.60975442628619,
       "capital_index": 102.64482525127785,
       "tfp_index": 107.25081812542155,
@@ -2921,6 +2808,7 @@
     {
       "year": 2034,
       "population_million": 118.73406442999926,
+      "working_age_population_million": 72.16605637965405,
       "working_age_labour_index": 98.41273200552851,
       "capital_index": 103.37088089372529,
       "tfp_index": 108.32870676749575,
@@ -2930,6 +2818,7 @@
     {
       "year": 2035,
       "population_million": 118.2600767795635,
+      "working_age_population_million": 72.0218685028342,
       "working_age_labour_index": 98.21610323583008,
       "capital_index": 104.17779969215057,
       "tfp_index": 109.41742837052091,
@@ -2939,6 +2828,7 @@
     {
       "year": 2036,
       "population_million": 117.7879812928791,
+      "working_age_population_million": 71.87796871358437,
       "working_age_labour_index": 98.01986733067554,
       "capital_index": 105.06388180751682,
       "tfp_index": 110.51709180756463,
@@ -2948,6 +2838,7 @@
     {
       "year": 2037,
       "population_million": 117.3177704164082,
+      "working_age_population_million": 71.73435643630525,
       "working_age_labour_index": 97.82402350512102,
       "capital_index": 106.02755925911424,
       "tfp_index": 111.62780704588698,
@@ -2957,6 +2848,7 @@
     {
       "year": 2038,
       "population_million": 116.84943662676673,
+      "working_age_population_million": 71.59103109654751,
       "working_age_labour_index": 97.62857097579095,
       "capital_index": 107.06739026897125,
       "tfp_index": 112.7496851579374,
@@ -2966,6 +2858,7 @@
     {
       "year": 2039,
       "population_million": 116.38297243060408,
+      "working_age_population_million": 71.44799212100959,
       "working_age_labour_index": 97.43350896087495,
       "capital_index": 108.18205390779167,
       "tfp_index": 113.88283833246201,
@@ -2975,6 +2868,7 @@
     {
       "year": 2040,
       "population_million": 115.91837036448317,
+      "working_age_population_million": 71.30523893753544,
       "working_age_labour_index": 97.2388366801247,
       "capital_index": 109.37034502771644,
       "tfp_index": 115.02737988572254,
@@ -2984,6 +2878,7 @@
     {
       "year": 2041,
       "population_million": 115.45562299476101,
+      "working_age_population_million": 71.16277097511211,
       "working_age_labour_index": 97.04455335485083,
       "capital_index": 110.63116946795125,
       "tfp_index": 116.1834242728281,
@@ -2993,6 +2888,7 @@
     {
       "year": 2042,
       "population_million": 114.99472291746983,
+      "working_age_population_million": 71.02058766386757,
       "working_age_labour_index": 96.85065820791978,
       "capital_index": 111.96353952000675,
       "tfp_index": 117.3510870991808,
@@ -3002,6 +2898,7 @@
     {
       "year": 2043,
       "population_million": 114.53566275819854,
+      "working_age_population_million": 70.87868843506837,
       "working_age_labour_index": 96.65715046375068,
       "capital_index": 113.36656963996853,
       "tfp_index": 118.53048513203632,
@@ -3011,6 +2908,7 @@
     {
       "year": 2044,
       "population_million": 114.07843517197482,
+      "working_age_population_million": 70.73707272111743,
       "working_age_labour_index": 96.46402934831232,
       "capital_index": 114.83947239585147,
       "tfp_index": 119.72173631218077,
@@ -3020,6 +2918,7 @@
     {
       "year": 2045,
       "population_million": 113.62303284314751,
+      "working_age_population_million": 70.59573995555168,
       "working_age_labour_index": 96.27129408911998,
       "capital_index": 116.38155463869789,
       "tfp_index": 120.92495976572488,
@@ -3029,6 +2928,7 @@
     {
       "year": 2046,
       "population_million": 113.16944848526967,
+      "working_age_population_million": 70.45468957303987,
       "working_age_labour_index": 96.07894391523234,
       "capital_index": 117.99221388665477,
       "tfp_index": 122.1402758160167,
@@ -3043,6 +2943,7 @@
     "tfp_growth_pct": 1,
     "population_growth_pct": -0.4,
     "labour_growth_pct": -0.2,
+    "participation_hours_adjustment_pct": 0.2,
     "initial_capital_index": 100,
     "initial_tfp_index": 100,
     "initial_labour_index": 100,

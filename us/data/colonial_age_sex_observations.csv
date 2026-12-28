@@ -67,3 +67,4 @@ year,colony,race_category,age_category,sex,persons,data_class,source_id,source_n
 1771,Vermont,White,age_16_60,female,1013,published_historical_census,HSUS_Z24_132,"Original age band 16-60."
 1771,Vermont,Black_historical_category,age_16_60,male,10,published_historical_census,HSUS_Z24_132,"Original age band 16-60."
 1771,Vermont,Black_historical_category,age_16_60,female,2,published_historical_census,HSUS_Z24_132,"Original age band 16-60; source total has a 1-person discrepancy in this cell group."
+1703,New York,unclassified,over_60_not_distributed,not_reported,125,published_historical_census,HSUS_Z24_132,"Footnote 24: total includes 125 persons over 60 not distributed by sex or race; retained as an unclassified residual for reconciliation."

@@ -22,13 +22,14 @@ Core inputs are `data/historical/gdp_per_capita_benchmarks.csv`, `gdp_wdi_link.c
 cd japan
 python -m pip install -r requirements.txt
 python scripts/refresh_wdi_data.py
+python scripts/refresh_jip2015_data.py
 python scripts/refresh_jip2026_data.py
 python scripts/validate_historical_data.py
 python -m unittest discover -s tests -p "test_*.py"
 python scripts/build_long_run.py
 ```
 
-GitHub Actions refreshes World Bank GDP/population and RIETI JIP 2026 data monthly, validates and rebuilds the estimates, and commits updated inputs and outputs to main. LTES/JIP/SNA source ingestion is not yet automated.
+GitHub Actions refreshes World Bank GDP/population and RIETI JIP 2015/2026 data monthly, validates and rebuilds the estimates, and commits updated inputs and outputs to main. LTES/JIP/SNA source ingestion is not yet automated.
 
 ## Remaining statistical work
 The full row/column transcription of Appendix Table 1 (1874–1940), price-base/geography/definition bridges to JIP and SNA from 1971 onward, and a link to the modern quarterly GDP series remain incomplete. Missing periods are not represented as observed values.

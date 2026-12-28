@@ -40,7 +40,13 @@ def interpolate_benchmarks(rows, first, last):
                 "data_class": "benchmark" if exact else "log_interpolated",
                 "source_id": left["source_id"] if exact else "interpolation_between_published_benchmarks",
             })
-    tail = rows[-1]\n    out.append({"year": int(tail["year"]),\n        "gdp_per_capita_1990_intl_usd": float(tail["gdp_per_capita_1990_intl_usd"]),\n        "population_million": float(tail["population_million"]),\n        "real_gdp_million_1990_intl_usd": float(tail["gdp_per_capita_1990_intl_usd"])*float(tail["population_million"]),\n        "data_class": "benchmark", "source_id": tail["source_id"]})\n    return [r for r in out if first <= r["year"] <= last]
+    tail = rows[-1]
+    out.append({"year": int(tail["year"]),
+        "gdp_per_capita_1990_intl_usd": float(tail["gdp_per_capita_1990_intl_usd"]),
+        "population_million": float(tail["population_million"]),
+        "real_gdp_million_1990_intl_usd": float(tail["gdp_per_capita_1990_intl_usd"])*float(tail["population_million"]),
+        "data_class": "benchmark", "source_id": tail["source_id"]})
+    return [r for r in out if first <= r["year"] <= last]
 
 def growth_accounting(rows):
     out=[]

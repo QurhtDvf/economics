@@ -11,3 +11,5 @@ year,geography,historical_race_or_descent_category,legal_status,race_status_cros
 1774,Middle Colonies,All,enslaved,0,all_ages,all,31551,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Enslaved population denominator.
 1774,South Atlantic,All non-enslaved,nonenslaved,0,all_ages,all,719875,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Free population denominator; Upper and Lower South combined.
 1774,South Atlantic,All,enslaved,0,all_ages,all,381276,published_regional_social_table,LINDERT_WILLIAMSON_2014_TABLE1,Enslaved population denominator; Upper and Lower South combined.
+1775,New Hampshire,European/White,free,0,all_ages,all,80644,direct_colonial_census_validation_outside_model_window,HSUS_Z24_132,Free white population in New Hampshire 1775 census; outside 1650-1774 model window.
+1775,New Hampshire,Not separately reported,enslaved,0,all_ages,all,656,direct_colonial_census_validation_outside_model_window,HSUS_Z24_132,Slave count in New Hampshire 1775 census; race/sex not separately reported in summarized table; outside model window.

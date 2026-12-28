@@ -389,7 +389,7 @@ def fmt(value):
     return f"{value:.10g}"
 
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "real_gdp_growth": (2024, 105.0)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "real_gdp_growth": (2024, 105.0)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
@@ -767,9 +767,9 @@ def main():
         "official_statistics": {
             "source": "National Bureau of Statistics of China",
             "yearbook_tables": nbs_yearbook_metadata,
-            "GDP": "NBS current-price GDP anchors from Statistical Yearbook 2025 and final-verified 2023-2025 releases; kept separate from real GDP.",
+            "GDP": "NBS current-price GDP observations from the 2012 Yearbook HTML table (1978-2011), identifiable 2025 Yearbook OCR observations (2012-2024), and revised/final-verified 2023-2025 releases; kept separate from real GDP.",
             "real_GDP": "NBS annual GDP volume indices (preceding year=100), Statistical Yearbook 2025 table 3-4, 1978-2024; 2025 final-verified growth rate; chained to 2020=100 and scaled by the 2020 current-price GDP anchor to obtain 2020-price CNY. Pre-1978 historical estimates remain a separate MPD series.",
-            "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
+            "population_employment": "Population: NBS 2012 Yearbook historical observations before 2005 and annual SDDS observations 2005-2025. Employment: NBS 2009 Yearbook historical anchors before 2005 and annual SDDS observations 2005-2025. Latest 2023-2025 values are overlaid from NBS annual communiqués.",
             "gdp_long_run": nbs_gdp_metadata,
             "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",

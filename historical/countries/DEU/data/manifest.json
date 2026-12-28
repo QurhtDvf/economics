@@ -24,11 +24,11 @@
       "bytes": 1671
     },
     "derived/germany_long_run_annual.csv": {
-      "sha256": "1a06e7de9b08f57f0fd89bb855453390f819cdf2a053945918a8674bb76ef3aa",
-      "bytes": 249951
+      "sha256": "e29951597625ca0e485acfef37e6a262cf83b3e43d104542ae7888a3755c9898",
+      "bytes": 254284
     },
     "metadata/build_summary.json": {
-      "sha256": "fef27ea3c48a9c87ee17ccc2a7742193e5fb046a4c285d14da58537e3c1901d2",
+      "sha256": "f61471e668e856f92a838275d09b2a89ed690a38c930cd26a0de088276424b33",
       "bytes": 2011
     },
     "raw/pwt110.xlsx": {
@@ -75,7 +75,7 @@
   "build_summary": {
     "country": "DEU",
     "country_name": "Germany",
-    "built_at": "2026-12-28T11:53:29Z",
+    "built_at": "2026-12-28T11:56:38Z",
     "mpd_rows": 776,
     "mpd_gdppc_anchors": 523,
     "mpd_population_anchors": 208,

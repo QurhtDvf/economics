@@ -147,8 +147,8 @@ def build_horrell_io():
         if idx is None or not name or idx<1 or idx>17:continue
         for c,dest in zip(industry_cols,industry_names):
             v=number(r.get(c))
-            if v is not None:
-                output.append({"year":1841,"source_industry":name,"destination_industry":dest,"value":v,"unit":"£ million, current prices","source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
+            # Blank cells in the published 1841 transaction matrix denote zero flows.
+            output.append({"year":1841,"source_industry":name,"destination_industry":dest,"value":0.0 if v is None else v,"unit":"£ million, current prices","source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
         for c,dest in [("col_21","Consumption"),("col_22","Investment"),("col_23","Exports")]:
             v=number(r.get(c))
             if v is not None:
@@ -159,7 +159,7 @@ def build_horrell_io():
         if not r:continue
         for c,name in zip(industry_cols,industry_names):
             v=number(r.get(c))
-            if v is not None:account.append({"year":1841,"industry":name,"variable":field,"value":v,"unit":unit,"source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
+            account.append({"year":1841,"industry":name,"variable":field,"value":0.0 if v is None else v,"unit":unit,"source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
     return output,account
 
 def main():

@@ -35,7 +35,7 @@ for r in factors:
  shares=[float(r[k]) for k in ("labour_share","capital_share","land_share")]
  if any(x<0 or x>1 for x in shares) or abs(sum(shares)-1)>.003: raise SystemExit(f"Factor shares do not sum to one in {r['year']}")
  if any(float(r[k])<=0 for k in ("real_gdp_chain_million_yen_1970","employed_thousand","capital_stock_million_yen_1970","arable_land_thousand_ha","tfp_index")): raise SystemExit(f"Non-positive factor value in {r['year']}")
-wdi_path=ROOT/"data/historical/gdp_wdi_link_2010_2025.csv"
+wdi_path=ROOT/"data/historical/gdp_wdi_link.csv"
 with wdi_path.open(encoding="utf-8-sig",newline="") as f: wdi=list(csv.DictReader(f))
 wdi_years=[int(r["year"]) for r in wdi]
 if wdi_years!=list(range(2010,2026)): raise SystemExit("WDI bridge must cover 2010-2025 exactly once")

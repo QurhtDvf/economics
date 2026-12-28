@@ -4,60 +4,55 @@
 
 ## 概要
 
-1607年の植民地形成から現代までを対象とする、歴史統計・マクロ経済・構造モデルの統合プロジェクトである。1607年は歴史的な対象期間の起点であり、1607年から年次GDPが観測されているという意味ではない。植民地期の定量的な所得推計は主として1650年以降、独立後の国民所得推計は1790年以降、近代的な国民経済計算は20世紀以降でデータの性質が異なる。
+1607年の植民地形成から現代までを対象とする歴史統計・マクロ経済・構造モデルの統合プロジェクトである。1607年は歴史対象期間の起点であり、1607年から年次GDPが観測されているという意味ではない。定量的な植民地所得推計は主として1650年以降であり、独立後の国民所得推計や近代国民経済計算とは統計概念が異なる。
+
+## 植民地期データの実抽出状況
+
+- `colonial_population_by_region.csv`：Historical Statistics of the United StatesのSeries Z 1–19から、植民地別人口推計を抽出し、New England、Middle Colonies、Upper South、Lower Southの4地域に集計。1650〜1780年の10年刻み。元資料に存在しない値は空欄としゼロに置き換えない。
+- `colonial_income_per_capita.csv`：Lindert–Williamson (2014) NBER WP 19861 Table 7から、1650〜1774年の地域別所得ベンチマークを抽出。現在ポンド建ての1人当たり名目所得であり、実質GDPではない。期間平均と後方外挿を含む。
+- `colonial_labor_income_1774.csv`：同論文Table 1から1774年の地域別自由労働力・総労働力・所得・人口を抽出。1774年以前の労働力は、直接の地域別観測が不足するため未推計。
+- `colonial_regional_panel.csv`：所得と人口が同一年・同一地域で一致する場合のみ、1人当たり所得×人口で名目個人所得の近似値を算出。これはGDPではなく、年次補間も行わない。
+
+地域集計は本プロジェクトによる再集計であり、元資料の地理的範囲に合わせてVermont、Kentucky、Tennesseeを除外する。Maineは元表の注記に従い、Massachusettsに含まれる期間と独立行の期間を区別する。Plymouthは1691年のMassachusetts編入前まで別途加算する。先住民人口は元推計の対象外である。
 
 ## 現在の実装範囲
 
-- 植民地期：Lindert–Williamsonの1650–1774年研究に基づくChesapeake（1675年まで遡及）・New England（1650年まで遡及）の原Excel、1774年・1800年の社会表を取得し、未加工ファイルとして保存する。Historical Statistics of the United Statesの植民地統計も出典レジストリに登録。年次観測値が存在しない期間を補間済みの実績値として表示しない。
-- 近代：FRED公開CSVから実質GDP、CPI、失業率、政策金利、人口を取得するデータ更新スクリプトを用意。
+- 近代：FRED公開CSVから実質GDP、CPI、失業率、政策金利、人口を取得する。
 - 推計：実質GDPの対数トレンド、循環成分、条件付きシナリオを計算する透明なベースラインを実装。
-- 理論：DSGE/HANK/OLG、内生的成長、金融摩擦を拡張可能な理論仕様として定義。現段階で完全なHANK-DSGEを実装済みとは扱わない。
-- 時系列：FLAIRのFactored Level And Interleaved Ridgeの考え方を独立予測器として評価できるよう、構造モデルと予測器を分離する。FLAIR公式実装の複製・同梱は行わない。
+- 理論：DSGE/HANK/OLG、内生的成長、金融摩擦を拡張可能な理論仕様として定義。完全なHANK-DSGEソルバーを実装済みとは扱わない。
+- 時系列：FLAIR型のLevel/Shape分解を独立予測器として評価する設計とし、構造モデルと予測器を分離する。
 - 検証：データの来歴・頻度・単位を保持し、テストとローリング予測評価の基盤を設ける。
 
 ## 起動
 
-GitHub Pagesでは [日本語モデル画面](https://qurhtdvf.github.io/economics/us/) を開く。英語版は [/us/en/](https://qurhtdvf.github.io/economics/us/en/)。
-
-ローカルでデータを更新する場合：
-
 ```bash
+cd us
 python -m pip install -r requirements.txt
 python scripts/build_data.py
 python -m unittest discover -s tests -v
 ```
 
-FREDの公開グラフCSVとGPIHの公開研究ワークブックを取得する。通常の取得にAPIキーは不要である。ネットワーク接続が必要。植民地期のExcel原資料は `data/raw/colonial/` に保存し、原表の構造を確認せず自動的に年次GDPへ変換しない。取得不能時に古いデータを最新実績として偽装せず、更新日時と欠損を明示する。
+`build_data.py` はまず植民地期の抽出済みベンチマークを完全一致年で結合し、その後FREDの公開CSVを更新する。FRED更新に失敗した場合は既存のFREDパネルを置き換えない。APIキーは通常不要だがネットワーク接続が必要である。
 
-## データの階層
+## データ分類
 
 | 区分 | 対象 | 扱い |
 |---|---|---|
-| Historical benchmark | 植民地期の研究推計 | 原資料の対象年・定義を保持 |
+| Historical estimate | 植民地別人口推計 | 10年刻み。地域集計値 |
+| Published benchmark | 地域別所得・労働力 | 原資料の基準年・定義を保持 |
+| Derived estimate | 一致年の所得×人口 | 名目個人所得の近似。GDPではない |
 | Official / published series | FRED配信系列 | 頻度・単位・季節調整を保持 |
-| Derived estimate | トレンド、GDPギャップ等 | 算出式と入力系列を記録 |
 | Scenario | 将来経路 | 仮定値。実績と別表示 |
 
-植民地期の1774年人口2,376,399人、1人当たりGDP約1,430ドル（2003年価格）はHistorical Statistics of the United States掲載値である。Lindert–Williamsonの所得推計は別の概念・価格基準を持つため、GDP系列と無条件に同一視しない。ネイティブアメリカン人口が一部の植民地期推計から除外される点にも注意する。
-
-## 理論体系と拡張計画
-
-1. 最小DSGE：家計Euler方程式、企業の労働・資本需要、価格設定、金融政策、政府予算制約、市場清算。
-2. HANK：流動性制約・異質な所得リスク・資産分布を導入し、分布の遷移を解く。
-3. OLG：世代別の消費・貯蓄、人口構成、政府債務・年金を統合。
-4. 成長・金融：R&D、人的資本、創造的破壊、信用スプレッド、金融仲介を内生化。
-5. 開放経済・歴史的構造変化：貿易、移民、奴隷制度、土地開拓、戦争、制度変更を時代別に扱う。
-
-理論方程式とデータの対応、識別可能性、数値解法、推定・校正、均衡条件の検証を満たした機能だけを「実装済み」とする。
+1774年のLindert–Williamson推計では、13植民地の総労働力800,021人、自由労働力538,812人、総人口2,376,399人である。地域別総労働力はNew England 188,230人、Middle Colonies 175,655人、South Atlantic 436,136人。先住民人口は含まれない。奴隷化された人々の労働は総労働力の一部に含まれるが、自由労働力とは分けて保持する。
 
 ## 主要資料
 
-- Lindert, Peter H. and Jeffrey G. Williamson, “American Colonial Incomes, 1650–1774,” [NBER Working Paper 19861](https://www.nber.org/papers/w19861).
-- [Historical Statistics of the United States: Colonial Statistics](https://hsus.cambridge.org/HSUSWeb/toc/showEssayPathIdEg.ESS.01.html).
-- Lindert and Williamson, “American Incomes before and after the Revolution,” [NBER Working Paper 17211](https://www.nber.org/papers/w17211).
+- Lindert and Williamson, “American Colonial Incomes, 1650–1774,” [NBER Working Paper 19861](https://www.nber.org/papers/w19861).
+- [Historical Statistics of the United States: Colonial and Pre-Federal Statistics, Series Z 1–19](https://fraser.stlouisfed.org/files/docs/publications/histstatus/pages/1995-1999/61075_1995-1999.pdf).
 - [Global Price and Income History Group: American incomes ca. 1650–1870](https://gpih.ucdavis.edu/tables.htm).
 - [FRED](https://fred.stlouisfed.org/).
 
-## 制約
+## 制約と次の作業
 
-植民地期は統計的な観測密度が低く、GDP・物価・人口の年次系列が同じ精度で存在するわけではない。史料からの復元値、研究者による推計、後年の公式統計、モデルによる補間を区別する。1774年から1790年、1790年から近代SNAへの接続も、定義・価格基準・地理的範囲を検証してから行う。
+植民地人口は10年刻みの歴史的推計であり、年次観測ではない。所得は研究上の期間ベンチマークであり、地域によって対象年や推計方法が異なる。1774年の労働力は詳細な社会表に基づくが、1650〜1770年の地域別労働力を同じ精度で直接観測できるわけではない。次段階では年齢構成・性別・自由／奴隷身分・職業構成の資料を追加し、仮定を明示した労働力再構成を行う。GDP系列への接続は国民所得概念・価格基準・地理範囲のブリッジ検証後に行う。

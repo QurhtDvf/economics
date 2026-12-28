@@ -51,6 +51,10 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual([r["year"] for r in result["forecast"]],list(range(result["forecast_base_year"]+1,result["forecast_base_year"]+6)))
         self.assertTrue(all(r["scenario"]=="conditional" for r in result["forecast"]))
         self.assertLess(result["forecast"][-1]["population_million"],result["forecast"][0]["population_million"])
+        self.assertIn("children_million", result["forecast"][-1])
+        self.assertIn("working_age_million", result["forecast"][-1])
+        self.assertIn("elderly_million", result["forecast"][-1])
+        self.assertAlmostEqual(result["forecast"][-1]["population_million"], sum(result["forecast"][-1][k] for k in ("children_million", "working_age_million", "elderly_million")), places=8)
 
 if __name__=="__main__":
     unittest.main()

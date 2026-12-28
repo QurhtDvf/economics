@@ -42,8 +42,8 @@ jobs:
       - name: Refresh World Bank annual GDP and population data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
         run: python scripts/refresh_wdi_data.py
-      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/refresh_jip2015_data.py
-      # Re-import JIP 2026 after validating the 2023 partial-observation boundary.
+      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/refresh_jip2015_data.py scripts/inspect_ltes_table1.py
+      - name: Import full LTES Appendix Table 1 (1874-1940)\n        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'\n        run: python scripts/inspect_ltes_table1.py\n      # Re-import JIP 2026 after validating the 2023 partial-observation boundary.
       # Refresh the JIP 2026 panel with the corrected value-added labour share.
       - name: Refresh JIP 2026 factor panel
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
@@ -51,7 +51,7 @@ jobs:
       # Initial JIP 2015 archive import uses a [refresh-jip2015] push.
       - name: Refresh JIP 2015 factor inputs and period accounting
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip2015]'))
-        run: python scripts/refresh_jip2015_data.py scripts/inspect_ltes_table1.py
+        run: python scripts/refresh_jip2015_data.py
       - run: python scripts/validate_historical_data.py
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python scripts/build_long_run.py

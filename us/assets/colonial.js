@@ -38,7 +38,7 @@ async function loadColonialData(){
    occupation:"1774 occupational mix among free household heads",occupationNote:"Published household-head shares are not total labor-force shares.",
    derived:"Matched-year approximate nominal personal income",derivedNote:"Computed only where regional population and per-capita income share a benchmark year. This is personal income, not GDP.",
    gdp:"Integrated colonial real-GDP reconstruction",gdpNote:"Annual base scenario from a regional Cobb–Douglas production function calibrated to the approximate 1774 benchmark. It is a model estimate, not observed annual GDP.",
-   laborModel:"Integrated labor-force reconstruction, 1650–1774",laborModelNote:"Low/base/high scenarios. 1774 population and labor-force totals match the Lindert–Williamson regional social table. Earlier legal-status, age, participation, and sector allocations are modeled scenarios. The 1774 occupation source is free household heads and is mapped to sectors as an explicit proxy.",
+   laborModel:"Integrated labor-force reconstruction, 1650–1774",laborModelNote:"Low/base/high scenarios. 1774 population and labor-force totals match the Lindert–Williamson regional social table. Earlier legal-status, age, participation, and sector allocations are modeled scenarios. Male/female labor force is allocated with assumed relative weights 1.25/0.75, not directly observed sex-specific labor force. The 1774 occupation source is free household heads and is mapped to sectors as an explicit proxy.",
    labor:"1774 labor-force and income benchmark",laborNote:"Lindert–Williamson Table 1. Free and total labor force are distinguished; enslaved population and labor force are shown separately.",
    year:"Year",region:"Region",population:"Population",incomePerPerson:"Income per person",unit:"Unit",className:"Class",derivedIncome:"Derived income (million GBP)",geography:"Geography",under16:"Under 16",free:"Non-enslaved population",enslaved:"Enslaved population",laborForce:"Labor force",low:"Low",base:"Base",high:"High",freeLF:"Non-enslaved labor force",ensLF:"Enslaved labor force",maleLF:"Male labor force (model)",femaleLF:"Female labor force (model)",ag:"Agriculture workers",craft:"Craft/manufacturing",trade:"Trade/services"
   }:{
@@ -51,7 +51,7 @@ async function loadColonialData(){
    occupation:"1774年の自由世帯主の職業構成",occupationNote:"公表値の分母は自由世帯主であり、総労働力の産業構成ではない。",
    derived:"一致年データから算出した名目個人所得の近似値",derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではない。",
    gdp:"植民地期の統合実質GDP再構成",gdpNote:"1774年の概算ベンチマークに較正した地域別Cobb–Douglas生産関数による年次基準シナリオ。実測GDPではなくモデル推計である。",
-   laborModel:"植民地期の労働力統合モデル（1650〜1774年）",laborModelNote:"低位・基準・高位シナリオ。1774年の人口・労働力はLindert–Williamsonの地域別社会表に一致する。それ以前の法的身分・年齢・労働参加・部門配分はモデル推計である。1774年の職業表は自由世帯主を対象とするため、部門構成への変換は代理仮定である。",
+   laborModel:"植民地期の労働力統合モデル（1650〜1774年）",laborModelNote:"低位・基準・高位シナリオ。1774年の人口・労働力はLindert–Williamsonの地域別社会表に一致する。それ以前の法的身分・年齢・労働参加・部門配分はモデル推計である。男女別労働力は相対ウェイト男性1.25・女性0.75によるモデル配分であり、直接観測ではない。1774年の職業表は自由世帯主を対象とするため、部門構成への変換は代理仮定である。",
    labor:"1774年の労働力・所得ベンチマーク",laborNote:"Lindert–Williamson Table 1。自由労働力と総労働力を区別し、奴隷化された人口・労働力を別表示する。",
    year:"年",region:"地域",population:"人口",incomePerPerson:"1人当たり所得",unit:"単位",className:"区分",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",free:"非奴隷人口",enslaved:"奴隷人口",laborForce:"労働力",low:"低位",base:"基準",high:"高位",freeLF:"非奴隷労働力",ensLF:"奴隷労働力",maleLF:"男性労働力（モデル）",femaleLF:"女性労働力（モデル）",ag:"農業従事者",craft:"工芸・製造業",trade:"商業・サービス"
   };

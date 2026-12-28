@@ -27,6 +27,7 @@ cd uk
 python -m pip install -r requirements.txt
 python scripts/ingest_historical_data.py
 python scripts/extract_research_workbooks.py
+python scripts/build_historical_model_panel.py
 python -m unittest discover -s tests -v
 ```
 
@@ -36,6 +37,7 @@ python -m unittest discover -s tests -v
 - `ons_download_status.json`：ONS系列ごとの成功・失敗記録
 - `research_workbook_inventory.json`：研究ブックの取得状況
 - `research_tables/`：ワークシート単位のセル値抽出CSV
+- `historical_model_panel.csv` / `historical_model_panel.json`：出典を混ぜずに整理したモデル入力候補パネル
 - `research_table_inventory.json`：シート名・行列数・抽出状況
 - `observations_long.csv` と `summary.json`：出典情報付き観測台帳・カバレッジ
 

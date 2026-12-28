@@ -11,7 +11,7 @@ The automated build writes:
 - historical/nbs_yearbook_ocr/: OCR text for GDP and real-GDP-growth retained for audit; OCR-derived points are explicitly classified and not interpolated.
 - historical/nbs_official_annual.csv: latest official NBS GDP, population, employment, total fixed-asset-investment and excluding-rural-households values.
 - historical/nbs_gdp_long_run.csv: NBS GDP at current prices, combining the 2016 revision table, 2012 Yearbook HTML table and identifiable 2025 Yearbook observations.
-- historical/nbs_fixed_asset_investment_long_run.csv: NBS fixed-asset-investment observations for 1995–2025, with 1997/2011 scope breaks and post-2011 excluding-rural-households coverage.
+- historical/nbs_fixed_asset_investment_long_run.csv: NBS fixed-asset-investment observations for 1995–2025, with 1997/2011 scope breaks and post-2011 excluding-rural-households coverage. Per-year source URLs are included in the CSV.
 - historical/nbs_population_long_run.csv: historical Yearbook population anchors and annual NBS SDDS observations (2005–2025).
 - historical/nbs_employment_long_run.csv: historical Yearbook employment anchors and annual NBS SDDS observations (2005–2025).
 - derived/china_long_run_annual.csv: annual bridge with distinct historical MPD and modern PWT columns, including separate published-anchor and interpolated classifications for GDP per capita and population.

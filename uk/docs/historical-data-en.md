@@ -50,7 +50,7 @@ Workbook extraction preserves cell values and positions. It does not infer colum
 
 ## ONS series
 
-The registered modern series include real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), industry GVA volume indices (L2KL, L2KX, L2N8, L2NC) and gross capital stock (MLR2). The industry series are volume indices, not pound-denominated GVA levels. MLR2 begins in 1995 and cannot replace historical capital estimates from 1750. If ONS rate limits or temporary failures occur, record the affected series and continue ingesting other source material.
+The registered modern series include real GDP (ABMI), real gross fixed capital formation (NPQT), population (UKPOP), industry GVA volume indices (L2KL, L2KX, L2N8, L2NC), industry GVA chained-volume levels (KL8S, KL8V, KL9D), aggregate GVA (ABMM) and gross capital stock (MLR2). L2KL and related codes are volume indices, while KL8S/KL8V/KL9D are chained-volume £m levels, not current-price values. MLR2 begins in 1995 and cannot replace historical capital estimates from 1750. If ONS rate limits or temporary failures occur, record the affected series and continue ingesting other source material.
 
 ## Territory and statistical bridges
 

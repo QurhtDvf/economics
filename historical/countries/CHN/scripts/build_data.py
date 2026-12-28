@@ -302,7 +302,7 @@ def main():
             out["data_class"] = "pwt110_published_estimate"
             out["gdp_source"] = "PWT11:rgdpna"
             out["population_source"] = "PWT11:pop"
-            out["capital_source"] = "PWT11:rkna"
+            out["capital_source"] = "PWT11:rnna"
             # Do not mix MPD values into the modern national-accounts panel.
             out["mpd_gdp_per_capita_2011_usd"] = ""
             out["mpd_population_thousand"] = ""

@@ -188,7 +188,15 @@ def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciatio
 def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
     history=interpolate_benchmarks(benchmarks,1721,2010)
-    wdi=read_csv(DATA/"gdp_wdi_link.csv")
+    wdi_path=DATA/"gdp_wdi_link.csv"
+    if not wdi_path.exists() or int(read_csv(wdi_path)[0]["year"])>1970:
+        import refresh_wdi_data
+        refresh_wdi_data.main()
+    wdi=read_csv(wdi_path)
+    appendix_path=DATA/"factor_panel_1885_1940.csv"
+    if not appendix_path.exists():
+        import inspect_ltes_table1
+        inspect_ltes_table1.main()
     wdi_by_year={int(r["year"]):r for r in wdi}
     benchmark_by_year={int(r["year"]):r for r in benchmarks}
     # For 1971-2010, preserve the published historical benchmark levels while
@@ -231,7 +239,7 @@ def run(horizon=20):
         history.append({"year":year,"gdp_per_capita_1990_intl_usd":linked_gdp/population,
             "population_million":population,"real_gdp_million_1990_intl_usd":linked_gdp,
             "data_class":"wdi_growth_linked","source_id":"world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"})
-    appendix1=read_csv(DATA/"factor_panel_1885_1940.csv")
+    appendix1=read_csv(appendix_path)
     appendix1_diagnostics=growth_accounting_appendix1(appendix1)
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)

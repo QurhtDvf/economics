@@ -197,6 +197,8 @@ def build_destatis_long_run():
  }
  gdp=parse_year_value_table(urls["gdp"],minimum_value=1000,target_year=2025)
  gfcf=parse_year_value_table(urls["gfcf"],minimum_value=100,target_year=2025)
+ if abs(gdp.get(2025,0)-4529.71)>0.5:raise RuntimeError(f"Destatis GDP 2025 cross-check failed: {gdp.get(2025)}")
+ if abs(gfcf.get(2025,0)-915.09)>0.5:raise RuntimeError(f"Destatis GFCF 2025 cross-check failed: {gfcf.get(2025)}")
  labour=parse_year_columns_table(urls["population_labour"])
  population_year_end={year:value for year,value in DESTSTATIS_POPULATION_YEAR_END}
  employment_national={year:national for year,national,domestic in DESTSTATIS_EMPLOYMENT_LONG_RUN}

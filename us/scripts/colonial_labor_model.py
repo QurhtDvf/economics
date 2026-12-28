@@ -29,7 +29,6 @@ def clamp(x: float, lo: float, hi: float) -> float:
 def build_colonial_labor_model() -> int:
     populations = read_rows(DATA / "colonial_population_by_region.csv")
     assumptions = {r["region"]: r for r in read_rows(DATA / "colonial_labor_model_assumptions.csv")}
-    race_index = {(r["year"], r["region"]): r for r in read_rows(DATA / "colonial_population_by_race_region.csv")}
     age_evidence = sorted(
         [(int(r["year"]), float(r["share_pct"])/100) for r in read_rows(DATA / "colonial_age_structure.csv")
          if r["geography"] == "colony" and r["region"] == "New York"],
@@ -70,15 +69,6 @@ def build_colonial_labor_model() -> int:
             age_base = 0.5*age_base + 0.5*ny_age_proxy(year)
             age_source = "50pct_New_York_colony_proxy_50pct_regional_prior"
         ens_base = ens_prior + (ens_anchor-ens_prior)*t
-        race_row = race_index.get((str(year), region))
-        black_population_proxy = ""
-        ens_source = "interpolated_prior_no_race_benchmark"
-        if race_row and race_row["black_population_thousands"].strip():
-            black_population_proxy = round(float(race_row["black_population_thousands"])*1000)
-            black_share = black_population_proxy/pop
-            conversion = float(a["black_to_enslaved_conversion_1774"])
-            ens_base = clamp(black_share*conversion, 0.0, 0.75)
-            ens_source = "Galenson_Black_population_x_1774_region_conversion"
         ag_base, cr_base, tr_base = ag0+(ag1-ag0)*((year-1650)/120), cr0+(cr1-cr0)*((year-1650)/120), tr0+(tr1-tr0)*((year-1650)/120)
         for scenario, s in SCENARIOS.items():
             under16 = clamp(age_base+s["age_pp"], 0.35, 0.62)
@@ -108,8 +98,6 @@ def build_colonial_labor_model() -> int:
                 "age_structure_source": age_source,
                 "age65plus_share_assumed": age65, "working_age_share_modeled": round(working_age_share,4),
                 "enslaved_population_share_modeled": round(enslaved_share,4),
-                "black_population_proxy_persons": black_population_proxy,
-                "enslaved_share_input_source": ens_source,
                 "free_population_persons_modeled": free_pop, "enslaved_population_persons_modeled": enslaved_pop,
                 "free_labor_force_persons_modeled": free_workers,
                 "enslaved_labor_force_persons_modeled": enslaved_workers,
@@ -124,7 +112,7 @@ def build_colonial_labor_model() -> int:
                 "trade_services_workers_modeled": total_workers-round(total_workers*ag)-round(total_workers*cr),
                 "data_class": "scenario_model_estimate",
                 "confidence": "low",
-                "method_note": "Decennial population is source estimate. Where available, Galenson regional Black population estimates are converted to an enslaved-population proxy using 1774 regional conversion factors; Black population is not identical to enslaved population. Missing race observations fall back to explicit priors. Age, 65+ share, participation, and occupational composition remain modeled. New York age observations are blended with a regional prior for Middle Colonies. 1774 South Atlantic participation rates are applied to both southern regions; this is not a measured split."
+                "method_note": "Decennial population is source estimate; age, enslaved share, 65+ share, participation, and occupational shares are modeled priors/interpolations. New York colony age observations are blended with a regional prior for Middle Colonies, not treated as regional data. 1774 South Atlantic participation rates are applied to both southern regions; this is not a measured split."
             })
     write_rows(DATA / "colonial_labor_force_reconstruction.csv", output)
     return len(output)

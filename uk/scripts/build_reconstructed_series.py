@@ -179,7 +179,8 @@ def main():
     for account in accounts:
         var=account["variable"]
         label=f"{var.replace('_',' ').title()}, {account['industry']}"
-        add(out,"1841",1841,"benchmark",f"horrell_1841_{var}",label,account["value"],account["unit"],"United Kingdom of Great Britain and Ireland","reconstructed","horrell","1841 current-price benchmark","Horrell, Humphries and Weale 1841 input-output table; sector-level benchmark.")
+        industry_slug=re.sub(r"[^a-z0-9]+","_",account["industry"].lower()).strip("_")
+        add(out,"1841",1841,"benchmark",f"horrell_1841_{var}_{industry_slug}",label,account["value"],account["unit"],"United Kingdom of Great Britain and Ireland","reconstructed","horrell","1841 current-price benchmark","Horrell, Humphries and Weale 1841 input-output table; sector-level benchmark.")
     with (DATA/"reconstructed_observations.csv").open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=OUT_FIELDS);w.writeheader();w.writerows(out)
     for name,rows,fields in [

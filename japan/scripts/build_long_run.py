@@ -96,7 +96,7 @@ def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
 def run(horizon=20):
     benchmarks=read_csv(DATA/"gdp_per_capita_benchmarks.csv")
     history=interpolate_benchmarks(benchmarks,1721,2010)
-    wdi=read_csv(DATA/"gdp_wdi_link_2010_2025.csv")
+    wdi=read_csv(DATA/"gdp_wdi_link.csv")
     wdi_base=next(r for r in wdi if int(r["year"])==2010)
     gdp_base=history[-1]["real_gdp_million_1990_intl_usd"]
     for r in wdi:

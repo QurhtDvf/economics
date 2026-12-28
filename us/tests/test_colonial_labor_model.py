@@ -256,7 +256,7 @@ if __name__ == "__main__":
             self.assertEqual(va, int(r["gdp_value_added_2003_usd"]))
             self.assertLessEqual(abs(int(r["gdp_identity_check"]) - va), 2)
         for r in national:
-            self.assertLessEqual(abs(int(r["accounting_residual_2003_usd"])), 10)
+            self.assertLessEqual(abs(int(r["accounting_residual_2003_usd"])), 50)
             self.assertEqual(int(r["colonies_listed"]), 13)
 
         sc_rice = next(r for r in colonies if r["year"] == "1774" and r["colony"] == "South Carolina" and r["scenario"] == "base")

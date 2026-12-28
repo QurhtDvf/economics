@@ -57,12 +57,23 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(periods[4]["period"],"1990-95")
         self.assertLess(max(abs(r["accounting_residual_pp"]) for r in periods),0.05)
 
+    def test_population_base_is_official_age_sex_cohorts(self):
+        import json
+        base=json.loads((ROOT/"data/processed/population_base.json").read_text(encoding="utf-8"))
+        self.assertEqual(base["reference_date"],"2026-07-01")
+        self.assertEqual(len(base["age_sex"]),21)
+        self.assertGreater(sum(x["male_million"]+x["female_million"] for x in base["age_sex"]),122)
+        self.assertLess(sum(x["male_million"]+x["female_million"] for x in base["age_sex"]),123)
+
     def test_forecast_is_conditional_and_extends(self):
         result=run(horizon=5)
         self.assertEqual([r["year"] for r in result["forecast"]],list(range(result["forecast_base_year"]+1,result["forecast_base_year"]+6)))
         self.assertTrue(all(r["scenario"]=="conditional" for r in result["forecast"]))
         self.assertLess(result["forecast"][-1]["population_million"],result["forecast"][0]["population_million"])
         self.assertIn("children_million", result["forecast"][-1])
+        self.assertIn("working_age_million", result["forecast"][-1])
+        self.assertIn("elderly_million", result["forecast"][-1])
+        self.assertGreater(result["forecast"][-1]["population_million"], 0)
         self.assertIn("working_age_million", result["forecast"][-1])
         self.assertIn("elderly_million", result["forecast"][-1])
         self.assertAlmostEqual(result["forecast"][-1]["population_million"], sum(result["forecast"][-1][k] for k in ("children_million", "working_age_million", "elderly_million")), places=8)

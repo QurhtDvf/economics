@@ -4,7 +4,13 @@
 
 Historical statistics are maintained independently of country models. Distinguish historical polities, geographic territories, economic regions, and source-specific observation units. Preserve provenance, territorial scope, units, price basis, estimation class, methods, and uncertainty. External benchmarks are comparisons, not target values.
 
-Subdirectories: database, countries, historical-regions, economic-regions, data, sources, methods, validation, schemas. Existing model datasets will be migrated only after references and automated refresh workflows are verified.
+## Historical GDP Atlas
+
+[国別Historical GDP統合ビュー / Country-by-country Historical GDP Atlas](./)
+
+各国のHistorical GDPを独立した時系列グラフとして表示する。国ごとの価格基準・通貨・統計上の接続点を維持し、異なる実質価格系列や名目系列を同一水準として比較しない。中国・ドイツでは歴史的ベンチマークと各国公式統計を別系列で示し、米国では植民地期の実質推計と近代の名目GDPを分離する。
+
+The atlas renders a separate historical GDP chart for each country. It preserves source-specific price bases and statistical breaks rather than implying that incompatible GDP levels are directly comparable.
 
 ## Independent country data archives
 

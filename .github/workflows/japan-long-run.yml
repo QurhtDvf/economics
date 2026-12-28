@@ -44,7 +44,7 @@ jobs:
         run: python scripts/refresh_wdi_data.py
       - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/refresh_jip2015_data.py
       # Re-import JIP 2026 after validating the 2023 partial-observation boundary.
-      # Initial source import uses an explicit [refresh-jip] push.
+      # Refresh the JIP 2026 panel with the corrected value-added labour share.
       - name: Refresh JIP 2026 factor panel
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
         run: python scripts/refresh_jip2026_data.py

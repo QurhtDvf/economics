@@ -18,6 +18,12 @@ Following the source notes, the Lower South c1725 estimate actually refers to 17
 
 Enslaved population and labor force are derived as the differences between total and free counts and are stored separately. Slave retained earnings are stored as a separate income component. Indigenous populations are excluded. The paper distinguishes full-time-equivalent income using a 313-day labor year from its part-time assumptions; these income measures remain separate.
 
+## 4. Age structure and labor-force identification
+
+`data/colonial_age_structure.csv` records the under-16 population share: New York colony benchmarks in 1703, 1723, 1746, 1749, 1756, and 1771; and 1774 summaries for New England (46%), Lower South (52%), and all thirteen colonies (50%). The New York observations are colony-level evidence, not a Middle Colonies regional average. These data establish that dependency ratios were high but do not identify a complete regional labor-force series for 1650–1770.
+
+The 1774 labor-force table uses detailed participation rates by location, sex, race, free/enslaved status, and age from Thomas Weiss's 1800 estimates applied to 1774 demographic cells. Earlier age structure is largely undocumented. Therefore, earlier labor force must be reconstructed with explicit demographic assumptions and uncertainty bands; a constant 1774 participation ratio is only a sensitivity scenario, not historical observation.
+
 ## 4. Derived regional panel
 
 `scripts/build_data.py` computes only exact-year and exact-region matches:

@@ -39,10 +39,13 @@ def download(url: str, dest: Path, attempts: int = 5) -> bytes:
             last_error = exc
             if exc.code not in (408, 425, 429, 500, 502, 503, 504):
                 raise
+            retry_header=exc.headers.get("Retry-After") if exc.headers else None
+            try:retry_delay=float(retry_header) if retry_header else 0
+            except ValueError:retry_delay=0
         except (URLError, TimeoutError) as exc:
             last_error = exc
         if attempt + 1 < attempts:
-            time.sleep(min(30, 2 ** (attempt + 1)))
+            time.sleep(max(locals().get('retry_delay',0), min(45, 5 * (2 ** attempt))))
     raise RuntimeError(f"Download failed after {attempts} attempts: {url}: {last_error}")
 def read_csv_bytes(payload: bytes):
     text = payload.decode("utf-8-sig", errors="replace")
@@ -199,7 +202,7 @@ def fetch_ons():
     for series in SOURCES["ons_series"]:
         url = "https://www.ons.gov.uk/generator?format=csv&uri=" + series["url"].split(".uk",1)[1]
         try:
-            payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv", attempts=2)
+            payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv", attempts=3)
             rows = parse_ons_csv(payload, series)
             if not rows:
                 raise ValueError("No parseable observations in ONS response")
@@ -208,7 +211,7 @@ def fetch_ons():
         except Exception as exc:
             failures.append({"series_id":series["id"],"cdid":series["cdid"],"url":url,"error":str(exc)})
             print(f"WARNING: ONS {series['cdid']} unavailable: {exc}",file=sys.stderr)
-        time.sleep(1.0)
+        time.sleep(8.0)
     fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
     write_rows(DATA / "ons_series.csv", result, fields)
     (DATA / "ons_download_status.json").write_text(json.dumps({"successful_series":len(SOURCES["ons_series"])-len(failures),"failed_series":failures},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

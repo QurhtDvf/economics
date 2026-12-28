@@ -1,5 +1,10 @@
 name: Refresh UK historical economic data
 on:
+  push:
+    paths:
+      - 'uk/scripts/ingest_historical_data.py'
+      - 'uk/data/historical/sources.json'
+      - 'uk/.github/workflows/ingest-historical-data.yml'
   workflow_dispatch:
   schedule:
     - cron: "20 5 1 * *"

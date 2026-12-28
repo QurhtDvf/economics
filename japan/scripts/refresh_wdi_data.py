@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "historical" / "gdp_wdi_link.csv"
+# Explicit source refresh trigger: [refresh-wdi] [refresh-ltes].
 BASE_YEAR = 1970
 
 def fetch_indicator(code: str) -> dict[int, float]:

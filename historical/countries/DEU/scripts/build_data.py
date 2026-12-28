@@ -284,7 +284,8 @@ def build_destatis_long_run():
 
 def main():
  manifest=download_sources()
- destatis_longrun, destatis_urls = build_destatis_long_run()\n destatis_real_gdp = build_destatis_real_gdp()
+ destatis_longrun, destatis_urls = build_destatis_long_run()
+ destatis_real_gdp = build_destatis_real_gdp()
  mpd_n=export_sources(RAW/"mpd2023_web.xlsx")
  _,mpd=extract(RAW/"mpd2023_web.xlsx","Full data","DEU")
  if not mpd:raise RuntimeError("MPD 2023 contains no DEU rows")
@@ -313,7 +314,8 @@ def main():
    "pwt_emp_million":pr.get("emp",""),"pwt_avh_hours":pr.get("avh",""),"pwt_hc_index":pr.get("hc",""),
    "pwt_delta":pr.get("delta",""),"pwt_labsh":pr.get("labsh",""),"pwt_csh_i":pr.get("csh_i",""),
    "destatis_gdp_current_eur_bn":"","destatis_population_thousand":"","destatis_employment_thousand":"",
-   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"",\n   "destatis_real_gdp_chain_index_2020_100":"", "destatis_real_gdp_growth_pct":"",
+   "destatis_gfcf_current_eur_bn":"","destatis_gdp_chain_index_2020_100":"",
+   "destatis_real_gdp_chain_index_2020_100":"", "destatis_real_gdp_growth_pct":"",
    "data_class":"no_observation","gdp_source":"","population_source":"","capital_source":""}
   if pc is not None or pop is not None:out["data_class"]="mpd_published_or_interpolated"
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
@@ -322,7 +324,11 @@ def main():
   for key in longrun_keys:
    out["destatis_longrun_"+key]=longrun.get(key,"") if longrun else ""
   out["destatis_longrun_data_class"]="destatis_published_observation" if longrun and any(longrun.get(k) not in (None,"") for k in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_year_end_thousand","employed_persons_national_concept_thousand")) else ""
-  real=next((x for x in destatis_real_gdp if x["year"]==y),None)\n  if real:\n   out["destatis_real_gdp_chain_index_2020_100"]=real["real_gdp_chain_index_2020_100"]\n   out["destatis_real_gdp_growth_pct"]=real["real_gdp_growth_pct"]\n  official=next((x for x in OFFICIAL if x["year"]==y),None)
+  real=next((x for x in destatis_real_gdp if x["year"]==y),None)
+  if real:
+   out["destatis_real_gdp_chain_index_2020_100"]=real["real_gdp_chain_index_2020_100"]
+   out["destatis_real_gdp_growth_pct"]=real["real_gdp_growth_pct"]
+  official=next((x for x in OFFICIAL if x["year"]==y),None)
   if official:
    for k,v in official.items():
     if k!="year":out["destatis_"+k.replace("gdp_current_eur_bn","gdp_current_eur_bn")]=fmt(v)
@@ -340,7 +346,8 @@ def main():
   "destatis_population_rows":len(DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_min":min(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),"destatis_population_year_max":max(x[0] for x in DESTSTATIS_POPULATION_YEAR_END),
   "destatis_employment_rows":len(DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_min":min(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),"destatis_employment_year_max":max(x[0] for x in DESTSTATIS_EMPLOYMENT_LONG_RUN),
   "destatis_long_run_rows":len(destatis_longrun),"destatis_long_run_year_min":min(x["year"] for x in destatis_longrun),"destatis_long_run_year_max":max(x["year"] for x in destatis_longrun),
-  "destatis_long_run_sources":destatis_urls,\n  "destatis_real_gdp_rows":len(destatis_real_gdp),"destatis_real_gdp_year_min":min(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_year_max":max(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_sources":{"pre_1991":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2005 historical segment","1991_2014":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2019 segment","2015_2025":"Destatis GENESIS 81000-0001, current 2020=100 index, 20 Nov 2026"}}
+  "destatis_long_run_sources":destatis_urls,
+  "destatis_real_gdp_rows":len(destatis_real_gdp),"destatis_real_gdp_year_min":min(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_year_max":max(x["year"] for x in destatis_real_gdp),"destatis_real_gdp_sources":{"pre_1991":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2005 historical segment","1991_2014":"Destatis Fachserie 18 Reihe 1.5 (2022), revision-2019 segment","2015_2025":"Destatis GENESIS 81000-0001, current 2020=100 index, 20 Nov 2026"}}
  (DATA/"metadata").mkdir(parents=True,exist_ok=True)
  with (DATA/"metadata"/"build_summary.json").open("w",encoding="utf-8") as f:json.dump(summary,f,ensure_ascii=False,indent=2)
  manifest_out={"country":"DEU","sources":manifest,"generated_files":{

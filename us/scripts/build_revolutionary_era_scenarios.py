@@ -41,6 +41,31 @@ def build():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    benchmarks = [
+        {
+            "period_start": 1774, "period_end": 1781,
+            "measure": "aggregate_gdp_change",
+            "low_value": -15.0, "high_value": -15.0,
+            "unit": "percent_change", "data_class": "published_historical_estimate",
+            "source_id": "HSUS_EG_ESSAY_01_P632",
+            "source_url": "https://hsus.cambridge.org/HSUSWeb/essay/pdf/Eg.ESS.01.pdf",
+            "method_note": "HSUS Chapter Eg reports current GDP estimates showing a decline of nearly 15% from 1774 to 1781, equivalent to about -2.2% annual compound growth. This is an aggregate-GDP statement and must not be conflated with the real-income-per-capita index scenario."
+        },
+        {
+            "period_start": 1774, "period_end": 1790,
+            "measure": "real_per_capita_income_change_conditional_range",
+            "low_value": -39.0, "high_value": -28.0,
+            "unit": "percent_change", "data_class": "conditional_historical_scenario_range",
+            "source_id": "LINDERT_WILLIAMSON_NBER_WP17211_REVISED_2013",
+            "source_url": "https://www.nber.org/papers/w17211",
+            "method_note": "Conditional range inferred by Lindert and Williamson by combining their 1774-1800 income estimates with alternative published 1790s growth series. It is not a directly observed 1790 income change."
+        }
+    ]
+    benchmark_path = DATA / "revolutionary_era_source_benchmarks.csv"
+    with benchmark_path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(benchmarks[0]))
+        writer.writeheader()
+        writer.writerows(benchmarks)
     return len(rows)
 
 if __name__ == "__main__":

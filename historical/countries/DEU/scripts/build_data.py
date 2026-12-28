@@ -270,19 +270,16 @@ def main():
   if pc is not None or pop is not None:out["data_class"]="mpd_published_or_interpolated"
   if pr.get("rgdpna"):out["data_class"]="pwt_observation"
   longrun=next((x for x in destatis_longrun if x["year"]==y),None)
-  if longrun:
-   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_year_end_thousand","population_territory_definition","population_census_basis","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
-    out["destatis_longrun_"+key]=longrun.get(key,"")
-  else:
-   for key in ("gdp_current_eur_bn","gfcf_current_eur_bn","population_thousand","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition"):
-    out["destatis_longrun_"+key]=""
+  longrun_keys=("gdp_current_eur_bn","gfcf_current_eur_bn","population_average_thousand","population_year_end_thousand","population_territory_definition","population_census_basis","labour_force_thousand","unemployed_persons_thousand","employed_persons_national_concept_thousand","employed_persons_domestic_concept_thousand","employees_national_concept_thousand","self_employed_national_concept_thousand","territory_definition")
+  for key in longrun_keys:
+   out["destatis_longrun_"+key]=longrun.get(key,"") if longrun else ""
   official=next((x for x in OFFICIAL if x["year"]==y),None)
   if official:
    for k,v in official.items():
     if k!="year":out["destatis_"+k.replace("gdp_current_eur_bn","gdp_current_eur_bn")]=fmt(v)
    out["data_class"]="destatis_official_annual_indicators"
   annual.append(out)
- fields=list(annual[0]);write_csv(DATA/"derived"/"germany_long_run_annual.csv",fields,annual)
+ fields=list(dict.fromkeys(key for row in annual for key in row));write_csv(DATA/"derived"/"germany_long_run_annual.csv",fields,annual)
  summary={"country":"DEU","country_name":"Germany","built_at":datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
   "mpd_rows":len(mpd),"mpd_gdppc_anchors":len(ga),"mpd_population_anchors":len(pa),"mpd_sources_rows":mpd_n,
   "pwt_rows":len(pwt),"pwt_year_min":min(int(float(x["year"])) for x in pwt),"pwt_year_max":max(int(float(x["year"])) for x in pwt),

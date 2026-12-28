@@ -1,7 +1,7 @@
 {
   "country": "CHN",
   "country_name": "China",
-  "built_at": "2026-12-28T12:27:33Z",
+  "built_at": "2026-12-28T12:29:38Z",
   "mpd_rows": 776,
   "mpd_sources_rows": 181,
   "mpd_gdppc_values": 136,
@@ -92,8 +92,8 @@
       ],
       "method": "NBS Yearbook 2012 table 5-2 for 1995-2011; annual NBS communiqués for 2012-2025. 1996 and 2010 use the adjusted non-parenthesized values. The 1997 and 2011 coverage changes are explicitly flagged; post-2011 values exclude rural households. This is not national-accounts GFCF."
     },
-    "fixed_asset_investment_note": "NBS total fixed-asset investment and excluding-rural-households values are retained separately from national-accounts gross fixed capital formation; the concepts are not interchangeable.",
-    "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment has its own coverage. No missing NBS observations are interpolated."
+    "fixed_asset_investment_note": "The preferred 1995-2025 series uses Yearbook observations through 2011 and annual communiqués from 2012; 1997 and 2011 scope breaks are flagged, and post-2011 observations exclude rural households. Latest releases retain total and excluding-rural-households values separately. This is not national-accounts GFCF.",
+    "coverage_warning": "NBS real-GDP volume series is chained from official NBS growth rates beginning in 1953, with the 1952 level back-chained from 1953. The pre-1978 growth vintage is the NBS 2016 revision table; 1978 onward uses the 2025 Yearbook and final-verified releases. MPD estimates before 1952 remain separate. Population and employment before 2005 are historical anchors; fixed-asset investment is available for 1995-2025 with 1997 and 2011 scope breaks; post-2011 values exclude rural households. No missing NBS observations are interpolated."
   },
   "source_files": {
     "mpd2023_web.xlsx": {
@@ -103,7 +103,7 @@
       "bytes": 4903804,
       "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
       "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
-      "retrieved_at": "2026-12-28T12:25:56Z"
+      "retrieved_at": "2026-12-28T12:28:19Z"
     },
     "pwt110.xlsx": {
       "source": "Penn World Table 11.0",
@@ -112,7 +112,7 @@
       "bytes": 5839841,
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
       "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb",
-      "retrieved_at": "2026-12-28T12:25:56Z"
+      "retrieved_at": "2026-12-28T12:28:19Z"
     },
     "nbs_statistical_yearbook_2025": {
       "gdp": {

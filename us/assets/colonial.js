@@ -1,7 +1,7 @@
 async function loadColonialData(){
  const root=document.querySelector("#colonial-data");
  if(!root)return;
- const en=document.documentElement.lang==="en";
+ const en=document.documentElement.lang==="en";\n const dataBase=en?"../data/":"./data/";
  const parse=text=>{
   const lines=text.trim().split(/\r?\n/); const rows=[];
   for(const line of lines.slice(1)){
@@ -15,10 +15,10 @@ async function loadColonialData(){
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
   const [pop,inc,lab,panel]=await Promise.all([
-   fetchRows("./data/colonial_population_by_region.csv"),
-   fetchRows("./data/colonial_income_per_capita.csv"),
-   fetchRows("./data/colonial_labor_income_1774.csv"),
-   fetchRows("./data/colonial_regional_panel.csv")
+   fetchRows(dataBase+"colonial_population_by_region.csv"),
+   fetchRows(dataBase+"colonial_income_per_capita.csv"),
+   fetchRows(dataBase+"colonial_labor_income_1774.csv"),
+   fetchRows(dataBase+"colonial_regional_panel.csv")
   ]);
   const years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const regions=["New England","Middle Colonies","Upper South","Lower South"];

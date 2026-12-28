@@ -1,15 +1,16 @@
 name: Japan long-run model
-on:
+
+"on":
   push:
     paths:
-      - "japan/data/historical/**"
+      - "japan/data/**"
       - "japan/config/historical_sources.json"
       - "japan/src/estimation/long_run.py"
       - "japan/scripts/**"
       - "japan/long-run/**"
       - "japan/en/long-run/**"
       - "japan/tests/**"
-      - "japan/data/processed/**"
+      - "japan/requirements.txt"
       - ".github/workflows/japan-long-run.yml"
   pull_request:
     paths:
@@ -23,12 +24,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: japan-long-run-${{ github.ref }}
+  group: japan-long-run-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   estimate:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[auto-wdi-refresh]') && !contains(github.event.head_commit.message, '[auto-jip-refresh]') && !contains(github.event.head_commit.message, '[auto-model-build]')
+    if: \${{ github.event_name != 'push' || (!contains(github.event.head_commit.message, '[auto-wdi-refresh]') && !contains(github.event.head_commit.message, '[auto-jip-refresh]') && !contains(github.event.head_commit.message, '[auto-model-build]')) }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -40,37 +41,34 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - name: Refresh World Bank annual GDP and population data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: \${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: python scripts/refresh_wdi_data.py
-      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/validate_historical_data.py scripts/build_long_run.py scripts/refresh_jip2015_data.py scripts/inspect_ltes_table1.py
+      - run: python -m py_compile scripts/refresh_wdi_data.py scripts/refresh_jip2026_data.py scripts/refresh_jip2015_data.py scripts/inspect_ltes_table1.py scripts/validate_historical_data.py scripts/build_long_run.py
       - name: Import full LTES Appendix Table 1 (1874-1940)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        if: \${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-ltes]')) }}
         run: python scripts/inspect_ltes_table1.py
-      # Re-import JIP 2026 after validating the 2023 partial-observation boundary.
-      # Refresh the JIP 2026 panel with the corrected value-added labour share.
       - name: Refresh JIP 2026 factor panel
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
+        if: \${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]')) }}
         run: python scripts/refresh_jip2026_data.py
-      # Initial JIP 2015 archive import uses a [refresh-jip2015] push.
       - name: Refresh JIP 2015 factor inputs and period accounting
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip2015]'))
+        if: \${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip2015]')) }}
         run: python scripts/refresh_jip2015_data.py
       - run: python scripts/validate_historical_data.py
       - run: python -m unittest discover -s tests -p "test_*.py"
       - run: python scripts/build_long_run.py
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - run: node --check app.js && node --check long-run/app.js && node --check en/long-run/app.js
       - name: Commit refreshed source data and estimates
-        if: github.event_name != 'pull_request'
+        if: \${{ github.event_name != 'pull_request' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/historical/gdp_wdi_link.csv data/historical/factor_panel_jip.csv data/historical/factor_panel_jip2015_1970_2012.csv data/historical/jip2015_growth_accounting_periods.csv data/estimated/long_run_model.json data/estimated/long_run_annual.csv data/estimated/growth_accounting_1885_1940.csv data/estimated/growth_accounting_1937_1970.csv data/estimated/jip_growth_accounting.csv data/estimated/jip2015_growth_accounting_periods.csv
           git add -f data/historical/ltes_appendix_table1_1874_1940.csv data/historical/factor_panel_1885_1940.csv
           if git diff --cached --quiet; then
-            echo "No WDI revisions or estimate changes to commit."
+            echo "No source revisions or estimate changes to commit."
           else
             git commit -m "chore(model): rebuild long-run outputs [auto-model-build]"
             git fetch origin main

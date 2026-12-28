@@ -81,7 +81,7 @@ def main():
   by_year[1774]=int(anchor["population_total_persons"])
   pop_points[region]=list(by_year.items())
   race_points[region]=[]
-  for year in (1680,1720,1740,1750):
+  for year in (1680,1720,1740,1750,1770):
    rows=[r for r in race_rows if int(r["year"])==year and r["colony"] in spec["colonies"]]
    if rows:
     race_points[region].append((year,sum(int(x["black_population_persons"]) for x in rows)/sum(int(x["total_population_persons"]) for x in rows)))

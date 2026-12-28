@@ -1,7 +1,7 @@
 {
   "country": "CHN",
   "country_name": "China",
-  "built_at": "2026-12-28T11:33:51Z",
+  "built_at": "2026-12-28T11:34:31Z",
   "mpd_rows": 776,
   "mpd_sources_rows": 181,
   "mpd_gdppc_values": 136,
@@ -14,6 +14,12 @@
   "annual_year_max": 2023,
   "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as the capital-services index.",
   "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
+  "official_statistics": {
+    "source": "National Bureau of Statistics of China",
+    "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
+    "population_employment": "Official year-end population and employment for 2024-2025; separately labelled in the annual panel.",
+    "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates."
+  },
   "source_files": {
     "mpd2023_web.xlsx": {
       "source": "Maddison Project Database 2023",
@@ -22,7 +28,7 @@
       "bytes": 4903804,
       "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
       "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
-      "retrieved_at": "2026-12-28T11:33:46Z"
+      "retrieved_at": "2026-12-28T11:34:27Z"
     },
     "pwt110.xlsx": {
       "source": "Penn World Table 11.0",
@@ -31,7 +37,7 @@
       "bytes": 5839841,
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
       "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb",
-      "retrieved_at": "2026-12-28T11:33:46Z"
+      "retrieved_at": "2026-12-28T11:34:27Z"
     }
   }
 }

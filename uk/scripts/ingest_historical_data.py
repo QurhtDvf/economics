@@ -223,7 +223,7 @@ def fetch_ons():
         except Exception as exc:
             failures.append({"series_id":series["id"],"cdid":series["cdid"],"url":url,"error":str(exc)})
             print(f"WARNING: ONS {series['cdid']} unavailable: {exc}",file=sys.stderr)
-        time.sleep(8.0)
+        time.sleep(10.0)
     fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
     write_rows(DATA / "ons_series.csv", result, fields)
     (DATA / "ons_download_status.json").write_text(json.dumps({"successful_series":len(SOURCES["ons_series"])-len(failures),"failed_series":failures},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

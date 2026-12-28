@@ -143,41 +143,67 @@ def parse_nbs_html_series(url, value_index, target_year, minimum_value):
         raise RuntimeError(f"NBS official HTML table has no annual level series for {target_year}: {url}")
     return max(levels, key=lambda x: x[target_year])
 
-def build_nbs_employment_series():
-    yearbook_url = "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm"
+def build_nbs_population_employment_series(yearbook_population):
+    yearbook_employment_url = "https://www.stats.gov.cn/sj/ndsj/2009/html/E0403e.htm"
     sdds_url = "https://www.stats.gov.cn/english/Statisticaldata/nsdp/201508/t20150831_1238096.html"
-    historical = parse_nbs_html_series(yearbook_url, value_index=2, target_year=2008, minimum_value=10000)
-    recent = parse_nbs_html_series(sdds_url, value_index=1, target_year=2025, minimum_value=10000)
-    checks = {2023: 74041, 2024: 73439, 2025: 72504}
-    for year, expected in checks.items():
-        observed = recent.get(year)
+    historical_employment = parse_nbs_html_series(yearbook_employment_url, value_index=2, target_year=2008, minimum_value=10000)
+    sdds_employment = parse_nbs_html_series(sdds_url, value_index=1, target_year=2025, minimum_value=10000)
+    sdds_population = parse_nbs_html_series(sdds_url, value_index=2, target_year=2025, minimum_value=100000)
+
+    employment_checks = {2023: 74041, 2024: 73439, 2025: 72504}
+    population_checks = {2023: 140967, 2024: 140828, 2025: 140489}
+    for year, expected in employment_checks.items():
+        observed = sdds_employment.get(year)
         if observed is None or abs(observed - expected) / expected > 0.015:
             raise RuntimeError(f"NBS employment SDDS cross-check failed for {year}: observed={observed}, expected={expected}")
-    merged = {}
-    for year, value in historical.items():
+    for year, expected in population_checks.items():
+        observed = sdds_population.get(year)
+        if observed is None or abs(observed - expected) / expected > 0.015:
+            raise RuntimeError(f"NBS population SDDS cross-check failed for {year}: observed={observed}, expected={expected}")
+
+    employment_merged = {}
+    for year, value in historical_employment.items():
         if year < 2005:
-            merged[year] = (value, "NBS China Statistical Yearbook 2009 historical table", yearbook_url, "published_historical_anchor")
-    for year, value in recent.items():
-        merged[year] = (value, "NBS SDDS annual time-series table", sdds_url, "published_annual_observation")
-    rows = [
+            employment_merged[year] = (value, "NBS China Statistical Yearbook 2009", yearbook_employment_url, "published_historical_anchor")
+    for year, value in sdds_employment.items():
+        employment_merged[year] = (value, "NBS SDDS annual time-series table", sdds_url, "published_annual_observation")
+    employment_rows = [
         {"year": year, "employment_10k_persons": fmt(value), "source": source,
          "source_url": url, "data_class": classification}
-        for year, (value, source, url, classification) in sorted(merged.items())
+        for year, (value, source, url, classification) in sorted(employment_merged.items())
     ]
-    path = DATA / "historical" / "nbs_employment_long_run.csv"
-    write_csv(path, list(rows[0]), rows)
+
+    population_merged = {}
+    for year, value in yearbook_population.items():
+        if year < 2005:
+            population_merged[year] = (value, "NBS China Statistical Yearbook 2025", NBS_YEARBOOK_TABLES["population"]["url"], "published_historical_anchor_ocr")
+    for year, value in sdds_population.items():
+        population_merged[year] = (value, "NBS SDDS annual time-series table", sdds_url, "published_annual_observation")
+    population_rows = [
+        {"year": year, "population_10k_persons": fmt(value), "source": source,
+         "source_url": url, "data_class": classification}
+        for year, (value, source, url, classification) in sorted(population_merged.items())
+    ]
+
+    write_csv(DATA / "historical" / "nbs_employment_long_run.csv", list(employment_rows[0]), employment_rows)
+    write_csv(DATA / "historical" / "nbs_population_long_run.csv", list(population_rows[0]), population_rows)
     metadata = {
-        "yearbook_source_url": yearbook_url,
+        "yearbook_employment_source_url": yearbook_employment_url,
         "sdds_source_url": sdds_url,
-        "rows": len(rows),
-        "year_min": rows[0]["year"],
-        "year_max": rows[-1]["year"],
-        "historical_yearbook_anchor_count": sum(r["data_class"] == "published_historical_anchor" for r in rows),
-        "annual_sdds_count": sum(r["data_class"] == "published_annual_observation" for r in rows),
+        "employment_rows": len(employment_rows),
+        "employment_year_min": employment_rows[0]["year"],
+        "employment_year_max": employment_rows[-1]["year"],
+        "employment_historical_anchor_count": sum(r["data_class"] == "published_historical_anchor" for r in employment_rows),
+        "employment_sdds_annual_count": sum(r["data_class"] == "published_annual_observation" for r in employment_rows),
+        "population_rows": len(population_rows),
+        "population_year_min": population_rows[0]["year"],
+        "population_year_max": population_rows[-1]["year"],
+        "population_historical_anchor_count": sum(r["data_class"] == "published_historical_anchor_ocr" for r in population_rows),
+        "population_sdds_annual_count": sum(r["data_class"] == "published_annual_observation" for r in population_rows),
         "units": "10,000 persons",
-        "method": "NBS Yearbook 2009 historical anchors through 2004; NBS SDDS annual series from 2005; overlapping years use the SDDS series. No interpolation.",
+        "method": "Employment: NBS Yearbook 2009 historical anchors before 2005 plus NBS SDDS annual observations 2005-2025. Population: NBS Yearbook 2025 historical OCR anchors before 2005 plus NBS SDDS annual observations 2005-2025. No interpolation.",
     }
-    return rows, metadata
+    return employment_rows, population_rows, metadata
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -464,9 +490,9 @@ def download_nbs_yearbook_ocr():
 def main():
     source_manifest = download_sources()
     nbs_yearbook, nbs_yearbook_metadata = download_nbs_yearbook_ocr()
-    nbs_employment_rows, nbs_employment_metadata = build_nbs_employment_series()
+    nbs_employment_rows, nbs_population_rows, nbs_population_employment_metadata = build_nbs_population_employment_series(nbs_yearbook["population"])
     source_manifest["nbs_statistical_yearbook_2025"] = nbs_yearbook_metadata
-    source_manifest["nbs_employment_long_run"] = nbs_employment_metadata
+    source_manifest["nbs_population_employment_long_run"] = nbs_population_employment_metadata
     mpd_source_rows = export_mpd_sources(RAW / "mpd2023_web.xlsx")
     mpd_headers, mpd_all = load_country_rows(RAW / "mpd2023_web.xlsx", "Full data")
     if not mpd_all:
@@ -578,12 +604,17 @@ def main():
     yearbook_gdp = nbs_yearbook["gdp"]
     yearbook_population = nbs_yearbook["population"]
     nbs_employment_by_year = {int(r["year"]): r for r in nbs_employment_rows}
+    nbs_population_by_year = {int(r["year"]): r for r in nbs_population_rows}
     yearbook_investment = nbs_yearbook["fixed_asset_investment"]
     nbs_by_year = {r["year"]: r for r in NBS_RELEASES}
     for row in annual:
         nbs = nbs_by_year.get(row["year"])
         row["nbs_yearbook_gdp_current_100m_cny"] = fmt(yearbook_gdp.get(row["year"]))
         row["nbs_yearbook_population_10k_persons"] = fmt(yearbook_population.get(row["year"]))
+        population_observation = nbs_population_by_year.get(row["year"])
+        row["nbs_official_population_10k_persons"] = population_observation.get("population_10k_persons", "") if population_observation else ""
+        row["nbs_official_population_source"] = population_observation.get("source", "") if population_observation else ""
+        row["nbs_official_population_class"] = population_observation.get("data_class", "") if population_observation else ""
         employment_observation = nbs_employment_by_year.get(row["year"])
         row["nbs_official_employment_10k_persons"] = employment_observation.get("employment_10k_persons", "") if employment_observation else ""
         row["nbs_official_employment_source"] = employment_observation.get("source", "") if employment_observation else ""
@@ -630,7 +661,7 @@ def main():
             "yearbook_tables": nbs_yearbook_metadata,
             "GDP": "2023 Fifth National Economic Census revised value; 2024 and 2025 final-verified nominal GDP. Kept in current-price RMB, not spliced into PWT constant-price GDP.",
             "population_employment": "NBS population observations from the 2025 Statistical Yearbook and official 2023-2025 releases; employment historical anchors from the 2009 Yearbook through 2004 and annual SDDS series from 2005-2025.",
-            "employment_long_run": nbs_employment_metadata,
+            "population_employment_long_run": nbs_population_employment_metadata,
             "fixed_asset_investment": "NBS total fixed-asset investment for 2024-2025, stored separately from national-accounts gross fixed capital formation; the two concepts are not interchangeable.",
             "coverage_warning": "The official overlay is not yet a complete historical NBS annual panel. Do not treat missing NBS years as zero or replace them with international estimates.",
         },
@@ -647,6 +678,7 @@ def main():
         DATA / "historical" / "pwt110_china.csv",
         DATA / "historical" / "nbs_official_annual.csv",
         DATA / "historical" / "nbs_employment_long_run.csv",
+        DATA / "historical" / "nbs_population_long_run.csv",
         DATA / "historical" / "nbs_yearbook_ocr" / "gdp.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "population.txt",
         DATA / "historical" / "nbs_yearbook_ocr" / "fixed_asset_investment.txt",

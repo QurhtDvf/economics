@@ -24,6 +24,14 @@ class HistoricalDataTests(unittest.TestCase):
         rows = parse_ons_csv(payload,series)
         self.assertEqual([r["period"] for r in rows],["2024-Q1","2024-Q2"])
 
+
+    def test_ons_parser_handles_metadata_prefixed_headerless_csv(self):
+        payload = b"Title,Test series\nCDID,ABMI\n1948,468350\n1949,483721\n"
+        series = {"cdid":"ABMI","id":"gdp","frequency":"annual","unit":"GBP m CVM SA","description":"GDP","url":"https://www.ons.gov.uk/test"}
+        rows = parse_ons_csv(payload,series)
+        self.assertEqual([r["year"] for r in rows],[1948,1949])
+        self.assertEqual(rows[0]["value"],468350.0)
+
     def test_ons_parser_keeps_observed_units_and_status(self):
         payload = b"Title,Test series\nCDID,ABMI\nYear,Value\n2024,100.5\n2025,102.0\n"
         series = {"cdid":"ABMI","id":"gdp","frequency":"annual","unit":"index","description":"GDP","url":"https://www.ons.gov.uk/test"}

@@ -110,3 +110,4 @@ The primary GDP series now sums sectoral value added in agriculture, crafts/manu
 - `colonial_13_colony_sectoral_accounts.csv`: annual colony-year-scenario labor input, gross output, intermediate consumption, and value added for agriculture, manufacturing, trade, and other services. Unestablished or unallocated colony-years are blank.
 - `colonial_13_colony_national_gdp.csv`: annual 1650–1774 GDP scenarios aggregated from the colony accounts, with explicit colony coverage counts. Early predecessor-colony output is not allocated without evidence.
 - `colonial_sectoral_gdp_model.csv`: a separate regional three-sector calibration/comparison series, not the primary 13-colony account.
+- `colonial_commodity_export_observations.csv`: selected-year HSUS rice, South Carolina/Georgia indigo, and Virginia tobacco export quantities. These validate agricultural output; exports are not added directly to GDP.

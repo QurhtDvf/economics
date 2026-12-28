@@ -4,7 +4,7 @@
 
 The historical GDP path covers 1721–latest available year and uses the 17 benchmark observations in Table 1 of Saito and Settsu (2024). GDP per capita is measured in 1990 international dollars and population in millions. Aggregate real GDP in million 1990 international dollars is calculated as GDP per capita multiplied by population. Benchmark years are 1721, 1804, 1846, 1874, 1890, 1909, 1920, 1930, 1940, 1947, 1950, 1960, 1970, 1980, 1990, 2000 and 2010.
 
-GDP per capita and population are separately log-linearly interpolated between adjacent benchmarks. The resulting 290 annual rows contain 17 published benchmark years and 273 interpolated years. Interpolated values are not observed annual GDP. The output's `data_class` field distinguishes `benchmark` from `log_interpolated`.
+GDP per capita and population are separately log-linearly interpolated between adjacent benchmarks. From 2011 through the latest common year, World Bank real GDP growth at constant 2015 US dollars is chained to the 2010 historical GDP level, with World Bank annual population observations. The current 305 annual rows contain 17 published benchmark years, 273 interpolated years through 2010 and 15 World Bank growth-linked years from 2011 to 2025. Interpolated and growth-linked values are not independently observed annual GDP in 1990 international dollars. The output's `data_class` distinguishes `benchmark`, `log_interpolated` and `wdi_growth_linked`.
 
 ## 2. Factor inputs and growth accounting, 1937–1970
 

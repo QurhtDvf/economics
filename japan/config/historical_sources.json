@@ -39,6 +39,15 @@
       "status": "transcribed_and_annualized"
     }
   ],
+  "historical_jip2015_factor_panel": [
+    {
+      "id": "rieti_jip2015_macro_economy_excl_housing_unclassified",
+      "url": "https://www.rieti.go.jp/en/database/JIP2015/data/4.zip",
+      "coverage": "1970-2012 annual labour input, man-hours, labour quality, capital services, capital stock and capital quality indices; eight period-average growth-accounting decompositions from 1970-75 through 2005-12",
+      "method": "Macro economy excluding housing and activities not elsewhere classified; annual factor indices use 2000=1.0; TFP and factor contributions are retained as published period averages, not interpolated to annual frequency",
+      "status": "automatically_refreshed_period_growth_accounting"
+    }
+  ],
   "historical_jip_factor_panel": [
     {
       "id": "rieti_jip2026_macro_201_excl_housing_unclassified",

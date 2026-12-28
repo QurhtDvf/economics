@@ -144,16 +144,22 @@ class ColonialLaborModelTests(unittest.TestCase):
         ma = [r for r in self.colony_status if r["colony"] == "Massachusetts"
               and r["year"] in {"1754", "1774"} and r["scenario"] in {"low", "base"}]
         self.assertTrue(ma)
-        self.assertTrue(all(int(r["enslaved_population_persons_model"]) >= 2570 for r in ma))
+        self.assertTrue(all(int(r["enslaved_population_persons_model"]) >= 2720 for r in ma))
         self.assertTrue(all(r["status_data_class"] == "direct_adult_enslaved_lower_bound_carried_forward"
                             for r in ma))
-        self.assertTrue(all(int(r["observed_enslaved_adults_16_plus_lower_bound"]) == 2570
+        self.assertTrue(all(int(r["observed_enslaved_adults_16_plus_lower_bound"]) == 2720
                             for r in ma))
         evidence = read_rows("colonial_colony_legal_status_evidence.csv")
         ma_1654 = next(r for r in evidence if r["source_id"] == "MASSACHUSETTS_1654_TOTAL_ESTIMATE")
         ma_1754 = next(r for r in evidence if r["source_id"] == "MASSACHUSETTS_1754_TOTAL_ESTIMATE")
         self.assertEqual(int(ma_1654["count_estimate_persons"]), 4489)
         self.assertEqual(int(ma_1754["count_estimate_persons"]), 3623)
+        ma_adult = next(r for r in evidence if r["source_id"] == "MASSACHUSETTS_1754_PRESERVED_119_TOWN_RETURNS")
+        ma_alt = next(r for r in evidence if r["source_id"] == "MASSACHUSETTS_1754_BOWDITCH_ALTERNATIVE")
+        ma_conflict = next(r for r in evidence if r["source_id"] == "MASSACHUSETTS_1754_1890_SECONDARY_CLAIM")
+        self.assertEqual(int(ma_adult["count_estimate_persons"]), 2720)
+        self.assertEqual(int(ma_alt["count_estimate_persons"]), 2570)
+        self.assertEqual(int(ma_conflict["count_estimate_persons"]), 4489)
 
     def test_colony_population_allocations_reconcile_to_regional_totals(self):
         regional = read_rows("colonial_population_by_region_annual.csv")

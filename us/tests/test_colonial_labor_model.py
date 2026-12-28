@@ -116,6 +116,8 @@ class ColonialLaborModelTests(unittest.TestCase):
         for r in regional:
             k = (r["year"], r["region"])
             self.assertEqual(sums[k], int(r["total_population_persons"]))
+        self.assertTrue(all("LINDERT_WILLIAMSON_2014_TABLE1" in r["population_source_id"]
+                            for r in self.colony_population if r["year"] == "1774"))
 
     def test_maryland_census_population_anchors_enter_colony_population_panel(self):
         for year, population in [("1700", 34172), ("1704", 36128),

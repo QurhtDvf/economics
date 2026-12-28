@@ -60,4 +60,16 @@ for r in jip:
   if all(parts):
    values=[float(x) for x in parts]
    if abs(float(r["value_added_growth_pct"])-sum(values))>.05: raise SystemExit(f"JIP growth accounting does not reconcile in {year}")
+jip15_path=ROOT/"data/historical/factor_panel_jip2015_1970_2012.csv"
+with jip15_path.open(encoding="utf-8-sig",newline="") as f: jip15=list(csv.DictReader(f))
+jip15_years=[int(r["year"]) for r in jip15]
+if jip15_years!=list(range(1970,2013)): raise SystemExit("JIP 2015 factor indices must cover 1970-2012")
+for r in jip15:
+ for key in ("labour_input_index_2000_1","manhours_index_2000_1","labour_quality_index_2000_1","capital_service_input_index_2000_1","capital_stock_index_2000_1","capital_quality_index_2000_1"):
+  if float(r[key])<=0: raise SystemExit(f"Non-positive JIP 2015 index {key} in {r['year']}")
+period_path=ROOT/"data/historical/jip2015_growth_accounting_periods.csv"
+with period_path.open(encoding="utf-8-sig",newline="") as f: jip15_periods=list(csv.DictReader(f))
+if len(jip15_periods)!=8 or jip15_periods[0]["period"]!="1970-75" or jip15_periods[4]["period"]!="1990-95": raise SystemExit("JIP 2015 growth accounting periods are incomplete")
+for r in jip15_periods:
+ if abs(float(r["accounting_residual_pp"]))>.05: raise SystemExit(f"JIP 2015 accounting identity does not reconcile in {r['period']}")
 print(f"Validated {len(rows)} legacy factor rows, {len(pop)} population observations, {len(gdp)} GDP benchmarks {len(factors)} published factor rows and {len(wdi)} WDI link rows; missing values preserved.")

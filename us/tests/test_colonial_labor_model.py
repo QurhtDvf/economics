@@ -266,7 +266,7 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertIn("RI_1774_CENSUS", by_id)
         self.assertIn("does not distinguish free from enslaved", by_id["RI_1774_CENSUS"]["limitations"])
         self.assertIn("NY_1755_KINGS_COUNTY_TOWN_TOTALS", by_id)
-        self.assertIn("312", by_id["NY_1755_KINGS_COUNTY_TOWN_TOTALS"]["purpose"])
+        self.assertIn("312", by_id["NY_1755_KINGS_COUNTY_TOWN_TOTALS"]["model_use"])
         self.assertIn("NY_1774_RACE_POP_ESTIMATE", by_id)
         self.assertIn("blacks and slaves are not interchangeable", by_id["NY_1774_RACE_POP_ESTIMATE"]["limitations"])
 

@@ -40,6 +40,7 @@ Database references:
 
 - Bolt, Jutta and Jan Luiten van Zanden (2024), “Maddison style estimates of the evolution of the world economy: A new 2023 update,” *Journal of Economic Surveys*. DOI: [10.1111/joes.12618](https://doi.org/10.1111/joes.12618). MPD 2023, CC BY 4.0.
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182. PWT 11.0, CC BY 4.0.
-- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2024,” 2025-12-26, and “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
+- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2024,” 2025-12-26: [NBS 2024 release](https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html).
+- National Bureau of Statistics of China, “Announcement on the Final Verification of GDP in 2025,” 2026-12-28: [NBS 2025 release](https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html).
 
 Data vintages are not silently merged. The original workbooks, source-reference sheet and generated extracts are retained so future model development can reproduce the transformations.

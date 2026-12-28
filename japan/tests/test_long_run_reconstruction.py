@@ -11,7 +11,10 @@ class LongRunReconstructionTests(unittest.TestCase):
         years=[r["year"] for r in result["history"]]
         self.assertEqual(years,list(range(1721,years[-1]+1)))
         self.assertEqual(sum(r["data_class"]=="benchmark" for r in result["history"]),17)
-        self.assertEqual(sum(r["data_class"]=="wdi_growth_linked" for r in result["history"]),result["wdi_growth_linked_rows"])\n        self.assertEqual(sum(r["data_class"]=="wdi_growth_benchmark_constrained" for r in result["history"]),36)\n        self.assertEqual(next(r for r in result["history"] if r["year"]==1970)["data_class"],"benchmark")\n        self.assertEqual(next(r for r in result["history"] if r["year"]==1980)["data_class"],"benchmark")
+        self.assertEqual(sum(r["data_class"]=="wdi_growth_linked" for r in result["history"]),result["wdi_growth_linked_rows"])
+        self.assertEqual(sum(r["data_class"]=="wdi_growth_benchmark_constrained" for r in result["history"]),36)
+        self.assertEqual(next(r for r in result["history"] if r["year"]==1970)["data_class"],"benchmark")
+        self.assertEqual(next(r for r in result["history"] if r["year"]==1980)["data_class"],"benchmark")
         self.assertGreaterEqual(years[-1],2025)
 
     def test_benchmark_levels(self):
@@ -26,7 +29,15 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(final["data_class"],"wdi_growth_linked")
         self.assertGreater(final["population_million"],100)
 
-    def test_appendix1_historical_growth_accounting_panel(self):\n        result=run(horizon=5)\n        self.assertEqual(result["appendix1_factor_period"][0],1885)\n        self.assertEqual(result["appendix1_factor_period"][1],1940)\n        self.assertGreaterEqual(result["appendix1_factor_diagnostic_rows"],50)\n        self.assertEqual(result["appendix1_factor_diagnostics"][0]["year"],1886)\n        self.assertEqual(result["appendix1_factor_diagnostics"][-1]["year"],1940)\n\n    def test_quarterly_sna_bridge_is_anchored_to_2025_annual_index(self):
+    def test_appendix1_historical_growth_accounting_panel(self):
+        result=run(horizon=5)
+        self.assertEqual(result["appendix1_factor_period"][0],1885)
+        self.assertEqual(result["appendix1_factor_period"][1],1940)
+        self.assertGreaterEqual(result["appendix1_factor_diagnostic_rows"],50)
+        self.assertEqual(result["appendix1_factor_diagnostics"][0]["year"],1886)
+        self.assertEqual(result["appendix1_factor_diagnostics"][-1]["year"],1940)
+
+    def test_quarterly_sna_bridge_is_anchored_to_2025_annual_index(self):
         result=run(horizon=5)
         rows=result["quarterly_sna_bridge"]
         self.assertEqual(len(rows),47)

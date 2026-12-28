@@ -323,7 +323,8 @@ def run(horizon=20):
     jip2015_period_rows=[]
     for r in jip2015_periods:
         jip2015_period_rows.append({"period":r["period"],**{k:fnum(v) for k,v in r.items() if k not in ("period","source_id","quality_flag")}})
-    quarterly=quarterly_sna_bridge(history)\n    forecast_base_year=max(2026,history[-1]["year"])
+    quarterly=quarterly_sna_bridge(history)
+    forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
         "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation through 1970; 1971-2010 annual WDI growth rates distributed within each historical benchmark interval while preserving both endpoint GDP and population benchmarks; post-2010 levels linked directly by WDI real GDP growth.",
@@ -353,7 +354,11 @@ def write_outputs(result):
     with (OUT/"long_run_annual.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(result["history"][0].keys()))
         w.writeheader(); w.writerows(result["history"])
-    with (OUT/"quarterly_sna_bridge.csv").open("w",encoding="utf-8",newline="") as f:\n        rows=result["quarterly_sna_bridge"]\n        if rows:\n            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)\n    with (OUT/"growth_accounting_1885_1940.csv").open("w",encoding="utf-8",newline="") as f:
+    with (OUT/"quarterly_sna_bridge.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["quarterly_sna_bridge"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    with (OUT/"growth_accounting_1885_1940.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["appendix1_factor_diagnostics"]
         if rows:
             w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)

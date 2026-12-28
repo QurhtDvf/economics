@@ -128,6 +128,10 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(ct["status_data_class"], "colony_census_interpreted_as_enslaved")
         self.assertEqual(ct["direct_colony_status_observation"], "false")
         self.assertEqual(ct["colony_census_population_anchor"], "true")
+        ct_observation = next(r for r in read_rows("colonial_legal_status_observations.csv")
+                              if r["year"] == "1774" and r["geography"] == "Connecticut")
+        self.assertEqual(ct_observation["race_status_cross_tab_observed"], "0")
+        self.assertIn("not themselves a full legal-status cross-tab", ct_observation["source_note"])
         ma = [r for r in self.colony_status if r["colony"] == "Massachusetts"
               and r["year"] in {"1754", "1774"} and r["scenario"] in {"low", "base"}]
         self.assertTrue(ma)
@@ -227,6 +231,18 @@ class ColonialLaborModelTests(unittest.TestCase):
                 if r["status_data_class"] == "no_colony_black_population_anchor"]
         self.assertTrue(rows)
         self.assertTrue(all("not evidence" in r["method_note"] for r in rows))
+
+    def test_new_archival_inventory_rows_preserve_coverage_and_definition_limits(self):
+        inventory = read_rows("colonial_archival_record_inventory.csv")
+        by_id = {r["record_id"]: r for r in inventory}
+        self.assertIn("CT_1774_COLONIAL_CENSUS", by_id)
+        self.assertIn("racialized Negro categories", by_id["CT_1774_COLONIAL_CENSUS"]["limitations"])
+        self.assertIn("MA_1754_SLAVE_CENSUS", by_id)
+        self.assertIn("16 and over", by_id["MA_1754_SLAVE_CENSUS"]["limitations"])
+        self.assertIn("NY_1755_SLAVE_CENSUS", by_id)
+        self.assertIn("Albany and New York counties are missing", by_id["NY_1755_SLAVE_CENSUS"]["limitations"])
+        self.assertIn("RI_1774_CENSUS", by_id)
+        self.assertIn("does not distinguish free from enslaved", by_id["RI_1774_CENSUS"]["limitations"])
 
     def test_virginia_county_and_estate_records_are_not_misused_as_colony_totals(self):
         local = [r for r in self.evidence if r["geography"] in {"county", "plantation"}]

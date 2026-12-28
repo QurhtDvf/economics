@@ -224,7 +224,8 @@ def fetch_ons():
                 payload = dest.read_bytes()
                 mode = "cached"
             else:
-                payload = download(url,dest,attempts=1 if fast else 3,timeout=25 if fast else 120)
+                is_capital_series = series["cdid"] in {"MLR2","MLR3","CIHA"}
+                payload = download(url,dest,attempts=3 if fast and is_capital_series else 1 if fast else 3,timeout=120 if is_capital_series else 25 if fast else 120)
                 mode = "fresh"
             rows = parse_ons_csv(payload, series)
             if not rows:

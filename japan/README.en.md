@@ -32,3 +32,9 @@ GitHub Actions refreshes World Bank GDP/population and RIETI JIP 2026 data month
 
 ## Remaining statistical work
 The full row/column transcription of Appendix Table 1 (1874–1940), price-base/geography/definition bridges to JIP and SNA from 1971 onward, and a link to the modern quarterly GDP series remain incomplete. Missing periods are not represented as observed values.
+
+
+## Cohort-based demographic scenario
+The long-run forecast now advances children (ages 0–14), working-age population (15–64) and older population (65+) annually. Users can change births, net migration and mortality assumptions for each group. Labour input is derived from the working-age population and a participation/hours adjustment. This is a transparent three-group conditional scenario, not an official age-sex projection.
+
+**Historical GDP limitation:** the annual series from 1721 is interpolated between 17 published GDP-per-capita benchmarks; interpolated years are not observed national accounts. Full transcription of the 1874–1940 factor table and a factor-series bridge for 1971–1993 remain incomplete and are not represented as observations.

@@ -61,5 +61,12 @@ World Bank sources:
 The monthly GitHub Actions run downloads the latest common annual observations for `NY.GDP.MKTP.KD` and `SP.POP.TOTL` from the World Bank API and refreshes both RIETI JIP 2015 and JIP 2026 workbooks. It checks for a continuous year range and growth-accounting identity, then rebuilds the annual history, growth-accounting outputs and conditional forecast. Revised source data and generated outputs are committed automatically. A failed API request or schema/range check stops the update rather than replacing the last valid series.
 
 
-## Cohort scenario implementation
-The interactive long-run model advances the three baseline groups annually. Children-to-working-age and working-age-to-elderly transitions are approximated as 1/15 and 1/50 of the respective groups. Births, mortality by group and net migration are explicit user inputs; migration is allocated 10/75/15 percent across groups. Labour input follows the working-age population and a separate participation/hours adjustment. This is a compact scenario model, not an age-sex cohort-component reconstruction. The historical GDP annual series remains a benchmark interpolation/growth-linked reconstruction, not a full set of annual observed national accounts.
+## Cohort-component population base and schedules
+
+The forecast base in `../processed/population_base.json` is the Statistics Bureau final population estimate for 1 July 2026, based on the 2025 Population Census. It stores male and female population separately for 21 five-year age groups (0–4 through 100+). Age-specific fertility rates, male/female five-year survival probabilities and age-specific net-migration shares are explicit scenario assumptions in the same JSON file. Fertility is calibrated approximately to the latest annual birth count; the survival schedule is scaled to the latest aggregate death count. These calibrations do not make the age distribution of rates an official life-table estimate. The forecast advances cohorts every five years and interpolates population stocks to annual frequency. It is a conditional model, not an IPSS official projection.
+
+## Latest official SNA observations
+
+`sna_latest_observations.csv` records the Cabinet Office second preliminary estimate for 2026 Q3 (released 8 December 2026) and FY2025 annual estimates. The quarterly figures are seasonally adjusted annual rates; real GDP uses 2020 chain-linked prices. Fiscal-year annual figures and quarterly annualized figures are deliberately kept as separate observations. These values are displayed separately from the historical 1990 international-dollar reconstruction and are not level-spliced into it.
+
+Source: Cabinet Office, National Accounts / Quarterly Estimates of GDP: https://www.esri.cao.go.jp/jp/sna/menu.html

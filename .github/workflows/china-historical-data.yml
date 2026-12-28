@@ -25,7 +25,7 @@ jobs:
       - name: Install OCR and build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y tesseract-ocr
+          sudo apt-get install -y tesseract-ocr imagemagick
           python -m pip install -r historical/countries/CHN/scripts/requirements.txt
       - name: Download, extract and validate China series
         run: python historical/countries/CHN/scripts/build_data.py

@@ -279,6 +279,7 @@ def main() -> None:
     metadata["colonial_integrated_model"] = integrated_counts
     metadata["colonial_13_colony_accounts"] = {**colony_accounts_counts, "period": "1650-1774", "scenarios": ["low", "base", "high"], "regional_anchor_source": "Lindert-Williamson 2014 Table 1", "national_scale_normalization_2003_usd_per_person": 1430, "national_scale_is_direct_observation": False}
     metadata["revolutionary_era_income_scenario_rows"] = revolutionary_scenario_rows
+    metadata["revolutionary_era_source_benchmark_rows"] = 2
     metadata["revolutionary_era_income_scenario"] = {"period": "1774-1790", "index_base": 1774, "endpoint_index_range_1790": [61, 72], "source": "Lindert-Williamson NBER WP 17211, revised 2013", "annual_values_are_observations": False, "measure": "real_per_capita_income_index_not_GDP_level"}
     metadata["virginia_tithable_validation_rows"] = virginia_tithable_count
     metadata["archival_microdata"] = archival_microdata_counts

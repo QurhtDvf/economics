@@ -198,6 +198,7 @@ def parse_year_columns_table(url):
  return result
 
 def build_destatis_long_run():
+ # Use public Destatis HTML/GENESIS tables; no credentials or third-party macro series.
  urls={
   "gdp":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html",
   "gfcf":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",

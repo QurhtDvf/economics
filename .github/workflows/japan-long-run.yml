@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   estimate:
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[auto-wdi-refresh]') && !contains(github.event.head_commit.message, '[auto-jip-refresh]')
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[auto-wdi-refresh]') && !contains(github.event.head_commit.message, '[auto-jip-refresh]') && !contains(github.event.head_commit.message, '[auto-model-build]')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -49,7 +49,7 @@ jobs:
           node-version: '22'
       - run: node --check app.js && node --check long-run/app.js && node --check en/long-run/app.js
       - name: Commit refreshed source data and estimates
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-jip]'))
+        if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,7 +57,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No WDI revisions or estimate changes to commit."
           else
-            git commit -m "chore(data): automated source refresh [auto-jip-refresh]"
+            git commit -m "chore(model): rebuild long-run outputs [auto-model-build]"
             git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4

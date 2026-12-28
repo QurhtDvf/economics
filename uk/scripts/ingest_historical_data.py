@@ -105,45 +105,47 @@ def fetch_millennium():
 
 def parse_ons_csv(payload: bytes, series):
     text = payload.decode("utf-8-sig", errors="replace")
-    lines = text.splitlines()
-    reader = csv.reader(lines)
-    rows = list(reader)
+    rows = list(csv.reader(text.splitlines()))
     header_index = None
-    for i, row in enumerate(rows[:20]):
-        joined = " ".join(cell.lower() for cell in row)
-        if ("year" in joined or "quarter" in joined or "month" in joined) and "value" in joined:
+    for i, row in enumerate(rows[:30]):
+        header = [cell.strip().lower() for cell in row]
+        if any(x in header for x in ("year","date","period")) and "value" in header:
             header_index = i
             break
     if header_index is None:
-        # ONS generator files commonly contain six metadata lines followed by Year, CODE, ...
-        header_index = next((i for i,r in enumerate(rows[:30]) if r and r[0].strip().lower() in ("year","quarter","month")), None)
-    # ONS generator CSVs may contain metadata rows followed by period,value
-    # records without a formal header. Support both forms.
-    if header_index is not None:
-        header = [x.strip().lower() for x in rows[header_index]]
-        period_col = next((i for i,x in enumerate(header) if x in ("year","quarter","month","time","period")), 0)
-        value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
-        data_rows = rows[header_index+1:]
-    else:
-        period_col, value_col, data_rows = 0, 1, rows
+        raise ValueError("Could not locate ONS period/value header")
+    header = [x.strip().lower() for x in rows[header_index]]
+    period_col = next((i for i,x in enumerate(header) if x in ("period","date","year")), 0)
+    value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
+    year_col = next((i for i,x in enumerate(header) if x == "year"), None)
+    quarter_col = next((i for i,x in enumerate(header) if x in ("quarter","qtr")), None)
+    month_col = next((i for i,x in enumerate(header) if x == "month"), None)
     out = []
-    for row in data_rows:
+    for row in rows[header_index+1:]:
         if len(row) <= max(period_col,value_col):
             continue
-        period = row[period_col].strip()
-        raw = row[value_col].strip().replace(",","")
-        if not re.match(r"^(18|19|20)\d{2}", period):
+        raw_period = row[period_col].strip()
+        if year_col is not None and len(row) > year_col:
+            raw_year = row[year_col].strip()
+        else:
+            raw_year = raw_period
+        match = re.search(r"(18|19|20)\d{2}", raw_year)
+        if not match:
             continue
+        year = int(match.group(0))
+        period = raw_period
+        if quarter_col is not None and len(row) > quarter_col and row[quarter_col].strip():
+            q = row[quarter_col].strip().upper().replace("QUARTER","Q").replace(" ","")
+            period = f"{year}-{q if q.startswith('Q') else 'Q'+q}"
+        elif month_col is not None and len(row) > month_col and row[month_col].strip():
+            period = f"{year}-{int(row[month_col].strip()):02d}"
+        raw = row[value_col].strip().replace(",","")
         if not raw or raw in (":","..","-"):
             continue
         try:
             value = float(raw)
         except ValueError:
             continue
-        m = re.search(r"(18|19|20)\d{2}", period)
-        if not m:
-            continue
-        year = int(m.group(0))
         out.append({
             "period":period,"year":year,"frequency":series["frequency"],
             "variable_id":series["id"],"variable":series["description"],
@@ -155,7 +157,6 @@ def parse_ons_csv(payload: bytes, series):
             "method":"ONS published time-series download; latest available vintage at retrieval."
         })
     return out
-
 def fetch_ons():
     result, failures = [], []
     for series in SOURCES["ons_series"]:

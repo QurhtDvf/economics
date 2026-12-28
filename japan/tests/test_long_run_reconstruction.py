@@ -46,6 +46,17 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertGreater(partial["real_value_added_million_yen_2015"],500000000)
         self.assertIn(partial["capital_input_available"],(True,False))
 
+    def test_jip2015_annual_indices_and_period_growth_accounting(self):
+        result=run(horizon=5)
+        self.assertEqual(result["jip2015_factor_index_rows"],43)
+        self.assertEqual(result["jip2015_factor_indices"][0]["year"],1970)
+        self.assertEqual(result["jip2015_factor_indices"][-1]["year"],2012)
+        self.assertEqual(result["jip2015_growth_accounting_period_rows"],8)
+        periods=result["jip2015_growth_accounting_periods"]
+        self.assertEqual(periods[0]["period"],"1970-75")
+        self.assertEqual(periods[4]["period"],"1990-95")
+        self.assertLess(max(abs(r["accounting_residual_pp"]) for r in periods),0.05)
+
     def test_forecast_is_conditional_and_extends(self):
         result=run(horizon=5)
         self.assertEqual([r["year"] for r in result["forecast"]],list(range(result["forecast_base_year"]+1,result["forecast_base_year"]+6)))

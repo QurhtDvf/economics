@@ -27,8 +27,11 @@ function drawChart(){
   const recent=state.range==="recent"?points.slice(-45):points,base=recent.at(-1);
   if(!base)return;
   const forecast=Array.from({length:state.horizon+1},(_,i)=>({year:base.year+i,value:base.value*Math.pow(1+(state.growth+state.shock)/100,i)}));
-  const all=[...recent,...forecast.slice(1)],min=Math.min(...all.map(x=>x.value))*0.94,max=Math.max(...all.map(x=>x.value))*1.04;
-  const X=i=>p.l+i*(W-p.l-p.r)/(all.length-1),Y=v=>p.t+(max-v)*(H-p.t-p.b)/(max-min||1);
+  const all=[...recent,...forecast.slice(1)],logScale=state.series==="GDPHIST";
+  const rawMin=Math.min(...all.map(x=>x.value))*0.94,rawMax=Math.max(...all.map(x=>x.value))*1.04;
+  const min=logScale?Math.log(rawMin):rawMin,max=logScale?Math.log(rawMax):rawMax;
+  const yValue=v=>logScale?Math.log(v):v;
+  const X=i=>p.l+i*(W-p.l-p.r)/(all.length-1),Y=v=>p.t+(max-yValue(v))*(H-p.t-p.b)/(max-min||1);
   ctx.strokeStyle="#8885";ctx.fillStyle="currentColor";ctx.font="11px system-ui";
   for(let i=0;i<5;i++){const y=p.t+i*(H-p.t-p.b)/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(W-p.r,y);ctx.stroke();const tick=max-i*(max-min)/4;ctx.fillText(fmt(logScale?Math.exp(tick):tick,logScale?0:1),4,y+4);}
   ctx.beginPath();recent.forEach((d,i)=>i?ctx.lineTo(X(i),Y(d.value)):ctx.moveTo(X(i),Y(d.value)));ctx.strokeStyle="#3478c8";ctx.lineWidth=2;ctx.stroke();

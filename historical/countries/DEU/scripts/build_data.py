@@ -39,7 +39,11 @@ def download_sources():
  for name,spec in SOURCES.items():
   p=RAW/name
   if not p.exists():
-   opener=urllib.request.build_opener(NoRedirect)
+   shared=ROOT/"historical"/"countries"/"CHN"/"data"/"raw"/name
+   if shared.exists():
+    shutil.copy2(shared,p)
+   else:
+    opener=urllib.request.build_opener(NoRedirect)
    req=urllib.request.Request(spec["url"],method="HEAD",headers={"User-Agent":UA})
    try:
     with opener.open(req,timeout=90) as r: url=r.headers.get("Location") or spec["url"]

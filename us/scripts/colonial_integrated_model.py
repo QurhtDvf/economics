@@ -395,5 +395,7 @@ def main():
  # Replace the legacy population-scaled GDP path with sectoral value-added accounts.
  from colonial_sectoral_gdp import main as build_sectoral_gdp
  sectoral_counts=build_sectoral_gdp()
- return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_population_reconciled),"colony_legal_status":len(colony_legal_out),"national_gdp":sectoral_counts["national_rows"],"sectoral_gdp":sectoral_counts["sectoral_rows"]}
+ from colonial_13_colony_accounts import main as build_13_colony_accounts
+ colony_account_counts=build_13_colony_accounts()
+ return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_population_reconciled),"colony_legal_status":len(colony_legal_out),"national_gdp":sectoral_counts["national_rows"],"sectoral_gdp":sectoral_counts["sectoral_rows"],"colony_sector_accounts":colony_account_counts["colony_sector_year_scenario_rows"],"national_sector_accounts":colony_account_counts["national_year_scenario_rows"]}
 if __name__=="__main__": print(main())

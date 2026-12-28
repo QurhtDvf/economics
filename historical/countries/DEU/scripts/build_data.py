@@ -192,12 +192,12 @@ def build_destatis_long_run():
   "population_former_territory":"https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/-tables-population-by-age-groups.html",
   "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html",
  }
- gdp=parse_year_value_table(urls["gdp"],minimum_2025=1000)
- gfcf=parse_year_value_table(urls["gfcf"],minimum_2025=100)
+ gdp=parse_year_value_table(urls["gdp"],minimum_value=1000,target_year=2025)
+ gfcf=parse_year_value_table(urls["gfcf"],minimum_value=100,target_year=2025)
  labour=parse_year_columns_table(urls["population_labour"])
  population_former_territory=parse_year_value_table(urls["population_former_territory"],minimum_value=10000000,target_year=1989)
- employment_national=parse_year_value_table(urls["employment_long_run"],value_index=1,minimum_2025=10000)
- employment_domestic=parse_year_value_table(urls["employment_long_run"],value_index=2,minimum_2025=10000)
+ employment_national=parse_year_value_table(urls["employment_long_run"],value_index=1,minimum_value=10000,target_year=2025)
+ employment_domestic=parse_year_value_table(urls["employment_long_run"],value_index=2,minimum_value=10000,target_year=2025)
  years=sorted(set(gdp)|set(gfcf)|set(labour)|set(population_former_territory)|set(employment_national)|set(employment_domestic))
  rows=[]
  for year in years:

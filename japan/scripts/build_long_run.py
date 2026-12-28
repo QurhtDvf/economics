@@ -69,7 +69,7 @@ def growth_accounting(rows):
 
 def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
-             labour_growth_pct=-0.2):
+             population_growth_pct=-0.4, labour_growth_pct=-0.2):
     pop=sum(population_base["groups"].values())
     working=float(population_base["groups"]["working_age_15_64"])
     k=100.0; inv=depreciation*k; tfp=100.0; labour=100.0; y=100.0

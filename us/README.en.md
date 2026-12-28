@@ -94,3 +94,11 @@ Published transcriptions of Washington's 1760, 1769, and 1770 estate/parish tith
 - `scripts/build_archival_microdata.py`: validates transcription schemas and calculates gross value added from available ledger entries. Empty templates remain empty when the finding aids do not expose item-level figures.
 
 This update clarifies Virginia county holdings, the Cordes/Weston accounting collections, and the coverage/fields of New York port records. Folio-level quantity transcription remains incomplete, and colony GDP has not yet been recalibrated from these archival records. Finding aids must not be mistaken for numeric observations.
+
+## Annual New York slave-trade flow data
+
+- `colonial_new_york_slave_trade_flows.csv`: annual New York port import/export flows transcribed from the published HSUS Series Z 150–154 aggregate table. This is not a direct vessel-manifest transcription; only listed years are retained and missing years are not interpolated.
+- `colonial_archival_page_access_status.csv`: exact holdings, online image availability, and next acquisition steps for Virginia county rolls, Cordes/Weston plantation books, and New York Naval Office originals.
+- `colonial_annual_population_by_colony.csv`: adds separate New York import/export flow fields. Port arrivals are not added to enslaved-population stocks or GDP.
+
+The only new numeric series currently integrated is the published annual New York aggregate flow table. Virginia manuscript images, South Carolina WPA typescript/ledger pages, and vessel-level New York Naval Office manifests are not exposed by the public web records consulted; their folio-level transcription remains outstanding.

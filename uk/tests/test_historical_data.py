@@ -6,6 +6,7 @@ class HistoricalDataTests(unittest.TestCase):
     def test_territorial_breaks(self):
         self.assertEqual(territory_for(1086),"England (Domesday benchmark)")
         self.assertEqual(territory_for(1500),"England")
+        self.assertEqual(territory_for(1706),"England")
         self.assertEqual(territory_for(1750),"Great Britain")
         self.assertEqual(territory_for(1850),"United Kingdom of Great Britain and Ireland")
         self.assertEqual(territory_for(2025),"United Kingdom (post-partition)")

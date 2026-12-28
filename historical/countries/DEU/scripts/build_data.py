@@ -190,7 +190,7 @@ def build_destatis_long_run():
   "gfcf":"https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",
   "population_labour":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
   "population_former_territory":"https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/-tables-population-by-age-groups.html",
-  "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html",
+  "employment_long_run":"https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html?view=main%5BPrint%5D",
  }
  gdp=parse_year_value_table(urls["gdp"],minimum_value=1000,target_year=2025)
  gfcf=parse_year_value_table(urls["gfcf"],minimum_value=100,target_year=2025)

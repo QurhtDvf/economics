@@ -72,7 +72,9 @@ def main():
             blank.update({"total_gross_output_2003_usd":"","total_intermediate_consumption_2003_usd":"",
               "gdp_value_added_2003_usd":"","gdp_identity_check":"","data_class":"not_separately_observed_or_not_yet_established",
               "assumption_class":a["source_class"],"labor_input_class":"","population_role":"not allocated; historical boundary or population observation unavailable",
-              "source_ids":pr["population_source_id"] if pr else "","method_note":"Blank is not zero; output is not imputed."})
+              "source_ids":pr["population_source_id"] if pr else "","rice_exports_regional_carolinas_georgia_lb":"","rice_export_source_id":"",
+              "indigo_exports_lb":"","indigo_export_source_id":"","tobacco_exports_virginia_lb":"","tobacco_export_source_id":"",
+              "commodity_export_use":"validation_only_not_added_to_GDP","method_note":"Blank is not zero; output is not imputed."})
             out.append(blank)
             continue
           rr=reg[(year,region,scenario)]
@@ -105,7 +107,14 @@ def main():
              "labor_input_class":rr["labor_input_class"],
              "population_role":"labor supply and colony allocation only; not a GDP multiplier",
              "source_ids":pr["population_source_id"]+";"+x["status_anchor_source_ids"],
-             "method_note":"Gross output less intermediate consumption; sectoral productivity and colony structure are provisional calibration assumptions. No export value is directly added to GDP."})
+             "rice_exports_regional_carolinas_georgia_lb":evidence.get((year,colony),{}).get("rice_exports_regional_carolinas_georgia_lb",""),
+             "rice_export_source_id":evidence.get((year,colony),{}).get("rice_export_source_id",""),
+             "indigo_exports_lb":evidence.get((year,colony),{}).get("indigo_exports_lb",""),
+             "indigo_export_source_id":evidence.get((year,colony),{}).get("indigo_export_source_id",""),
+             "tobacco_exports_virginia_lb":evidence.get((year,colony),{}).get("tobacco_exports_virginia_lb",""),
+             "tobacco_export_source_id":evidence.get((year,colony),{}).get("tobacco_export_source_id",""),
+             "commodity_export_use":"validation_only_not_added_to_GDP",
+             "method_note":"Gross output less intermediate consumption; sectoral productivity and colony structure are provisional calibration assumptions. Export quantities are attached as validation evidence only and are not added to GDP."})
           out.append(row)
     write("colonial_13_colony_sectoral_accounts.csv",out)
     national=[]

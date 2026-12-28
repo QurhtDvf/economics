@@ -2872,8 +2872,8 @@
       "accounting_residual_pp": 1.6653345369377348e-16,
       "labour_input_index_2015_1": 0.9948880238632307,
       "capital_input_index_2015_1": 0.7808262378034346,
-      "labour_share": 0.313836938563669,
-      "capital_share": 0.686163061436331
+      "labour_share": 0.686163061436331,
+      "capital_share": 0.313836938563669
     },
     {
       "year": 1996,
@@ -2888,8 +2888,8 @@
       "accounting_residual_pp": 4.440892098500626e-16,
       "labour_input_index_2015_1": 0.9928692425190742,
       "capital_input_index_2015_1": 0.8179325098921512,
-      "labour_share": 0.3163708818585386,
-      "capital_share": 0.6836291181414613
+      "labour_share": 0.6836291181414613,
+      "capital_share": 0.3163708818585386
     },
     {
       "year": 1997,
@@ -2904,8 +2904,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 0.9887288114406784,
       "capital_input_index_2015_1": 0.8505654187391777,
-      "labour_share": 0.30851196250013485,
-      "capital_share": 0.6914880374998651
+      "labour_share": 0.6914880374998651,
+      "capital_share": 0.30851196250013485
     },
     {
       "year": 1998,
@@ -2920,8 +2920,8 @@
       "accounting_residual_pp": 2.220446049250313e-16,
       "labour_input_index_2015_1": 0.9877645676235025,
       "capital_input_index_2015_1": 0.8714520275962979,
-      "labour_share": 0.30868540181487847,
-      "capital_share": 0.6913145981851215
+      "labour_share": 0.6913145981851215,
+      "capital_share": 0.30868540181487847
     },
     {
       "year": 1999,
@@ -2936,8 +2936,8 @@
       "accounting_residual_pp": 5.551115123125783e-17,
       "labour_input_index_2015_1": 0.9813673333719021,
       "capital_input_index_2015_1": 0.8880124471146006,
-      "labour_share": 0.3093648497690238,
-      "capital_share": 0.6906351502309762
+      "labour_share": 0.6906351502309762,
+      "capital_share": 0.3093648497690238
     },
     {
       "year": 2000,
@@ -2952,8 +2952,8 @@
       "accounting_residual_pp": -3.3306690738754696e-16,
       "labour_input_index_2015_1": 0.9952739953770009,
       "capital_input_index_2015_1": 0.9045429477820109,
-      "labour_share": 0.30712183960890777,
-      "capital_share": 0.6928781603910923
+      "labour_share": 0.6928781603910923,
+      "capital_share": 0.30712183960890777
     },
     {
       "year": 2001,
@@ -2968,8 +2968,8 @@
       "accounting_residual_pp": -1.1102230246251565e-16,
       "labour_input_index_2015_1": 0.9695344606363064,
       "capital_input_index_2015_1": 0.9195107264676434,
-      "labour_share": 0.31333319664294207,
-      "capital_share": 0.686666803357058
+      "labour_share": 0.686666803357058,
+      "capital_share": 0.31333319664294207
     },
     {
       "year": 2002,
@@ -2984,8 +2984,8 @@
       "accounting_residual_pp": 2.220446049250313e-16,
       "labour_input_index_2015_1": 0.9592561905664388,
       "capital_input_index_2015_1": 0.9256428508020461,
-      "labour_share": 0.3164155183666493,
-      "capital_share": 0.6835844816333507
+      "labour_share": 0.6835844816333507,
+      "capital_share": 0.3164155183666493
     },
     {
       "year": 2003,
@@ -3000,8 +3000,8 @@
       "accounting_residual_pp": 3.3306690738754696e-16,
       "labour_input_index_2015_1": 0.969790448930264,
       "capital_input_index_2015_1": 0.9329391295355759,
-      "labour_share": 0.3109763233650928,
-      "capital_share": 0.6890236766349072
+      "labour_share": 0.6890236766349072,
+      "capital_share": 0.3109763233650928
     },
     {
       "year": 2004,
@@ -3016,8 +3016,8 @@
       "accounting_residual_pp": 5.551115123125783e-17,
       "labour_input_index_2015_1": 0.9933134179135851,
       "capital_input_index_2015_1": 0.9424594453938612,
-      "labour_share": 0.30550328016296857,
-      "capital_share": 0.6944967198370314
+      "labour_share": 0.6944967198370314,
+      "capital_share": 0.30550328016296857
     },
     {
       "year": 2005,
@@ -3032,8 +3032,8 @@
       "accounting_residual_pp": 2.220446049250313e-16,
       "labour_input_index_2015_1": 0.9986211992021066,
       "capital_input_index_2015_1": 0.9571017978693106,
-      "labour_share": 0.3060604753048533,
-      "capital_share": 0.6939395246951467
+      "labour_share": 0.6939395246951467,
+      "capital_share": 0.3060604753048533
     },
     {
       "year": 2006,
@@ -3048,8 +3048,8 @@
       "accounting_residual_pp": 2.220446049250313e-16,
       "labour_input_index_2015_1": 1.033136627084304,
       "capital_input_index_2015_1": 0.9709681821396309,
-      "labour_share": 0.3062397917855911,
-      "capital_share": 0.693760208214409
+      "labour_share": 0.693760208214409,
+      "capital_share": 0.3062397917855911
     },
     {
       "year": 2007,
@@ -3064,8 +3064,8 @@
       "accounting_residual_pp": 4.440892098500626e-16,
       "labour_input_index_2015_1": 1.0208973800030485,
       "capital_input_index_2015_1": 0.9854019307335458,
-      "labour_share": 0.3101340613203402,
-      "capital_share": 0.6898659386796597
+      "labour_share": 0.6898659386796597,
+      "capital_share": 0.3101340613203402
     },
     {
       "year": 2008,
@@ -3080,8 +3080,8 @@
       "accounting_residual_pp": 1.6653345369377348e-16,
       "labour_input_index_2015_1": 1.0053326454299814,
       "capital_input_index_2015_1": 0.9943264089383141,
-      "labour_share": 0.3151678283601686,
-      "capital_share": 0.6848321716398313
+      "labour_share": 0.6848321716398313,
+      "capital_share": 0.3151678283601686
     },
     {
       "year": 2009,
@@ -3096,8 +3096,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 0.9745691748749729,
       "capital_input_index_2015_1": 0.9863591486362022,
-      "labour_share": 0.31743428943900703,
-      "capital_share": 0.682565710560993
+      "labour_share": 0.682565710560993,
+      "capital_share": 0.31743428943900703
     },
     {
       "year": 2010,
@@ -3112,8 +3112,8 @@
       "accounting_residual_pp": 4.440892098500626e-16,
       "labour_input_index_2015_1": 0.9934205394729454,
       "capital_input_index_2015_1": 0.9801336499789759,
-      "labour_share": 0.3095106695669535,
-      "capital_share": 0.6904893304330465
+      "labour_share": 0.6904893304330465,
+      "capital_share": 0.3095106695669535
     },
     {
       "year": 2011,
@@ -3128,8 +3128,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 0.9908270449366167,
       "capital_input_index_2015_1": 0.9749319967494074,
-      "labour_share": 0.2978221802709305,
-      "capital_share": 0.7021778197290696
+      "labour_share": 0.7021778197290696,
+      "capital_share": 0.2978221802709305
     },
     {
       "year": 2012,
@@ -3144,8 +3144,8 @@
       "accounting_residual_pp": -5.551115123125783e-17,
       "labour_input_index_2015_1": 1.008194091479763,
       "capital_input_index_2015_1": 0.9760540893845638,
-      "labour_share": 0.29102394208126026,
-      "capital_share": 0.7089760579187397
+      "labour_share": 0.7089760579187397,
+      "capital_share": 0.29102394208126026
     },
     {
       "year": 2013,
@@ -3160,8 +3160,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 0.9856166910272142,
       "capital_input_index_2015_1": 0.9798868976059059,
-      "labour_share": 0.28713992665592686,
-      "capital_share": 0.7128600733440731
+      "labour_share": 0.7128600733440731,
+      "capital_share": 0.28713992665592686
     },
     {
       "year": 2014,
@@ -3176,8 +3176,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 0.9837132636818434,
       "capital_input_index_2015_1": 0.9881582838210966,
-      "labour_share": 0.2797568071249928,
-      "capital_share": 0.7202431928750073
+      "labour_share": 0.7202431928750073,
+      "capital_share": 0.2797568071249928
     },
     {
       "year": 2015,
@@ -3192,8 +3192,8 @@
       "accounting_residual_pp": -1.1102230246251565e-16,
       "labour_input_index_2015_1": 1.0,
       "capital_input_index_2015_1": 1.0,
-      "labour_share": 0.2729356278893871,
-      "capital_share": 0.7270643721106129
+      "labour_share": 0.7270643721106129,
+      "capital_share": 0.2729356278893871
     },
     {
       "year": 2016,
@@ -3208,8 +3208,8 @@
       "accounting_residual_pp": 4.163336342344337e-17,
       "labour_input_index_2015_1": 1.0087780953033918,
       "capital_input_index_2015_1": 1.0071815329205898,
-      "labour_share": 0.269000140707098,
-      "capital_share": 0.730999859292902
+      "labour_share": 0.730999859292902,
+      "capital_share": 0.269000140707098
     },
     {
       "year": 2017,
@@ -3224,8 +3224,8 @@
       "accounting_residual_pp": -1.6653345369377348e-16,
       "labour_input_index_2015_1": 1.0353563495882034,
       "capital_input_index_2015_1": 1.0171667781263516,
-      "labour_share": 0.26180125268917676,
-      "capital_share": 0.7381987473108232
+      "labour_share": 0.7381987473108232,
+      "capital_share": 0.26180125268917676
     },
     {
       "year": 2018,
@@ -3240,8 +3240,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 1.0263046998370429,
       "capital_input_index_2015_1": 1.0280769310475215,
-      "labour_share": 0.25555573370531054,
-      "capital_share": 0.7444442662946895
+      "labour_share": 0.7444442662946895,
+      "capital_share": 0.25555573370531054
     },
     {
       "year": 2019,
@@ -3256,8 +3256,8 @@
       "accounting_residual_pp": 0.0,
       "labour_input_index_2015_1": 1.0243358010013766,
       "capital_input_index_2015_1": 1.0381499026152368,
-      "labour_share": 0.2533150047118942,
-      "capital_share": 0.7466849952881058
+      "labour_share": 0.7466849952881058,
+      "capital_share": 0.2533150047118942
     },
     {
       "year": 2020,
@@ -3272,8 +3272,8 @@
       "accounting_residual_pp": 3.3306690738754696e-16,
       "labour_input_index_2015_1": 0.9789199580164556,
       "capital_input_index_2015_1": 1.0395206915377029,
-      "labour_share": 0.2532400960601621,
-      "capital_share": 0.7467599039398378
+      "labour_share": 0.7467599039398378,
+      "capital_share": 0.2532400960601621
     },
     {
       "year": 2021,
@@ -3288,8 +3288,8 @@
       "accounting_residual_pp": 2.220446049250313e-16,
       "labour_input_index_2015_1": 1.0063924852655237,
       "capital_input_index_2015_1": 1.0424579378423098,
-      "labour_share": 0.2472269006173262,
-      "capital_share": 0.7527730993826738
+      "labour_share": 0.7527730993826738,
+      "capital_share": 0.2472269006173262
     },
     {
       "year": 2022,
@@ -3304,8 +3304,8 @@
       "accounting_residual_pp": 6.661338147750939e-16,
       "labour_input_index_2015_1": 1.0605550337571557,
       "capital_input_index_2015_1": 1.0467919999698996,
-      "labour_share": 0.23763795142204266,
-      "capital_share": 0.7623620485779573
+      "labour_share": 0.7623620485779573,
+      "capital_share": 0.23763795142204266
     }
   ],
   "jip_factor_diagnostic_rows": 28,
@@ -3814,8 +3814,8 @@
   "forecast": [
     {
       "year": 2027,
-      "population_million": 121.9622476552,
-      "children_million": 12.79288144340447,
+      "population_million": 121.9890497552,
+      "children_million": 12.81968354340447,
       "working_age_million": 72.99684050106927,
       "elderly_million": 36.17252571072626,
       "labour_input_index": 99.74088101281853,
@@ -3826,8 +3826,8 @@
     },
     {
       "year": 2028,
-      "population_million": 121.3264953104,
-      "children_million": 12.47476288680894,
+      "population_million": 121.3800995104,
+      "children_million": 12.52836708680894,
       "working_age_million": 72.66068100213855,
       "elderly_million": 36.191051421452514,
       "labour_input_index": 99.48032371158695,
@@ -3838,8 +3838,8 @@
     },
     {
       "year": 2029,
-      "population_million": 120.69074296560001,
-      "children_million": 12.156644330213407,
+      "population_million": 120.7711492656,
+      "children_million": 12.237050630213407,
       "working_age_million": 72.32452150320782,
       "elderly_million": 36.20957713217877,
       "labour_input_index": 99.21832337584323,
@@ -3850,8 +3850,8 @@
     },
     {
       "year": 2030,
-      "population_million": 120.0549906208,
-      "children_million": 11.838525773617878,
+      "population_million": 120.16219902079999,
+      "children_million": 11.945734173617875,
       "working_age_million": 71.98836200427709,
       "elderly_million": 36.22810284290503,
       "labour_input_index": 98.95487527198948,
@@ -3862,8 +3862,8 @@
     },
     {
       "year": 2031,
-      "population_million": 119.419238276,
-      "children_million": 11.520407217022345,
+      "population_million": 119.553248776,
+      "children_million": 11.654417717022346,
       "working_age_million": 71.65220250534637,
       "elderly_million": 36.24662855363128,
       "labour_input_index": 98.68997465325809,
@@ -3874,8 +3874,8 @@
     },
     {
       "year": 2032,
-      "population_million": 118.66022661510434,
-      "children_million": 11.306123039627565,
+      "population_million": 118.83741025650772,
+      "children_million": 11.483306681030955,
       "working_age_million": 70.95710475158498,
       "elderly_million": 36.39699882389179,
       "labour_input_index": 97.9282443337197,
@@ -3886,8 +3886,8 @@
     },
     {
       "year": 2033,
-      "population_million": 117.90121495420868,
-      "children_million": 11.09183886223278,
+      "population_million": 118.12157173701546,
+      "children_million": 11.312195645039562,
       "working_age_million": 70.2620069978236,
       "elderly_million": 36.54736909415229,
       "labour_input_index": 97.16306849360929,
@@ -3898,8 +3898,8 @@
     },
     {
       "year": 2034,
-      "population_million": 117.142203293313,
-      "children_million": 10.877554684837998,
+      "population_million": 117.40573321752319,
+      "children_million": 11.141084609048168,
       "working_age_million": 69.56690924406222,
       "elderly_million": 36.6977393644128,
       "labour_input_index": 96.3944363900755,
@@ -3910,8 +3910,8 @@
     },
     {
       "year": 2035,
-      "population_million": 116.38319163241735,
-      "children_million": 10.663270507443215,
+      "population_million": 116.68989469803091,
+      "children_million": 10.969973573056777,
       "working_age_million": 68.87181149030084,
       "elderly_million": 36.8481096346733,
       "labour_input_index": 95.62233725106232,
@@ -3922,8 +3922,8 @@
     },
     {
       "year": 2036,
-      "population_million": 115.6241799715217,
-      "children_million": 10.448986330048434,
+      "population_million": 115.97405617853863,
+      "children_million": 10.798862537065384,
       "working_age_million": 68.17671373653945,
       "elderly_million": 36.9984799049338,
       "labour_input_index": 94.84676027523504,
@@ -3934,8 +3934,8 @@
     },
     {
       "year": 2037,
-      "population_million": 114.78230071907905,
-      "children_million": 10.353992280649301,
+      "population_million": 115.1953568699262,
+      "children_million": 10.767048431496448,
       "working_age_million": 67.18475085594035,
       "elderly_million": 37.24355758248939,
       "labour_input_index": 93.65387202716377,
@@ -3946,8 +3946,8 @@
     },
     {
       "year": 2038,
-      "population_million": 113.9404214666364,
-      "children_million": 10.258998231250168,
+      "population_million": 114.41665756131374,
+      "children_million": 10.73523432592751,
       "working_age_million": 66.19278797534125,
       "elderly_million": 37.48863526004497,
       "labour_input_index": 92.45582730466342,
@@ -3958,8 +3958,8 @@
     },
     {
       "year": 2039,
-      "population_million": 113.09854221419374,
-      "children_million": 10.164004181851036,
+      "population_million": 113.63795825270128,
+      "children_million": 10.703420220358572,
       "working_age_million": 65.20082509474214,
       "elderly_million": 37.73371293760056,
       "labour_input_index": 91.25261024230387,
@@ -3970,8 +3970,8 @@
     },
     {
       "year": 2040,
-      "population_million": 112.25666296175109,
-      "children_million": 10.069010132451904,
+      "population_million": 112.85925894408882,
+      "children_million": 10.671606114789634,
       "working_age_million": 64.20886221414304,
       "elderly_million": 37.97879061515615,
       "labour_input_index": 90.04420493179694,
@@ -3982,8 +3982,8 @@
     },
     {
       "year": 2041,
-      "population_million": 111.41478370930844,
-      "children_million": 9.97401608305277,
+      "population_million": 112.08055963547638,
+      "children_million": 10.639792009220699,
       "working_age_million": 63.21689933354394,
       "elderly_million": 38.22386829271173,
       "labour_input_index": 88.83059542188843,
@@ -3994,62 +3994,62 @@
     },
     {
       "year": 2042,
-      "population_million": 110.52614573523694,
-      "children_million": 9.864739730118679,
-      "working_age_million": 62.47427423130845,
+      "population_million": 111.26746136479886,
+      "children_million": 10.579282637804535,
+      "working_age_million": 62.50104695318451,
       "elderly_million": 38.18713177380981,
-      "labour_input_index": 87.96282952430487,
+      "labour_input_index": 88.00052511019621,
       "capital_index": 111.96353952000675,
       "tfp_index": 117.3510870991808,
-      "real_gdp_index_base_100": 112.32033964334322,
+      "real_gdp_index_base_100": 112.35162423616504,
       "scenario": "conditional"
     },
     {
       "year": 2043,
-      "population_million": 109.63750776116544,
-      "children_million": 9.755463377184586,
-      "working_age_million": 61.73164912907295,
+      "population_million": 110.45436309412135,
+      "children_million": 10.518773266388372,
+      "working_age_million": 61.78519457282508,
       "elderly_million": 38.15039525490789,
-      "labour_input_index": 87.0912330558959,
+      "labour_input_index": 87.16677516090508,
       "capital_index": 113.36656963996853,
       "tfp_index": 118.53048513203632,
-      "real_gdp_index_base_100": 113.2095852883691,
+      "real_gdp_index_base_100": 113.27340359801308,
       "scenario": "conditional"
     },
     {
       "year": 2044,
-      "population_million": 108.74886978709392,
-      "children_million": 9.646187024250494,
-      "working_age_million": 60.989024026837455,
+      "population_million": 109.64126482344383,
+      "children_million": 10.458263894972209,
+      "working_age_million": 61.06934219246565,
       "elderly_million": 38.11365873600597,
-      "labour_input_index": 86.21579415705959,
+      "labour_input_index": 86.32933416766586,
       "capital_index": 114.83947239585147,
       "tfp_index": 119.72173631218077,
-      "real_gdp_index_base_100": 114.11332612070228,
+      "real_gdp_index_base_100": 114.21098500929536,
       "scenario": "conditional"
     },
     {
       "year": 2045,
-      "population_million": 107.86023181302241,
-      "children_million": 9.536910671316402,
-      "working_age_million": 60.246398924601955,
+      "population_million": 108.82816655276632,
+      "children_million": 10.397754523556046,
+      "working_age_million": 60.35348981210622,
       "elderly_million": 38.076922217104055,
-      "labour_input_index": 85.33650093606101,
+      "labour_input_index": 85.48819069320632,
       "capital_index": 116.38155463869789,
       "tfp_index": 120.92495976572488,
-      "real_gdp_index_base_100": 115.03051018777767,
+      "real_gdp_index_base_100": 115.16337586876101,
       "scenario": "conditional"
     },
     {
       "year": 2046,
-      "population_million": 106.9715938389509,
-      "children_million": 9.42763431838231,
-      "working_age_million": 59.503773822366455,
+      "population_million": 108.0150682820888,
+      "children_million": 10.337245152139882,
+      "working_age_million": 59.63763743174678,
       "elderly_million": 38.04018569820214,
-      "labour_input_index": 84.45334146895127,
+      "labour_input_index": 84.64333326925306,
       "capital_index": 117.99221388665477,
       "tfp_index": 122.1402758160167,
-      "real_gdp_index_base_100": 115.96008184173314,
+      "real_gdp_index_base_100": 116.1295815876669,
       "scenario": "conditional"
     }
   ],

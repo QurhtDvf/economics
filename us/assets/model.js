@@ -3,9 +3,11 @@ const state = {data:[], series:"GDPC1", growth:2, shock:0, horizon:10};
 async function loadData(){
   const status=document.querySelector("#status");
   try{
-    const dataBase=document.documentElement.lang==="en"?"../data/":"./data/";\n    const r=await fetch(dataBase+"fred_observations.csv");
+    const dataBase=document.documentElement.lang==="en"?"../data/":"./data/";
+    const r=await fetch(dataBase+"fred_observations.csv");
     if(!r.ok) throw new Error("FRED data file not yet generated. Run scripts/build_data.py.");
-    const rows=(await r.text()).trim().split(/\r?\n/).slice(1).map(line=>{const [date,series,value]=line.split(",");return {date,year:+date.slice(0,4),series,value:+value};});
+    const rows=(await r.text()).trim().split(/\r?
+/).slice(1).map(line=>{const [date,series,value]=line.split(",");return {date,year:+date.slice(0,4),series,value:+value};});
     state.data=rows.filter(x=>Number.isFinite(x.value));
     status.textContent="FRED data loaded · "+state.data.length.toLocaleString()+" observations";
     render();

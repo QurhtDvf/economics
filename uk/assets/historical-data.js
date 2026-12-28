@@ -1,5 +1,6 @@
 async function loadHistoricalData(){
  const ja=document.documentElement.lang==="ja";
+ const sectorLabels={agriculture:"農業",industry:"産業",construction:"建設",services:"サービス"};
  const base=new URL("../data/historical/",document.currentScript.src);
  const derived=new URL("../data/derived/",document.currentScript.src);
  const status=document.querySelector("#historical-data-status");
@@ -40,7 +41,7 @@ async function loadHistoricalData(){
    const p=calibrationData?.estimated_parameters||{};
    calibrationStatus.textContent=calibrationData
     ? ja
-     ? \`歴史較正：資本分配率 \${fmt(p.capital_share?.value)}、減耗率 \${fmt(p.depreciation?.value)}、K/Y \${num(p.capital_output_ratio?.value)}、総投資率 \${fmt(p.gross_investment_share?.value)}、純投資率 \${fmt(p.net_investment_share?.value)}、就業者／総人口 \${fmt(calibrationData.calibration_parameters?.households?.participation)}、平均週労働時間 \${num(calibrationData.calibration_parameters?.households?.hours_per_worker)}、TFP成長率 \${fmt(calibrationData.scenario_growth_inputs?.tfp_growth)}、人口成長率 \${fmt(calibrationData.scenario_growth_inputs?.population_growth)}、労働投入成長率 \${fmt(calibrationData.scenario_growth_inputs?.labour_growth)}。部門GVA構成比：\${Object.entries(p.sector_gva_current_prices?.shares||{}).map(([k,v])=>k+" "+fmt(v)).join("、")||"未算出"}。部門GVAカバレッジ \${fmt(p.sector_gva_current_prices?.coverage_ratio)}。歴史較正DSGE経路：\${modelData?.series?.length||0}年。\`
+     ? \`歴史較正：資本分配率 \${fmt(p.capital_share?.value)}、減耗率 \${fmt(p.depreciation?.value)}、K/Y \${num(p.capital_output_ratio?.value)}、総投資率 \${fmt(p.gross_investment_share?.value)}、純投資率 \${fmt(p.net_investment_share?.value)}、就業者／総人口 \${fmt(calibrationData.calibration_parameters?.households?.participation)}、平均週労働時間 \${num(calibrationData.calibration_parameters?.households?.hours_per_worker)}、TFP成長率 \${fmt(calibrationData.scenario_growth_inputs?.tfp_growth)}、人口成長率 \${fmt(calibrationData.scenario_growth_inputs?.population_growth)}、労働投入成長率 \${fmt(calibrationData.scenario_growth_inputs?.labour_growth)}。部門GVA構成比：\${Object.entries(p.sector_gva_current_prices?.shares||{}).map(([k,v])=>(sectorLabels[k]||k)+" "+fmt(v)).join("、")||"未算出"}。部門GVAカバレッジ \${fmt(p.sector_gva_current_prices?.coverage_ratio)}。歴史較正DSGE経路：\${modelData?.series?.length||0}年。\`
      : \`Historical calibration: capital share \${fmt(p.capital_share?.value)}, depreciation \${fmt(p.depreciation?.value)}, K/Y \${num(p.capital_output_ratio?.value)}, gross investment share \${fmt(p.gross_investment_share?.value)}, net investment share \${fmt(p.net_investment_share?.value)}, employment/population \${fmt(calibrationData.calibration_parameters?.households?.participation)}, hours/worker \${num(calibrationData.calibration_parameters?.households?.hours_per_worker)}, TFP growth \${fmt(calibrationData.scenario_growth_inputs?.tfp_growth)}, population growth \${fmt(calibrationData.scenario_growth_inputs?.population_growth)}, labour-input growth \${fmt(calibrationData.scenario_growth_inputs?.labour_growth)}. Sector shares: \${Object.entries(p.sector_gva_current_prices?.shares||{}).map(([k,v])=>k+" "+fmt(v)).join(", ")||"not available"}; mapped GVA coverage \${fmt(p.sector_gva_current_prices?.coverage_ratio)}. Historical-calibrated DSGE path: \${modelData?.series?.length||0} years.\`
     : (ja?"歴史較正と較正済みモデル経路は、次回のデータ更新完了を待っています。":"Historical calibration and calibrated model path are awaiting the next successful data refresh.");
   }
@@ -50,7 +51,7 @@ async function loadHistoricalData(){
   if(calibrationStatus)calibrationStatus.textContent=ja?"歴史較正はデータ更新を待っています。":"Historical calibration is awaiting the data refresh.";
  }
 }
-function fmt(value){return typeof value==="number"?(value*100).toFixed(2)+"%":"not available";}
-function num(value){return typeof value==="number"?value.toFixed(2):"not available";}
+function fmt(value){return typeof value==="number"?(value*100).toFixed(2)+"%":(document.documentElement.lang==="ja"?"未算出":"not available");}
+function num(value){return typeof value==="number"?value.toFixed(2):(document.documentElement.lang==="ja"?"未算出":"not available");}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 loadHistoricalData();

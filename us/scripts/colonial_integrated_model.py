@@ -121,6 +121,7 @@ def main():
   for c in members:
    bp=trend_value(black_points_by_colony[c],1774)
    cp=pop1774_by_colony.get(c)
+   if c=="Georgia" and cp is not None: bp=cp*.45
    if bp is not None and cp is not None: black_weights[c]=min(bp,cp)
   total_black=sum(black_weights.values())
   enslaved_anchor=int(anchor["enslaved_population_persons"])

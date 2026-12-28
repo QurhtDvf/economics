@@ -6,15 +6,17 @@ async function loadColonialData(){
  const fmt=n=>n===""||n==null?"—":Number(n).toLocaleString(en?"en-US":"ja-JP",{maximumFractionDigits:2});
  const table=(headers,rows)=>'<div class="table-scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
  try{
-  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation,race,statusEvidence]=await Promise.all([
+  const [pop,inc,lab,panel,age,laborModel,gdp,ageSex,occupation,race,statusEvidence,colonyStatus,colonyEvidence,archiveInventory,tradeFlows,statusReconciliation]=await Promise.all([
    fetchRows("colonial_population_by_region.csv"),fetchRows("colonial_income_per_capita.csv"),
    fetchRows("colonial_labor_income_1774.csv"),fetchRows("colonial_regional_panel.csv"),
    fetchRows("colonial_age_structure.csv"),fetchRows("colonial_labor_force_reconstruction.csv"),
    fetchRows("colonial_gdp_reconstruction.csv"),fetchRows("colonial_age_sex_observations.csv"),
    fetchRows("colonial_occupation_mix_1774.csv"),fetchRows("colonial_population_by_race.csv"),
-   fetchRows("colonial_legal_status_observations.csv")
+   fetchRows("colonial_legal_status_observations.csv"),fetchRows("colonial_colony_legal_status_reconstruction.csv"),
+   fetchRows("colonial_colony_legal_status_evidence.csv"),fetchRows("colonial_archival_record_inventory.csv"),
+   fetchRows("colonial_chesapeake_slave_trade_flows.csv"),fetchRows("colonial_legal_status_reconciliation.csv")
   ]);
-  const regions=["New England","Middle Colonies","Upper South","Lower South"],years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
+  const regions=["New England","Middle Colonies","South Atlantic"],years=[...new Set(pop.map(r=>r[0]))].sort((a,b)=>+a-+b);
   const pmap=new Map(pop.map(r=>[r[0]+"|"+r[1],r[2]]));
   const popRows=years.map(y=>[y,...regions.map(reg=>fmt(pmap.get(y+"|"+reg)))]);
   const incRows=inc.map(r=>[r[0],r[1],fmt(r[3]),"£ sterling/person",en?"Published benchmark":"歴史的ベンチマーク"]);
@@ -26,6 +28,11 @@ async function loadColonialData(){
   const occupationRows=occupation.map(r=>[r[0],r[1],r[2],fmt(r[3])+"%"]);
   const raceRows=race.map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),fmt(r[5])+"%"]);
   const statusRows=statusEvidence.map(r=>[r[0],r[1],r[2],r[3],fmt(r[7]),r[8]]);
+  const colonyStatusRows=colonyStatus.filter(r=>r[3]==="base"&&["1704","1750","1755","1770","1774"].includes(r[0])).map(r=>[r[0],r[1],r[2],fmt(r[4]),fmt(r[5]),fmt(r[6]),(Number(r[7])*100).toFixed(2)+"%",r[8],r[9]]);
+  const colonyEvidenceRows=colonyEvidence.filter(r=>r[1]==="colony"&&r[3]==="enslaved_population").map(r=>[r[0],r[2],fmt(r[4]),fmt(r[5]),r[6],r[7],r[10]]);
+  const archiveRows=archiveInventory.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[10]]);
+  const tradeRows=tradeFlows.map(r=>[r[0]+"–"+r[1],r[2],r[3],fmt(r[4]),fmt(r[5]),r[8],r[9]]);
+  const reconciliationRows=statusReconciliation.map(r=>[r[0],r[1],fmt(r[2]),fmt(r[3]),fmt(r[4]),r[5]+"%",r[6]+"%"]);
   const groups=new Map();laborModel.forEach(r=>{const k=r[0]+"|"+r[1];if(!groups.has(k))groups.set(k,{});groups.get(k)[r[2]]=r;});
   const laborRows=[...groups.values()].map(v=>{const b=v.base,l=v.low,h=v.high;return [b[0],b[1],fmt(l[12]),fmt(b[12]),fmt(h[12]),fmt(b[9]),fmt(b[8]),fmt(b[10]),fmt(b[11]),fmt(b[22]),fmt(b[23]),fmt(b[18]),fmt(b[19]),fmt(b[20])];});
   const L=en?{
@@ -34,11 +41,11 @@ async function loadColonialData(){
    age:"Age-structure benchmarks",ageNote:"Under-16 population shares. New York values are colony-level observations, not regional averages; regional 1774 values are published summaries or explicit proxies.",
    race:"Colony-level race population benchmarks",raceNote:"HSUS Series Z 1–19, 1680/1720/1740/1750 only. White is derived from combined White-and-Negro totals less Negro counts. Race is not legal status.",
    ageSex:"Original age/sex/race/legal-status census cells",ageSexNote:"HSUS Series Z 24–132. Original age categories are preserved. Most censuses do not report legal status; Maryland 1755 reports a detailed free/servant/slave cross-tab, and New Hampshire 1775 provides a separate validation count outside the model period.",
-   status:"Direct legal-status evidence",statusNote:"Maryland 1755 counts distinguish free, servant, and enslaved by descent category. 1774 entries are regional Lindert–Williamson population anchors, not colony-level counts.",
+   status:"Direct legal-status evidence",statusNote:"Colony-level estimates use published 1750/1770 colony counts, Maryland 1704 and 1755 census-derived anchors, and explicit backcasts/interpolations. Virginia tithable and estate records are county/estate validation samples, not colony totals. Race-only Negro counts are not treated as legal status.",
    occupation:"1774 occupational mix among free household heads",occupationNote:"Published household-head shares are not total labor-force shares.",
    derived:"Matched-year approximate nominal personal income",derivedNote:"Computed only where regional population and per-capita income share a benchmark year. This is personal income, not GDP.",
    gdp:"Integrated colonial real-GDP reconstruction",gdpNote:"Annual base scenario from a regional Cobb–Douglas production function calibrated to the approximate 1774 benchmark. It is a model estimate, not observed annual GDP.",
-   laborModel:"Integrated labor-force reconstruction, 1650–1774",laborModelNote:"Low/base/high scenarios. 1774 population and labor-force totals match the Lindert–Williamson regional social table. Earlier legal-status, age, participation, and sector allocations are modeled scenarios. Male/female labor force is allocated with assumed relative weights 1.25/0.75, not directly observed sex-specific labor force. The 1774 occupation source is free household heads and is mapped to sectors as an explicit proxy.",
+   laborModel:"Integrated labor-force reconstruction, 1650–1774",laborModelNote:"Low/base/high scenarios. Population totals and labor-force totals retain the Lindert–Williamson regional benchmark, but legal status is now estimated from colony-level anchors and is not forced to the residual free/total population in that table. 1750/1770 colony counts are secondary estimates; Maryland 1755 is a direct status cross-tab. Earlier values are colony-specific backcasts. Sex participation and sector mapping remain explicit model assumptions.",
    labor:"1774 labor-force and income benchmark",laborNote:"Lindert–Williamson Table 1. Free and total labor force are distinguished; enslaved population and labor force are shown separately.",
    year:"Year",region:"Region",population:"Population",incomePerPerson:"Income per person",unit:"Unit",className:"Class",derivedIncome:"Derived income (million GBP)",geography:"Geography",under16:"Under 16",free:"Non-enslaved population",enslaved:"Enslaved population",laborForce:"Labor force",low:"Low",base:"Base",high:"High",freeLF:"Non-enslaved labor force",ensLF:"Enslaved labor force",maleLF:"Male labor force (model)",femaleLF:"Female labor force (model)",ag:"Agriculture workers",craft:"Craft/manufacturing",trade:"Trade/services"
   }:{
@@ -47,11 +54,11 @@ async function loadColonialData(){
    age:"年齢構成ベンチマーク",ageNote:"16歳未満人口の比率。New Yorkの値は植民地単位の観測であり地域平均ではない。1774年の地域値は公表要約または明示的な代理値である。",
    race:"植民地別の人種人口ベンチマーク",raceNote:"HSUS Series Z 1–19の1680・1720・1740・1750年のみ。White人口はWhite-and-Negro合計からNegro人口を差し引いた導出値。人種区分は法的身分を示さない。",
    ageSex:"年齢・性別・人種・法的身分の原表セル",ageSexNote:"HSUS Series Z 24–132。年齢区分は原表どおり保持。多くの国勢調査は法的身分を記録していないが、Maryland 1755年は明示的に区分する。",
-   status:"法的身分の直接観測",statusNote:"Maryland 1755年は出自区分ごとに自由・奉公・奴隷を記録。1774年はLindert–Williamsonの地域別人口アンカーであり、植民地別の数値ではない。",
+   status:"法的身分の直接観測",statusNote:"植民地別推計は1750・1770年の公表植民地別推計、Marylandの1704年・1755年の人口・法的身分史料を接続したものである。Virginiaのtithables・財産目録は郡・農園単位の検証資料であり、植民地全体の人口ではない。人種のみのNegro人口は法的身分として扱わない。",
    occupation:"1774年の自由世帯主の職業構成",occupationNote:"公表値の分母は自由世帯主であり、総労働力の産業構成ではない。",
    derived:"一致年データから算出した名目個人所得の近似値",derivedNote:"地域別人口と1人当たり所得が同じ基準年で一致する場合のみ計算。GDPではない。",
    gdp:"植民地期の統合実質GDP再構成",gdpNote:"1774年の概算ベンチマークに較正した地域別Cobb–Douglas生産関数による年次基準シナリオ。実測GDPではなくモデル推計である。",
-   laborModel:"植民地期の労働力統合モデル（1650〜1774年）",laborModelNote:"低位・基準・高位シナリオ。1774年の人口・労働力はLindert–Williamsonの地域別社会表に一致する。それ以前の法的身分・年齢・労働参加・部門配分はモデル推計である。男女別労働力は相対ウェイト男性1.25・女性0.75によるモデル配分であり、直接観測ではない。1774年の職業表は自由世帯主を対象とするため、部門構成への変換は代理仮定である。",
+   laborModel:"植民地期の労働力統合モデル（1650〜1774年）",laborModelNote:"低位・基準・高位シナリオ。総人口と労働力の地域ベンチマークはLindert–Williamsonに接続するが、法的身分は植民地別史料推計から計算し、同表の自由人口との差額に強制一致させない。1750・1770年は植民地別の二次推計、Maryland 1755年は法的身分の直接観測であり、それ以前は植民地別バックキャストである。性別参加率と部門構成には引き続き明示的な仮定がある。",
    labor:"1774年の労働力・所得ベンチマーク",laborNote:"Lindert–Williamson Table 1。自由労働力と総労働力を区別し、奴隷化された人口・労働力を別表示する。",
    year:"年",region:"地域",population:"人口",incomePerPerson:"1人当たり所得",unit:"単位",className:"区分",derivedIncome:"推計所得（百万ポンド）",geography:"地理単位",under16:"16歳未満",free:"非奴隷人口",enslaved:"奴隷人口",laborForce:"労働力",low:"低位",base:"基準",high:"高位",freeLF:"非奴隷労働力",ensLF:"奴隷労働力",maleLF:"男性労働力（モデル）",femaleLF:"女性労働力（モデル）",ag:"農業従事者",craft:"工芸・製造業",trade:"商業・サービス"
   };
@@ -62,11 +69,16 @@ async function loadColonialData(){
    '<div class="colonial-section"><h3>'+L.race+'</h3><p class="muted">'+L.raceNote+'</p>'+table([L.year,L.region,'White (derived)','Negro (source)','Combined total','Negro share'],raceRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.ageSex+'</h3><p class="muted">'+L.ageSexNote+'</p>'+table([L.year,L.region,'Race/descent','Legal status','Original age category','Sex',L.population],ageSexRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.status+'</h3><p class="muted">'+L.statusNote+'</p>'+table([L.year,L.region,'Race/descent','Legal status',L.population,L.className],statusRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Colony-level legal-status reconstruction":"植民地別の法的身分推計")+'</h3><p class="muted">'+(en?"Base-scenario snapshots. 1704/1755 Maryland anchors, 1750/1770 colony estimates and 1774 extrapolations are distinguished in the downloadable series.":"基準シナリオの主要年。Maryland 1704・1755年のアンカー、1750・1770年の植民地別推計、1774年への外挿を区別している。")+'</p>'+table([L.year,"Colony",L.region,L.population,"Enslaved","Non-enslaved","Enslaved share","Evidence class","Source IDs"],colonyStatusRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Colony-level published and archival anchors":"植民地別の公表推計・史料アンカー")+'</h3>'+table([L.year,"Colony","Enslaved estimate","Population denominator","Estimate class","Source ID","Notes"],colonyEvidenceRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"1774 legal-status reconciliation":"1774年法的身分推計の照合")+'</h3><p class="muted">'+(en?"Lindert–Williamson's regional enslaved-population residual is shown as a comparison, not imposed as a hard constraint.":"Lindert–Williamsonの地域別奴隷人口残差は比較値として表示し、強制的な較正条件にはしていない。")+'</p>'+table([L.year,L.region,"Colony model","LW implied","Difference","Colony model %","LW implied %"],reconciliationRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Archival record inventory":"税簿・農園会計・港湾記録の史料台帳")+'</h3>'+table(["Record ID","Colony/port","Record type","Coverage","Archive","Collection","Variables","Model use","Access status","Limitations"],archiveRows)+'</div>'+
+   '<div class="colonial-section"><h3>'+(en?"Chesapeake port and slave-trade flow evidence":"Chesapeakeの港湾・奴隷貿易フロー史料")+'</h3>'+table(["Period","Geography","Flow type","Voyages","Disembarked","Model use","Notes"],tradeRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.occupation+'</h3><p class="muted">'+L.occupationNote+'</p>'+table([L.year,L.region,'Occupation group','Share'],occupationRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.derived+'</h3><p class="muted">'+L.derivedNote+'</p>'+table([L.year,L.region,L.population,L.incomePerPerson,L.derivedIncome],panelRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.laborModel+'</h3><p class="muted">'+L.laborModelNote+'</p>'+table([L.year,L.region,L.low+" LF",L.base+" LF",L.high+" LF",L.free,L.enslaved,L.freeLF,L.ensLF,L.maleLF,L.femaleLF,L.ag,L.craft,L.trade],laborRows)+'</div>'+
    '<div class="colonial-section"><h3>'+L.labor+'</h3><p class="muted">'+L.laborNote+'</p>'+table([L.region,"Free labor force","Total labor force","Enslaved labor force","Gross income (USD millions)","Enslaved population",L.population],labRows)+'</div>'+
-   '<p class="status">'+(en?"Colonial data loaded: ":"植民地データを読み込みました： ")+pop.length+(en?" regional population rows / ":" 地域別人口行／")+inc.length+(en?" income benchmarks / ":" 所得ベンチマーク／")+laborModel.length+(en?" integrated labor scenario rows.":" 統合労働力シナリオ行。")+'</p>';
+   '<p class="status">'+(en?"Colonial data loaded: ":"植民地データを読み込みました： ")+pop.length+(en?" regional population rows / ":" 地域別人口行／")+inc.length+(en?" income benchmarks / ":" 所得ベンチマーク／")+laborModel.length+(en?" integrated labor rows / ":" 統合労働力行／")+colonyStatus.length+(en?" colony-level legal-status rows.":" 植民地別法的身分行。")+'</p>';
  }catch(e){root.innerHTML='<p class="status">'+(en?"Could not load colonial data: ":"植民地データを読み込めませんでした: ")+e.message+'</p>';}
 }
 loadColonialData();

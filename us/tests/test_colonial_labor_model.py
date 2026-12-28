@@ -155,10 +155,10 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(len(md), 1)
         self.assertEqual(int(md[0]["enslaved_population_persons_model"]), 43495)
         self.assertEqual(md[0]["status_data_class"], "direct_colonial_census")
-        anchors = {(r["year"], r["colony"]): int(r["enslaved_persons_estimate"])
+        anchors = {(r["year"], r["colony"]): int(r["count_estimate_persons"])
                    for r in self.evidence if r["geography"] == "colony"
                    and r["count_type"] == "enslaved_population"
-                   and r["enslaved_persons_estimate"] != ""}
+                   and r["count_estimate_persons"] != ""}
         self.assertEqual(anchors[("1704", "Maryland")], 5659)
         self.assertEqual(anchors[("1755", "Maryland")], 43495)
         race = read_rows("colonial_population_by_race.csv")

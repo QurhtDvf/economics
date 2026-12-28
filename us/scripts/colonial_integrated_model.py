@@ -262,7 +262,7 @@ def main():
      "black_population_persons_if_supported":round(population*race_share) if race_share is not None else "",
      "enslaved_population_persons_modeled":enslaved,"nonenslaved_population_persons_modeled":nonenslaved,
      "free_black_population_persons_observed":"","enslaved_share_model":round(enslaved_share,6),
-     "legal_status_data_class":"colony_level_archival_and_published_estimates_aggregated" if year>=1750 else "colony_specific_backcast_from_1750_1770_estimates",
+     "legal_status_data_class":"colony_level_estimates_aggregated" if year>=1704 else "colony_specific_backcast_from_available_colony_anchors",
      "age_structure_data_class":"published_anchor_or_proxy","method_note":"Regional status is the sum of colony-level estimates. Maryland 1755 is direct; 1750/1770 are published secondary estimates; other years are colony-specific interpolations/backcasts. Free Black counts remain missing unless directly enumerated."})
     labor_out.append({"year":year,"region":region,"scenario":scenario,"population_persons":round(population),
      "under16_share_model":round(under,5),"working_age_share_model":round(1-under-.04,5),"age65plus_share_assumed":.04,
@@ -275,7 +275,7 @@ def main():
      "craft_manufacturing_workers_model":craft_workers,"trade_services_workers_model":trade_workers,
      "male_share_population_model":round(male_share,6),"male_labor_force_persons_model":male_lf,"female_labor_force_persons_model":female_lf,
      "male_participation_relative_weight":1.25,"female_participation_relative_weight":.75,
-     "age_input_class":age_class,"sex_input_class":sex_class,"status_input_class":"colony_level_estimate_aggregate" if year>=1750 else "colony_specific_backcast",
+     "age_input_class":age_class,"sex_input_class":sex_class,"status_input_class":"colony_level_estimate_aggregate" if year>=1704 else "colony_specific_backcast",
      "labor_input_class":"published_1774_labor_force" if year==1774 else "modeled_from_1774_rates_and_age"})
     effective_labor=ag_workers+1.20*craft_workers+1.35*trade_workers
     effective_anchor=total_lf1774*(sector_end[0]+1.20*sector_end[1]+1.35*sector_end[2])

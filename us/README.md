@@ -9,7 +9,7 @@
 ## 植民地期データの実抽出状況
 
 - `colonial_population_by_colony.csv`：Historical Statistics of the United StatesのSeries Z 1–19から植民地別の数値を転記。Vermont、Kentucky、Tennesseeは対象範囲外フラグを付け、MaineとPlymouthは原表の歴史的区分のまま保持。
-- `colonial_population_by_region.csv`：上記の植民地別データから、build_data.pyでNew England、Middle Colonies、Upper South、Lower Southの4地域に再集計。1650〜1780年の10年刻み。元資料に存在しない値は空欄としゼロに置き換えない。`colonial_population_reconciliation.csv` で原表の合計と植民地別行の合計を照合し、1710年・1730年・1740年・1750年の5人・5人・6人・50人の残差も消さずに保存する。
+- `colonial_population_by_region.csv`：上記の植民地別データから、build_data.pyでNew England、Middle Colonies、Upper South、Lower Southの4地域に再集計。1650〜1780年の10年刻み。元資料に存在しない値は空欄としゼロに置き換えない。`colonial_population_reconciliation.csv` で原表の合計と植民地別行の合計を照合し、1710年・1730年・1740年・1750年の5人・5人・6人・50人の残差に加え、1770年の3人の残差も消さずに保存する。
 - `colonial_income_per_capita.csv`：Lindert–Williamson (2014) NBER WP 19861 Table 7から、1650〜1774年の地域別所得ベンチマークを抽出。現在ポンド建ての1人当たり名目所得であり、実質GDPではない。期間平均と後方外挿を含む。
 - `colonial_welfare_ratio.csv`：Lindert–Williamson Table 7(B)から、現地価格で4人家族が購入できる最低限の生活必需品バスケット数を抽出。実質購買力の厚生指標でありGDP per capitaではない。
 - `colonial_age_structure.csv`：New Yorkの1703、1723、1746、1749、1756、1771年の16歳未満人口比率と、1774年のNew England・Lower South・全植民地の要約値を抽出。New Yorkの値を地域平均として扱わない。

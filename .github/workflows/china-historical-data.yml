@@ -1,0 +1,38 @@
+name: Build China historical economic data
+
+on:
+  push:
+    paths:
+      - "historical/countries/CHN/scripts/**"
+      - ".github/workflows/china-historical-data.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: china-historical-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependency
+        run: python -m pip install -r historical/countries/CHN/scripts/requirements.txt
+      - name: Download, extract and validate China series
+        run: python historical/countries/CHN/scripts/build_data.py
+      - name: Commit generated source extracts and annual panel
+        run: |
+          git add historical/countries/CHN/data/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Build China long-run historical macroeconomic series"
+            git pull --rebase -X theirs origin main
+            git push
+          fi

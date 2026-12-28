@@ -12,6 +12,9 @@ A long-run historical, macroeconomic, and structural-model project covering colo
 - `colonial_income_per_capita.csv`: regional income benchmarks extracted from Table 7 of Lindert and Williamson (2014), NBER WP 19861. Values are nominal current pounds sterling per person, not real GDP. The table includes period averages and some backward extrapolations.
 - `colonial_welfare_ratio.csv`: extracts the paper's real purchasing-power welfare ratios, measured as local-price bare-bones consumption baskets affordable to a family of four. This is not GDP per capita.\n- `colonial_age_structure.csv`: extracts under-16 population shares for New York in 1703, 1723, 1746, 1749, 1756, and 1771, plus the 1774 New England, Lower South, and all-colonies summaries. New York observations are not regional averages.
 - `colonial_labor_income_1774.csv`: free and total labor force, income, and population by region for 1774 from Table 1 of the same paper. Earlier regional labor-force observations are not fabricated where direct evidence is missing.
+
+- `colonial_labor_model_assumptions.csv`: explicit priors for age structure, free/enslaved population shares, labor participation, and occupational composition.
+- `colonial_labor_force_reconstruction.csv`: low/base/high regional labor-force scenarios for 1650–1770, including free and enslaved population/labor and agriculture, crafts/manufacturing, and trade/services. These are low-confidence model estimates, not observations.
 - `colonial_regional_panel.csv`: derives approximate nominal personal income only where population and per-capita income share the exact same year and region. This is not GDP and no annual interpolation is applied.
 
 Regional aggregation follows the original thirteen-colony geography and excludes Vermont, Kentucky, and Tennessee. Maine is treated according to the source footnote: included with Massachusetts in the specified years and separate where separately reported. Plymouth is added only before its 1691 merger into Massachusetts. Indigenous populations are outside the underlying colonial estimates.
@@ -57,3 +60,9 @@ The 1774 Lindert–Williamson social table estimates a total labor force of 800,
 ## Limitations and next steps
 
 Colonial population estimates are decennial, not annual observations. Income values are research benchmarks whose period coverage and estimation methods differ by region. The 1774 labor-force table is detailed, but equivalent regional labor-force observations are not available at the same quality for 1650–1770. The next stage is to add age, sex, free/enslaved status, and occupational evidence and reconstruct labor supply with explicit assumptions. A GDP bridge must wait for concept, price-basis, and geographic-coverage diagnostics.
+
+## Labor-force model, 1650–1770
+
+`scripts/colonial_labor_model.py` generates decennial estimates for four regions under three scenarios. It splits population into free and enslaved groups, adjusts status-specific labor participation for modeled working-age shares using the 1774 benchmark, and allocates workers to agriculture, crafts/manufacturing, and trade/services using explicit assumed shares.
+
+The 1650 status shares, age-65-plus share, and occupational shares are not observations. The 1774 South Atlantic labor benchmark is not split between Upper and Lower South, so the same participation rates are applied to both. Low/high are sensitivity scenarios, not statistical confidence intervals. All outputs are labeled `scenario_model_estimate` with low confidence and must not be treated as observed historical labor counts or definitive GDP inputs. See `docs/model-en.md` for equations and limitations.

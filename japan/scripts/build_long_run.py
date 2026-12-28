@@ -89,6 +89,7 @@ def forecast(population_base, horizon=20, alpha=.35, depreciation=.05,
         tfp*=math.exp(tfp_growth_pct/100)
         y=100*(tfp/100)*(k/100)**alpha*(labour/100)**(1-alpha)
         result.append({"year":year,"population_million":pop,
+            "working_age_population_million":working*labour/100,
             "working_age_labour_index":labour,"capital_index":k,"tfp_index":tfp,
             "real_gdp_index_2026_100":y,"scenario":"conditional"})
     return result
@@ -109,7 +110,8 @@ def run(horizon=20):
         "forecast_base_year":2026,"forecast":forecast_rows,
         "forecast_assumptions":{"capital_share":.35,"depreciation":.05,
             "investment_growth_pct":2.0,"tfp_growth_pct":1.0,
-            "population_growth_pct":-.4,"labour_growth_pct":-.2,"initial_capital_index":100,
+            "population_growth_pct":-.4,"labour_growth_pct":-.2,
+            "participation_hours_adjustment_pct":.2,"initial_capital_index":100,
             "initial_tfp_index":100,"initial_labour_index":100,
             "population_base_source":popbase["source"]},
         "limitations":["Annual values between historical benchmarks are interpolations, not observed annual GDP.",

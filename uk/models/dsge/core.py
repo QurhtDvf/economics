@@ -19,10 +19,10 @@ def simulate(cal,sc,years=40):
             pop*=1+sc["population_growth"]
             labour_trend*=1+sc["population_growth"]+sc["labour_growth"]
             tfp_index*=1+sc["tfp_growth"]; eff*=1+sc["energy_efficiency_growth"]
+            energy=max(1,energy*(1+sc["energy_efficiency_growth"]*.25))
         wage0=max(.05,b*y/max(1,labour_trend))
         # Wage response is measured against the initial wage, not compounded each year.
         labour=max(1,labour_trend*clamp((wage0/base_wage)**hh["labour_elasticity"],.85,1.15))
-        energy=max(1,energy*(1+sc["energy_efficiency_growth"]*.25))
         yprod=max(1,tfp_scale*tfp_index*k**a*labour**b*(energy*eff)**nu)
         gshare=clamp(fi["government_share"]+sc["government_shock"],.05,.4)
         g=yprod*gshare

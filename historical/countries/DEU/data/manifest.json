@@ -24,12 +24,12 @@
       "bytes": 1076
     },
     "derived/germany_long_run_annual.csv": {
-      "sha256": "263b785cdf52b240741e0d6184bfed79be119de2312c0d9d562c44c2b89aa377",
-      "bytes": 237412
+      "sha256": "1ea5b797b74b946030f39bb227e60aa0ec1160a1369586853bf6a7343c6be40a",
+      "bytes": 237747
     },
     "metadata/build_summary.json": {
-      "sha256": "59851533b81e6ca0ce8996ca35d88c8c18cfdb55fd03d845631bd5658978d6a7",
-      "bytes": 1527
+      "sha256": "cd9dbe2dd9ca34c5c9745ef71e57f850caf87bcd5cb5a78d8821c1aa85a3038c",
+      "bytes": 2011
     },
     "raw/pwt110.xlsx": {
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
@@ -52,12 +52,20 @@
       "bytes": 233
     },
     "historical/destatis_long_run_annual.csv": {
-      "sha256": "a37b1f891dc43b60f14a914054a2ded95a7d05f612f3d878817b6ea0fd780611",
-      "bytes": 19305
+      "sha256": "5aac74f5cb9f225c094bdfc95e36aa74be1b5092ac0091612b68d27112c66ee9",
+      "bytes": 29340
     },
     "historical/pwt110_germany.csv": {
       "sha256": "fccad5ba1019e55b5ceaa68fa1de9329beb306e2219e48e4eae13bae38db1322",
       "bytes": 14883
+    },
+    "historical/destatis_population_year_end.csv": {
+      "sha256": "b15d2d4f6f5da5c5592a740835654f7c404de764dddc2c1847e75019577c97da",
+      "bytes": 11061
+    },
+    "historical/destatis_employment_long_run.csv": {
+      "sha256": "1cff3074a52e9c72e22d071410d8eb54cd7cc0816e6e0216014aa6f1aad1e403",
+      "bytes": 5562
     },
     "historical/destatis_source_metadata.json": {
       "sha256": "ab28b9e67a008d04ed4761fac744bf0faa21b2218e393143933a7d9cc207c51e",
@@ -67,7 +75,7 @@
   "build_summary": {
     "country": "DEU",
     "country_name": "Germany",
-    "built_at": "2026-12-28T11:38:23Z",
+    "built_at": "2026-12-28T11:47:30Z",
     "mpd_rows": 776,
     "mpd_gdppc_anchors": 523,
     "mpd_population_anchors": 208,
@@ -81,14 +89,22 @@
     "capital_stock_source": "PWT 11.0 rnna (capital stock); rkna is retained as capital-services index.",
     "interpolation": "Log-linear between non-missing MPD 2023 anchors; no extrapolation.",
     "territorial_warning": "MPD historical Germany and modern Federal Republic/Germany observations are source-defined historical aggregates; pre-1990 territory is not a constant modern German territory. Inspect MPD source notes before territorial comparisons.",
-    "official_source": "Destatis public long-term tables fetched at build time: GDP and GFCF 1970-2025; population and labour-force series 2016-2025; 2023-2025 high-precision annual indicator observations retained separately.",
-    "destatis_long_run_rows": 56,
-    "destatis_long_run_year_min": 1970,
+    "official_source": "Destatis public long-term tables: nominal GDP and GFCF 1970-2025; year-end population 1950-2025 with territorial and census breaks; national/domestic employment 1991-2025; population/labour participation 2016-2025.",
+    "destatis_population_rows": 76,
+    "destatis_population_year_min": 1950,
+    "destatis_population_year_max": 2025,
+    "destatis_employment_rows": 35,
+    "destatis_employment_year_min": 1991,
+    "destatis_employment_year_max": 2025,
+    "destatis_long_run_rows": 76,
+    "destatis_long_run_year_min": 1950,
     "destatis_long_run_year_max": 2025,
     "destatis_long_run_sources": {
       "gdp": "https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html",
       "gfcf": "https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html",
-      "population_labour": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html"
+      "population_labour": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html",
+      "population_year_end": "https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001",
+      "employment_long_run": "https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html"
     }
   }
 }

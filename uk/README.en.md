@@ -11,6 +11,8 @@ An executable annual dynamic-equilibrium framework linking UK demographics, labo
 - A provenance-aware historical-data schema separating observed, reconstructed, calibrated and scenario values.
 - An independent FLAIR-inspired Level/Shape and Ridge forecasting experiment. It is not an official port of Mellon-Inc/FLAIR.
 
+Historical source ingestion is available via `python scripts/ingest_historical_data.py`; see [the data protocol](docs/historical-data-en.md). It downloads the Bank of England Millennium dataset and current ONS GDP, population, investment, industry GVA and capital-stock series, while preserving source workbooks for explicit mapping.
+
 Run with Python 3.10+:
 ```bash
 cd uk

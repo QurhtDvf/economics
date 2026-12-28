@@ -7,7 +7,7 @@ The pipeline preserves source observations and their original units. It does not
 interpolate missing years or silently splice incompatible territorial/price bases.
 """
 from __future__ import annotations
-import csv, datetime as dt, io, json, re, sys, time, urllib.request
+import csv, datetime as dt, io, json, os, re, sys, time, urllib.request
 from urllib.error import HTTPError, URLError
 from pathlib import Path
 
@@ -17,7 +17,7 @@ RAW = DATA / "raw"
 SOURCES = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
 USER_AGENT = "notate-lab-economics-historical-data/1.0"
 
-def download(url: str, dest: Path, attempts: int = 5) -> bytes:
+def download(url: str, dest: Path, attempts: int = 5, timeout: int = 120) -> bytes:
     """Download with conservative retry/backoff for public statistical endpoints."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_error = None
@@ -30,7 +30,7 @@ def download(url: str, dest: Path, attempts: int = 5) -> bytes:
             "Cache-Control": "no-cache"
         })
         try:
-            with urllib.request.urlopen(req, timeout=120) as response:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 payload = response.read()
             if not payload:
                 raise ValueError(f"Empty response from {url}")
@@ -211,23 +211,34 @@ def parse_ons_csv(payload: bytes, series):
         })
     return out
 def fetch_ons():
-    result, failures = [], []
+    result, failures, cached_series, fresh_series = [], [], [], []
+    fast = os.getenv("UK_FAST_INGEST") == "1"
     for series in SOURCES["ons_series"]:
+        dest = RAW / f"ons_{series['cdid'].lower()}.csv"
         url = "https://www.ons.gov.uk/generator?format=csv&uri=" + series["url"].split(".uk",1)[1]
+        if fast and series["cdid"] in {"LF24","L2NC"}:
+            failures.append({"series_id":series["id"],"cdid":series["cdid"],"url":url,"error":"Optional series skipped in fast recovery mode"})
+            continue
         try:
-            payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv", attempts=3)
+            if fast and dest.exists() and dest.stat().st_size:
+                payload = dest.read_bytes()
+                mode = "cached"
+            else:
+                payload = download(url,dest,attempts=1 if fast else 3,timeout=25 if fast else 120)
+                mode = "fresh"
             rows = parse_ons_csv(payload, series)
             if not rows:
                 raise ValueError("No parseable observations in ONS response")
             result.extend(rows)
-            print(f"ONS {series['cdid']}: {len(rows)} observations")
+            (cached_series if mode=="cached" else fresh_series).append(series["cdid"])
+            print(f"ONS {series['cdid']}: {len(rows)} observations ({mode})")
         except Exception as exc:
             failures.append({"series_id":series["id"],"cdid":series["cdid"],"url":url,"error":str(exc)})
             print(f"WARNING: ONS {series['cdid']} unavailable: {exc}",file=sys.stderr)
-        time.sleep(10.0)
+        time.sleep(1.0 if fast else 10.0)
     fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
     write_rows(DATA / "ons_series.csv", result, fields)
-    (DATA / "ons_download_status.json").write_text(json.dumps({"successful_series":len(SOURCES["ons_series"])-len(failures),"failed_series":failures},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (DATA / "ons_download_status.json").write_text(json.dumps({"successful_series":len(SOURCES["ons_series"])-len(failures),"cached_series":cached_series,"fresh_series":fresh_series,"failed_series":failures,"mode":"fast_cached" if fast else "full_refresh"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return result
 def fetch_research_workbooks():
     """Keep the scholarly source workbooks byte-for-byte; no invented sheet mapping."""

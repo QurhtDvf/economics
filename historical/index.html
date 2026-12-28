@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical GDP Atlas | World Historical Economic Statistics</title>
+<meta name="description" content="Country-by-country historical GDP series with source and price-basis distinctions.">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2d;--panel2:#0d1526;--line:#26344c;--muted:#91a2bb;--text:#e9f0fb;--cyan:#6dd6d1;--blue:#7ea8ff;--gold:#e8bd72;--pink:#d99bd7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1320px;margin:auto;padding:38px 28px 70px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:28px}
+.kicker{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.045em;margin:10px 0 14px;font-weight:650}
+.lead{max-width:780px;color:#b4c2d5;font-size:15px}
+.meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+button{background:#17243a;border:1px solid #344762;color:#dce8f8;border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+button.active{background:#d8f2ed;color:#10232c;border-color:#d8f2ed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,rgba(21,33,54,.97),rgba(13,21,38,.97));border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;box-shadow:0 12px 40px #0002}
+.card.wide{grid-column:1/-1}
+.cardhead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.country{font-size:22px;font-weight:650;letter-spacing:-.03em}
+.code{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-left:8px}
+.period{color:var(--muted);font-size:12px;text-align:right}
+.sub{font-size:12px;color:var(--muted);margin-top:4px}
+.chart{width:100%;height:260px;margin-top:18px;overflow:visible}
+.gridline{stroke:#2a3850;stroke-width:1;stroke-dasharray:3 5}
+.axis{fill:#8294ad;font-size:10px}
+.path{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+.legend span{font-size:11px;color:#b8c6d8;display:inline-flex;align-items:center;gap:7px}
+.swatch{width:18px;height:3px;border-radius:4px;display:inline-block}
+.notes{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;color:#9eafc5;font-size:11px}
+.notes p{margin:5px 0}
+.status{font-size:12px;color:var(--muted);margin:12px 0 0}
+.badge{display:inline-block;border:1px solid #354862;border-radius:5px;padding:2px 6px;font-size:10px;color:#b7c8dd;margin-right:5px}
+.footer{margin-top:26px;color:#8192aa;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}header{display:block}.meta{text-align:left;margin-top:16px}.wrap{padding:28px 16px 50px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div><div class="kicker">World Historical Economic Statistics / Data Atlas</div><h1>Historical GDP<br>by country.</h1><div class="lead">Independent country panels for long-run GDP trajectories. Each chart is built from that country's archived series; incompatible currencies and price bases are not presented as directly comparable GDP levels.</div></div><div class="meta">DATA ARCHIVE · FIVE COUNTRIES<br><span id="updated">Loading archived series…</span></div></header>
+<div class="controls" id="filters"><button class="active" data-filter="all">All countries</button><button data-filter="JPN">Japan</button><button data-filter="CHN">China</button><button data-filter="DEU">Germany</button><button data-filter="GBR">United Kingdom</button><button data-filter="USA">United States</button></div>
+<section class="grid" id="charts" aria-live="polite"></section>
+<div class="footer"><span>Series are indexed to 100 at their own first observation unless the source explicitly defines another base year.</span><span><a href="./">Historical archive</a> · <a href="https://github.com/QurhtDvf/economics/tree/main/historical">Source repository</a></span></div>
+</main>
+<script>
+const ROOT='https://raw.githubusercontent.com/QurhtDvf/economics/main/historical/countries/';
+const defs=[
+ {id:'JPN',name:'Japan',period:'1721–2025',desc:'Real GDP · million 1990 international dollars · annual long-run reconstruction linked to WDI growth',files:[['data/estimated/long_run_annual.csv','Japan · real GDP (1990 international dollars)','real_gdp_million_1990_intl_usd','single']]},
+ {id:'CHN',name:'China',period:'1–2025',desc:'Historical MPD benchmark series and official NBS real-GDP volume series, shown as separate source segments',files:[['data/derived/china_long_run_annual.csv','MPD 2023 · real GDP (million 2011 international dollars)','mpd_real_gdp_million_2011_usd','mpd'],['data/derived/china_long_run_annual.csv','NBS · real GDP volume (100 million yuan, 2020 prices)','nbs_real_gdp_2020_100m_cny','nbs']]},
+ {id:'DEU',name:'Germany',period:'1–2025',desc:'Historical MPD benchmark series and Destatis official chain-linked real-GDP index, shown separately',files:[['data/derived/germany_long_run_annual.csv','MPD 2023 · real GDP (million 2011 international dollars)','mpd_real_gdp_million_2011_usd','mpd'],['data/derived/germany_long_run_annual.csv','Destatis · chain-linked real-GDP index (2020=100)','destatis_real_gdp_chain_index_2020_100','destatis']]},
+ {id:'GBR',name:'United Kingdom',period:'1270–2025',desc:'Historical real-GDP index · 2025=100 · Bank of England historical composite linked to ONS annual GDP CVM',files:[['data/historical/historical_gdp_series.json','Real GDP index (2025=100)','real_gdp_index','json']]},
+ {id:'USA',name:'United States',period:'1650–2020',desc:'Colonial real-GDP reconstruction and modern nominal-GDP series are separate because their price bases differ',files:[['data/colonial_gdp_reconstruction.csv','Colonial reconstruction · real GDP (2003 USD)','real_gdp_2003_usd','colonial'],['data/historical_gdp_nominal_1790_present.csv','Modern historical series · nominal GDP (current USD)','gdp_nominal_billion_usd','nominal']]}
+];
+const colors=['#6dd6d1','#7ea8ff','#e8bd72','#d99bd7'];
+function csv(text){
+ const rows=[];let row=[],v='',q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'&&text[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}
+ if(v.length||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}
+ const h=rows.shift()||[];return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]??''])));
+}
+async function load(def, f){
+ const url=ROOT+def.id+'/'+f[0],res=await fetch(url);if(!res.ok)throw Error('HTTP '+res.status+' · '+url);
+ if(f[3]==='json'){const j=await res.json();return j[f[2]].map(d=>({year:+d.year,value:+d.value,status:d.status,source:d.source})).filter(d=>Number.isFinite(d.year)&&Number.isFinite(d.value))}
+ const rows=csv(await res.text());return rows.map(r=>({year:+r.year,value:+r[f[2]],status:r.data_class||r.data_classification||'',source:r.source||r.gdp_source||''})).filter(d=>Number.isFinite(d.year)&&d[f[2]]!==''&&Number.isFinite(+d.value)&&+d.value>0).map(d=>({...d,value:+d.value}));
+}
+function pathFor(points,x,y){return points.map((p,i)=>(i?'L':'M')+x(p.year).toFixed(2)+','+y(p.plot).toFixed(2)).join(' ')}
+function makeChart(series){
+ const W=720,H=260,L=54,R=16,T=14,B=30,all=series.flatMap(s=>s.points);
+ const xs=all.map(p=>p.year),ys=all.map(p=>p.plot);const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,Math.min(...ys)),ymax=Math.max(...ys)*1.08||1;
+ const x=v=>L+(v-xmin)/(xmax-xmin||1)*(W-L-R),y=v=>T+(ymax-v)/(ymax-ymin||1)*(H-T-B);
+ let svg='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Historical GDP series chart">';
+ for(let i=0;i<5;i++){const val=ymin+(ymax-ymin)*i/4,yy=y(val);svg+='<line class="gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'"/><text class="axis" x="'+(L-9)+'" y="'+(yy+3)+'" text-anchor="end">'+Math.round(val).toLocaleString()+'</text>'}
+ const ticks=[xmin,Math.round((xmin+xmax)/2),xmax];for(const t of [...new Set(ticks)])svg+='<text class="axis" x="'+x(t)+'" y="'+(H-8)+'" text-anchor="middle">'+t+'</text>';
+ series.forEach((s,i)=>{if(!s.points.length)return;svg+='<path class="path" stroke="'+colors[i%colors.length]+'" d="'+pathFor(s.points,x,y)+'"><title>'+s.name+'</title></path>';s.points.filter((p,j)=>j===0||j===s.points.length-1||j%Math.max(1,Math.floor(s.points.length/12))===0).forEach(p=>{svg+='<circle cx="'+x(p.year)+'" cy="'+y(p.plot)+'" r="2.2" fill="'+colors[i%colors.length]+'"><title>'+p.year+': '+p.value.toLocaleString(undefined,{maximumFractionDigits:2})+'</title></circle>'})});
+ return svg+'</svg>';
+}
+function card(def,series){
+ const legend=series.map((s,i)=>'<span><i class="swatch" style="background:'+colors[i%colors.length]+'"></i>'+s.name+'</span>').join('');
+ const years=series.filter(s=>s.points.length).map(s=>s.points[0].year+'–'+s.points[s.points.length-1].year).join(' / ');
+ const notes=series.map(s=>'<p><span class="badge">'+s.points.length.toLocaleString()+' observations</span>'+s.note+'</p>').join('');
+ return '<article class="card" data-country="'+def.id+'"><div class="cardhead"><div><div class="country">'+def.name+' <span class="code">'+def.id+'</span></div><div class="sub">'+def.desc+'</div></div><div class="period">'+years||def.period+'</div></div>'+makeChart(series)+'<div class="legend">'+legend+'</div><div class="notes">'+notes+'</div></article>';
+}
+async function init(){
+ const host=document.getElementById('charts');let count=0;
+ for(const def of defs){
+  try{
+   const series=[];
+   for(const f of def.files){
+    const raw=await load(def,f);if(!raw.length)continue;
+    const base=raw.find(p=>p.value>0)?.value||1;
+    const points=raw.map(p=>({...p,plot:p.value/base*100}));
+    const note=f[3]==='json'?'Source: '+(raw[0].source||'historical GDP index')+'; original source index retained as source data.':f[3]==='nominal'?'Current-price nominal series; not a real-GDP measure and not level-comparable with the colonial series.':f[3]==='colonial'?'Sectoral value-added reconstruction; real 2003 USD. Not directly comparable with the later nominal series.':f[3]==='destatis'?'Official Destatis chain-linked volume index; 2020=100 in source.':'Source series indexed to 100 at its first non-missing observation for within-series growth display.';
+    series.push({name:f[1],points,note});
+   }
+   if(series.length){host.insertAdjacentHTML('beforeend',card(def,series));count++}
+   else host.insertAdjacentHTML('beforeend','<article class="card"><b>'+def.name+'</b><p class="status">No plottable GDP observations found.</p></article>');
+  }catch(e){host.insertAdjacentHTML('beforeend','<article class="card"><b>'+def.name+'</b><p class="status">Could not load series: '+String(e.message).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p></article>')}
+ }
+ document.getElementById('updated').textContent=count+' country panels rendered · archive CSV/JSON';
+ document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-country]').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.country!==b.dataset.filter)}));
+}
+init();
+</script></body></html>

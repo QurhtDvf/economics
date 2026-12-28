@@ -13,7 +13,7 @@
 - `colonial_income_per_capita.csv`：Lindert–Williamson (2014) NBER WP 19861 Table 7から、1650〜1774年の地域別所得ベンチマークを抽出。現在ポンド建ての1人当たり名目所得であり、実質GDPではない。期間平均と後方外挿を含む。
 - `colonial_welfare_ratio.csv`：Lindert–Williamson Table 7(B)から、現地価格で4人家族が購入できる最低限の生活必需品バスケット数を抽出。実質購買力の厚生指標でありGDP per capitaではない。
 - `colonial_age_structure.csv`：New Yorkの1703、1723、1746、1749、1756、1771年の16歳未満人口比率と、1774年のNew England・Lower South・全植民地の要約値を抽出。New Yorkの値を地域平均として扱わない。
-- `colonial_labor_income_1774.csv`：同論文Table 1から1774年の地域別自由労働力・総労働力・所得・人口を抽出。1774年以前の労働力は、直接の地域別観測が不足するため未推計。
+- `colonial_labor_income_1774.csv`：同論文Table 1から1774年の地域別自由労働力・総労働力・所得・人口を抽出。1774年以前は、人口・年齢構成・人口区分・職業構成の仮定を明示した低位・基準・高位シナリオとして再構成。実測値ではない。
 
 - `colonial_labor_model_assumptions.csv`：1650年の人口区分・年齢構成・職業構成の初期仮定、1774年の基準値、参加率を明示したモデル入力。
 - `colonial_labor_force_reconstruction.csv`：1650〜1770年の地域別労働力を低位・基準・高位で再構成。自由人口・奴隷化された人口・労働力・農業／手工業・製造業／商業・サービス別の推計を収録。観測値ではなく、信頼度の低いシナリオ推計である。

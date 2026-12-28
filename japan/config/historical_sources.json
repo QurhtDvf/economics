@@ -44,9 +44,9 @@
       "id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl",
       "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD?locations=JP",
       "population_url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=JP",
-      "coverage": "2010-2025 annual real GDP at constant 2015 US dollars and population",
+      "coverage": "2010 onward; latest common annual real GDP and population observations available from WDI",
       "method": "Link annual real GDP growth rates to the 2010 historical GDP level; keep linked values distinct from the 1990 international-dollar benchmarks",
-      "status": "imported_and_growth_linked"
+      "status": "automatically_refreshed_and_growth_linked"
     }
   ],
   "historical_factor_panels": [

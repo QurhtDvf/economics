@@ -76,6 +76,7 @@ def main():
  colony_pop_points={}
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
   colony_pop_points[colony]=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
+  if colony=="Maryland": colony_pop_points[colony].append((1755,153505))
  colony_legal_out=[]
  colony_status_index={}
  # 1774 colony populations are allocated within each region using the last available colony population weights.
@@ -130,24 +131,25 @@ def main():
      "direct_colony_status_observation":"true" if status_class=="direct_colonial_census" else "false",
      "method_note":"1750/1770 colony counts are published secondary estimates; Maryland 1755 is a direct census cross-tab. Earlier years are colony-specific backcasts; later years interpolate/extrapolate. Low/base/high are ±15% around the base estimate."}
     colony_legal_out.append(row); colony_status_index[(year,colony,scenario)]=row
- # Rescale colony populations to the regional annual population panel and legal-status counts to the regional colony sum.
+ # Reconcile colony population allocations to regional totals. Preserve Maryland's direct 1755 census denominator.
  for region,spec in REGIONS.items():
   for year in range(1650,1775):
    members=[c for c in colony_pop_points if c in spec["colonies"] and (year,c,"base") in colony_status_index]
    regional_pop=interpolate(pop_points[region],year,True)
    if not members or not regional_pop: continue
-   raw=sum(colony_status_index[(year,c,"base")]["population_persons"] for c in members)
+   direct_md=(year==1755 and region=="South Atlantic" and "Maryland" in members)
+   fixed_md=153505 if direct_md else 0
+   other=[c for c in members if not (direct_md and c=="Maryland")]
+   raw_other=sum(colony_status_index[(year,c,"base")]["population_persons"] for c in other)
+   target_other=max(0,round(regional_pop)-fixed_md)
    for scenario in ("low","base","high"):
-    raw_ens=sum(colony_status_index[(year,c,scenario)]["enslaved_population_persons_model"] for c in members)
-    target_ens=round(raw_ens*regional_pop/raw) if raw else raw_ens
-    remaining=target_ens
-    for idx,c in enumerate(members):
+    for c in members:
      old=colony_status_index[(year,c,scenario)]
-     share=old["enslaved_population_persons_model"]/raw_ens if raw_ens else 0
-     new_ens=round(target_ens*share) if idx<len(members)-1 else remaining
-     remaining-=new_ens
-     new_pop=round(regional_pop*old["population_persons"]/raw) if idx<len(members)-1 else round(regional_pop)-sum(colony_status_index[(year,x,scenario)]["population_persons"] for x in members[:-1])
-     old["population_persons"]=new_pop; old["enslaved_population_persons_model"]=min(new_pop,new_ens)
+     if direct_md and c=="Maryland": new_pop=fixed_md
+     elif raw_other>0: new_pop=round(target_other*old["population_persons"]/raw_other)
+     else: new_pop=old["population_persons"]
+     old["population_persons"]=new_pop
+     old["enslaved_population_persons_model"]=min(new_pop,old["enslaved_population_persons_model"])
      old["nonenslaved_population_persons_model"]=new_pop-old["enslaved_population_persons_model"]
      old["enslaved_share_model"]=round(old["enslaved_population_persons_model"]/new_pop,6) if new_pop else 0
  write("colonial_colony_legal_status_reconstruction.csv",colony_legal_out)

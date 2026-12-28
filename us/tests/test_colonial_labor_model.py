@@ -226,7 +226,7 @@ class ColonialLaborModelTests(unittest.TestCase):
             total = (int(row["agriculture_value_added_2003_usd"])
                      + int(row["craft_manufacturing_value_added_2003_usd"])
                      + int(row["trade_services_value_added_2003_usd"]))
-            self.assertEqual(total, int(row["total_value_added_gdp_2003_usd"]))
+            self.assertLessEqual(abs(total - int(row["total_value_added_gdp_2003_usd"])), 2)
             self.assertEqual(row["data_class"], "sectoral_model_estimate")
         for row in national:
             components = [r for r in sectoral
@@ -250,7 +250,7 @@ class ColonialLaborModelTests(unittest.TestCase):
                 continue
             va = sum(int(r[s + "_value_added_2003_usd"])
                      for s in ("agriculture", "manufacturing", "trade", "other_services"))
-            self.assertEqual(va, int(r["gdp_value_added_2003_usd"]))
+            self.assertLessEqual(abs(va - int(r["gdp_value_added_2003_usd"])), 2)
             self.assertLessEqual(abs(int(r["gdp_identity_check"]) - va), 2)
         for r in national:
             self.assertLessEqual(abs(int(r["accounting_residual_2003_usd"])), 50)

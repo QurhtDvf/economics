@@ -115,7 +115,8 @@ def run(horizon=20):
     jip=read_csv(DATA/"factor_panel_jip.csv")
     jip_diagnostics=[]
     for r in jip:
-        if fnum(r.get("value_added_growth_pct")) is None: continue
+        required=("value_added_growth_pct","labour_hours_contribution_pp","labour_quality_contribution_pp","capital_stock_contribution_pp","capital_quality_contribution_pp","tfp_growth_pct")
+        if any(fnum(r.get(k)) is None for k in required): continue
         labour_hours=fnum(r["labour_hours_contribution_pp"])
         labour_quality=fnum(r["labour_quality_contribution_pp"])
         capital_stock=fnum(r["capital_stock_contribution_pp"])

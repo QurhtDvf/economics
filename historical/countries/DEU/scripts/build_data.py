@@ -170,7 +170,7 @@ def parse_year_columns_table(url):
   if not year_row:continue
   for row in table:
    if not row:continue
-   label=re.sub(r"\\d+$","",row[0].strip().lower())
+   label=re.sub(r"\d+$","",row[0].strip().lower())
    if label not in ("population","economically active population","unemployed person","employed persons","employees","self-employed"):continue
    for i,year in year_row.items():
     if i<len(row):

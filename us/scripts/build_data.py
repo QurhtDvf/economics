@@ -26,6 +26,36 @@ def write_csv(path: Path, rows: list[dict[str, object]], fields: list[str]) -> N
         writer.writerows(rows)
     temp.replace(path)
 
+def build_colonial_population_regions() -> int:
+    """Aggregate the transcribed colony rows without double-counting historical mergers."""
+    source = read_csv(DATA / "colonial_population_by_colony.csv")
+    groups = {
+        "New England": {"Maine", "New Hampshire", "Plymouth", "Massachusetts", "Rhode Island", "Connecticut"},
+        "Middle Colonies": {"New York", "New Jersey", "Pennsylvania", "Delaware"},
+        "Upper South": {"Maryland", "Virginia"},
+        "Lower South": {"North Carolina", "South Carolina", "Georgia"},
+    }
+    years = sorted({r["year"] for r in source}, key=int)
+    output = []
+    for year in years:
+        for region, colonies in groups.items():
+            observations = [
+                int(r["population_estimate_persons"])
+                for r in source
+                if r["year"] == year and r["colony_or_historical_unit"] in colonies
+                and r["population_estimate_persons"].strip()
+            ]
+            output.append({
+                "year": year,
+                "region": region,
+                "population_estimate_persons": sum(observations) if observations else "",
+                "data_class": "historical_estimate" if observations else "not_available",
+                "source_id": "HSUS_Z1_19",
+                "notes": "Regional sum of transcribed colony rows. Vermont Kentucky and Tennessee excluded. Maine and Plymouth are handled according to source merger notes. Native American populations are not represented."
+            })
+    write_csv(DATA / "colonial_population_by_region.csv", output, list(output[0].keys()))
+    return len(output)
+
 def build_colonial_panel() -> int:
     """Join only exact matching historical benchmark years; never interpolate."""
     population = read_csv(DATA / "colonial_population_by_region.csv")
@@ -76,7 +106,7 @@ def fetch_series(series: str) -> list[dict[str, str]]:
     return rows
 
 def main() -> None:
-    colonial_count = build_colonial_panel()
+    population_region_count = build_colonial_population_regions()\n    colonial_count = build_colonial_panel()
     all_rows = []
     failures = []
     for series in SERIES:
@@ -93,10 +123,10 @@ def main() -> None:
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
     metadata["generated_at_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["observation_count"] = len(all_rows)
-    metadata["colonial_benchmark_rows"] = colonial_count
+    metadata["colonial_population_region_rows"] = population_region_count\n    metadata["colonial_benchmark_rows"] = colonial_count
     metadata["colonial_method"] = "Exact-year joins only; no annual interpolation; derived income is not GDP."
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {colonial_count} colonial benchmark rows and {len(all_rows)} FRED observations.")
+    print(f"Wrote {population_region_count} regional population rows, {colonial_count} colonial income rows, and {len(all_rows)} FRED observations.")
 
 if __name__ == "__main__":
     main()

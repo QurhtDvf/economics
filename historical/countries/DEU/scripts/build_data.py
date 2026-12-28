@@ -207,7 +207,7 @@ def build_destatis_long_run():
    "gdp_current_eur_bn":fmt(gdp.get(year)),
    "gfcf_current_eur_bn":fmt(gfcf.get(year)),
    "population_average_thousand":fmt(l.get("population")),
-   "population_former_territory_thousand":fmt(population_former_territory.get(year)),
+   "population_former_territory_thousand":fmt(population_former_territory.get(year)/1000 if population_former_territory.get(year) is not None else None),
    "population_territory_definition":"former_federal_republic_1950_1989" if year in population_former_territory else "not_available_in_this_series",
    "labour_force_thousand":fmt(l.get("economically active population")),
    "unemployed_persons_thousand":fmt(l.get("unemployed person")),

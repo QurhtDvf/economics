@@ -7,6 +7,7 @@ class TestDSGE(unittest.TestCase):
  def test_identity_and_positive_output(self):
   r=simulate(load_calibration(),load_scenario("baseline"),25)
   self.assertEqual(len(r),26)
+  self.assertAlmostEqual(r[0]["gdp_index"],100.0,places=6)
   self.assertTrue(all(x["gdp_index"]>0 and abs(x["resource_residual"])<1e-7 for x in r))
  def test_productivity_scenario(self):
   c=load_calibration();b=simulate(c,load_scenario("baseline"),25);p=simulate(c,load_scenario("productivity"),25)

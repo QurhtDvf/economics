@@ -68,7 +68,7 @@ NBS_RELEASES = [
         "employment_10k": 73439, "fixed_asset_investment_100m_cny": 520916, "release_date": "2025-12-26",
         "classification": "official_final_verification",
         "source_id": "NBS_2024_GDP_FINAL_2025-12-26",
-        "source_url": "https://www.stats.gov.cn/english/PressRelease/202512/t20251230_1962210.html",
+        "source_url": "https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html; https://www.stats.gov.cn/english/PressRelease/202502/t20250228_1958822.html",
     },
     {
         "year": 2025, "gdp_current_price_100m_cny": 1400573,
@@ -76,7 +76,7 @@ NBS_RELEASES = [
         "employment_10k": 72504, "fixed_asset_investment_100m_cny": 491109, "release_date": "2026-12-28",
         "classification": "official_final_verification",
         "source_id": "NBS_2025_GDP_FINAL_2026-12-28",
-        "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html",
+        "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261228_1966164.html; https://www.stats.gov.cn/english/PressRelease/202602/t20260228_1962661.html",
     },
 ]
 

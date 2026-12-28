@@ -4,7 +4,7 @@
 
 入力データ `data/colonial_population_by_colony.csv` は *Historical Statistics of the United States: Colonial and Pre-Federal Statistics* Series Z 1–19の植民地別数値を転記したものである。`scripts/build_data.py` がこれを `data/colonial_population_by_region.csv` の4地域へ再集計する。対象年は1650年から1780年までの10年刻み。New EnglandはNew Hampshire、Massachusetts、Rhode Island、Connecticutを中心に、MaineとPlymouthを原表の注記に従って加減する。Middle ColoniesはNew York、New Jersey、Pennsylvania、Delaware。Upper SouthはMarylandとVirginia。Lower SouthはNorth Carolina、South Carolina、Georgiaである。
 
-原表の空欄は欠測として保持する。植民地が未成立または推計値が掲載されていない地域をゼロ人口とみなさない。Vermont、Kentucky、Tennesseeは13植民地の集計対象から除外する。先住民人口は基礎統計に含まれない。
+原表の空欄は欠測として保持する。植民地が未成立または推計値が掲載されていない地域をゼロ人口とみなさない。Vermont、Kentucky、Tennesseeは13植民地の集計対象から除外する。先住民人口は基礎統計に含まれない。原表の合計と植民地別行の合計の差は `data/colonial_population_reconciliation.csv` に記録し、1710年・1730年・1740年・1750年の小さな残差（5人・5人・6人・50人）は恣意的に配分せず保持する。
 
 ## 2. 所得
 

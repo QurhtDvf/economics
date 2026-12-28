@@ -8,7 +8,7 @@ def simulate(cal,sc,years=40):
     y=cal["normalization"]["real_gdp_index"]; pop=cal["normalization"]["population_index"]
     k=y*a/(1/hh["discount_factor"]-1+pr["depreciation"]); energy=.2*y
     debt=y*fi["debt_to_gdp"]; rate=mo["policy_rate"]; inflation=mo["inflation_target"]
-    tfp=pr["tfp"]; eff=pr["energy_efficiency"]; labour=pop*hh["participation"]
+    tfp=pr["tfp"]; eff=pr["energy_efficiency"]; labour_trend=pop*hh["participation"]; base_wage=(1-a-nu)*y/labour_trend; labour=labour_trend
     out=[]
     for t in range(years+1):
         if t:

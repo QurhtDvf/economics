@@ -125,8 +125,9 @@ class ColonialLaborModelTests(unittest.TestCase):
         ct = next(r for r in self.colony_status if r["colony"] == "Connecticut"
                   and r["year"] == "1774" and r["scenario"] == "base")
         self.assertEqual(int(ct["enslaved_population_persons_model"]), 5098)
-        self.assertEqual(ct["status_data_class"], "direct_colonial_census")
-        self.assertEqual(ct["direct_colony_status_observation"], "true")
+        self.assertEqual(ct["status_data_class"], "colony_census_interpreted_as_enslaved")
+        self.assertEqual(ct["direct_colony_status_observation"], "false")
+        self.assertEqual(ct["colony_census_population_anchor"], "true")
         ma = [r for r in self.colony_status if r["colony"] == "Massachusetts"
               and r["year"] in {"1754", "1774"} and r["scenario"] in {"low", "base"}]
         self.assertTrue(ma)

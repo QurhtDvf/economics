@@ -31,7 +31,7 @@ def number(value):
     try:return float(x)
     except ValueError:return None
 def year_value(value):
-    m=re.search(r"(18|19|20)\d{2}",str(value or ""))
+    m=re.search(r"(1[0-9]|20)\d{2}",str(value or ""))
     return int(m.group(0)) if m else None
 def add(out,period,year,freq,vid,label,value,unit,territory,status,source,price="",method="Explicit workbook table/column mapping; original source values preserved."):
     v=number(value)
@@ -161,8 +161,7 @@ def build_horrell_io():
             output.append({"year":1841,"source_industry":name,"destination_industry":dest,"value":0.0 if v is None else v,"unit":"£ million, current prices","source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
         for c,dest in [("col_21","Consumption"),("col_22","Investment"),("col_23","Exports")]:
             v=number(r.get(c))
-            if v is not None:
-                output.append({"year":1841,"source_industry":name,"destination_industry":dest,"value":v,"unit":"£ million, current prices","source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
+            output.append({"year":1841,"source_industry":name,"destination_industry":dest,"value":0.0 if v is None else v,"unit":"£ million, current prices","source_id":"horrell_humphries_weale_io_1841","status":"reconstructed"})
     account=[]
     for rownum,field,unit in [(24,"value_added","£ million"),(27,"employment","thousand persons"),(28,"capital_stock","£ million")]:
         r=next((x for x in rows if int(x.get("_source_row") or 0)==rownum),None)

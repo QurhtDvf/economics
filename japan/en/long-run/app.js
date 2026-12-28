@@ -15,7 +15,7 @@ function jipFactors(m){let d=m.jip_factor_diagnostics||[];if(!d.length)return;$(
 function scenario(){
 let H=+$("horizon").value,alpha=+$("alpha").value,delta=+$("delta").value/100,ig=+$("investment").value/100,ag=+$("tfp").value/100,adj=+$("participation").value/100;
 let cohorts=popBase.age_sex, male=cohorts.map(x=>+x.male_million), female=cohorts.map(x=>+x.female_million);
-const asfr=[0,0,.003,.025,.075,.095,.055,.012,.001,0,0,0,0,0,0,0,0,0,0,0,0];
+const asfr=[0,0,.0025,.021,.063,.078,.045,.0098,.0008,0,0,0,0,0,0,0,0,0,0,0,0];
 const sm=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015];
 const sf=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035];
 const migAge=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002];

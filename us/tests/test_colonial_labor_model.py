@@ -218,9 +218,6 @@ class ColonialLaborModelTests(unittest.TestCase):
         self.assertEqual(free_black, 1817)
         self.assertEqual(enslaved, 43495)
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_gdp_is_sum_of_sectoral_value_added_not_population_conversion(self):
         sectoral = read_rows("colonial_sectoral_gdp_model.csv")
         national = read_rows("colonial_gdp_reconstruction.csv")
@@ -275,3 +272,6 @@ if __name__ == "__main__":
         national = read_rows("colonial_13_colony_national_gdp.csv")
         n = next(r for r in national if r["year"] == "1774" and r["scenario"] == "base")
         self.assertEqual(int(n["colonies_with_estimates"]), 13)
+
+if __name__ == "__main__":
+    unittest.main()

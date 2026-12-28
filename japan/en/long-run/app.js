@@ -18,7 +18,7 @@ let cohorts=popBase.age_sex, male=cohorts.map(x=>+x.male_million), female=cohort
 const asfr=[0,0,.0025,.021,.063,.078,.045,.0098,.0008,0,0,0,0,0,0,0,0,0,0,0,0];
 const sm=[.999,.9998,.9998,.9995,.9992,.9988,.9983,.9975,.9965,.9945,.990,.982,.963,.930,.870,.770,.620,.420,.220,.080,.015];
 const sf=[.9992,.9999,.9999,.9998,.9997,.9995,.9993,.999,.9987,.998,.996,.992,.982,.965,.930,.870,.760,.600,.390,.160,.035];
-const migAge=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002];
+const migAge=[.025,.025,.025,.055,.105,.115,.105,.095,.075,.060,.045,.035,.025,.025,.025,.020,.015,.010,.005,.003,.002],migSum=migAge.reduce((a,b)=>a+b,0);
 const fertility=+$("births").value,migration=+$("migration").value;
 const agg=(m,f)=>({p:m.reduce((a,b)=>a+b,0)+f.reduce((a,b)=>a+b,0),c:m.slice(0,3).reduce((a,b)=>a+b,0)+f.slice(0,3).reduce((a,b)=>a+b,0),w:m.slice(3,13).reduce((a,b)=>a+b,0)+f.slice(3,13).reduce((a,b)=>a+b,0),e:m.slice(13).reduce((a,b)=>a+b,0)+f.slice(13).reduce((a,b)=>a+b,0)});
 const base=agg(male,female), points=[[0,male.slice(),female.slice()]], blocks=Math.ceil(H/5);
@@ -28,7 +28,7 @@ for(let z=1;z<=blocks;z++){
  const mm=Array(21).fill(0),ff=Array(21).fill(0);mm[0]=births5*.512;ff[0]=births5*.488;
  for(let i=1;i<21;i++){mm[i]=nm[i-1];ff[i]=nf[i-1]}
  mm[20]+=nm[20];ff[20]+=nf[20];
- for(let i=0;i<21;i++){mm[i]+=migration*5*migAge[i]*.5;ff[i]+=migration*5*migAge[i]*.5}
+ for(let i=0;i<21;i++){mm[i]+=migration*5*migAge[i]/migSum*.5;ff[i]+=migration*5*migAge[i]/migSum*.5}
  male=mm.map(x=>Math.max(0,x));female=ff.map(x=>Math.max(0,x));points.push([z*5,male.slice(),female.slice()]);
 }
 const annual={};

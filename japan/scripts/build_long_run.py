@@ -148,6 +148,48 @@ def quarterly_sna_bridge(history):
             "source_id": "cabinet_office_sna_qoq_sa_growth"})
     return result
 
+def growth_bridge_diagnostics(wdi_rows, jip2026_rows, jip2015_periods, quarterly_rows):
+    """Compare overlapping GDP/value-added growth rates without level-splicing vintages."""
+    wdi={int(r["year"]):float(r["gdp_constant_2015_usd"]) for r in wdi_rows}
+    out=[]
+    for row in jip2015_periods:
+        start,end=(int(x) for x in row["period"].split("-"))
+        if start not in wdi or end not in wdi:
+            continue
+        annualized=((wdi[end]/wdi[start])**(1/(end-start))-1)*100
+        reference=fnum(row["value_added_growth_pct"])
+        out.append({"comparison":"JIP2015_period_vs_WDI","period":row["period"],
+            "period_start":start,"period_end":end,"reference_growth_pct":reference,
+            "wdi_growth_pct":annualized,"difference_pp":reference-annualized,
+            "reference_source":"RIETI_JIP2015_macro_ex_housing_unclassified",
+            "comparator_source":"World_Bank_total_economy_GDP"})
+    for row in jip2026_rows:
+        year=int(row["year"])
+        reference=fnum(row.get("value_added_growth_pct"))
+        if reference is None or year not in wdi or year-1 not in wdi:
+            continue
+        annualized=(wdi[year]/wdi[year-1]-1)*100
+        out.append({"comparison":"JIP2026_annual_vs_WDI","period":str(year),
+            "period_start":year-1,"period_end":year,"reference_growth_pct":reference,
+            "wdi_growth_pct":annualized,"difference_pp":reference-annualized,
+            "reference_source":"RIETI_JIP2026_macro_201_ex_housing_unclassified",
+            "comparator_source":"World_Bank_total_economy_GDP"})
+    by_year={}
+    for row in quarterly_rows:
+        by_year.setdefault(int(row["year"]),[]).append(float(row["real_gdp_index_million_1990_intl_usd_equivalent"]))
+    annual_sna={year:sum(vals)/len(vals) for year,vals in by_year.items() if len(vals)==4}
+    for year in sorted(annual_sna):
+        if year<=min(annual_sna) or year not in wdi or year-1 not in wdi or year-1 not in annual_sna:
+            continue
+        sna_growth=(annual_sna[year]/annual_sna[year-1]-1)*100
+        wdi_growth=(wdi[year]/wdi[year-1]-1)*100
+        out.append({"comparison":"SNA_annual_vs_WDI","period":str(year),
+            "period_start":year-1,"period_end":year,"reference_growth_pct":sna_growth,
+            "wdi_growth_pct":wdi_growth,"difference_pp":sna_growth-wdi_growth,
+            "reference_source":"Cabinet_Office_SNA_quarterly_growth_annual_average",
+            "comparator_source":"World_Bank_total_economy_GDP"})
+    return out
+
 def forecast(population_base, horizon=30, base_year=2026, alpha=.35, depreciation=.05,
              investment_growth_pct=2.0, tfp_growth_pct=1.0,
              fertility_multiplier=None, net_migration_million=None,
@@ -343,13 +385,14 @@ def run(horizon=20):
     for r in jip2015_periods:
         jip2015_period_rows.append({"period":r["period"],**{k:fnum(v) for k,v in r.items() if k not in ("period","source_id","quality_flag")}})
     quarterly=quarterly_sna_bridge(history)
+    growth_bridge=growth_bridge_diagnostics(wdi,jip,jip2015_periods,quarterly)
     forecast_base_year=max(2026,history[-1]["year"])
     forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
         "historical_method":"Published benchmarks are retained; 1885-1940 annual GDP-per-capita observations from Fukao et al. Appendix Table 1 replace interpolated values except at published benchmark years; log-linear interpolation is used for remaining pre-1971 gaps; 1971-2010 WDI growth is constrained to historical benchmark endpoints; post-2010 growth is linked directly to WDI; quarterly SNA growth is chained from the 2025 annual anchor.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
-        "history":history,"quarterly_sna_bridge":quarterly,"quarterly_sna_bridge_period":[quarterly[0]["quarter"],quarterly[-1]["quarter"]],"quarterly_sna_bridge_rows":len(quarterly),"quarterly_sna_anchor_year":2025,"quarterly_sna_anchor_annual_gdp_million_1990_intl_usd":next(r["real_gdp_million_1990_intl_usd"] for r in history if r["year"]==2025),"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],
+        "history":history,"quarterly_sna_bridge":quarterly,"growth_bridge_diagnostics":growth_bridge,"growth_bridge_diagnostic_rows":len(growth_bridge),"quarterly_sna_bridge_period":[quarterly[0]["quarter"],quarterly[-1]["quarter"]],"quarterly_sna_bridge_rows":len(quarterly),"quarterly_sna_anchor_year":2025,"quarterly_sna_anchor_annual_gdp_million_1990_intl_usd":next(r["real_gdp_million_1990_intl_usd"] for r in history if r["year"]==2025),"appendix1_factor_period":[int(appendix1[0]["year"]),int(appendix1[-1]["year"])],"appendix1_factor_diagnostics":appendix1_diagnostics,"appendix1_factor_diagnostic_rows":len(appendix1_diagnostics),"appendix1_annual_gdp":[{"year":int(r["year"]),"gdp_per_capita_1990_intl_usd":fnum(r["gdp_per_capita_1990_intl_usd"]),"population_thousand":fnum(r["population_thousand"]),"source_id":r["source_id"]} for r in appendix1],"factor_period":[1937,1970],
         "factor_diagnostics":diagnostics,"factor_diagnostic_rows":len(diagnostics),
         "jip_factor_period":[int(jip[0]["year"]),int(jip[-1]["year"])],"jip_factor_diagnostics":jip_diagnostics,"jip_factor_diagnostic_rows":len(jip_diagnostics),
         "jip2015_factor_period":[int(jip2015_indices[0]["year"]),int(jip2015_indices[-1]["year"])],"jip2015_factor_indices":jip2015_index_rows,"jip2015_factor_index_rows":len(jip2015_index_rows),"jip2015_growth_accounting_periods":jip2015_period_rows,"jip2015_growth_accounting_period_rows":len(jip2015_period_rows),
@@ -373,6 +416,10 @@ def write_outputs(result):
     with (OUT/"long_run_annual.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(result["history"][0].keys()))
         w.writeheader(); w.writerows(result["history"])
+    with (OUT/"growth_bridge_diagnostics.csv").open("w",encoding="utf-8",newline="") as f:
+        rows=result["growth_bridge_diagnostics"]
+        if rows:
+            w=csv.DictWriter(f,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     with (OUT/"quarterly_sna_bridge.csv").open("w",encoding="utf-8",newline="") as f:
         rows=result["quarterly_sna_bridge"]
         if rows:

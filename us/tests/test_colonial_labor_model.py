@@ -237,3 +237,24 @@ if __name__ == "__main__":
             self.assertEqual(sum(int(r["total_value_added_gdp_2003_usd"])
                                  for r in components), int(row["real_gdp_2003_usd"]))
             self.assertIn("population is contextual", row["method_note"])
+
+    def test_13_colony_annual_sector_accounts_and_gdp_identity(self):
+        colonies = read_rows("colonial_13_colony_sectoral_accounts.csv")
+        national = read_rows("colonial_13_colony_national_gdp.csv")
+        self.assertEqual(len(colonies), 13 * 125 * 3)
+        self.assertEqual(len(national), 125 * 3)
+        self.assertEqual({r["colony"] for r in colonies}, {
+            "Connecticut", "Delaware", "Georgia", "Maryland", "Massachusetts",
+            "New Hampshire", "New Jersey", "New York", "North Carolina",
+            "Pennsylvania", "Rhode Island", "South Carolina", "Virginia"})
+        for r in colonies:
+            if r["gdp_value_added_2003_usd"] == "":
+                self.assertEqual(r["data_class"], "not_separately_observed_or_not_yet_established")
+                continue
+            va = sum(int(r[s + "_value_added_2003_usd"])
+                     for s in ("agriculture", "manufacturing", "trade", "other_services"))
+            self.assertEqual(va, int(r["gdp_value_added_2003_usd"]))
+            self.assertEqual(int(r["gdp_identity_check"]), va)
+        for r in national:
+            self.assertEqual(int(r["accounting_residual_2003_usd"]), 0)
+            self.assertEqual(int(r["colonies_listed"]), 13)

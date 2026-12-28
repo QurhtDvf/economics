@@ -2,12 +2,13 @@
   "status": "ok",
   "historical_period": [
     1721,
-    2010
+    2025
   ],
-  "historical_method": "Published GDP-per-capita benchmarks; log-linear interpolation between benchmark years.",
+  "historical_method": "Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; 2011-2025 linked by World Bank real GDP growth rates with annual population observations.",
   "historical_unit": "million 1990 international dollars",
   "benchmark_count": 17,
-  "annual_history_rows": 290,
+  "wdi_growth_linked_rows": 15,
+  "annual_history_rows": 305,
   "history": [
     {
       "year": 1721,
@@ -2328,6 +2329,126 @@
       "real_gdp_million_1990_intl_usd": 2816919,
       "data_class": "benchmark",
       "source_id": "saito_settsu_2024_table1"
+    },
+    {
+      "year": 2011,
+      "gdp_per_capita_1990_intl_usd": 21991.778973829623,
+      "population_million": 127.833,
+      "real_gdp_million_1990_intl_usd": 2811275.081561562,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2012,
+      "gdp_per_capita_1990_intl_usd": 22390.139914200034,
+      "population_million": 127.629,
+      "real_gdp_million_1990_intl_usd": 2857631.1671094364,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2013,
+      "gdp_per_capita_1990_intl_usd": 22870.304553636306,
+      "population_million": 127.445,
+      "real_gdp_million_1990_intl_usd": 2914705.9638381787,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2014,
+      "gdp_per_capita_1990_intl_usd": 23108.13300652024,
+      "population_million": 127.276,
+      "real_gdp_million_1990_intl_usd": 2941110.7365378696,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2015,
+      "gdp_per_capita_1990_intl_usd": 23549.052342394665,
+      "population_million": 127.141,
+      "real_gdp_million_1990_intl_usd": 2994050.0638644,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2016,
+      "gdp_per_capita_1990_intl_usd": 23727.2003562554,
+      "population_million": 127.076,
+      "real_gdp_million_1990_intl_usd": 3015157.7124715107,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2017,
+      "gdp_per_capita_1990_intl_usd": 24132.149679634993,
+      "population_million": 126.972,
+      "real_gdp_million_1990_intl_usd": 3064107.309122614,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2018,
+      "gdp_per_capita_1990_intl_usd": 24364.34040955001,
+      "population_million": 126.811,
+      "real_gdp_million_1990_intl_usd": 3089666.371675446,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2019,
+      "gdp_per_capita_1990_intl_usd": 24323.31892986209,
+      "population_million": 126.633,
+      "real_gdp_million_1990_intl_usd": 3080134.846045226,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2020,
+      "gdp_per_capita_1990_intl_usd": 23350.076934827364,
+      "population_million": 126.261,
+      "real_gdp_million_1990_intl_usd": 2948204.0638682377,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2021,
+      "gdp_per_capita_1990_intl_usd": 24293.802633307983,
+      "population_million": 125.681593,
+      "real_gdp_million_1990_intl_usd": 3053283.8149817423,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2022,
+      "gdp_per_capita_1990_intl_usd": 24726.8177004312,
+      "population_million": 125.124989,
+      "real_gdp_million_1990_intl_usd": 3093942.792771459,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2023,
+      "gdp_per_capita_1990_intl_usd": 25026.721147405766,
+      "population_million": 124.51665,
+      "real_gdp_million_1990_intl_usd": 3116243.477759122,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2024,
+      "gdp_per_capita_1990_intl_usd": 25075.64077716973,
+      "population_million": 123.975371,
+      "real_gdp_million_1990_intl_usd": 3108761.8684123456,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
+    },
+    {
+      "year": 2025,
+      "gdp_per_capita_1990_intl_usd": 25500.00964450523,
+      "population_million": 123.366734,
+      "real_gdp_million_1990_intl_usd": 3145852.906811111,
+      "data_class": "wdi_growth_linked",
+      "source_id": "world_bank_wdi_ny_gdp_mktp_kd_sp_pop_totl"
     }
   ],
   "factor_period": [
@@ -2931,8 +3052,9 @@
   },
   "limitations": [
     "Annual values between historical benchmarks are interpolations, not observed annual GDP.",
-    "Historical GDP benchmarks use 1990 international dollars and are not directly comparable to yen-denominated SNA.",
+    "Historical GDP benchmarks use 1990 international dollars. 2011-2025 levels are linked by World Bank real GDP growth rates, not independently observed in 1990 international dollars.",
     "The 1937-1970 factor panel is a separate published 1970-price yen dataset.",
-    "The 2026 onward path is a conditional normalized scenario, not an official forecast."
+    "The 2026 onward path is a conditional normalized scenario, not an official forecast.",
+    "2026 quarterly growth observations are maintained in the separate quarterly model and are not yet spliced into the annual history."
   ]
 }

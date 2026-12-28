@@ -1,0 +1,36 @@
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import unittest
+from build_long_run import run, interpolate_benchmarks, read_csv, DATA
+
+class LongRunReconstructionTests(unittest.TestCase):
+    def test_annual_history_has_unique_years(self):
+        result=run(horizon=5)
+        years=[r["year"] for r in result["history"]]
+        self.assertEqual(len(years),290)
+        self.assertEqual(years,list(range(1721,2011)))
+        self.assertEqual(sum(r["data_class"]=="benchmark" for r in result["history"]),17)
+
+    def test_benchmark_levels(self):
+        result=run(horizon=5)
+        first,last=result["history"][0],result["history"][-1]
+        self.assertAlmostEqual(first["gdp_per_capita_1990_intl_usd"],676)
+        self.assertAlmostEqual(last["gdp_per_capita_1990_intl_usd"],21990)
+        self.assertAlmostEqual(last["population_million"],128.1)
+
+    def test_growth_accounting_panel(self):
+        result=run(horizon=5)
+        self.assertEqual(result["factor_diagnostic_rows"],33)
+        self.assertEqual(result["factor_diagnostics"][0]["year"],1938)
+        self.assertEqual(result["factor_diagnostics"][-1]["year"],1970)
+
+    def test_forecast_is_conditional_and_extends(self):
+        result=run(horizon=5)
+        self.assertEqual([r["year"] for r in result["forecast"]],list(range(2027,2032)))
+        self.assertTrue(all(r["scenario"]=="conditional" for r in result["forecast"]))
+        self.assertLess(result["forecast"][-1]["population_million"],122.595)
+
+if __name__=="__main__":
+    unittest.main()

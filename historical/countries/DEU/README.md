@@ -49,7 +49,7 @@ The GitHub Actions workflow `.github/workflows/germany-historical-data.yml` rebu
 - Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The Next Generation of the Penn World Table,” *American Economic Review*, 105(10), 3150–3182.
 - German Federal Statistical Office (Destatis), GDP and use of GDP long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr02.html
 - German Federal Statistical Office (Destatis), gross fixed capital formation long-term series: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/lrvgr03.html
-- German Federal Statistical Office (Destatis), population by age groups and total population time series: https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/-tables-population-by-age-groups.html?nn=23752
+- German Federal Statistical Office (Destatis), population by age groups and total population time series: https://genesis.destatis.de/datenbank/online/statistic/12411/table/12411-0001
 - German Federal Statistical Office (Destatis), persons engaged in economic activity, national and domestic concepts: https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/personse-economic-activity.html
 - German Federal Statistical Office (Destatis), population and labour participation (national concept): https://www.destatis.de/EN/Themes/Labour/Labour-Market/Employment/Tables/population-labour-participation-year.html
 - German Federal Statistical Office (Destatis), National accounts — important economic indicators, publication vintage 30 September 2026: https://www.destatis.de/EN/Themes/Economy/National-Accounts-Domestic-Product/Tables/domestic-product-important-economic-indicators.html

@@ -9,9 +9,10 @@ class LongRunReconstructionTests(unittest.TestCase):
     def test_annual_history_has_unique_years(self):
         result=run(horizon=5)
         years=[r["year"] for r in result["history"]]
-        self.assertEqual(len(years),290)
-        self.assertEqual(years,list(range(1721,2011)))
+        self.assertEqual(len(years),305)
+        self.assertEqual(years,list(range(1721,2026)))
         self.assertEqual(sum(r["data_class"]=="benchmark" for r in result["history"]),17)
+        self.assertEqual(sum(r["data_class"]=="wdi_growth_linked" for r in result["history"]),15)
 
     def test_benchmark_levels(self):
         result=run(horizon=5)
@@ -19,6 +20,10 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertAlmostEqual(first["gdp_per_capita_1990_intl_usd"],676)
         self.assertAlmostEqual(last["gdp_per_capita_1990_intl_usd"],21990)
         self.assertAlmostEqual(last["population_million"],128.1)
+        final=result["history"][-1]
+        self.assertEqual(final["year"],2025)
+        self.assertEqual(final["data_class"],"wdi_growth_linked")
+        self.assertAlmostEqual(final["population_million"],123.366734)
 
     def test_growth_accounting_panel(self):
         result=run(horizon=5)

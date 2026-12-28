@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Download and normalize UK historical macroeconomic source data.
+
+The pipeline preserves source observations and their original units. It does not
+interpolate missing years or silently splice incompatible territorial/price bases.
+"""
+from __future__ import annotations
+import csv, datetime as dt, io, json, re, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data" / "historical"
+RAW = DATA / "raw"
+SOURCES = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+USER_AGENT = "notate-lab-economics-historical-data/1.0"
+
+def download(url: str, dest: Path) -> bytes:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=90) as response:
+        payload = response.read()
+    dest.write_bytes(payload)
+    return payload
+
+def read_csv_bytes(payload: bytes):
+    text = payload.decode("utf-8-sig", errors="replace")
+    return list(csv.DictReader(io.StringIO(text)))
+
+def territory_for(year: int) -> str:
+    if year == 1086:
+        return "England (Domesday benchmark)"
+    if year < 1700:
+        return "England"
+    if year <= 1800:
+        return "Great Britain"
+    if year <= 1920:
+        return "United Kingdom of Great Britain and Ireland"
+    if year == 1921:
+        return "United Kingdom; partition transition"
+    return "United Kingdom (post-partition)"
+
+def write_rows(path: Path, rows, fields):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+def fetch_millennium():
+    source = SOURCES["primary_historical"]
+    result = {}
+    for freq, url in source["urls"].items():
+        payload = download(url, RAW / f"boe_millennium_{freq}.csv")
+        rows = read_csv_bytes(payload)
+        normalized = []
+        for row in rows:
+            try:
+                year = int(float(row.get("year") or 0))
+            except ValueError:
+                continue
+            value_text = (row.get("value") or "").strip()
+            try:
+                value = float(value_text.replace(",", "")) if value_text else ""
+            except ValueError:
+                value = ""
+            period = row.get("period") or str(year)
+            normalized.append({
+                "period":period,"year":year,"frequency":freq,
+                "variable_id":row.get("variable_id",""),
+                "variable":row.get("variable",""),
+                "value":value,"unit":row.get("unit",""),
+                "territory":territory_for(year),
+                "price_basis":"",
+                "status":"reconstructed",
+                "source_id":source["id"],
+                "source_url":url,
+                "method":"Bank of England Millennium dataset compilation; original source notes retained in source workbook."
+            })
+        result[freq] = normalized
+        fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
+        write_rows(DATA / f"millennium_{freq}.csv", normalized, fields)
+    return result
+
+def parse_ons_csv(payload: bytes, series):
+    text = payload.decode("utf-8-sig", errors="replace")
+    lines = text.splitlines()
+    reader = csv.reader(lines)
+    rows = list(reader)
+    header_index = None
+    for i, row in enumerate(rows[:20]):
+        joined = " ".join(cell.lower() for cell in row)
+        if ("year" in joined or "quarter" in joined or "month" in joined) and "value" in joined:
+            header_index = i
+            break
+    if header_index is None:
+        # ONS generator files commonly contain six metadata lines followed by Year, CODE, ...
+        header_index = next((i for i,r in enumerate(rows[:30]) if r and r[0].strip().lower() in ("year","quarter","month")), None)
+    if header_index is None:
+        raise ValueError(f"Could not locate ONS data header for {series['cdid']}")
+    header = [x.strip().lower() for x in rows[header_index]]
+    period_col = next((i for i,x in enumerate(header) if x in ("year","quarter","month","time")), 0)
+    value_col = next((i for i,x in enumerate(header) if x == "value"), len(header)-1)
+    out = []
+    for row in rows[header_index+1:]:
+        if len(row) <= max(period_col,value_col):
+            continue
+        period = row[period_col].strip()
+        raw = row[value_col].strip().replace(",","")
+        if not period or not raw or raw in (":","..","-"):
+            continue
+        try:
+            value = float(raw)
+        except ValueError:
+            continue
+        m = re.search(r"(18|19|20)\d{2}", period)
+        if not m:
+            continue
+        year = int(m.group(0))
+        out.append({
+            "period":period,"year":year,"frequency":series["frequency"],
+            "variable_id":series["id"],"variable":series["description"],
+            "value":value,"unit":series["unit"],
+            "territory":"United Kingdom (ONS statistical geography)",
+            "price_basis":series["unit"],
+            "status":"observed","source_id":"ons_"+series["cdid"].lower(),
+            "source_url":series["url"],
+            "method":"ONS published time-series download; latest available vintage at retrieval."
+        })
+    return out
+
+def fetch_ons():
+    result = []
+    for series in SOURCES["ons_series"]:
+        url = "https://www.ons.gov.uk/generator?format=csv&uri=" + series["url"].split(".uk",1)[1]
+        payload = download(url, RAW / f"ons_{series['cdid'].lower()}.csv")
+        result.extend(parse_ons_csv(payload, series))
+    fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
+    write_rows(DATA / "ons_series.csv", result, fields)
+    return result
+
+def fetch_research_workbooks():
+    """Keep the scholarly source workbooks byte-for-byte; no invented sheet mapping."""
+    inventory = []
+    for item in SOURCES["research_workbooks"]:
+        dest = RAW / (item["id"] + "." + item["format"])
+        try:
+            payload = download(item["url"], dest)
+            inventory.append({**item,"local_file":str(dest.relative_to(ROOT)),"bytes":len(payload),"download_status":"downloaded"})
+        except Exception as exc:
+            inventory.append({**item,"local_file":str(dest.relative_to(ROOT)),"download_status":"failed","error":str(exc)})
+    (DATA / "research_workbook_inventory.json").write_text(json.dumps(inventory,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return inventory
+
+def build_catalog(millennium, ons, workbooks):
+    rows = []
+    for freq, items in millennium.items():
+        rows.extend(items)
+    rows.extend(ons)
+    fields = ["period","year","frequency","variable_id","variable","value","unit","territory","price_basis","status","source_id","source_url","method"]
+    rows.sort(key=lambda r:(r["year"],r["frequency"],r["variable_id"]))
+    write_rows(DATA / "observations_long.csv", rows, fields)
+    coverage = {}
+    for row in rows:
+        key = row["variable_id"]
+        entry = coverage.setdefault(key,{"variable":row["variable"],"unit":row["unit"],"frequency":row["frequency"],"first_year":row["year"],"last_year":row["year"],"observations":0,"statuses":set(),"sources":set()})
+        entry["first_year"] = min(entry["first_year"],row["year"])
+        entry["last_year"] = max(entry["last_year"],row["year"])
+        entry["observations"] += 1
+        entry["statuses"].add(row["status"])
+        entry["sources"].add(row["source_id"])
+    serial = {k:{**v,"statuses":sorted(v["statuses"]),"sources":sorted(v["sources"])} for k,v in sorted(coverage.items())}
+    summary = {
+        "generated_at_utc":dt.datetime.now(dt.timezone.utc).isoformat(),
+        "row_count":len(rows),"series_count":len(serial),
+        "series":serial,
+        "territorial_breaks":SOURCES["territorial_breaks"],
+        "workbooks":workbooks,
+        "warnings":[
+            "1086 is a Domesday benchmark, not an annual GDP observation.",
+            "The Millennium dataset is a compiled historical series; source-specific estimates are not equivalent to modern official observations.",
+            "ONS series may overlap earlier estimates but must not be mechanically concatenated without checking units, seasonal adjustment, price basis and revisions.",
+            "Research workbooks are preserved as source files; their detailed tables require series-level mapping before model calibration."
+        ]
+    }
+    (DATA / "summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return summary
+
+def main():
+    DATA.mkdir(parents=True,exist_ok=True)
+    millennium = fetch_millennium()
+    ons = fetch_ons()
+    workbooks = fetch_research_workbooks()
+    summary = build_catalog(millennium,ons,workbooks)
+    print(f"Imported {summary['row_count']} observations across {summary['series_count']} series.")
+    print(f"Research workbooks downloaded: {sum(x['download_status']=='downloaded' for x in workbooks)}/{len(workbooks)}")
+    print(f"Output: {DATA / 'observations_long.csv'}")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"Historical data ingestion failed: {exc}",file=sys.stderr)
+        raise

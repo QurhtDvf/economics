@@ -4,8 +4,7 @@ async function loadColonialData(){
  const en=document.documentElement.lang==="en";
  const dataBase=en?"../data/":"./data/";
  const parse=text=>{
-  const lines=text.trim().split(/\r?
-/); const rows=[];
+  const lines=text.trim().split(/\r?\n/); const rows=[];
   for(const line of lines.slice(1)){
    const out=[];let value="",quoted=false;
    for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){out.push(value);value="";}else value+=ch;}

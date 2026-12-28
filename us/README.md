@@ -110,3 +110,4 @@ GDPの主系列は人口×一人当たりGDP方式ではなく、農業・工芸
 - `colonial_13_colony_sectoral_accounts.csv`：13植民地×年×シナリオの農業・製造業・交易・その他サービス別の労働投入、総産出、中間投入、付加価値。未成立・未分離・個別配分未確認の植民地年は空欄。
 - `colonial_13_colony_national_gdp.csv`：上記植民地別勘定を合計した1650～1774年の年次GDPシナリオ。初期年は推計対象植民地数を併記し、未配分の前身植民地を含まない。
 - `colonial_sectoral_gdp_model.csv`：地域別の3部門較正系列。13植民地別勘定とは別の比較・較正系列であり、主系列として混同しない。
+- `colonial_commodity_export_observations.csv`：HSUS米輸出、South Carolina・Georgia藍輸出、Virginiaタバコ輸出の掲載年数量。農業生産の検証用であり、輸出量をGDPに直接加算しない。

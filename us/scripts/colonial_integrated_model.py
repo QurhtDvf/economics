@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Integrated colonial population, labor, and GDP reconstruction, 1650-1774."""
+from __future__ import annotations
+import csv, math
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+REGIONS = {
+ "New England": {"colonies":{"Maine","New Hampshire","Plymouth","Massachusetts","Rhode Island","Connecticut"},"ens0":.005,"age0":.52,"sector0":(.78,.12,.10),"age1774":.46},
+ "Middle Colonies": {"colonies":{"New York","New Jersey","Pennsylvania","Delaware"},"ens0":.005,"age0":.52,"sector0":(.75,.14,.11),"age1774":.50},
+ "South Atlantic": {"colonies":{"Maryland","Virginia","North Carolina","South Carolina","Georgia"},"ens0":.02,"age0":.52,"sector0":(.86,.075,.065),"age1774":.52},
+}
+def read(name):
+ with (DATA/name).open(encoding="utf-8-sig",newline="") as f: return list(csv.DictReader(f))
+def write(name, rows):
+ with (DATA/name).open("w",encoding="utf-8",newline="") as f:
+  w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+def interpolate(points, year, logarithmic=False):
+ points=sorted(points)
+ if not points or year<points[0][0] or year>points[-1][0]: return None
+ for i,(y,v) in enumerate(points):
+  if y==year:return v
+  if i and year<y:
+   y0,v0=points[i-1]; weight=(year-y0)/(y-y0)
+   if logarithmic and v0>0 and v>0:return math.exp(math.log(v0)+(math.log(v)-math.log(v0))*weight)
+   return v0+(v-v0)*weight
+ return points[-1][1]
+def region_of(colony):
+ for region, spec in REGIONS.items():
+  if colony in spec["colonies"]: return region
+ return None
+def main():
+ colony_rows=read("colonial_population_by_colony.csv")
+ race_rows=read("colonial_population_by_race.csv")
+ labor_anchor=read("colonial_labor_income_1774.csv")
+ occupation_rows=read("colonial_occupation_mix_1774.csv")
+ # Annual colony population and race panel. Race is only filled within actual benchmark coverage.
+ colony_out=[]
+ for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
+  points=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
+  race_points=[(int(r["year"]),int(r["black_population_persons"])/int(r["total_population_persons"])) for r in race_rows if r["colony"]==colony]
+  for year in range(1650,1771):
+   pop=interpolate(points,year,True)
+   if pop is None: continue
+   share=interpolate(race_points,year) if 1680<=year<=1750 else None
+   colony_out.append({"year":year,"colony_or_historical_unit":colony,"region":region_of(colony),"population_persons":round(pop),
+    "black_population_persons_if_supported":round(pop*share) if share is not None else "",
+    "black_share_pct_if_supported":round(share*100,4) if share is not None else "",
+    "population_data_class":"historical_decennial_colony_estimate" if any(y==year for y,_ in points) else "annual_log_interpolation",
+    "race_data_class":"published_or_interpolated_race_benchmark" if share is not None else "not_available_outside_race_benchmark",
+    "method_note":"No legal status inferred from race. Historical colony mergers follow HSUS Z 1-19."})
+ write("colonial_annual_population_by_colony.csv",colony_out)
+ # Region population and race shares.
+ pop_points={}; race_points={}
+ for region,spec in REGIONS.items():
+  by_year={}
+  for r in colony_rows:
+   if r["colony_or_historical_unit"] in spec["colonies"] and int(r["year"])<=1770 and r["population_estimate_persons"].strip():
+    by_year[int(r["year"])]=by_year.get(int(r["year"]),0)+int(r["population_estimate_persons"])
+  anchor=next(x for x in labor_anchor if x["region"]==region)
+  by_year[1774]=int(anchor["population_total_persons"])
+  pop_points[region]=list(by_year.items())
+  race_points[region]=[]
+  for year in (1680,1720,1740,1750):
+   rows=[r for r in race_rows if int(r["year"])==year and r["colony"] in spec["colonies"]]
+   if rows:
+    race_points[region].append((year,sum(int(x["black_population_persons"]) for x in rows)/sum(int(x["total_population_persons"]) for x in rows)))
+ pop_out=[]; status_out=[]; labor_out=[]; gdp_out=[]; occupation_out=[]
+ for region,spec in REGIONS.items():
+  anchor=next(x for x in labor_anchor if x["region"]==region)
+  pop1774=int(anchor["population_total_persons"]); non1774=int(anchor["population_free_persons"])
+  ens1774=int(anchor["enslaved_population_persons"]); free_lf1774=int(anchor["free_labor_force_persons"])
+  ens_lf1774=int(anchor["enslaved_labor_force_persons"]); total_lf1774=int(anchor["total_labor_force_persons"])
+  free_rate=free_lf1774/non1774; enslaved_rate=ens_lf1774/ens1774
+  occ_region="Southern Colonies" if region=="South Atlantic" else region
+  occ=[r for r in occupation_rows if r["region"]==occ_region]
+  get=lambda key: next(float(r["share_of_free_household_heads_pct"])/100 for r in occ if r["occupation_group"]==key)
+  farm,prof,menial=get("farm_operators"),get("professions_commerce_crafts"),get("menial_laborers_and_no_wealth")
+  sector_end=(farm+.5*menial,.5*prof,.5*prof); sector_sum=sum(sector_end)
+  sector_end=tuple(x/sector_sum for x in sector_end)
+  for year in range(1650,1775):
+   population=interpolate(pop_points[region],year,True)
+   if population is None: continue
+   race_share=interpolate(race_points[region],year) if 1680<=year<=1750 else None
+   pop_out.append({"year":year,"region":region,"total_population_persons":round(population),
+    "black_population_persons_if_supported":round(population*race_share) if race_share is not None else "",
+    "black_share_pct_if_supported":round(race_share*100,4) if race_share is not None else "",
+    "population_source_class":"LINDERT_WILLIAMSON_2014_TABLE1" if year==1774 else "HSUS_Z1_19_annual_interpolation",
+    "race_source_class":"published_or_interpolated_1680_1750" if race_share is not None else "not_available"})
+   t=(year-1650)/124
+   ens_base=spec["ens0"]+(ens1774/pop1774-spec["ens0"])*t
+   under_base=spec["age0"]+(spec["age1774"]-spec["age0"])*t
+   for scenario,sign,tfp_growth in (("low",-1,.001),("base",0,.0025),("high",1,.004)):
+    distance=(1774-year)/124
+    under=max(.35,min(.62,under_base-sign*.02*distance))
+    enslaved_share=max(0,min(.75,ens_base+sign*.03*distance))
+    enslaved=round(population*enslaved_share); nonenslaved=round(population)-enslaved
+    if year==1774:
+     enslaved=ens1774; nonenslaved=non1774
+     free_lf=free_lf1774; enslaved_lf=ens_lf1774
+    else:
+     age_adjustment=(1-under-.04)/(1-spec["age1774"]-.04)
+     free_lf=round(nonenslaved*max(.12,min(.55,free_rate+sign*.025*distance))*age_adjustment)
+     enslaved_lf=round(enslaved*max(.25,min(.85,enslaved_rate+sign*.03*distance))*age_adjustment)
+    total_lf=free_lf+enslaved_lf
+    sector_start=spec["sector0"]
+    shares=tuple(sector_start[i]+(sector_end[i]-sector_start[i])*t for i in range(3))
+    norm=sum(shares); shares=tuple(x/norm for x in shares)
+    ag_workers=round(total_lf*shares[0]); craft_workers=round(total_lf*shares[1]); trade_workers=total_lf-ag_workers-craft_workers
+    status_out.append({"year":year,"region":region,"scenario":scenario,"total_population_persons":round(population),
+     "black_population_persons_if_supported":round(population*race_share) if race_share is not None else "",
+     "enslaved_population_persons_modeled":enslaved,"nonenslaved_population_persons_modeled":nonenslaved,
+     "free_black_population_persons_observed":"","enslaved_share_model":round(enslaved_share,6),
+     "legal_status_data_class":"published_1774_regional_status_anchor" if year==1774 else "modeled_status_share_scenario",
+     "age_structure_data_class":"published_anchor_or_proxy","method_note":"Black/Negro race category is not legal status. Free Black count remains missing unless directly enumerated."})
+    labor_out.append({"year":year,"region":region,"scenario":scenario,"population_persons":round(population),
+     "under16_share_model":round(under,5),"working_age_share_model":round(1-under-.04,5),"age65plus_share_assumed":.04,
+     "enslaved_share_model":round(enslaved_share,6),"enslaved_population_persons_model":enslaved,
+     "nonenslaved_population_persons_model":nonenslaved,"nonenslaved_labor_force_persons":free_lf,
+     "enslaved_labor_force_persons":enslaved_lf,"total_labor_force_persons":total_lf,
+     "nonenslaved_lfp_model":round(free_lf/nonenslaved,6),"enslaved_lfp_model":round(enslaved_lf/enslaved,6) if enslaved else 0,
+     "agriculture_labor_share_model":round(shares[0],6),"craft_manufacturing_labor_share_model":round(shares[1],6),
+     "trade_services_labor_share_model":round(shares[2],6),"agriculture_workers_model":ag_workers,
+     "craft_manufacturing_workers_model":craft_workers,"trade_services_workers_model":trade_workers,
+     "age_input_class":"modeled_age_structure","status_input_class":"published_1774_anchor" if year==1774 else "scenario_status_estimate",
+     "labor_input_class":"published_1774_labor_force" if year==1774 else "modeled_from_1774_rates_and_age"})
+    effective_labor=ag_workers+1.20*craft_workers+1.35*trade_workers
+    effective_anchor=total_lf1774*(sector_end[0]+1.20*sector_end[1]+1.35*sector_end[2])
+    capital_proxy=(population/pop1774)**.85; alpha=.30
+    tfp=(1+tfp_growth)**(year-1774)
+    gdp=pop1774*1430*tfp*(capital_proxy**alpha)*(max(.0001,effective_labor/effective_anchor)**(1-alpha))
+    gdp_out.append({"year":year,"region":region,"scenario":scenario,"population_persons":round(population),
+     "labor_force_persons_model_or_benchmark":total_lf,"effective_labor_index":round(effective_labor,2),
+     "capital_land_capacity_proxy_index":round(capital_proxy,6),"tfp_index":round(tfp,6),"capital_exponent_alpha":alpha,
+     "tfp_growth_assumption_pct":round(tfp_growth*100,2),"real_gdp_2003_usd_model":round(gdp),
+     "real_gdp_per_capita_2003_usd_model":round(gdp/population,2),
+     "1774_region_gdp_anchor_2003_usd":round(pop1774*1430),"price_basis":"2003_USD",
+     "production_function_method":"Cobb-Douglas: Y=A*K^alpha*L_eff^(1-alpha); K proxy=(population/1774 population)^0.85; effective labor weights 1.00/1.20/1.35. TFP growth is scenario input."})
+    occupation_out.append({"year":year,"region":region,"scenario":scenario,
+     "agriculture_labor_share_proxy":round(shares[0],6),"craft_manufacturing_labor_share_proxy":round(shares[1],6),
+     "trade_services_labor_share_proxy":round(shares[2],6),"mapped_1774_agriculture_share_pct":round(sector_end[0]*100,2),
+     "mapped_1774_crafts_share_pct":round(sector_end[1]*100,2),"mapped_1774_trade_services_share_pct":round(sector_end[2]*100,2),
+     "mapping_note":"1774 free household heads: farm operators + half of menial/no-wealth mapped to agriculture; professions-commerce-crafts split equally between crafts and trade. Proxy, not observed labor-force sector distribution."})
+ write("colonial_population_by_region_annual.csv",pop_out)
+ write("colonial_population_status_reconstruction.csv",status_out)
+ write("colonial_labor_force_reconstruction.csv",labor_out)
+ write("colonial_gdp_labor_model.csv",gdp_out)
+ write("colonial_occupation_mix_recalibration.csv",occupation_out)
+ # Base-scenario national aggregate for existing historical GDP chart.
+ by_year={}
+ for r in gdp_out:
+  if r["scenario"]=="base":
+   z=by_year.setdefault(r["year"],{"population":0,"gdp":0})
+   z["population"]+=r["population_persons"];z["gdp"]+=r["real_gdp_2003_usd_model"]
+ aggregate=[]
+ for year,z in sorted(by_year.items()):
+  aggregate.append({"year":year,"population_persons":z["population"],"real_gdp_per_capita_2003_usd":round(z["gdp"]/z["population"],2),
+   "real_gdp_2003_usd":z["gdp"],"annual_pc_gdp_growth_assumption_pct":"","data_class":"integrated_cobb_douglas_base_scenario",
+   "benchmark_source_id":"LINDERT_WILLIAMSON_2014_TABLE1","population_source_id":"HSUS_Z1_19",
+   "is_direct_gdp_observation":"false","method_note":"Aggregated base scenario from regional Cobb-Douglas model; not a direct historical GDP observation."})
+ write("colonial_gdp_reconstruction.csv",aggregate)
+ return {"population":len(pop_out),"status":len(status_out),"labor":len(labor_out),"gdp":len(gdp_out),"colony_population":len(colony_out),"national_gdp":len(aggregate)}
+if __name__=="__main__": print(main())

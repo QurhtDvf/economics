@@ -83,3 +83,14 @@ python -m unittest discover -s tests -v
 ## Virginia郡別tithablesの転写データ
 
 公開転写から確認できるWashingtonの1760年・1769年・1770年の教区／農園別tithablesと、NPS刊行資料のRiver Farm年次標本を `data/virginia_tithable_observations.csv` に収録した。これらは郡全体の完全な税簿ではなく、雇用労働者と奴隷化された人々が混在する標本であるため、全件を `validation_only` とし、Virginia全体の人口・奴隷人口・労働力の較正には直接使用しない。検証スクリプトは `scripts/build_virginia_tithables.py`。郡別の完全な税簿の転写と捕捉率推定は未完了である。
+
+
+## Virginia・South Carolina・New Yorkの史料データ化とGDP接続
+
+- `virginia_county_tithable_register.csv`：Virginia郡別tithablesの所蔵範囲。Norfolk、Westmoreland、Prince Edward、Chesterfield、Orange、Lunenburg等。所蔵目録であり、未転写の郡別数量を示すものではない。
+- `south_carolina_plantation_ledger_entries.csv`：John Cordes Estate Book（1764年）とWeston Family Papers（1764～1769年）のページ単位転写用スキーマ。原簿の数量・金額は取得できたものだけを入力し、空欄を推計値で埋めない。
+- `new_york_naval_office_entries.csv`：New York Naval Office Shipping Lists（1713～1765年）の船舶・貨物・奴隷化された人々・年季奉公人の転写用スキーマ。
+- `colonial_archival_gdp_value_added_bridge.csv`：農園会計から生産物・サービス産出額－中間投入を計算する粗付加価値ブリッジ。資産評価、奴隷化された人々の評価・移転、輸入貨物、再輸出はGDPに加算しない。
+- `scripts/build_archival_microdata.py`：転写スキーマを検証し、利用可能な農園会計行から粗付加価値を生成する。現在の所蔵目録だけでは個別原簿の数値が得られないため、空テンプレートは空のまま維持する。
+
+今回、Virginiaの郡別所蔵範囲、South CarolinaのCordes／Weston会計資料、New Yorkの港湾記録の収録項目と残存期間を明確化した。ただし、郡税簿・農園会計・船舶返却簿のページ単位の数量転写は未完了であり、GDPへの植民地別再較正も未実施である。所蔵目録を数値データとして誤用しない。

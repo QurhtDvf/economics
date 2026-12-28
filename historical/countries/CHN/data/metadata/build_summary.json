@@ -1,7 +1,7 @@
 {
   "country": "CHN",
   "country_name": "China",
-  "built_at": "2026-12-28T11:36:59Z",
+  "built_at": "2026-12-28T11:41:34Z",
   "mpd_rows": 776,
   "mpd_sources_rows": 181,
   "mpd_gdppc_values": 136,
@@ -29,7 +29,7 @@
       "bytes": 4903804,
       "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
       "sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
-      "retrieved_at": "2026-12-28T11:36:55Z"
+      "retrieved_at": "2026-12-28T11:41:29Z"
     },
     "pwt110.xlsx": {
       "source": "Penn World Table 11.0",
@@ -38,7 +38,7 @@
       "bytes": 5839841,
       "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
       "sha1": "f6045409aae2b7e468ba7e97952cbd7cd530a9eb",
-      "retrieved_at": "2026-12-28T11:36:55Z"
+      "retrieved_at": "2026-12-28T11:41:29Z"
     }
   }
 }

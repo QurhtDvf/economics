@@ -169,7 +169,7 @@ def parse_population_genesis(url):
  for table in parser.tables:
   for row in table:
    if len(row)<2:continue
-   match=re.fullmatch(r"\\s*31\\.12\\.(19\\d{2}|20\\d{2})\\s*",row[0])
+   match=re.fullmatch(r"\s*31\.12\.(19\d{2}|20\d{2})\s*",row[0])
    if not match:continue
    digits=re.sub(r"[^0-9]","",row[1])
    if digits:

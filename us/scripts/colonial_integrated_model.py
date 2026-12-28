@@ -35,6 +35,7 @@ def main():
  labor_anchor=read("colonial_labor_income_1774.csv")
  occupation_rows=read("colonial_occupation_mix_1774.csv")
  evidence_rows=read("colonial_colony_legal_status_evidence.csv")
+ colony_population_observations=read("colonial_colony_population_observations.csv")
  age_rows=read("colonial_age_structure.csv")
  sex_rows=read("colonial_age_sex_observations.csv")
  # Annual colony population and race panel. Race is only filled within actual benchmark coverage.
@@ -76,7 +77,7 @@ def main():
  colony_pop_points={}
  for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
   colony_pop_points[colony]=[(int(r["year"]),int(r["population_estimate_persons"])) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770]
-  if colony=="Maryland": colony_pop_points[colony].append((1755,153505))
+  colony_pop_points[colony].extend((int(r["year"]),int(r["population_persons"])) for r in colony_population_observations if r["colony"]==colony)
  colony_legal_out=[]
  colony_status_index={}
  # 1774 colony populations are allocated within each region using the last available colony population weights.
@@ -137,8 +138,9 @@ def main():
    members=[c for c in colony_pop_points if c in spec["colonies"] and (year,c,"base") in colony_status_index]
    regional_pop=interpolate(pop_points[region],year,True)
    if not members or not regional_pop: continue
-   direct_md=(year==1755 and region=="South Atlantic" and "Maryland" in members)
-   fixed_md=153505 if direct_md else 0
+   maryland_pop_anchors={1700:34172,1704:36128,1710:43683,1712:45784,1755:153505}
+   direct_md=(year in maryland_pop_anchors and region=="South Atlantic" and "Maryland" in members)
+   fixed_md=maryland_pop_anchors.get(year,0) if direct_md else 0
    other=[c for c in members if not (direct_md and c=="Maryland")]
    raw_other=sum(colony_status_index[(year,c,"base")]["population_persons"] for c in other)
    target_other=max(0,round(regional_pop)-fixed_md)

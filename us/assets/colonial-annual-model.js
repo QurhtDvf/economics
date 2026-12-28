@@ -1,7 +1,7 @@
 async function loadColonialAnnualModel(){
  const root=document.querySelector("#colonial-annual-model");if(!root)return;
  const en=document.documentElement.lang==="en",base=en?"../data/":"./data/";
- const read=async f=>{const r=await fetch(base+f+"?v=dfcf657");if(!r.ok)throw Error("Missing "+f);return r.text();};
+ const read=async f=>{const r=await fetch(base+f+"?v=fcd3bb4");if(!r.ok)throw Error("Missing "+f);return r.text();};
  const parse=t=>{const lines=t.trim().split(/\r?\n/);const row=line=>{const a=[];let v="",q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){v+='"';i++;}else q=!q;}else if(c===","&&!q){a.push(v);v="";}else v+=c;}a.push(v);return a;};return {head:row(lines[0]),rows:lines.slice(1).map(row)};};
  try{
   const [popText,colText,natText,revText]=await Promise.all([read("colonial_population_status_reconstruction.csv"),read("colonial_13_colony_sectoral_accounts.csv"),read("colonial_13_colony_national_gdp.csv"),read("revolutionary_era_income_scenarios.csv")]);

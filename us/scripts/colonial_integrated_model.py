@@ -85,6 +85,20 @@ def main():
    rows=[r for r in race_rows if int(r["year"])==year and r["colony"] in spec["colonies"]]
    if rows:
     race_points[region].append((year,sum(int(x["black_population_persons"]) for x in rows)/sum(int(x["total_population_persons"]) for x in rows)))
+ colony_pop_points={}
+ for colony in sorted({r["colony_or_historical_unit"] for r in colony_rows if region_of(r["colony_or_historical_unit"])}):
+  point_map={int(r["year"]):int(r["population_estimate_persons"]) for r in colony_rows if r["colony_or_historical_unit"]==colony and r["population_estimate_persons"].strip() and int(r["year"])<=1770}
+  for obs in colony_population_observations:
+   if obs["colony"]==colony: point_map[int(obs["year"])]=int(obs["population_persons"])
+  colony_pop_points[colony]=sorted(point_map.items())
+ pop1774_by_colony={}
+ for region,spec in REGIONS.items():
+  anchor=next(x for x in labor_anchor if x["region"]==region)
+  members=[c for c in colony_pop_points if c in spec["colonies"] and interpolate(colony_pop_points[c],1770,True) is not None]
+  weights={c:interpolate(colony_pop_points[c],1770,True) for c in members}
+  total=sum(weights.values())
+  for c,w in weights.items():
+   pop1774_by_colony[c]=int(int(anchor["population_total_persons"])*w/total) if total else 0
  # Legal-status evidence and race-only population weights are kept separate.
  legal_status_anchors={}
  for r in evidence_rows:

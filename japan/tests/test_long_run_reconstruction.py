@@ -38,6 +38,8 @@ class LongRunReconstructionTests(unittest.TestCase):
         self.assertEqual(result["jip_factor_period"][0],1994)
         self.assertGreaterEqual(result["jip_factor_period"][1],2023)
         self.assertEqual(result["jip_factor_diagnostics"][0]["year"],1995)
+        self.assertGreater(result["jip_factor_diagnostics"][0]["labour_share"],0.6)
+        self.assertLess(result["jip_factor_diagnostics"][0]["capital_share"],0.4)
         self.assertGreaterEqual(result["jip_factor_diagnostics"][-1]["year"],2022)
         self.assertEqual(result["jip_factor_diagnostic_rows"],result["jip_factor_diagnostics"][-1]["year"]-1994)
         self.assertLess(max(abs(r["accounting_residual_pp"]) for r in result["jip_factor_diagnostics"]),0.05)

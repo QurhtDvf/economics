@@ -30,6 +30,24 @@
       "status": "source_registered"
     }
   ],
+  "historical_gdp_benchmarks": [
+    {
+      "id": "saito_settsu_2024_table1",
+      "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A757.pdf",
+      "coverage": "1721-2010; 17 benchmark years",
+      "method": "GDP per capita in 1990 international dollars multiplied by the corresponding population; log-linear interpolation between published benchmarks",
+      "status": "transcribed_and_annualized"
+    }
+  ],
+  "historical_factor_panels": [
+    {
+      "id": "fukao_makino_settsu_2019_appendix_table_2",
+      "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf",
+      "coverage": "1937-1970 annual GDP, population, employment, capital stock, factor shares and TFP",
+      "method": "Published annual observations; growth-accounting contributions recalculated from adjacent-year log changes and average factor shares",
+      "status": "transcribed_1937_1970"
+    }
+  ],
   "historical_economy": [
     {
       "id": "hit_u_ltes",
@@ -43,7 +61,7 @@
       "url": "https://www.ier.hit-u.ac.jp/Common/publication/DP/DPS-A693.pdf",
       "coverage": "1874-1940 and 1937-1970 appendix series",
       "method": "historical GDP, population, gainful employment, capital stock, factor shares and TFP estimates",
-      "status": "schema_registered"
+      "status": "partially_imported_1937_1970_factor_panel"
     },
     {
       "id": "cabinet_office_sna",

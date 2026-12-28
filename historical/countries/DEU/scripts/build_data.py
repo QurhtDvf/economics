@@ -225,7 +225,7 @@ def build_destatis_real_gdp():
  by_year={r["year"]:r for r in rows}
  for year in sorted(by_year):
   prev=by_year.get(year-1)
-  if prev:
+  if prev and year not in (1991, 2015):
    a=float(prev["real_gdp_chain_index_2020_100"]);b=float(by_year[year]["real_gdp_chain_index_2020_100"])
    by_year[year]["real_gdp_growth_pct"]=fmt((b/a-1)*100.0)
  rows=[by_year[y] for y in sorted(by_year)]

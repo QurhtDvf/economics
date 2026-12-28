@@ -1,3 +1,5 @@
+[Historical Data Explorer](historical-dashboard.html)
+
 # 米国経済モデル
 - [長期統計ダッシュボード（GDP・人口・資本）](data.html)
 

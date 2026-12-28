@@ -2,7 +2,7 @@ name: UK economic model
 on:
   push:
     paths:
-      - "uk/**"
+      - "models/national/europe/northern-europe/united-kingdom/**"
       - ".github/workflows/uk-model.yml"
   workflow_dispatch:
 jobs:
@@ -14,10 +14,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run tests
-        working-directory: uk
+        working-directory: models/national/europe/northern-europe/united-kingdom
         run: python -m unittest discover -s tests -v
       - name: Generate all scenario outputs
-        working-directory: uk
+        working-directory: models/national/europe/northern-europe/united-kingdom
         run: |
           for scenario in baseline productivity ageing fiscal_expansion trade_disruption energy_transition; do
             python scripts/run_model.py --scenario "$scenario" --years 100
@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: uk-model-scenario-outputs
-          path: uk/data/derived/*.json
+          path: models/national/europe/northern-europe/united-kingdom/data/derived/*.json

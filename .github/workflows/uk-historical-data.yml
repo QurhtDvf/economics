@@ -2,21 +2,21 @@ name: Refresh UK historical economic data
 on:
   push:
     paths:
-      - 'uk/scripts/ingest_historical_data.py'
-      - 'uk/scripts/extract_research_workbooks.py'
-      - 'uk/scripts/build_historical_model_panel.py'
-      - 'uk/scripts/build_reconstructed_series.py'
-      - 'uk/scripts/build_historical_gdp_series.py'
-      - 'uk/scripts/calibrate_historical_model.py'
-      - 'uk/models/dsge/calibration.py'
-      - 'uk/models/dsge/core.py'
-      - 'uk/data/parameters/calibration.json'
-      - 'uk/scenarios/run.py'
-      - 'uk/scripts/run_model.py'
-      - 'uk/requirements.txt'
-      - 'uk/tests/**'
-      - 'uk/data/historical/sources.json'
-      - 'uk/data/historical/raw/ons_bluebook_current_price_sector_gva_1990_2025.csv'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/ingest_historical_data.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/extract_research_workbooks.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/build_historical_model_panel.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/build_reconstructed_series.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/build_historical_gdp_series.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/calibrate_historical_model.py'
+      - 'models/national/europe/northern-europe/united-kingdom/models/dsge/calibration.py'
+      - 'models/national/europe/northern-europe/united-kingdom/models/dsge/core.py'
+      - 'models/national/europe/northern-europe/united-kingdom/data/parameters/calibration.json'
+      - 'models/national/europe/northern-europe/united-kingdom/scenarios/run.py'
+      - 'models/national/europe/northern-europe/united-kingdom/scripts/run_model.py'
+      - 'models/national/europe/northern-europe/united-kingdom/requirements.txt'
+      - 'models/national/europe/northern-europe/united-kingdom/tests/**'
+      - 'models/national/europe/northern-europe/united-kingdom/data/historical/sources.json'
+      - 'models/national/europe/northern-europe/united-kingdom/data/historical/raw/ons_bluebook_current_price_sector_gva_1990_2025.csv'
       - '.github/workflows/uk-historical-data.yml'
   workflow_dispatch:
   schedule:
@@ -36,30 +36,30 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install workbook readers
-        run: python -m pip install -r uk/requirements.txt
+        run: python -m pip install -r models/national/europe/northern-europe/united-kingdom/requirements.txt
       - name: Download and normalize source data
         env:
           UK_FAST_INGEST: '1'
-        run: python uk/scripts/ingest_historical_data.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/ingest_historical_data.py
       - name: Extract historical workbook tables
-        run: python uk/scripts/extract_research_workbooks.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/extract_research_workbooks.py
       - name: Map historical research workbooks into model series
-        run: python uk/scripts/build_reconstructed_series.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/build_reconstructed_series.py
       - name: Build historical GDP series for the website
-        run: python uk/scripts/build_historical_gdp_series.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/build_historical_gdp_series.py
       - name: Estimate historical DSGE calibration
-        run: python uk/scripts/calibrate_historical_model.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/calibrate_historical_model.py
       - name: Build source-preserving model input panel
-        run: python uk/scripts/build_historical_model_panel.py
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/build_historical_model_panel.py
       - name: Run historical-calibrated DSGE baseline
-        run: python uk/scripts/run_model.py --scenario baseline --years 40 --calibration historical --output uk/data/derived/baseline_historical_calibrated.json
+        run: python models/national/europe/northern-europe/united-kingdom/scripts/run_model.py --scenario baseline --years 40 --calibration historical --output models/national/europe/northern-europe/united-kingdom/data/derived/baseline_historical_calibrated.json
       - name: Validate data pipeline
-        run: python -m unittest discover -s uk/tests -v
+        run: python -m unittest discover -s models/national/europe/northern-europe/united-kingdom/tests -v
       - name: Commit refreshed source data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add uk/data/historical uk/data/derived/baseline_historical_calibrated.json
+          git add models/national/europe/northern-europe/united-kingdom/data/historical models/national/europe/northern-europe/united-kingdom/data/derived/baseline_historical_calibrated.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh UK historical economic data"
             for attempt in 1 2 3 4 5; do

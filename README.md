@@ -6,14 +6,25 @@
 
 ## 日本語
 
+### リポジトリ構成
+
+世界歴史経済統計（historical）、共通モデル機能（common）、対象単位別モデル（models）を分離する。国家モデルは地域階層の下に配置し、200以上の国・地域へ拡張できる。フォルダ上の地域分類は管理用であり、歴史的な国境や統計対象領域を定義するものではない。
+
+- [historical](historical/README.md)：歴史的政治体・地理的領域・経済地域と長期経済統計。
+- [common](common/README.md)：人口・労働・生産・資本・交易・DSGE・推定の共通機能。
+- [models](models/README.md)：国家・地域・超国家・歴史的経済体モデル。
+
+既存の日本・米国・英国モデルは地域階層へ移設し、旧GitHub Pages入口は互換リダイレクトを置く。歴史データの独立データベースへの移管は、出典・参照・自動更新処理を保持して別段階で行う。
+
+
 ### プロジェクト一覧
 
 | プロジェクト | 内容 | ドキュメント・実行画面 |
 |---|---|---|
 | [AI Inference Economy](ai-inference/README.md) | AI推論需要、GPU供給制約、効率改善、価格、投資、バリューチェーンのシナリオ分析。 | [v0](ai-inference/v0/README.md) · [v1 日本語](ai-inference/v1/ja/readme.md) · [v1 English](ai-inference/v1/readme.md) |
-| [日本経済モデル](japan/README.md) | 1721年以降の歴史GDP再構成、近現代の成長会計、人口コーホート、四半期GDP、条件付きマクロ予測。 | [日本語](japan/README.md) · [English](japan/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/japan/) |
-| [米国経済モデル](us/README.md) | 1607年の植民地形成から現代まで。植民地期の人口・労働・部門別付加価値の復元と、近代マクロ系列・構造モデルを接続する。 | [日本語](us/README.md) · [English](us/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/us/) |
-| [英国経済モデル](uk/README.md) | 1086年以降の歴史復元と現代統計を接続し、人口・労働・資本・エネルギー・財政・金融・対外部門を含む年次動学モデルを構築する。 | [日本語](uk/README.md) · [English](uk/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/uk/) |
+| [日本経済モデル](models/national/asia/east-asia/japan/README.md) | 1721年以降の歴史GDP再構成、近現代の成長会計、人口コーホート、四半期GDP、条件付きマクロ予測。 | [日本語](models/national/asia/east-asia/japan/README.md) · [English](models/national/asia/east-asia/japan/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/models/national/asia/east-asia/japan/) |
+| [米国経済モデル](models/national/north-america/united-states/README.md) | 1607年の植民地形成から現代まで。植民地期の人口・労働・部門別付加価値の復元と、近代マクロ系列・構造モデルを接続する。 | [日本語](models/national/north-america/united-states/README.md) · [English](models/national/north-america/united-states/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/models/national/north-america/united-states/) |
+| [英国経済モデル](models/national/europe/northern-europe/united-kingdom/README.md) | 1086年以降の歴史復元と現代統計を接続し、人口・労働・資本・エネルギー・財政・金融・対外部門を含む年次動学モデルを構築する。 | [日本語](models/national/europe/northern-europe/united-kingdom/README.md) · [English](models/national/europe/northern-europe/united-kingdom/README.en.md) · [モデル](https://qurhtdvf.github.io/economics/models/national/europe/northern-europe/united-kingdom/) |
 
 ### 3か国モデルの共通構造
 
@@ -193,13 +204,24 @@ Y_t=C_t+I_t+G_t+NX_t
 
 ### 各国の詳細
 
-- [日本経済モデル・詳細](japan/README.md) · [長期モデル設計](japan/docs/long-run-model-ja.md)
-- [米国経済モデル・詳細](us/README.md) · [モデル仕様](us/docs/model-ja.md)
-- [英国経済モデル・詳細](uk/README.md)
+- [日本経済モデル・詳細](models/national/asia/east-asia/japan/README.md) · [長期モデル設計](models/national/asia/east-asia/japan/docs/long-run-model-ja.md)
+- [米国経済モデル・詳細](models/national/north-america/united-states/README.md) · [モデル仕様](models/national/north-america/united-states/docs/model-ja.md)
+- [英国経済モデル・詳細](models/national/europe/northern-europe/united-kingdom/README.md)
 
 各モデルは独立して管理し、データ、推定、予測、可視化を分離する。出力は前提条件に依存する推計・シナリオであり、確定的な将来予測を意味しない。
 
 ## English
+
+### Repository architecture
+
+The repository separates world historical economic statistics (historical), shared model components (common), and models by analytical unit (models). National models are grouped under geographic regions to scale beyond 200 countries and territories. Folder placement is administrative; it does not define historical borders or statistical coverage.
+
+- [historical](historical/README.md): historical polities, geographic territories, economic regions, and long-run statistics.
+- [common](common/README.md): reusable population, labor, production, capital, trade, DSGE, and estimation components.
+- [models](models/README.md): national, regional, supranational, and historical-entity models.
+
+Existing Japan, US, and UK models are relocated under regional hierarchies. Legacy GitHub Pages entry points redirect to the new locations. Historical data will be migrated separately with provenance and refresh workflows preserved.
+
 
 This repository maintains long-run and macroeconomic models for Japan, the United States, and the United Kingdom, alongside a separate AI inference market model. The three country models share a common analytical foundation—population, labor, capital accumulation, productivity, and national-account consistency—but differ in historical coverage, institutions, data availability, estimation methods, and implementation maturity. They should not be interpreted as three instances of one fully implemented DSGE solver.
 
@@ -208,9 +230,9 @@ This repository maintains long-run and macroeconomic models for Japan, the Unite
 | Project | Scope | Documentation and model |
 |---|---|---|
 | [AI Inference Economy](ai-inference/README.md) | Scenario analysis of AI inference demand, GPU supply constraints, efficiency, prices, investment, and the value chain. | [v0](ai-inference/v0/README.md) · [v1 English](ai-inference/v1/readme.md) · [v1 Japanese](ai-inference/v1/ja/readme.md) |
-| [Japan Economic Model](japan/README.en.md) | Historical GDP reconstruction since 1721, modern growth accounting, cohort-based population dynamics, quarterly GDP, and conditional macroeconomic projections. | [English](japan/README.en.md) · [日本語](japan/README.md) · [Model](https://qurhtdvf.github.io/economics/japan/en/) |
-| [United States Economic Model](us/README.en.md) | Historical reconstruction from colonial formation, sectoral value-added GDP estimates, and modern macroeconomic data and structural extensions. | [English](us/README.en.md) · [日本語](us/README.md) · [Model](https://qurhtdvf.github.io/economics/us/en/) |
-| [United Kingdom Economic Model](uk/README.en.md) | Historical reconstruction from 1086 onward, linked cautiously to modern statistics, with an annual dynamic model of population, labor, capital, energy, fiscal, monetary, and external sectors. | [English](uk/README.en.md) · [日本語](uk/README.md) · [Model](https://qurhtdvf.github.io/economics/uk/en/) |
+| [Japan Economic Model](models/national/asia/east-asia/japan/README.en.md) | Historical GDP reconstruction since 1721, modern growth accounting, cohort-based population dynamics, quarterly GDP, and conditional macroeconomic projections. | [English](models/national/asia/east-asia/japan/README.en.md) · [日本語](models/national/asia/east-asia/japan/README.md) · [Model](https://qurhtdvf.github.io/economics/models/national/asia/east-asia/japan/en/) |
+| [United States Economic Model](models/national/north-america/united-states/README.en.md) | Historical reconstruction from colonial formation, sectoral value-added GDP estimates, and modern macroeconomic data and structural extensions. | [English](models/national/north-america/united-states/README.en.md) · [日本語](models/national/north-america/united-states/README.md) · [Model](https://qurhtdvf.github.io/economics/models/national/north-america/united-states/en/) |
+| [United Kingdom Economic Model](models/national/europe/northern-europe/united-kingdom/README.en.md) | Historical reconstruction from 1086 onward, linked cautiously to modern statistics, with an annual dynamic model of population, labor, capital, energy, fiscal, monetary, and external sectors. | [English](models/national/europe/northern-europe/united-kingdom/README.en.md) · [日本語](models/national/europe/northern-europe/united-kingdom/README.md) · [Model](https://qurhtdvf.github.io/economics/models/national/europe/northern-europe/united-kingdom/en/) |
 
 ### Shared architecture and baseline equations
 
@@ -344,8 +366,8 @@ The shared equations define a common analytical language, not identical implemen
 
 ### Further documentation
 
-- [Japan model](japan/README.en.md) · [Long-run model specification](japan/docs/long-run-model-en.md)
-- [United States model](us/README.en.md) · [Model specification](us/docs/model-en.md)
-- [United Kingdom model](uk/README.en.md)
+- [Japan model](models/national/asia/east-asia/japan/README.en.md) · [Long-run model specification](models/national/asia/east-asia/japan/docs/long-run-model-en.md)
+- [United States model](models/national/north-america/united-states/README.en.md) · [Model specification](models/national/north-america/united-states/docs/model-en.md)
+- [United Kingdom model](models/national/europe/northern-europe/united-kingdom/README.en.md)
 
 Each project is maintained independently, with data, estimation, forecasting, and presentation separated. Results are conditional estimates and scenarios, not guaranteed forecasts.

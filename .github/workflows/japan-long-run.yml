@@ -3,18 +3,18 @@ name: Japan long-run model
 "on":
   push:
     paths:
-      - "japan/data/**"
-      - "japan/config/historical_sources.json"
-      - "japan/src/estimation/long_run.py"
-      - "japan/scripts/**"
-      - "japan/long-run/**"
-      - "japan/en/long-run/**"
-      - "japan/tests/**"
-      - "japan/requirements.txt"
+      - "models/national/asia/east-asia/japan/data/**"
+      - "models/national/asia/east-asia/japan/config/historical_sources.json"
+      - "models/national/asia/east-asia/japan/src/estimation/long_run.py"
+      - "models/national/asia/east-asia/japan/scripts/**"
+      - "models/national/asia/east-asia/japan/long-run/**"
+      - "models/national/asia/east-asia/japan/en/long-run/**"
+      - "models/national/asia/east-asia/japan/tests/**"
+      - "models/national/asia/east-asia/japan/requirements.txt"
       - ".github/workflows/japan-long-run.yml"
   pull_request:
     paths:
-      - "japan/**"
+      - "models/national/asia/east-asia/japan/**"
       - ".github/workflows/japan-long-run.yml"
   schedule:
     - cron: "20 18 1 * *"
@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: japan
+        working-directory: models/national/asia/east-asia/japan
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -86,11 +86,11 @@ jobs:
         with:
           name: japan-long-run-estimates
           path: |
-            japan/data/estimated/long_run_model.json
-            japan/data/estimated/long_run_annual.csv
-            japan/data/estimated/quarterly_sna_bridge.csv
-            japan/data/estimated/growth_bridge_diagnostics.csv
-            japan/data/estimated/growth_accounting_1885_1940.csv
-            japan/data/estimated/growth_accounting_1937_1970.csv
-            japan/data/estimated/jip_growth_accounting.csv
-            japan/data/estimated/jip2015_growth_accounting_periods.csv
+            models/national/asia/east-asia/japan/data/estimated/long_run_model.json
+            models/national/asia/east-asia/japan/data/estimated/long_run_annual.csv
+            models/national/asia/east-asia/japan/data/estimated/quarterly_sna_bridge.csv
+            models/national/asia/east-asia/japan/data/estimated/growth_bridge_diagnostics.csv
+            models/national/asia/east-asia/japan/data/estimated/growth_accounting_1885_1940.csv
+            models/national/asia/east-asia/japan/data/estimated/growth_accounting_1937_1970.csv
+            models/national/asia/east-asia/japan/data/estimated/jip_growth_accounting.csv
+            models/national/asia/east-asia/japan/data/estimated/jip2015_growth_accounting_periods.csv

@@ -1,0 +1,181 @@
+year,colony_or_historical_unit,population_estimate_persons,included_in_original_13,data_class,source_id,notes
+1650,Maine,1000,true,historical_estimate,HSUS_Z1_19,Maine counties are included in Massachusetts from 1660 through 1750 in the source table; separate Maine figures are used only when shown.
+1650,New Hampshire,1305,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Plymouth,1566,true,historical_estimate,HSUS_Z1_19,Plymouth is separately shown until its 1691 merger into Massachusetts.
+1650,Massachusetts,14037,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Rhode Island,785,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Connecticut,4139,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,New York,4116,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Delaware,185,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Maryland,4504,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1650,Virginia,18731,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,New Hampshire,1555,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Plymouth,1980,true,historical_estimate,HSUS_Z1_19,Plymouth is separately shown until its 1691 merger into Massachusetts.
+1660,Massachusetts,20082,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Rhode Island,1539,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Connecticut,7980,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,New York,4936,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Delaware,540,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Maryland,8426,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,Virginia,27020,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1660,North Carolina,1000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,New Hampshire,1805,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Plymouth,5333,true,historical_estimate,HSUS_Z1_19,Plymouth is separately shown until its 1691 merger into Massachusetts.
+1670,Massachusetts,30000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Rhode Island,2155,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Connecticut,12603,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,New York,5754,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,New Jersey,1000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Delaware,700,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Maryland,13226,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,Virginia,35309,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,North Carolina,3850,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1670,South Carolina,200,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,New Hampshire,2047,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Plymouth,6400,true,historical_estimate,HSUS_Z1_19,Plymouth is separately shown until its 1691 merger into Massachusetts.
+1680,Massachusetts,39752,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Rhode Island,3017,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Connecticut,17246,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,New York,9830,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,New Jersey,3400,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Pennsylvania,680,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Delaware,1005,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Maryland,17904,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,Virginia,43596,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,North Carolina,5430,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1680,South Carolina,1200,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,New Hampshire,4164,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Plymouth,7424,true,historical_estimate,HSUS_Z1_19,Plymouth is separately shown until its 1691 merger into Massachusetts.
+1690,Massachusetts,49504,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Rhode Island,4224,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Connecticut,21645,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,New York,13909,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,New Jersey,8000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Pennsylvania,11450,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Delaware,1482,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Maryland,24024,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,Virginia,53046,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,North Carolina,7600,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1690,South Carolina,3900,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,New Hampshire,4958,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Massachusetts,55941,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Rhode Island,5894,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Connecticut,25970,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,New York,19107,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,New Jersey,14010,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Pennsylvania,17950,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Delaware,2470,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Maryland,29604,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,Virginia,58560,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,North Carolina,10720,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1700,South Carolina,5704,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,New Hampshire,5681,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Massachusetts,62390,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Rhode Island,7578,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Connecticut,39450,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,New York,21625,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,New Jersey,19872,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Pennsylvania,24450,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Delaware,3645,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Maryland,42741,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,Virginia,78281,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,North Carolina,15120,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1710,South Carolina,10883,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,New Hampshire,9375,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Massachusetts,91008,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Rhode Island,11680,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Connecticut,58830,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,New York,36919,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,New Jersey,29818,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Pennsylvania,30962,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Delaware,5385,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Maryland,66133,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,Virginia,87757,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,North Carolina,21270,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1720,South Carolina,17048,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,New Hampshire,10755,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Massachusetts,114116,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Rhode Island,16950,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Connecticut,75530,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,New York,48594,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,New Jersey,37510,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Pennsylvania,51707,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Delaware,9170,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Maryland,91118,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,Virginia,114000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,North Carolina,30000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1730,South Carolina,30000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,New Hampshire,23256,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Massachusetts,151613,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Rhode Island,25255,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Connecticut,89580,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,New York,63666,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,New Jersey,51373,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Pennsylvania,85637,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Delaware,19870,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Maryland,116098,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Virginia,180440,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,North Carolina,51760,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,South Carolina,45000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1740,Georgia,2021,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,New Hampshire,27505,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Massachusetts,188000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Rhode Island,33226,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Connecticut,111280,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,New York,76696,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,New Jersey,71393,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Pennsylvania,119666,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Delaware,28704,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Maryland,141073,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Virginia,231083,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,North Carolina,72984,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,South Carolina,64000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1750,Georgia,5200,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Maine,20000,true,historical_estimate,HSUS_Z1_19,Maine counties are included in Massachusetts from 1660 through 1750 in the source table; separate Maine figures are used only when shown.
+1760,New Hampshire,39093,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Massachusetts,202600,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Rhode Island,45471,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Connecticut,142470,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,New York,117138,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,New Jersey,93813,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Pennsylvania,183703,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Delaware,33250,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Maryland,162267,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Virginia,339726,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,North Carolina,110442,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,South Carolina,94074,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1760,Georgia,9578,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Maine,31257,true,historical_estimate,HSUS_Z1_19,Maine counties are included in Massachusetts from 1660 through 1750 in the source table; separate Maine figures are used only when shown.
+1770,New Hampshire,62396,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Vermont,10000,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.
+1770,Massachusetts,235308,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Rhode Island,58196,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Connecticut,183881,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,New York,162920,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,New Jersey,117431,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Pennsylvania,240057,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Delaware,35496,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Maryland,202599,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Virginia,447016,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,North Carolina,197200,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,South Carolina,124244,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Georgia,23375,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1770,Kentucky,15700,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.
+1770,Tennessee,1000,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.
+1780,Maine,49133,true,historical_estimate,HSUS_Z1_19,Maine counties are included in Massachusetts from 1660 through 1750 in the source table; separate Maine figures are used only when shown.
+1780,New Hampshire,87802,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Vermont,47620,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.
+1780,Massachusetts,268627,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Rhode Island,52946,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Connecticut,206701,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,New York,210541,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,New Jersey,139627,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Pennsylvania,327305,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Delaware,45385,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Maryland,245474,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Virginia,538004,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,North Carolina,270133,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,South Carolina,180000,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Georgia,56071,true,historical_estimate,HSUS_Z1_19,Transcribed from Series Z 1-19 colony row.
+1780,Kentucky,45000,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.
+1780,Tennessee,10000,false,historical_estimate,HSUS_Z1_19,Outside the original thirteen-colony regional aggregates.

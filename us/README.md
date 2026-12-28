@@ -30,7 +30,7 @@
 - `scripts/build_historical_evidence.py` がGDP系列を生成し、通常の `scripts/build_data.py` からも呼び出す。
 - `colonial_source_coverage.csv`：人種別人口・年齢性別人口・自由／奴隷身分・職業資料の所在と収録範囲を整理。Black人口は自由黒人を含み得るため奴隷人口と同一視しない。
 - `colonial_colony_legal_status_evidence.csv`：Maryland 1704・1755年の法的身分アンカーに加え、Connecticut 1774年の植民地調査5,098人、Massachusetts 1754年の16歳以上の奴隷4,489人（不完全な町別返答による成人下限。1754年以降への適用は成人ストックの非減少を仮定するモデル制約）を登録。New EnglandのLindert–Williamson地域推計3,996人とは矛盾するため、地域合計への強制再調整をやめ、`colonial_legal_status_reconciliation.csv` に残差と不整合フラグを保存する。
-- `colonial_archival_record_inventory.csv`：Virginia郡tithables、Massachusetts 1754年・Connecticut 1774年の人口調査、New York 1755年奴隷調査、Rhode Island 1774年人口調査、South Carolina農園帳簿、New York港湾記録の所蔵範囲・利用可能性・制約を記録する。人種別集計、成人のみの下限、選択郡の名簿を全植民地人口へ誤って外挿しない。
+- `colonial_archival_record_inventory.csv`：Virginia郡tithables、Massachusetts 1754年・Connecticut 1774年の人口調査、New York 1755年奴隷調査、Rhode Island 1774年人口調査、South Carolina農園帳簿、New York港湾記録の所蔵範囲・利用可能性・制約を記録する。New YorkではKings Countyの6町で1755年に14歳超の奴隷312人という町別集計を追加したが、州全体の数値には外挿しない。New York State Libraryの1774年Black人口推計21,149人も人種別人口のウェイトとして追加したが、奴隷人口とは扱わない。
 
 ## 現在の実装範囲
 

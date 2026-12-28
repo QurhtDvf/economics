@@ -146,7 +146,7 @@ def urlopen_with_retries(req, timeout=120, attempts=5):
     raise last_error
 
 
-def parse_nbs_html_series(url, value_index, target_year, minimum_value):
+def parse_nbs_html_series(url, value_index, target_year, minimum_value, year_index=0):
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; economics-china-historical-data/1.0)",
         "Accept": "text/html,application/xhtml+xml",
@@ -159,9 +159,9 @@ def parse_nbs_html_series(url, value_index, target_year, minimum_value):
     for table in parser.tables:
         values = {}
         for row in table:
-            if len(row) <= value_index:
+            if len(row) <= max(value_index, year_index):
                 continue
-            match = re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*", row[0])
+            match = re.fullmatch(r"\s*(19\d{2}|20\d{2})\s*", row[year_index])
             if not match:
                 continue
             value = number(row[value_index].replace(",", "").replace(" ", ""))

@@ -44,4 +44,4 @@ K_t=(1-\delta)K_{t-1}+I_t
 
 `scripts/refresh_wdi_data.py` は世界銀行APIからGDP・人口を月次更新し、`scripts/build_long_run.py` は、ベンチマークから年次GDP系列を再構成し、1937～1970年の成長会計診断を計算し、最新実績年の翌年以降の条件付きシナリオを出力する。成果物は `data/estimated/long_run_model.json`、`long_run_annual.csv`、`growth_accounting_1937_1970.csv` である。GitHub Actionsは月次で世界銀行データを更新し、データ検証、単体テスト、再推計、JavaScript構文検査を行い、変更された入力と推計出力をmainへ自動コミットする。
 
-世界銀行のGDP・人口系列は月次でAPIから自動更新する。一方、LTES・JIP・SNAの原データはまだ自動取得・改定追跡していない。各Excel表の列定義、価格基準、ビンテージを検証した後に取得アダプターを追加する。各Excel表の列定義、価格基準、ビンテージを検証した後に取得アダプターを追加する。
+世界銀行のGDP・人口系列は月次でAPIから自動更新する。一方、LTES・JIP・SNAの原データはまだ自動取得・改定追跡していない。各Excel表の列定義、価格基準、ビンテージを検証した後に取得アダプターを追加する。

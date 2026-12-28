@@ -86,7 +86,7 @@ def main():
   members=[c for c in colony_pop_points if c in spec["colonies"] and interpolate(colony_pop_points[c],1770,True) is not None]
   weights={c:interpolate(colony_pop_points[c],1770,True) for c in members}
   total=sum(weights.values())
-  for c,w in weights.items(): pop1774_by_colony[c]=int(anchor["population_total_persons"]*w/total) if total else 0
+  for c,w in weights.items(): pop1774_by_colony[c]=int(int(anchor["population_total_persons"])*w/total) if total else 0
  for colony,points in colony_pop_points.items():
   region=region_of(colony)
   if not region: continue

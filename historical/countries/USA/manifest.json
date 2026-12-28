@@ -249,7 +249,7 @@
       "source": "models/national/north-america/united-states/data/series_metadata.json",
       "destination": "historical/countries/USA/data/series_metadata.json",
       "blob_sha": "f2f40668e669532086bd2d6bd9ee29e8214ff798",
-      "git_blob_sha": "7b07674456b032b52ad15e91b78163e116cbfaca"
+      "git_blob_sha": "f0e3066b654e9d33c08895e0315c84f62184ba3c"
     },
     {
       "source": "models/national/north-america/united-states/data/source_registry.csv",
@@ -282,5 +282,5 @@
       "blob_sha": "ba3e817ec01f8ba6f4cf71b7b40878c563f526d5"
     }
   ],
-  "copied_at": "2026-12-28T11:01:01.416Z"
+  "copied_at": "2026-12-28T11:03:42.286Z"
 }

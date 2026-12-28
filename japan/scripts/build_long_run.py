@@ -90,7 +90,7 @@ def forecast(population_base, horizon=20, base_year=2026, alpha=.35, depreciatio
         y=100*(tfp/100)*(k/100)**alpha*(labour/100)**(1-alpha)
         result.append({"year":year,"population_million":pop,
             "labour_input_index":labour,"capital_index":k,"tfp_index":tfp,
-            "real_gdp_index_2026_100":y,"scenario":"conditional"})
+            "real_gdp_index_base_100":y,"scenario":"conditional"})
     return result
 
 def run(horizon=20):
@@ -113,9 +113,12 @@ def run(horizon=20):
     factors=read_csv(DATA/"factor_panel_1937_1970.csv")
     diagnostics=growth_accounting(factors)
     popbase=json.loads((ROOT/"data"/"processed"/"population_base.json").read_text(encoding="utf-8"))
-    forecast_base_year=max(2026,history[-1]["year"])\n    if forecast_base_year>2026:\n        popbase={**popbase,"groups":{"total":float(wdi[-1]["population_million"])},"source":"World Bank WDI population total through "+str(forecast_base_year)}\n    forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
+    forecast_base_year=max(2026,history[-1]["year"])
+    if forecast_base_year>2026:
+        popbase={**popbase,"groups":{"total":float(wdi[-1]["population_million"])},"source":"World Bank WDI population total through "+str(forecast_base_year)}
+    forecast_rows=forecast(popbase,horizon=horizon,base_year=forecast_base_year)
     return {"status":"ok","historical_period":[1721,history[-1]["year"]],
-        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; 2011-2025 linked by World Bank real GDP growth rates with annual population observations.",
+        "historical_method":"Published GDP-per-capita benchmarks through 2010; log-linear interpolation between benchmarks; post-2010 years linked by World Bank real GDP growth rates with annual population observations through the latest common year.",
         "historical_unit":"million 1990 international dollars",
         "benchmark_count":len(benchmarks),"wdi_growth_linked_rows":sum(r["data_class"]=="wdi_growth_linked" for r in history),"annual_history_rows":len(history),
         "history":history,"factor_period":[1937,1970],

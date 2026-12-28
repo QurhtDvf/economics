@@ -74,8 +74,8 @@
         "services": 0.8205618767674168
       },
       "mapped_sector_total_million_gbp": 2743057.0,
-      "ons_aggregate_gva_current_prices_million_gbp": 2747608.0,
-      "coverage_ratio": 0.9983436501859072,
+      "ons_aggregate_gva_current_prices_million_gbp": 2750904.0,
+      "coverage_ratio": 0.9971474831546284,
       "method": "ONS Blue Book 2026 current-price GVA series; mining, manufacturing, electricity and water are grouped as industry."
     },
     "tfp_growth_since_1990": {

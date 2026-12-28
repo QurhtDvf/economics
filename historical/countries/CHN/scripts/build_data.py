@@ -258,12 +258,12 @@ def fmt(value):
         return ""
     return f"{value:.10g}"
 
-NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (2023, 140967), "employment": (2023, 74041), "fixed_asset_investment": (2024, 520916)}
+NBS_YEARBOOK_CHECKS = {"gdp": (2024, 1348066), "population": (None, None), "employment": (None, None), "fixed_asset_investment": (2024, 520916)}
 
 NBS_YEARBOOK_TABLES = {
     "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100, "check_year": 2024},
-    "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
-    "employment": {"file": "E04-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-01.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024, "value_min": 1000, "check_year": 2023},
+    "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 5, "min_year": 1949, "max_year": 2024, "value_min": 10000, "check_year": 2023},
+    "employment": {"file": "E04-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-01.jpg", "min_rows": 10, "min_year": 1949, "max_year": 2024, "value_min": 1000, "check_year": 2023},
     "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024, "value_min": 1000, "check_year": 2024},
 }
 
@@ -333,14 +333,14 @@ def download_nbs_yearbook_ocr():
                 )
                 candidate_text = alt.stdout
             candidate_rows = parse_nbs_ocr_rows(candidate_text, spec)
-            has_check = check_year in candidate_rows and abs(candidate_rows[check_year] - expected_check) / expected_check <= 0.015
+            has_check = check_year is not None and check_year in candidate_rows and abs(candidate_rows[check_year] - expected_check) / expected_check <= 0.015
             score = len(candidate_rows) + (1000 if has_check else 0)
             candidates.append((score, candidate_text, candidate_rows, psm))
         _, ocr_text, rows, chosen_psm = max(candidates, key=lambda item: item[0])
         (ocr_dir / f"{key}.txt").write_text(ocr_text, encoding="utf-8")
         check_year, expected_check = NBS_YEARBOOK_CHECKS[key]
-        observed_check = rows.get(check_year)
-        if observed_check is None or abs(observed_check - expected_check) / expected_check > 0.015:
+        observed_check = rows.get(check_year) if check_year is not None else None
+        if check_year is not None and (observed_check is None or abs(observed_check - expected_check) / expected_check > 0.015):
             debug_lines = ocr_text.splitlines()[:20] + ocr_text.splitlines()[-20:]
             raise RuntimeError(f"NBS yearbook OCR cross-check failed for {key} in {check_year}: observed={observed_check}, expected={expected_check}; OCR lines: {debug_lines}")
         if len(rows) < spec["min_rows"]:

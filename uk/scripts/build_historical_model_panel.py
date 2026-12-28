@@ -6,7 +6,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"/"historical"
 PATTERNS={
- "gdp":r"\b(gdp|gross domestic product|gross value added at basic prices)\b",
+ "gdp":r"\b(gdp|gross domestic product)\b",
+ "aggregate_gva":r"\b(total gva|gross value added at basic prices|total gross value added)\b",
  "population":r"\b(population|total population)\b",
  "employment":r"\b(employment|employed persons|persons in employment|civilian employment)\b",
  "labour_force":r"\b(labour force|labor force|economically active)\b",

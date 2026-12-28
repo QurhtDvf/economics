@@ -261,10 +261,10 @@ def fmt(value):
 NBS_YEARBOOK_2024_CHECKS = {"gdp": 1348066, "population": 140828, "employment": 73439, "fixed_asset_investment": 520916}
 
 NBS_YEARBOOK_TABLES = {
-    "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024},
-    "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024},
-    "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024},
-    "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024},
+    "gdp": {"file": "E03-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E03-01.jpg", "min_rows": 40, "min_year": 1952, "max_year": 2024, "value_min": 100},
+    "population": {"file": "E02-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E02-01.jpg", "min_rows": 60, "min_year": 1949, "max_year": 2024, "value_min": 10000},
+    "employment": {"file": "E04-02.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg", "min_rows": 50, "min_year": 1949, "max_year": 2024, "value_min": 1000},
+    "fixed_asset_investment": {"file": "E10-01.jpg", "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E10-01.jpg", "min_rows": 35, "min_year": 1981, "max_year": 2024, "value_min": 1000},
 }
 
 def download_nbs_yearbook_ocr():
@@ -300,23 +300,28 @@ def download_nbs_yearbook_ocr():
             tokens = re.findall(r"\d[\d,]*", line)
             if len(tokens) < 2:
                 continue
-            year_token = tokens[0].replace(",", "")
-            if not year_token.isdigit() or len(year_token) != 4:
+            year_index = next((i for i, token in enumerate(tokens)
+                               if len(token.replace(",", "")) == 4
+                               and token.replace(",", "").isdigit()
+                               and spec["min_year"] <= int(token.replace(",", "")) <= spec["max_year"]), None)
+            if year_index is None:
                 continue
-            year = int(year_token)
-            if not (spec["min_year"] <= year <= spec["max_year"]):
-                continue
-            value_token = tokens[1].replace(",", "")
-            try:
-                value = float(value_token)
-            except ValueError:
-                continue
-            if value > 0:
+            year = int(tokens[year_index].replace(",", ""))
+            value = None
+            for value_token in tokens[year_index + 1:]:
+                try:
+                    candidate = float(value_token.replace(",", ""))
+                except ValueError:
+                    continue
+                if candidate >= spec["value_min"]:
+                    value = candidate
+                    break
+            if value is not None:
                 rows[year] = value
         expected_2024 = NBS_YEARBOOK_2024_CHECKS[key]
         observed_2024 = rows.get(2024)
         if observed_2024 is None or abs(observed_2024 - expected_2024) / expected_2024 > 0.015:
-            raise RuntimeError(f"NBS yearbook OCR 2024 cross-check failed for {key}: observed={observed_2024}, expected={expected_2024}")
+            raise RuntimeError(f"NBS yearbook OCR 2024 cross-check failed for {key}: observed={observed_2024}, expected={expected_2024}; OCR 2024 lines: {[line for line in ocr_text.splitlines() if \"2024\" in line][:8]}")
         if len(rows) < spec["min_rows"]:
             raise RuntimeError(
                 f"NBS yearbook OCR parsed only {len(rows)} {key} rows; "

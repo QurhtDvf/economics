@@ -6,7 +6,12 @@ Historical statistics are maintained independently of country models. Distinguis
 
 Subdirectories: database, countries, historical-regions, economic-regions, data, sources, methods, validation, schemas. Existing model datasets will be migrated only after references and automated refresh workflows are verified.
 
-
 ## Independent country data archives
 
-The existing Japan, UK and US model data are archived independently. China (CHN) has a source-based historical archive built from MPD 2023, PWT 11.0 and the NBS 2025 final GDP release. The original workbooks, China extracts, annual bridge, source metadata and checksums are retained. Each archive has a `manifest.json` with exact source-to-copy paths and original blob SHAs. The country-model folders provide interactive `data.html` dashboards that read from these copied archives. The copies are independent archives; model execution paths have not yet been switched to them.
+- **Japan:** archived long-run GDP, population and factor-input data.
+- **China (CHN):** MPD 2023, PWT 11.0 and NBS official GDP benchmarks, with raw workbooks, country extracts, source register, annual panel and checksums.
+- **Germany (DEU):** MPD 2023, PWT 11.0 and Destatis official annual indicators, with raw workbooks, source register, annual panel and checksums.
+- **United Kingdom (GBR):** extensive historical reconstruction and national-accounts source archive.
+- **United States (USA):** colonial and modern historical reconstruction datasets.
+
+Each country archive is independent of the model's execution paths. Model readers are not silently redirected to the archive; source copies, generated series and model calibration remain separately auditable.

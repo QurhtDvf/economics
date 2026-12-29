@@ -17,7 +17,9 @@
       "id": "IMF_IFS_NGDPRXDCFRA",
       "years": "1950-2025",
       "url": "https://fred.stlouisfed.org/series/NGDPRXDCFRA",
-      "measure": "annual real GDP, millions of domestic currency; growth rates used for 1951-2022 only"
+      "measure": "annual real GDP, millions of domestic currency; growth rates used for 1951-2022 only",
+      "comparison_only_years": "2023-2025",
+      "notes": "1950 is used as the denominator for the 1951 growth rate; only 1951-2022 growth rates are chained. 2023-2025 values are retained as comparison observations."
     },
     {
       "id": "INSEE_NATIONAL_ACCOUNTS_2025",
@@ -34,7 +36,7 @@
   "methods": {
     "population_interpolation": "log-linear between 1000,1500,1600,1700,1820 benchmarks for missing years 1276-1819",
     "population_smoothed_source_period": "1825-1860",
-    "splice": "MPD 1276-1950; IMF IFS real GDP growth 1951-2022 chained from MPD 1950; INSEE official volume growth 2023-2025.",
+    "splice": "MPD 1276-1950; IMF IFS real GDP growth 1951-2022 chained from MPD 1950 (1950 IMF value used only as denominator); INSEE official volume growth 2023-2025 chained from 2022.",
     "display": "country index, first year = 100"
   },
   "limitations": [

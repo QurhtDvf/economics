@@ -15,7 +15,7 @@ The atlas presents six country-specific linked real-GDP growth indices. France l
 ## Independent country data archives
 
 - **Japan:** archived long-run GDP, population and factor-input data.
-- **France (FRA):** MPD 2023 long-run GDP and INSEE national-accounts real-GDP growth for 2023–2025, with documented population interpolation.
+- **France (FRA):** MPD 2023 historical reconstruction through 1950, IMF IFS real-GDP growth for 1951–2022, and INSEE official real-GDP volume growth for 2023–2025, with documented population interpolation.
 - **China (CHN):** MPD 2023, PWT 11.0 and NBS official GDP benchmarks, with raw workbooks, country extracts, source register, annual panel and checksums.
 - **Germany (DEU):** MPD 2023, PWT 11.0 and Destatis official annual indicators, with raw workbooks, source register, annual panel and checksums.
 - **United Kingdom (GBR):** extensive historical reconstruction and national-accounts source archive.

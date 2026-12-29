@@ -4,7 +4,7 @@
 
 The annual atlas series covers **1276–2025** (750 observations).
 
-- **1500–2022:** Maddison Project Database 2023 (MPD 2023) real GDP per capita in 2011 international dollars multiplied by population (thousands), yielding million 2011 international dollars as the source-level measure.
+- **1276–2022:** Maddison Project Database 2023 (MPD 2023) real GDP per capita in 2011 international dollars multiplied by population (thousands), yielding million 2011 international dollars as the source-level measure (GDP per capita × population in thousands ÷ 1,000).
 - MPD population is supplied at benchmarks for 1000, 1500, 1600 and 1700, then annually from 1820. Population for 1276–1819 is log-linearly interpolated between those benchmarks in this project. The MPD source itself notes that its 1825–1860 French population segment is smoothed/interpolated; those years are flagged separately.
 - **2023–2025:** INSEE official national-accounts real GDP volume growth (+1.6%, +1.5%, +0.8%) chained from the MPD 2022 endpoint. This is a growth-rate splice, not a direct level conversion between PPP dollars and euros.
 

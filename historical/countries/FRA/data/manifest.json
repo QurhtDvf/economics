@@ -35,5 +35,14 @@
     "pre-1820 population values are project interpolations",
     "pre-1820 GDP levels are historical estimates with substantial uncertainty",
     "the chained series is not a common-currency GDP amount"
-  ]
+  ],
+  "input_extract": {
+    "repository": "nbrosse/ai-field-notes",
+    "path": "manuscripts/data/maddison_gdp_population.csv",
+    "commit": "d633658d99054014459859603539123f3a2d371d",
+    "blob_sha": "82c4b2aa658a1d9f2059dcdf0ce9ce11a4c2c236",
+    "official_workbook_sha1": "1480521f602fbd5df64e108867ac971caa00ed1a",
+    "official_dataset_doi": "10.34894/INZBF2",
+    "note": "Secondary CSV transcription used only as an extraction route; the cited source is the official MPD 2023 workbook."
+  }
 }

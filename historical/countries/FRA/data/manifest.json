@@ -2,14 +2,14 @@
   "country": "France",
   "iso3": "FRA",
   "coverage": {
-    "start": 1500,
+    "start": 1276,
     "end": 2025,
-    "observations": 526
+    "observations": 750
   },
   "sources": [
     {
       "id": "MPD2023",
-      "years": "1500-2022",
+      "years": "1276-2022",
       "doi": "10.34894/INZBF2",
       "measure": "GDP per capita × population; 2011 international dollars"
     },
@@ -26,7 +26,7 @@
     }
   ],
   "methods": {
-    "population_interpolation": "log-linear between 1500,1600,1700,1820 benchmarks for missing years",
+    "population_interpolation": "log-linear between 1000,1500,1600,1700,1820 benchmarks for missing years 1276-1819",
     "population_smoothed_source_period": "1825-1860",
     "splice": "chain INSEE official real GDP volume growth from MPD 2022 endpoint",
     "display": "country index, first year = 100"

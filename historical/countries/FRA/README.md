@@ -2,13 +2,13 @@
 
 ## Coverage and construction
 
-The annual atlas series covers **1500–2025** (526 observations).
+The annual atlas series covers **1276–2025** (750 observations).
 
 - **1500–2022:** Maddison Project Database 2023 (MPD 2023) real GDP per capita in 2011 international dollars multiplied by population (thousands), yielding million 2011 international dollars as the source-level measure.
-- MPD population is supplied at benchmarks for 1500, 1600 and 1700, then annually from 1820. Population for 1501–1819 is log-linearly interpolated between those benchmarks in this project. The MPD source itself notes that its 1825–1860 French population segment is smoothed/interpolated; those years are flagged separately.
+- MPD population is supplied at benchmarks for 1000, 1500, 1600 and 1700, then annually from 1820. Population for 1276–1819 is log-linearly interpolated between those benchmarks in this project. The MPD source itself notes that its 1825–1860 French population segment is smoothed/interpolated; those years are flagged separately.
 - **2023–2025:** INSEE official national-accounts real GDP volume growth (+1.6%, +1.5%, +0.8%) chained from the MPD 2022 endpoint. This is a growth-rate splice, not a direct level conversion between PPP dollars and euros.
 
-The chart displays a country index (1500=100). It is not a common-currency GDP amount or comparable to another country's index level. Early GDP-per-capita estimates and population benchmarks have substantial uncertainty; annual medieval/early-modern fluctuations should be read as historical estimates, not precise annual measurements.
+The chart displays a country index (1276=100). It is not a common-currency GDP amount or comparable to another country's index level. Early GDP-per-capita estimates and population benchmarks have substantial uncertainty; annual medieval/early-modern fluctuations should be read as historical estimates, not precise annual measurements.
 
 ## Files
 
@@ -25,4 +25,4 @@ The chart displays a country index (1500=100). It is not a common-currency GDP a
 
 ## Reproduction notes
 
-The source extract is taken from the MPD 2023 “Full data” sheet. Annual GDP per capita is complete from 1500 to 2022 in the extract. Population is not complete annually before 1820, so this project applies log-linear interpolation only between the documented MPD population benchmarks. INSEE volume growth is chained only after 2022. No nominal GDP values or currency conversions are used.
+The source extract is taken from the MPD 2023 “Full data” sheet. Annual GDP per capita is complete from 1276 to 2022 in the extract. Population is not complete annually before 1820, so this project applies log-linear interpolation only between the documented MPD population benchmarks. INSEE volume growth is chained only after 2022. No nominal GDP values or currency conversions are used.

@@ -1,0 +1,39 @@
+{
+  "country": "France",
+  "iso3": "FRA",
+  "coverage": {
+    "start": 1500,
+    "end": 2025,
+    "observations": 526
+  },
+  "sources": [
+    {
+      "id": "MPD2023",
+      "years": "1500-2022",
+      "doi": "10.34894/INZBF2",
+      "measure": "GDP per capita × population; 2011 international dollars"
+    },
+    {
+      "id": "INSEE_NATIONAL_ACCOUNTS_2025",
+      "years": "2023-2025",
+      "url": "https://www.insee.fr/en/statistiques/8988863",
+      "measure": "real GDP volume growth",
+      "growth_percent": {
+        "2023": 1.6,
+        "2024": 1.5,
+        "2025": 0.8
+      }
+    }
+  ],
+  "methods": {
+    "population_interpolation": "log-linear between 1500,1600,1700,1820 benchmarks for missing years",
+    "population_smoothed_source_period": "1825-1860",
+    "splice": "chain INSEE official real GDP volume growth from MPD 2022 endpoint",
+    "display": "country index, first year = 100"
+  },
+  "limitations": [
+    "pre-1820 population values are project interpolations",
+    "pre-1820 GDP levels are historical estimates with substantial uncertainty",
+    "the chained series is not a common-currency GDP amount"
+  ]
+}

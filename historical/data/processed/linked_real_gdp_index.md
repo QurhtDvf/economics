@@ -4,7 +4,7 @@ The atlas uses country-specific annual real-GDP growth indices (each country's f
 
 ## Country splices
 
-- **France (1276–2025):** MPD 2023 real GDP per capita (2011 international dollars) multiplied by population and divided by 1,000 to express the source-level result in million 2011 international dollars. Population is log-interpolated between MPD benchmarks for 1276–1819; annual MPD population observations are used from 1820 onward, with the source-smoothed/interpolated 1825–1860 segment flagged. INSEE official national-accounts real GDP volume growth is chained from the MPD 2022 endpoint for 2023–2025 (+1.6%, +1.5%, +0.8%). The pre-1820 population interpolation is a derived estimate, not an observed census series. MPD's French GDP-per-capita series for 1276–1800 draws on Ridolfi & Nuvolari (2021); early annual fluctuations should be interpreted as historical estimates, not precise measurements. This is a linked index, not a common-currency GDP amount.
+- **France (1276–2025):** MPD 2023 real GDP per capita (2011 international dollars) multiplied by population and divided by 1,000 through 1950. Population is log-interpolated between MPD benchmarks for 1276–1819; annual MPD population observations are used from 1820 onward, with the source-smoothed/interpolated 1825–1860 segment flagged. From 1951–2022, annual real-GDP growth from IMF IFS (FRED NGDPRXDCFRA) is chained from the MPD 1950 endpoint. INSEE official national-accounts real GDP volume growth is chained for 2023–2025 (+1.6%, +1.5%, +0.8%). The pre-1820 population interpolation is a derived estimate, not an observed census series. MPD's French GDP-per-capita series for 1276–1800 draws on Ridolfi & Nuvolari (2021); early annual fluctuations should be interpreted as historical estimates, not precise measurements. This is a linked index, not a common-currency GDP amount.
 - **Japan (1721–2025):** existing long-run reconstructed real GDP linked to World Bank growth. Original observation classifications remain attached.
 - **United Kingdom (1270–2025):** Bank of England historical composite linked to ONS annual GDP chain-volume measures.
 - **China (1000–2025):** MPD 2023 real GDP through 1950; Wu (2014) real-GDP index bridge for 1951–1952 (1950=68.4, 1951=87.0, 1952=100.0); NBS constant-price annual real-GDP growth from 1953 onward. The two-year bridge is a research estimate, not an official NBS GDP level.
@@ -14,6 +14,7 @@ The atlas uses country-specific annual real-GDP growth indices (each country's f
 ## Sources
 
 - Maddison Project Database 2023: https://www.rug.nl/ggdc/historicaldevelopment/maddison/ ; Bolt & van Zanden (2024), doi:10.1111/joes.12618; DataverseNL doi:10.34894/INZBF2.
+- IMF IFS real GDP for France (FRED NGDPRXDCFRA): https://fred.stlouisfed.org/series/NGDPRXDCFRA (annual domestic-currency levels; growth rates used for 1951–2022).
 - France: Ridolfi & Nuvolari (2021), “L'histoire immobile?,” *European Review of Economic History*, 25(3), 405–428; INSEE, *The national accounts in 2025*: https://www.insee.fr/en/statistiques/8988863.
 - Wu (2014), China historical real-GDP index bridge, 1952=100.
 - National Bureau of Statistics of China: https://www.stats.gov.cn/

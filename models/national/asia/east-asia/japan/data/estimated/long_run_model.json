@@ -4835,7 +4835,7 @@
       "labour_input_index_2015_1": 0.9928692425190742,
       "capital_input_index_2015_1": 0.8179325098921512,
       "labour_share": 0.6836291181414613,
-      "capital_share": 0.3163708818585386
+      "capital_share": 0.3163708818585387
     },
     {
       "year": 1997,
@@ -4851,7 +4851,7 @@
       "labour_input_index_2015_1": 0.9887288114406784,
       "capital_input_index_2015_1": 0.8505654187391777,
       "labour_share": 0.6914880374998651,
-      "capital_share": 0.30851196250013485
+      "capital_share": 0.3085119625001349
     },
     {
       "year": 1998,
@@ -4899,7 +4899,7 @@
       "labour_input_index_2015_1": 0.9952739953770009,
       "capital_input_index_2015_1": 0.9045429477820109,
       "labour_share": 0.6928781603910923,
-      "capital_share": 0.30712183960890777
+      "capital_share": 0.3071218396089077
     },
     {
       "year": 2001,
@@ -4915,7 +4915,7 @@
       "labour_input_index_2015_1": 0.9695344606363064,
       "capital_input_index_2015_1": 0.9195107264676434,
       "labour_share": 0.686666803357058,
-      "capital_share": 0.31333319664294207
+      "capital_share": 0.313333196642942
     },
     {
       "year": 2002,
@@ -4947,7 +4947,7 @@
       "labour_input_index_2015_1": 0.969790448930264,
       "capital_input_index_2015_1": 0.9329391295355759,
       "labour_share": 0.6890236766349072,
-      "capital_share": 0.3109763233650928
+      "capital_share": 0.31097632336509284
     },
     {
       "year": 2004,
@@ -4979,7 +4979,7 @@
       "labour_input_index_2015_1": 0.9986211992021066,
       "capital_input_index_2015_1": 0.9571017978693106,
       "labour_share": 0.6939395246951467,
-      "capital_share": 0.3060604753048533
+      "capital_share": 0.30606047530485325
     },
     {
       "year": 2006,
@@ -4995,7 +4995,7 @@
       "labour_input_index_2015_1": 1.033136627084304,
       "capital_input_index_2015_1": 0.9709681821396309,
       "labour_share": 0.693760208214409,
-      "capital_share": 0.3062397917855911
+      "capital_share": 0.306239791785591
     },
     {
       "year": 2007,
@@ -5011,7 +5011,7 @@
       "labour_input_index_2015_1": 1.0208973800030485,
       "capital_input_index_2015_1": 0.9854019307335458,
       "labour_share": 0.6898659386796597,
-      "capital_share": 0.3101340613203402
+      "capital_share": 0.31013406132034027
     },
     {
       "year": 2008,
@@ -5027,7 +5027,7 @@
       "labour_input_index_2015_1": 1.0053326454299814,
       "capital_input_index_2015_1": 0.9943264089383141,
       "labour_share": 0.6848321716398313,
-      "capital_share": 0.3151678283601686
+      "capital_share": 0.31516782836016866
     },
     {
       "year": 2009,
@@ -5043,7 +5043,7 @@
       "labour_input_index_2015_1": 0.9745691748749729,
       "capital_input_index_2015_1": 0.9863591486362022,
       "labour_share": 0.682565710560993,
-      "capital_share": 0.31743428943900703
+      "capital_share": 0.317434289439007
     },
     {
       "year": 2010,
@@ -5075,7 +5075,7 @@
       "labour_input_index_2015_1": 0.9908270449366167,
       "capital_input_index_2015_1": 0.9749319967494074,
       "labour_share": 0.7021778197290696,
-      "capital_share": 0.2978221802709305
+      "capital_share": 0.29782218027093044
     },
     {
       "year": 2012,
@@ -5107,7 +5107,7 @@
       "labour_input_index_2015_1": 0.9856166910272142,
       "capital_input_index_2015_1": 0.9798868976059059,
       "labour_share": 0.7128600733440731,
-      "capital_share": 0.28713992665592686
+      "capital_share": 0.2871399266559269
     },
     {
       "year": 2014,
@@ -5123,7 +5123,7 @@
       "labour_input_index_2015_1": 0.9837132636818434,
       "capital_input_index_2015_1": 0.9881582838210966,
       "labour_share": 0.7202431928750073,
-      "capital_share": 0.2797568071249928
+      "capital_share": 0.27975680712499273
     },
     {
       "year": 2015,
@@ -5187,7 +5187,7 @@
       "labour_input_index_2015_1": 1.0263046998370429,
       "capital_input_index_2015_1": 1.0280769310475215,
       "labour_share": 0.7444442662946895,
-      "capital_share": 0.25555573370531054
+      "capital_share": 0.2555557337053105
     },
     {
       "year": 2019,
@@ -5203,7 +5203,7 @@
       "labour_input_index_2015_1": 1.0243358010013766,
       "capital_input_index_2015_1": 1.0381499026152368,
       "labour_share": 0.7466849952881058,
-      "capital_share": 0.2533150047118942
+      "capital_share": 0.25331500471189417
     },
     {
       "year": 2020,
@@ -5219,7 +5219,7 @@
       "labour_input_index_2015_1": 0.9789199580164556,
       "capital_input_index_2015_1": 1.0395206915377029,
       "labour_share": 0.7467599039398378,
-      "capital_share": 0.2532400960601621
+      "capital_share": 0.2532400960601622
     },
     {
       "year": 2021,
@@ -5235,7 +5235,7 @@
       "labour_input_index_2015_1": 1.0063924852655237,
       "capital_input_index_2015_1": 1.0424579378423098,
       "labour_share": 0.7527730993826738,
-      "capital_share": 0.2472269006173262
+      "capital_share": 0.24722690061732622
     },
     {
       "year": 2022,
@@ -5251,7 +5251,7 @@
       "labour_input_index_2015_1": 1.0605550337571557,
       "capital_input_index_2015_1": 1.0467919999698996,
       "labour_share": 0.7623620485779573,
-      "capital_share": 0.23763795142204266
+      "capital_share": 0.2376379514220427
     }
   ],
   "jip_factor_diagnostic_rows": 28,
